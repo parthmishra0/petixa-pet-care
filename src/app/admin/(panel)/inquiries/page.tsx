@@ -13,7 +13,7 @@ export default async function Inquiries({ searchParams }: { searchParams: Promis
   const sp = await searchParams;
   const { supabase } = await requireAdmin();
   const filter = (STATUSES as readonly string[]).includes(sp.status ?? '') ? sp.status! : '';
-  let q = supabase.from('provider_inquiries').select('*, providers(full_name, slug, phone, email)').order('created_at', { ascending: false }).limit(100);
+  let q = supabase.from('provider_inquiries').select('*, providers(full_name, slug)').order('created_at', { ascending: false }).limit(100);
   if (filter) q = q.eq('status', filter);
   const [{ data: rows }, { data: all }] = await Promise.all([q, supabase.from('provider_inquiries').select('status')]);
   const n = (s: string) => (all ?? []).filter((r: Row) => r.status === s).length;
