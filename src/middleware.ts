@@ -5,6 +5,9 @@ const PRIVATE = ['/dashboard', '/pets', '/bookings', '/handler', '/admin', '/onb
 const STAFF_HOME: Record<string, string> = { admin: '/admin', handler: '/handler', city_host: '/handler', pet_parent: '/dashboard' };
 
 export async function middleware(request: NextRequest) {
+  const p0 = request.nextUrl.pathname;
+  const needsAuth = PRIVATE.some((p) => p0 === p || p0.startsWith(p + '/')) || ['/login', '/signup', '/forgot-password'].includes(p0);
+  if (!needsAuth && !request.cookies.getAll().some((c) => c.name.startsWith('sb-'))) return NextResponse.next();
   let response = NextResponse.next({ request });
   const supabase = createServerClient(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,

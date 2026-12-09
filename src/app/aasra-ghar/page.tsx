@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import Photo from '@/components/Photo';
 import { MapPin, PawPrint, Syringe } from 'lucide-react';
 import { createClient } from '@/lib/supabase/server';
 import { CITIES, label, type Row } from '@/lib/utils';
@@ -49,8 +50,7 @@ export default async function AasraGhar({ searchParams }: { searchParams: Promis
             <Link key={r.id} href={`/aasra-ghar/${r.id}`} className="card overflow-hidden transition hover:border-brand">
               <div className="grid h-44 place-items-center bg-brand-soft">
                 {r.photo_url ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img src={r.photo_url} alt={r.animal_name} className="h-full w-full object-cover" />
+                  <Photo src={r.photo_url} alt={r.animal_name} />
                 ) : (
                   <PawPrint className="h-14 w-14 text-brand" />
                 )}

@@ -3,11 +3,10 @@ import {
   ShieldCheck, GraduationCap, Camera, HeartHandshake, Footprints, Home as HomeIcon, Scissors, PartyPopper,
   CalendarCheck, UserCheck, MapPin, ChevronDown, ArrowRight, PawPrint, CheckCircle2,
 } from 'lucide-react';
-import { createClient } from '@/lib/supabase/server';
+import { getLandingData } from '@/lib/providers';
 import { inr, fmtDateTime, label, type Row } from '@/lib/utils';
 import { StatusBadge } from '@/components/ui';
 
-export const revalidate = 300;
 
 const FAQ: Array<[string, string]> = [
   ['Who actually looks after my pet?', 'Only handlers who work with Petixa. Each one is interviewed, verified and trained by our team before taking a first booking. We do not list freelancers.'],
@@ -22,20 +21,16 @@ const FAQ: Array<[string, string]> = [
 const ICONS: Record<string, typeof Footprints> = { walking: Footprints, boarding: HomeIcon, grooming: Scissors, event: PartyPopper };
 
 export default async function Landing() {
-  const supabase = await createClient();
-  const [{ data: services }, { data: rescues }] = await Promise.all([
-    supabase.from('services').select('*').eq('is_active', true).order('base_price_inr'),
-    supabase.from('aasra_ghar_rescues').select('*').eq('foster_status', 'needs_foster').order('created_at', { ascending: false }).limit(3),
-  ]);
+  const { services, rescues } = await getLandingData();
 
-  const byCat = (cat: string) => (services ?? []).filter((s: Row) => s.category === cat);
+  const byCat = (cat: string) => services.filter((s: Row) => s.category === cat);
   const cats: Array<{ key: string; title: string; blurb: string }> = [
     { key: 'walking', title: 'Dog walking', blurb: 'Thirty or sixty minutes with a handler who knows your dog’s pace, with a photo at pickup and drop.' },
     { key: 'boarding', title: 'Boarding', blurb: 'Stays in a verified handler home or partner resort, with daily updates and photos.' },
     { key: 'grooming', title: 'Grooming', blurb: 'Bath, brush, nails and ears with gentle products, at your home or ours.' },
     { key: 'event', title: 'Community events', blurb: 'Weekend meet-ups like Paint with Puppies, hosted by our team in your city.' },
   ];
-  const events = (services ?? []).filter((s: Row) => s.category === 'event' && s.event_starts_at && new Date(s.event_starts_at) > new Date());
+  const events = services.filter((s: Row) => s.category === 'event' && s.event_starts_at && new Date(s.event_starts_at) > new Date());
 
   return (
     <>
@@ -56,7 +51,8 @@ export default async function Landing() {
               <Link href="/signup" className="btn-primary btn-lg">
                 Book a handler <ArrowRight className="h-4 w-4" />
               </Link>
-              <Link href="#how" className="btn-outline btn-lg">See how it works</Link>
+              <Link href="/providers" className="btn-outline btn-lg">Find a provider</Link>
+              <Link href="/providers/apply" className="btn-ghost btn-lg">Become a provider</Link>
             </div>
             <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-gray-700">
               {['Identity-verified handlers', 'Photo check-in and check-out', 'Pay by UPI, card or cash'].map((t) => (
@@ -194,7 +190,7 @@ export default async function Landing() {
             <Link href="/aasra-ghar" className="btn bg-white text-ink hover:bg-gray-100">Meet all the animals <ArrowRight className="h-4 w-4" /></Link>
           </div>
           <div className="mt-10 grid gap-5 md:grid-cols-3">
-            {(rescues ?? []).map((r: Row) => (
+            {(rescues).map((r: Row) => (
               <Link key={r.id} href={`/aasra-ghar/${r.id}`} className="rounded-xl border border-white/15 bg-white/5 p-6 transition hover:border-red-400">
                 <div className="flex items-start justify-between">
                   <div>

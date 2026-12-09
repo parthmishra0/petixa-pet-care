@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import Photo from '@/components/Photo';
 import { notFound } from 'next/navigation';
 import { MapPin, PawPrint, Stethoscope } from 'lucide-react';
 import { createClient } from '@/lib/supabase/server';
@@ -27,8 +28,7 @@ export default async function Rescue({ params, searchParams }: { params: Promise
         <div className="md:col-span-2">
           <div className="grid aspect-square place-items-center overflow-hidden rounded-xl border border-line bg-brand-soft">
             {r.photo_url ? (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img src={r.photo_url} alt={r.animal_name} className="h-full w-full object-cover" />
+              <Photo src={r.photo_url} alt={r.animal_name} />
             ) : (
               <PawPrint className="h-20 w-20 text-brand" />
             )}

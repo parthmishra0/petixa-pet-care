@@ -5,6 +5,7 @@ const TABS: Array<[string, string]> = [
   ['Overview', '/admin'],
   ['Bookings and payments', '/admin/bookings'],
   ['People', '/admin/people'],
+  ['Providers', '/admin/providers'],
   ['Aasra Ghar', '/admin/aasra-ghar'],
   ['B2B campaigns', '/admin/b2b'],
   ['Payouts and settings', '/admin/settings'],

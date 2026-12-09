@@ -81,3 +81,39 @@ export const rescueSchema = z.object({
 export function firstError(err: z.ZodError) {
   return err.issues[0]?.message ?? 'Please check the form and try again';
 }
+
+export const PROVIDER_TYPES = ['pet_sitter', 'dog_walker', 'groomer'] as const;
+export const DAYS = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'] as const;
+
+export const providerSchema = z.object({
+  full_name: z.string().trim().min(2, 'Enter your full name').max(80),
+  provider_type: z.enum(PROVIDER_TYPES, { errorMap: () => ({ message: 'Choose what you offer' }) }),
+  city: z.enum(CITY_LIST, { errorMap: () => ({ message: 'Choose your city' }) }),
+  area: z.string().trim().min(2, 'Enter your area or neighbourhood').max(80),
+  headline: z.string().trim().max(120, 'Keep the headline under 120 characters').optional(),
+  bio: z.string().trim().min(20, 'Tell us a little more about yourself (at least 20 characters)').max(1500),
+  experience_years: z.coerce.number({ invalid_type_error: 'Enter your years of experience' }).int().min(0).max(60),
+  starting_rate_inr: z.coerce.number({ invalid_type_error: 'Enter your starting rate' }).int().min(50, 'Rate must be at least ₹50').max(100000),
+  phone,
+  email: z.string().trim().email('Enter a valid email'),
+  available_days: z.array(z.enum(DAYS)).min(1, 'Choose at least one day you are available'),
+  services: z
+    .array(
+      z.object({
+        title: z.string().trim().min(2, 'Name each service').max(80),
+        price_inr: z.coerce.number({ invalid_type_error: 'Enter a price for each service' }).int().min(50).max(100000),
+        unit: z.string().trim().max(30),
+      }),
+    )
+    .max(5),
+});
+
+export const inquirySchema = z.object({
+  provider_id: z.string().uuid(),
+  name: z.string().trim().min(2, 'Enter your name').max(80),
+  phone,
+  email: z.string().trim().email('Enter a valid email').optional().or(z.literal('')),
+  pet_details: z.string().trim().max(300).optional(),
+  preferred_date: z.string().optional(),
+  message: z.string().trim().min(5, 'Write a short message for the provider').max(1000),
+});

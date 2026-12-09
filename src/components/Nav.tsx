@@ -6,23 +6,29 @@ import { Logo } from '@/components/ui';
 
 export default async function Nav() {
   const supabase = await createClient();
-  const { data: { user } } = await supabase.auth.getUser();
+  const { data: claims } = await supabase.auth.getClaims();
+  const uid = (claims?.claims?.sub as string | undefined) ?? null;
+  const user = uid ? { id: uid } : null;
   let role: string | null = null;
   let name = '';
   let unread = 0;
   if (user) {
-    const { data: p } = await supabase.from('profiles').select('role, full_name').eq('id', user.id).maybeSingle();
+    const [{ data: p }, { count }] = await Promise.all([
+      supabase.from('profiles').select('role, full_name').eq('id', user.id).maybeSingle(),
+      supabase.from('notifications').select('id', { count: 'exact', head: true }).eq('user_id', user.id).eq('is_read', false),
+    ]);
     role = p?.role ?? 'pet_parent';
     name = p?.full_name ?? '';
-    const { count } = await supabase.from('notifications').select('id', { count: 'exact', head: true }).eq('user_id', user.id).eq('is_read', false);
     unread = count ?? 0;
   }
 
-  const links: Array<[string, string]> = [['Aasra Ghar', '/aasra-ghar']];
+  const links: Array<[string, string]> = [['Find a provider', '/providers'], ['Aasra Ghar', '/aasra-ghar']];
   if (role === 'pet_parent') links.unshift(['Dashboard', '/dashboard'], ['My pets', '/pets'], ['Bookings', '/bookings']);
   if (role === 'handler' || role === 'city_host') links.unshift(['Workspace', '/handler']);
   if (role === 'admin') links.unshift(['Admin', '/admin'], ['Bookings', '/bookings']);
   if (!role) links.unshift(['Services', '/#services'], ['How it works', '/#how']);
+
+  if (!user || role === 'pet_parent') links.push(['Become a provider', '/providers/apply']);
 
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-white/95 backdrop-blur">

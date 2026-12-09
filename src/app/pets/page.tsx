@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import Photo from '@/components/Photo';
 import { PawPrint, Plus, Syringe } from 'lucide-react';
 import { requireUser, label, type Row } from '@/lib/utils';
 import { Empty, Flash, PageHeader } from '@/components/ui';
@@ -25,8 +26,7 @@ export default async function PetsPage({ searchParams }: { searchParams: Promise
             <Link key={p.id} href={`/pets/${p.id}`} className="card overflow-hidden transition hover:border-brand">
               <div className="grid h-40 place-items-center bg-brand-soft">
                 {p.photo_url ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img src={p.photo_url} alt={p.name} className="h-full w-full object-cover" />
+                  <Photo src={p.photo_url} alt={p.name} />
                 ) : (
                   <PawPrint className="h-12 w-12 text-brand" />
                 )}

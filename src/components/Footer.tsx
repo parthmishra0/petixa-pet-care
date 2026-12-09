@@ -16,6 +16,8 @@ export default function Footer() {
           <ul className="space-y-2 text-sm">
             <li><Link href="/#services" className="hover:text-white">Services and events</Link></li>
             <li><Link href="/#how" className="hover:text-white">How it works</Link></li>
+            <li><Link href="/providers" className="hover:text-white">Find a provider</Link></li>
+            <li><Link href="/providers/apply" className="hover:text-white">Become a provider</Link></li>
             <li><Link href="/aasra-ghar" className="hover:text-white">Aasra Ghar</Link></li>
             <li><Link href="/#faq" className="hover:text-white">Questions</Link></li>
           </ul>
