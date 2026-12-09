@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import Accordion from '@/components/Accordion';
 import { LeashTrail, PeekingCat, PetPair } from '@/components/art';
 import { Search, Footprints, Scissors, Home as HomeIcon, X, RotateCcw, MapPin, PawPrint, Unlock, UserPlus, ArrowRight, Dog, Cat } from 'lucide-react';
 import { TYPE_META, type ProviderType } from '@/lib/providers';
@@ -94,7 +95,7 @@ export default async function Providers({ searchParams }: { searchParams: Promis
             </div>
             <p className="mt-4 text-xs text-slate-500">Your exact location is never shown to other users. Partners see only what you choose to send in an inquiry.</p>
           </section>
-          <div className="mt-6"><MeetGreet variant="compact" /></div>
+          <div className="mt-6"><Accordion items={[{ id: 'meet', title: 'Meet and Greet before you commit', node: <MeetGreet variant="compact" /> }]} /></div>
           <div className="mt-10 flex flex-wrap items-center justify-between gap-4 rounded-[var(--r-card)] bg-accent p-6 text-white">
             <div>
               <h2 className="text-lg font-semibold">Offer pet care in your neighbourhood?</h2>

@@ -1,6 +1,7 @@
 import { pageMeta } from '@/lib/seo';
 import { HomeShelter, PawTrail } from '@/components/art';
 import Link from 'next/link';
+import Accordion from '@/components/Accordion';
 import Photo from '@/components/Photo';
 import { MapPin, PawPrint, Home as HomeIcon, Building2, HeartHandshake, ArrowRight } from 'lucide-react';
 import { createClient } from '@/lib/supabase/server';
@@ -49,7 +50,9 @@ export default async function AasraGhar({ searchParams }: { searchParams: Promis
       </section>
       <div className="relative -mb-6 overflow-x-clip"><PawTrail n={10} kinds="mixed" tone="text-sage/35" amp={20} height={70} /></div>
 
-      <section className="container-page section">
+      <section className="container-page py-10">
+        <Accordion items={[
+          { id: 'how', title: 'How it works', node: <>      <section className="container-page section">
         <p className="eyebrow">How it works</p>
         <h2 className="mt-3 max-w-2xl text-3xl font-semibold tracking-tight sm:text-4xl">From a rescuer’s call to a foster’s doorstep</h2>
         <ol className="mt-12 grid border-t border-line md:grid-cols-3">
@@ -63,7 +66,8 @@ export default async function AasraGhar({ searchParams }: { searchParams: Promis
         </ol>
       </section>
 
-      <section className="border-y border-line bg-surface">
+</> },
+          { id: 'paths', title: 'Foster at home, or request help as an NGO', node: <>      <section className="border-y border-line bg-surface">
         <div className="container-page section grid gap-12 md:grid-cols-2">
           <div>
             <HomeIcon className="h-5 w-5 text-brand" />
@@ -85,7 +89,8 @@ export default async function AasraGhar({ searchParams }: { searchParams: Promis
         </div>
       </section>
 
-      <section className="container-page section">
+</> },
+          { id: 'animals', title: 'Animals waiting for a safe place', open: !!(sp.city || sp.status), node: <>      <section className="container-page section">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <p className="eyebrow">Animals right now</p>
@@ -124,6 +129,9 @@ export default async function AasraGhar({ searchParams }: { searchParams: Promis
             ))}
           </div>
         )}
+      </section>
+</> },
+        ]} />
       </section>
     </div>
   );
