@@ -5,16 +5,15 @@ import {
 } from 'lucide-react';
 import Photo from '@/components/Photo';
 import JsonLd from '@/components/JsonLd';
-import Matcher, { type MatchProvider } from '@/components/Matcher';
+import Matcher from '@/components/Matcher';
 import ServiceTabs, { type Tab } from '@/components/ServiceTabs';
 import FaqAccordion from '@/components/FaqAccordion';
 import TestimonialCarousel from '@/components/TestimonialCarousel';
-import ProviderCard from '@/components/ProviderCard';
 import { StatusBadge } from '@/components/ui';
 import { HeroVisual } from '@/components/home';
 import type { PublicStats } from '@/lib/stats';
 import { TYPE_META, type ProviderType } from '@/lib/providers';
-import { inr, fmtDateTime, label, CITIES, type Row } from '@/lib/utils';
+import { inr, fmtDateTime, label, type Row } from '@/lib/utils';
 import type { SectionContent, Item } from '@/lib/content';
 import type { HeroKey } from '@/lib/theme';
 
@@ -75,7 +74,7 @@ function SampleCard() {
   );
 }
 
-export function Hero({ c, layout, stats, featured }: { c: C; layout: HeroKey; stats: PublicStats; featured: Row | null }) {
+export function Hero({ c, layout, stats }: { c: C; layout: HeroKey; stats: PublicStats }) {
   const img = s(c, 'image_url');
   const title = (
     <>
@@ -126,13 +125,13 @@ export function Hero({ c, layout, stats, featured }: { c: C; layout: HeroKey; st
             })}
           </ul>
         </div>
-        <HeroVisual image={img} alt={s(c, 'headline')} sample={<SampleCard />} featured={featured} stats={stats} />
+        <HeroVisual image={img} alt={s(c, 'headline')} sample={<SampleCard />} stats={stats} />
       </div>
     </section>
   );
 }
 
-export function ProvidersTeaser({ c, providers }: { c: C; providers: Row[] }) {
+export function ProvidersTeaser({ c }: { c: C }) {
   return (
     <section className="container-page section">
       <div className="grid gap-10 md:grid-cols-[1fr_1.4fr] md:gap-16">
@@ -155,8 +154,7 @@ export function ProvidersTeaser({ c, providers }: { c: C; providers: Row[] }) {
           })}
         </div>
       </div>
-      {providers.length > 0 && <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{providers.map((p) => <ProviderCard key={p.id} p={p as never} />)}</div>}
-      {providers.length === 0 && <p className="mt-8 flex items-center gap-2 text-sm text-slate-600"><Search className="h-4 w-4" />Provider profiles appear here once the Petixa team has reviewed and interviewed them.</p>}
+      <p className="mt-8 flex items-center gap-2 text-sm text-slate-600"><Search className="h-4 w-4" />Sign up and add your pet to see vetted handlers near your home. Profiles are shown to registered pet parents only.</p>
     </section>
   );
 }
@@ -189,13 +187,13 @@ export function Trust({ c }: { c: C }) {
   );
 }
 
-export function Services({ c, services, providers }: { c: C; services: Row[]; providers: Row[] }) {
+export function Services({ c, services, rateHints }: { c: C; services: Row[]; rateHints: Record<string, number> }) {
   const ORDER = ['pet_sitter', 'dog_walker', 'groomer'] as const;
   const FALLBACK_CAT = { pet_sitter: 'boarding', dog_walker: 'walking', groomer: 'grooming' } as const;
   const lines = (v: string | undefined) => String(v ?? '').split('\n').map((x) => x.trim()).filter(Boolean);
   const tabs: Tab[] = items(c).slice(0, 3).map((it, n) => {
     const type = ORDER[n];
-    const rates = providers.filter((p) => p.provider_type === type).map((p) => Number(p.starting_rate_inr)).filter((x) => x > 0);
+    const rates = rateHints[type] > 0 ? [Number(rateHints[type])] : [];
     const base = services.filter((x) => x.category === FALLBACK_CAT[type]).map((x) => Number(x.base_price_inr)).filter((x) => x > 0);
     const min = rates.length ? Math.min(...rates) : base.length ? Math.min(...base) : null;
     return { type, title: it.title || TYPE_META[type].plural, blurb: it.blurb ?? '', inclusions: lines(it.inclusions), vetting: lines(it.vetting), rate: min === null ? null : inr(min) };
@@ -225,8 +223,8 @@ export function Services({ c, services, providers }: { c: C; services: Row[]; pr
   );
 }
 
-export function MatcherSection({ c, providers, waHref }: { c: C; providers: Row[]; waHref: string }) {
-  return <Matcher providers={providers as unknown as MatchProvider[]} cities={[...CITIES]} waHref={waHref} eyebrow={s(c, 'eyebrow')} title={s(c, 'title')} subtitle={s(c, 'subtitle')} />;
+export function MatcherSection({ c, waHref }: { c: C; waHref: string }) {
+  return <Matcher waHref={waHref} eyebrow={s(c, 'eyebrow')} title={s(c, 'title')} subtitle={s(c, 'subtitle')} />;
 }
 
 export function How({ c }: { c: C }) {
@@ -253,7 +251,7 @@ export function How({ c }: { c: C }) {
 export function Rescues({ c, rescues }: { c: C; rescues: Row[] }) {
   const steps = [
     ['A rescuer or partner NGO contacts Petixa', 'They tell us about an animal that needs a safe place for a few days.'],
-    ['We place the animal with a verified foster', 'Matched by city, space and the animal’s needs.'],
+    ['We place the animal with a verified foster', 'Matched by neighbourhood, space and the animal’s needs.'],
     ['The animal goes back, or stays', 'It returns to the NGO when ready. If you get attached, you can adopt.'],
   ];
   return (

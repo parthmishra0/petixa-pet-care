@@ -24,20 +24,19 @@ const duration = (m: number) => (m >= 1440 ? 'per night' : m >= 60 ? `${m / 60 =
 export default function BookingWizard({
   services,
   pets,
-  cities,
   defaultCity,
   defaultAddress,
   error,
 }: {
   services: Svc[];
   pets: Pet[];
-  cities: string[];
   defaultCity: string;
   defaultAddress: string;
   error?: string;
 }) {
   const [step, setStep] = useState(1);
-  const [city, setCity] = useState(cities.includes(defaultCity) ? defaultCity : cities[0]);
+  const areas = useMemo(() => Array.from(new Set(services.map((s) => s.city))).sort(), [services]);
+  const [city, setCity] = useState(areas.includes(defaultCity) ? defaultCity : '');
   const [cat, setCat] = useState('all');
   const [serviceId, setServiceId] = useState('');
   const [petId, setPetId] = useState(pets[0]?.id ?? '');
@@ -49,7 +48,7 @@ export default function BookingWizard({
 
   const service = services.find((s) => s.id === serviceId);
   const isEvent = service?.category === 'event';
-  const visible = useMemo(() => services.filter((s) => s.city === city && (cat === 'all' || s.category === cat)), [services, city, cat]);
+  const visible = useMemo(() => services.filter((s) => (!city || s.city === city) && (cat === 'all' || s.category === cat)), [services, city, cat]);
   const minLocal = useMemo(() => {
     const d = new Date(Date.now() + 60 * 60 * 1000);
     d.setMinutes(d.getMinutes() - d.getTimezoneOffset());
@@ -94,9 +93,10 @@ export default function BookingWizard({
       {step === 1 && (
         <div className="space-y-5">
           <div className="flex flex-wrap items-center gap-3">
-            <label className="text-sm font-medium" htmlFor="city">City</label>
+            <label className="text-sm font-medium" htmlFor="city">Service area</label>
             <select id="city" value={city} onChange={(e) => { setCity(e.target.value); setServiceId(''); }} className="input w-auto">
-              {cities.map((c) => <option key={c}>{c}</option>)}
+              <option value="">All areas</option>
+              {areas.map((c) => <option key={c}>{c}</option>)}
             </select>
             <div className="flex flex-wrap gap-2">
               {['all', 'walking', 'boarding', 'grooming', 'event'].map((c) => (
@@ -107,7 +107,7 @@ export default function BookingWizard({
             </div>
           </div>
           {visible.length === 0 ? (
-            <p className="card p-6 text-sm text-gray-600">No services in this category for {city} yet.</p>
+            <p className="card p-6 text-sm text-gray-600">No services in this category{city ? ` for ${city}` : ''} yet.</p>
           ) : (
             <div className="grid gap-4 sm:grid-cols-2">
               {visible.map((s) => {

@@ -3,10 +3,10 @@ import Link from 'next/link';
 import Photo from '@/components/Photo';
 import { MapPin, PawPrint, Home as HomeIcon, Building2, HeartHandshake, ArrowRight } from 'lucide-react';
 import { createClient } from '@/lib/supabase/server';
-import { CITIES, label, type Row } from '@/lib/utils';
+import { label, type Row } from '@/lib/utils';
 import { StatusBadge } from '@/components/ui';
 
-export const generateMetadata = () => pageMeta({ title: 'Aasra Ghar temporary foster network', description: 'Aasra Ghar is Petixa’s temporary foster home network in Bengaluru, Bhilai and Raipur. Offer a small safe space to a rescued dog or cat for a few days, or contact us as an NGO or rescuer.', path: '/aasra-ghar' });
+export const generateMetadata = () => pageMeta({ title: 'Aasra Ghar temporary foster network', description: 'Aasra Ghar is Petixa’s temporary foster home network of local families. Offer a small safe space to a rescued dog or cat for a few days, or contact us as an NGO or rescuer.', path: '/aasra-ghar' });
 
 const STEPS = [
   ['A rescuer or NGO reaches out', 'A partner NGO or rescuer contacts Petixa about a dog or cat that needs a safe place for a few days. We note the animal’s age, health and temperament.'],
@@ -18,7 +18,8 @@ export default async function AasraGhar({ searchParams }: { searchParams: Promis
   const sp = await searchParams;
   const supabase = await createClient();
   let q = supabase.from('aasra_ghar_rescues').select('*').order('created_at', { ascending: false });
-  if (sp.city && (CITIES as readonly string[]).includes(sp.city)) q = q.eq('city', sp.city);
+  const place = (sp.city ?? '').trim().slice(0, 60).replace(/[%,()]/g, '');
+  if (place) q = q.ilike('city', `%${place}%`);
   if (sp.status && ['needs_foster', 'in_foster', 'adopted'].includes(sp.status)) q = q.eq('foster_status', sp.status);
   const { data: rescues } = await q;
 
@@ -71,7 +72,7 @@ export default async function AasraGhar({ searchParams }: { searchParams: Promis
             <Building2 className="h-5 w-5 text-brand" />
             <h2 className="mt-4 text-2xl font-semibold tracking-tight">If you run an NGO or rescue</h2>
             <ul className="mt-5 space-y-3 text-sm text-slate-700">
-              {['Tell us about the animal and how many days you need. We find a verified foster in your city.', 'You stay in charge of the animal’s care plan and take the animal back when you are ready.', 'We handle introductions and follow-up so you are not chasing people on WhatsApp.', 'Fosters who want to adopt are guided through it with you.'].map((x) => <li key={x} className="flex gap-3"><span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-ink" />{x}</li>)}
+              {['Tell us about the animal and how many days you need. We find a verified foster near you.', 'You stay in charge of the animal’s care plan and take the animal back when you are ready.', 'We handle introductions and follow-up so you are not chasing people on WhatsApp.', 'Fosters who want to adopt are guided through it with you.'].map((x) => <li key={x} className="flex gap-3"><span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-ink" />{x}</li>)}
             </ul>
             <Link href="/contact?topic=rescue" className="btn-outline mt-7">Contact Petixa about an animal</Link>
           </div>
@@ -85,7 +86,7 @@ export default async function AasraGhar({ searchParams }: { searchParams: Promis
             <h2 className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">Waiting for a safe place</h2>
           </div>
           <form className="flex flex-wrap items-end gap-3" method="get">
-            <div><label htmlFor="city" className="label">City</label><select id="city" name="city" defaultValue={sp.city ?? ''} className="input"><option value="">All cities</option>{CITIES.map((c) => <option key={c}>{c}</option>)}</select></div>
+            <div><label htmlFor="city" className="label">Neighbourhood or city</label><input id="city" name="city" defaultValue={sp.city ?? ''} placeholder="Any area" className="input" /></div>
             <div><label htmlFor="status" className="label">Status</label><select id="status" name="status" defaultValue={sp.status ?? ''} className="input"><option value="">All</option><option value="needs_foster">Needs a foster home</option><option value="in_foster">In foster care</option><option value="adopted">Adopted</option></select></div>
             <button className="btn-outline">Filter</button>
             {(sp.city || sp.status) && <Link href="/aasra-ghar" className="btn-ghost">Clear</Link>}
@@ -96,7 +97,7 @@ export default async function AasraGhar({ searchParams }: { searchParams: Promis
           <div className="mt-8 rounded-[var(--r-card)] border border-line p-10 text-center">
             <HeartHandshake className="mx-auto h-6 w-6 text-slate-400" />
             <p className="mt-3 font-semibold">No animals match right now</p>
-            <p className="mt-1 text-sm text-slate-600">Join the network now and we will reach out as soon as a rescuer needs your city.</p>
+            <p className="mt-1 text-sm text-slate-600">Join the network now and we will reach out as soon as a rescuer needs a foster in your neighbourhood.</p>
           </div>
         ) : (
           <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">

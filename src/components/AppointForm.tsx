@@ -3,10 +3,10 @@ import LocationFields from '@/components/LocationFields';
 import { TYPE_META, type ProviderType } from '@/lib/providers';
 import { UserCheck } from 'lucide-react';
 
-type Props = { back: string; pin?: string; city?: string; service?: string; open?: boolean; error?: string; message?: string };
+type Props = { back: string; pin?: string; city?: string; service?: string; open?: boolean; error?: string; message?: string; defaults?: { name?: string; phone?: string; email?: string; pet?: string; state?: string; area?: string } };
 
 /** "Request a Petixa-appointed handler": goes to Admin > Inquiries so the team can assign someone. */
-export default function AppointForm({ back, pin = '', city = '', service = '', open = false, error, message }: Props) {
+export default function AppointForm({ back, pin = '', city = '', service = '', open = false, error, message, defaults }: Props) {
   const place = pin || city || 'you';
   const noun = service === 'dog_walker' ? 'Walker' : service === 'pet_sitter' ? 'Sitter' : service === 'groomer' ? 'Groomer' : 'Sitter/Walker';
   return (
@@ -15,7 +15,7 @@ export default function AppointForm({ back, pin = '', city = '', service = '', o
         <summary className="flex cursor-pointer list-none items-start gap-4 p-6 [&::-webkit-details-marker]:hidden">
           <span className="grid h-11 w-11 shrink-0 place-items-center rounded-[var(--r-input)] border border-gray-200 bg-surface"><UserCheck className="h-5 w-5 text-brand" aria-hidden /></span>
           <span className="min-w-0 flex-1">
-            <span className="block text-lg font-semibold tracking-tight">Request a Petixa-Appointed {noun} Near {place}</span>
+            <span className="block text-lg font-semibold tracking-tight">Request a Petixa-Appointed {noun} Near Your Home{place !== 'you' ? ` (${place})` : ''}</span>
             <span className="mt-1 block text-sm text-slate-600">Tell us what you need. Our team finds, vets and appoints a handler for you, then arranges a meet-and-greet before any booking.</span>
           </span>
           <span className="btn-outline btn-sm shrink-0 group-open:hidden">Request</span>
@@ -26,7 +26,7 @@ export default function AppointForm({ back, pin = '', city = '', service = '', o
           <form action={requestAppointed} className="space-y-4">
             <input type="hidden" name="back" value={back} />
             <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden className="hidden" />
-            <LocationFields defaults={{ pincode: pin, city }} localityName="area" localityLabel="Locality or area (optional)" required={false} />
+            <LocationFields defaults={{ pincode: pin, city, state: defaults?.state, area: defaults?.area }} localityName="area" localityLabel="Locality or area (optional)" required={false} />
             <div className="grid gap-4 sm:grid-cols-2">
               <div>
                 <label htmlFor="ap-service" className="label">Service needed</label>
@@ -37,7 +37,7 @@ export default function AppointForm({ back, pin = '', city = '', service = '', o
               </div>
               <div>
                 <label htmlFor="ap-pet" className="label">Your pet</label>
-                <input id="ap-pet" name="pet_details" required placeholder="Bruno, Labrador, 4 years" className="input" />
+                <input id="ap-pet" name="pet_details" required defaultValue={defaults?.pet ?? ''} placeholder="Bruno, Labrador, 4 years" className="input" />
               </div>
               <div>
                 <label htmlFor="ap-start" className="label">From (optional)</label>
@@ -49,15 +49,15 @@ export default function AppointForm({ back, pin = '', city = '', service = '', o
               </div>
               <div>
                 <label htmlFor="ap-name" className="label">Your name</label>
-                <input id="ap-name" name="name" required autoComplete="name" className="input" />
+                <input id="ap-name" name="name" required autoComplete="name" defaultValue={defaults?.name ?? ''} className="input" />
               </div>
               <div>
                 <label htmlFor="ap-phone" className="label">Mobile number</label>
-                <input id="ap-phone" name="phone" type="tel" required autoComplete="tel" placeholder="98450 12345" className="input" />
+                <input id="ap-phone" name="phone" type="tel" required autoComplete="tel" defaultValue={defaults?.phone ?? ''} placeholder="98450 12345" className="input" />
               </div>
               <div className="sm:col-span-2">
                 <label htmlFor="ap-email" className="label">Email (optional)</label>
-                <input id="ap-email" name="email" type="email" autoComplete="email" className="input" />
+                <input id="ap-email" name="email" type="email" autoComplete="email" defaultValue={defaults?.email ?? ''} className="input" />
               </div>
               <div className="sm:col-span-2">
                 <label htmlFor="ap-msg" className="label">Anything we should know (optional)</label>

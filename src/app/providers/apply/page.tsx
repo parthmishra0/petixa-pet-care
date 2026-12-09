@@ -6,6 +6,7 @@ import LocationFields from '@/components/LocationFields';
 import { TYPE_META, DAY_LABEL, PET_LABEL, type ProviderType } from '@/lib/providers';
 import { EXPERIENCE_WITH } from '@/lib/schemas';
 import { CheckCircle2 } from 'lucide-react';
+import { requireUser } from '@/lib/utils';
 
 export const generateMetadata = () => pageMeta({ title: 'Apply to work with Petixa', description: 'Petixa hires and vets trained pet sitters, dog walkers and groomers. Apply in detail, pass a manual review and a one-on-one interview before a profile goes live.', path: '/providers/apply' });
 
@@ -21,6 +22,7 @@ const check = 'flex cursor-pointer items-start gap-3 text-sm';
 
 export default async function Apply({ searchParams }: { searchParams: Promise<{ error?: string; message?: string }> }) {
   const sp = await searchParams;
+  const { profile } = await requireUser('/providers/apply');
   if (sp.message) {
     return (
       <div className="mx-auto max-w-xl px-4 py-24 text-center">
@@ -28,7 +30,7 @@ export default async function Apply({ searchParams }: { searchParams: Promise<{ 
         <h1 className="mt-5 text-3xl font-semibold tracking-tight">Application submitted</h1>
         <p className="mt-3 text-slate-600">{sp.message}</p>
         <div className="mt-8 flex justify-center gap-3">
-          <Link href="/providers" className="btn-primary">Browse providers</Link>
+          <Link href="/dashboard" className="btn-primary">Go to my account</Link>
           <Link href="/" className="btn-outline">Back to home</Link>
         </div>
       </div>
@@ -38,7 +40,7 @@ export default async function Apply({ searchParams }: { searchParams: Promise<{ 
     <div className="container-page max-w-3xl py-16 md:py-20">
       <p className="eyebrow">Work with Petixa</p>
       <h1 className="mt-2 text-4xl font-semibold tracking-tight">Apply to become a Petixa handler</h1>
-      <p className="mt-3 max-w-2xl text-slate-600">Petixa hires and vets trained handlers. This is not an open marketplace: every profile is reviewed and every candidate is interviewed before anyone is approved.</p>
+      <p className="mt-3 max-w-2xl text-slate-600">Petixa hires and vets trained handlers. This is not an open marketplace: every profile is reviewed and every candidate is interviewed before anyone is approved. Your application is linked to your Petixa account, and we ask for your neighbourhood location so we can match you with pet parents nearby. Your exact location is never shown publicly.</p>
 
       <ol className="mt-8 grid border-y border-line sm:grid-cols-4" aria-label="Vetting process">
         {STEPS.map(([t, d], i) => (
@@ -57,12 +59,12 @@ export default async function Apply({ searchParams }: { searchParams: Promise<{ 
         <section className={sect}>
           <h2 className="text-base font-semibold tracking-tight">About you</h2>
           <div className="grid gap-4 sm:grid-cols-2">
-            <Field name="full_name" label="Full name" required autoComplete="name" />
+            <Field name="full_name" label="Full name" required autoComplete="name" defaultValue={profile.full_name} />
             <SelectField name="provider_type" label="Service focus" options={(Object.keys(TYPE_META) as ProviderType[]).map((t) => ({ value: t, label: TYPE_META[t].label }))} required />
             <SelectField name="pet_types" label="Pets you look after" options={Object.entries(PET_LABEL).map(([value, label]) => ({ value, label }))} required />
-            <div className="sm:col-span-2"><LocationFields localityLabel="Area or neighbourhood" /></div>
-            <Field name="phone" label="Mobile number" type="tel" required autoComplete="tel" placeholder="98450 12345" />
-            <Field name="email" label="Email" type="email" required autoComplete="email" />
+            <div className="sm:col-span-2"><LocationFields gps localityLabel="Area or neighbourhood" defaults={{ pincode: profile.pincode ?? '', city: profile.city ?? '', state: profile.state ?? '', area: profile.locality ?? '' }} /></div>
+            <Field name="phone" label="Mobile number" type="tel" required autoComplete="tel" placeholder="98450 12345" defaultValue={profile.phone} />
+            <Field name="email" label="Email" type="email" required autoComplete="email" defaultValue={profile.email} />
             <Field name="experience_years" label="Years of experience" type="number" required defaultValue={0} />
             <Field name="starting_rate_inr" label="Starting rate (₹)" type="number" required hint="Your lowest price, shown on your card if approved." />
           </div>

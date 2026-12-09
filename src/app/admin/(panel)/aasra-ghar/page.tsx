@@ -1,5 +1,6 @@
 import Link from 'next/link';
-import { requireRole, fmtDateTime, label, CITIES, type Row } from '@/lib/utils';
+import { CityField } from '@/components/LocationFields';
+import { requireRole, fmtDateTime, label, type Row } from '@/lib/utils';
 import { createRescue, decideFoster, setRescueStatus } from '@/app/actions/admin';
 import { setAasraApplication } from '@/app/actions/aasra';
 import { APP_STATUS, HOME_TYPES, FOSTER_ANIMALS, FOSTER_DURATIONS, PHOTO_BUCKET } from '@/lib/aasra';
@@ -150,7 +151,7 @@ export default async function AdminAasra({ searchParams }: { searchParams: Promi
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           <Field name="animal_name" label="Name" required />
           <SelectField name="species" label="Species" options={['dog', 'cat', 'other']} defaultValue="dog" required />
-          <SelectField name="city" label="City" options={[...CITIES]} required />
+          <CityField name="city" label="City or town" />
           <Field name="breed_mix" label="Breed or mix" />
           <Field name="age_estimate" label="Age estimate" placeholder="About 8 months" />
           <Field name="health_status" label="Health status" placeholder="Vaccinated, dewormed…" />

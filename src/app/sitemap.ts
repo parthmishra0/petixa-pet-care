@@ -11,14 +11,12 @@ const STATIC: Array<[string, MetadataRoute.Sitemap[number]['changeFrequency'], n
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const db = publicClient();
-  const [{ data: providers }, { data: posts }] = await Promise.all([
-    db.from('providers').select('slug, updated_at').eq('status', 'approved').limit(5000),
+  const [{ data: posts }] = await Promise.all([
     db.from('blog_posts').select('slug, updated_at, published_at').eq('status', 'published').limit(5000),
   ]);
   const now = new Date();
   return [
     ...STATIC.map(([p, changeFrequency, priority]) => ({ url: `${SITE_URL}${p === '/' ? '' : p}`, lastModified: now, changeFrequency, priority })),
-    ...(providers ?? []).map((p) => ({ url: `${SITE_URL}/providers/${p.slug}`, lastModified: p.updated_at ? new Date(p.updated_at) : now, changeFrequency: 'weekly' as const, priority: 0.7 })),
     ...(posts ?? []).map((p) => ({ url: `${SITE_URL}/blog/${p.slug}`, lastModified: new Date(p.updated_at ?? p.published_at ?? now), changeFrequency: 'monthly' as const, priority: 0.7 })),
   ];
 }

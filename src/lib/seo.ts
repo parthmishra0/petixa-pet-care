@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
 import { getSiteSettings, SITE_URL, DEFAULT_SEO_DESCRIPTION, whatsappLink } from '@/lib/theme';
-import { CITIES } from '@/lib/utils';
 
 type Opts = {
   title: string; description: string; path: string;
@@ -51,7 +50,7 @@ export async function businessLd() {
     ...(digits ? { telephone: `+${digits.length === 10 ? '91' + digits : digits}` } : {}),
     ...(general.email ? { email: general.email } : {}),
     ...(wa ? { contactPoint: [{ '@type': 'ContactPoint', contactType: 'customer support', telephone: `+${digits.length === 10 ? '91' + digits : digits}`, areaServed: 'IN', availableLanguage: ['English', 'Hindi'] }] } : {}),
-    areaServed: CITIES.map((c) => ({ '@type': 'City', name: c })),
+    areaServed: { '@type': 'Country', name: 'India' },
     address: { '@type': 'PostalAddress', addressCountry: 'IN' },
     knowsAbout: ['Pet sitting', 'Dog walking', 'Pet grooming'],
     ...(sameAs.length ? { sameAs } : {}),

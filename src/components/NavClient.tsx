@@ -77,7 +77,7 @@ export default function NavClient({ logo, drawerLogo, links, account, role, sign
             )}
             {isAdmin && <Link href="/admin" className="btn-outline btn-sm"><ShieldCheck className="h-4 w-4" />Admin</Link>}
             {provider && <Link href="/providers/apply" className="btn-outline btn-sm">Apply as handler</Link>}
-            <Link href="/providers" className="btn-primary btn-sm">Find care</Link>
+            <Link href="/providers" className="btn-primary btn-sm">Find care near you</Link>
             {signedIn ? (
               <form action={signOutAction}><button className="btn-ghost btn-sm">Sign out</button></form>
             ) : (

@@ -1,4 +1,5 @@
-import { requireRole, inr, CITIES, label, type Row } from '@/lib/utils';
+import { CityField } from '@/components/LocationFields';
+import { requireRole, inr, label, type Row } from '@/lib/utils';
 import { createCampaign, deleteCampaign, setCampaignStatus } from '@/app/actions/admin';
 import { Field, Flash, PageHeader, SelectField, StatusBadge } from '@/components/ui';
 
@@ -52,7 +53,7 @@ export default async function B2B({ searchParams }: { searchParams: Promise<{ er
           <Field name="brand_name" label="Brand" required />
           <Field name="contact_name" label="Contact person" required />
           <Field name="contact_email" label="Contact email" type="email" required />
-          <SelectField name="city" label="City" options={[...CITIES]} required />
+          <CityField name="city" label="City or town" />
           <Field name="campaign_type" label="Campaign" placeholder="Sampling at Paint with Puppies" required />
           <Field name="budget_inr" label="Budget (INR)" type="number" />
           <SelectField name="status" label="Stage" options={['lead', 'active', 'completed']} defaultValue="lead" required />

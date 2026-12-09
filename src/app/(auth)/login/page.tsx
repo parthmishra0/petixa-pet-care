@@ -31,7 +31,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
           </form>
         </div>
         <p className="mt-5 text-center text-sm text-gray-600">
-          New to Petixa? <Link href="/signup" className="font-semibold text-brand hover:underline">Create an account</Link>
+          New to Petixa? <Link href={`/signup${sp.next ? `?next=${encodeURIComponent(sp.next)}` : ''}`} className="font-semibold text-brand hover:underline">Create an account</Link>
         </p>
       </div>
     </div>

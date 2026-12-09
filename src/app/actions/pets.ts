@@ -92,3 +92,27 @@ export async function deletePet(formData: FormData) {
   revalidatePath('/pets');
   done('/pets', 'Pet profile deleted.');
 }
+
+/** Quick "list your pet" step on /providers. Unlocks the nearby provider list as soon as it saves. */
+export async function addFirstPet(formData: FormData) {
+  const back = str(formData, 'back').startsWith('/') && !str(formData, 'back').startsWith('//') ? str(formData, 'back') : '/providers';
+  const { supabase, user } = await requireUser(back);
+  const species = str(formData, 'species') === 'cat' ? 'cat' : 'dog';
+  const name = str(formData, 'name').trim();
+  if (name.length < 1 || name.length > 80) fail(back, 'Enter your pet’s name');
+  const years = opt(formData, 'age_years');
+  const yearsN = years === undefined ? null : Number(years);
+  if (yearsN !== null && (!Number.isFinite(yearsN) || yearsN < 0 || yearsN > 25)) fail(back, 'Enter your pet’s age in years, for example 3 or 0.5');
+  const { error } = await supabase.from('pets').insert({
+    owner_id: user.id,
+    name,
+    species,
+    breed: opt(formData, 'breed')?.slice(0, 80) ?? null,
+    age_months: yearsN === null ? null : Math.round(yearsN * 12),
+    vaccination_status: 'unknown',
+    temperament: opt(formData, 'temperament')?.slice(0, 500) ?? null,
+  });
+  if (error) fail(back, 'Could not save your pet. Please try again.');
+  revalidatePath('/', 'layout');
+  done(back, `${name} is listed. Here are care providers near your home.`);
+}

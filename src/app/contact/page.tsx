@@ -2,7 +2,6 @@ import Link from 'next/link';
 import { Mail, MessageCircle, MapPin, Clock, Phone } from 'lucide-react';
 import { getPage } from '@/lib/content';
 import { getSiteSettings, whatsappLink, phoneDisplay } from '@/lib/theme';
-import { CITIES } from '@/lib/utils';
 import { sendContact } from '@/app/actions/contact';
 import { CONTACT_TOPICS } from '@/lib/contact-topics';
 import { pageMeta, businessLd } from '@/lib/seo';
@@ -76,7 +75,6 @@ export default async function Contact({ searchParams }: { searchParams: Promise<
                 <div className="card p-6">
                   <h2 className="flex items-center gap-2 text-xl font-semibold"><MapPin className="h-5 w-5 text-brand" />{str('title')}</h2>
                   <p className="mt-2 text-gray-700">{str('text')}</p>
-                  <ul className="mt-4 flex flex-wrap gap-2">{CITIES.map((c) => <li key={c} className="badge bg-surface text-ink">{c}</li>)}</ul>
                   {str('hours') && <p className="mt-4 flex items-center gap-2 text-sm text-gray-600"><Clock className="h-4 w-4 text-brand" />{str('hours')}</p>}
                 </div>
                 <div className="card p-6">

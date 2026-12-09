@@ -7,7 +7,7 @@ export const PAGES: Record<PageKey, { label: string; href: string }> = {
   home: { label: 'Home', href: '/' },
   about: { label: 'About', href: '/about' },
   contact: { label: 'Contact', href: '/contact' },
-  global: { label: 'Footer and meet-and-greet', href: '/' },
+  global: { label: 'Footer, meet-and-greet and unlock screen', href: '/' },
 };
 
 export type FieldDef = { name: string; label: string; type: 'text' | 'textarea' | 'image' | 'link'; hint?: string };
@@ -36,21 +36,21 @@ export const SECTIONS: SectionDef[] = [
       t('cta_secondary_text', 'Second button text'), ln('cta_secondary_href', 'Second button link'),
       t('cta_tertiary_text', 'Third button text'), ln('cta_tertiary_href', 'Third button link')],
     defaults: {
-      eyebrow: 'Vetted pet care · India', headline: 'Reliable pet care by people we', highlight: 'actually interview.',
-      subheadline: 'Dog walking, sitting and grooming in Bengaluru, Bhilai and Raipur, by handlers who pass a written application, ID verification and a 1-on-1 interview. You get photo updates on every visit.',
-      image_url: '', cta_primary_text: 'Find care', cta_primary_href: '/providers', cta_secondary_text: 'Apply as handler', cta_secondary_href: '/providers/apply',
+      eyebrow: 'Pet care service in your neighbourhood', headline: 'Reliable pet care by people we', highlight: 'actually interview.',
+      subheadline: 'Dog walking, sitting and grooming from handlers in your neighbourhood, who pass a written application, ID verification and a 1-on-1 interview. You get photo updates on every visit.',
+      image_url: '', cta_primary_text: 'Find care providers near your home', cta_primary_href: '/providers', cta_secondary_text: 'Apply as handler', cta_secondary_href: '/providers/apply',
       cta_tertiary_text: '', cta_tertiary_href: '',
     },
   },
   {
-    page: 'home', key: 'matcher', title: 'Find Your Care matcher', description: 'The 3-step widget that matches visitors with approved providers. Matches come from the provider directory.',
+    page: 'home', key: 'matcher', title: 'Find Your Care matcher', description: 'The 3-step widget that sends visitors into the neighbourhood unlock flow.',
     fields: [t('eyebrow', 'Small label'), t('title', 'Title'), ta('subtitle', 'Text')],
-    defaults: { eyebrow: 'Find your care', title: 'Tell us what your pet needs. See who fits.', subtitle: 'Three taps. Matching providers show up instantly, and one more tap takes you to the directory with your choices applied.' },
+    defaults: { eyebrow: 'Find your care', title: 'Tell us what your pet needs. See who is near your home.', subtitle: 'Pick your pet and the service. Then sign up, add your pet and see vetted handlers in your neighbourhood, nearest first.' },
   },
   {
-    page: 'home', key: 'providers', title: 'Provider directory teaser', description: 'Links to the sitter, walker and groomer directory. Featured providers appear here once approved.',
+    page: 'home', key: 'providers', title: 'Provider directory teaser', description: 'Links to the sitter, walker and groomer directory.',
     fields: [t('eyebrow', 'Small label'), t('title', 'Title'), ta('subtitle', 'Text'), t('cta_text', 'Button text'), ln('cta_href', 'Button link')],
-    defaults: { eyebrow: 'Pet care providers', title: 'Find a sitter, walker or groomer near you', subtitle: 'Every profile is reviewed by the Petixa team before it appears. Compare rates and availability, then send an inquiry.', cta_text: 'Browse all providers', cta_href: '/providers' },
+    defaults: { eyebrow: 'Pet care providers', title: 'Find care providers near your home', subtitle: 'Every profile is reviewed by the Petixa team before it appears. Register your pet to see handlers in your neighbourhood, nearest first.', cta_text: 'Find care providers near your home', cta_href: '/providers' },
   },
   {
     page: 'home', key: 'trust', title: 'Trust and safety highlights',
@@ -90,7 +90,7 @@ export const SECTIONS: SectionDef[] = [
     defaults: {
       eyebrow: 'How it works', title: 'Meet first. Book only if your pet is comfortable.',
       items: [
-        { title: 'Choose a handler, or let us appoint one', text: 'Pick an approved handler near your PIN code, or ask the Petixa team to match one for you.' },
+        { title: 'Choose a handler, or let us appoint one', text: 'Pick an approved handler near your home, or ask the Petixa team to match one for you.' },
         { title: 'Meet-and-greet first', text: 'Before any paid booking, the handler visits your home or you bring your pet to theirs.' },
         { title: 'Book if you both click', text: 'You go ahead only when you and your pet feel comfortable with the handler.' },
         { title: 'Follow along', text: 'Photo and WhatsApp updates on every visit, so you are never left wondering.' },
@@ -118,7 +118,7 @@ export const SECTIONS: SectionDef[] = [
         { q: 'Who actually looks after my pet?', a: 'Only handlers who work with Petixa. Each one is interviewed, verified and trained by our team before taking a first booking. We do not list freelancers.' },
         { q: 'How will I know my pet is okay during a visit?', a: 'Your handler checks in when they arrive, posts a note and a photo during the visit, and checks out when they finish. You see all of it on your booking page as it happens.' },
         { q: 'How do I pay?', a: 'Pay by UPI QR, by card or UPI through Razorpay, or in cash. Your booking is confirmed once we see the payment. You get a printable receipt for every booking.' },
-        { q: 'Which cities do you serve?', a: 'Bengaluru, Bhilai and Raipur. We open a new city only after we have trained a local team of handlers and a city host.' },
+        { q: 'Where do you operate?', a: 'Petixa works neighbourhood by neighbourhood. Sign up, share your location or PIN code and add your pet, and we show approved handlers near your home. If nobody is nearby yet, request a Petixa-appointed handler and our team will find and vet one for you.' },
         { q: 'What if my pet has a medical condition or special diet?', a: 'Add it to your pet profile once. Your handler sees the temperament, diet and medical notes before every visit.' },
         { q: 'Can I cancel a booking?', a: 'Yes. You can cancel any booking that has not started from its page. If you have already paid, our team will contact you about the refund.' },
         { q: 'What is Aasra Ghar?', a: 'Aasra Ghar is our temporary foster home network. Anyone with a small safe space at home can join. Partner NGOs and rescuers reach us when a dog or cat needs a few days of safety, and we place the animal with a verified foster. The animal goes back to the NGO when ready, or the family can choose to adopt.' },
@@ -134,7 +134,7 @@ export const SECTIONS: SectionDef[] = [
   {
     page: 'about', key: 'hero', title: 'Page header',
     fields: [t('eyebrow', 'Small label'), t('headline', 'Headline'), ta('subheadline', 'Sub-headline'), im('image_url', 'Image', 'Optional')],
-    defaults: { eyebrow: 'About Petixa', headline: 'Pet care we answer for', subheadline: 'Petixa is a pet care company for Bengaluru, Bhilai and Raipur. We train our own handlers, show you every visit, and run Aasra Ghar, a rescue foster wing.', image_url: '' },
+    defaults: { eyebrow: 'About Petixa', headline: 'Pet care we answer for', subheadline: 'Petixa is a neighbourhood pet care company. We train our own handlers, show you every visit, and run Aasra Ghar, a rescue foster wing.', image_url: '' },
   },
   {
     page: 'about', key: 'story', title: 'Our story', description: 'Leave a blank line between paragraphs.',
@@ -153,7 +153,7 @@ export const SECTIONS: SectionDef[] = [
       items: [
         { title: 'Trained handlers', text: 'Every handler is verified and trained by our team before a first booking.' },
         { title: 'Proof you can see', text: 'Check-in and check-out notes with photos on every visit.' },
-        { title: 'Local teams', text: 'Handlers and city hosts who live in the cities they serve.' },
+        { title: 'Local teams', text: 'Handlers and local hosts who live in the neighbourhoods they serve.' },
         { title: 'Rescue at the core', text: 'Aasra Ghar treats, vaccinates and fosters rescued animals until they are adopted.' },
       ],
     },
@@ -178,9 +178,23 @@ export const SECTIONS: SectionDef[] = [
     page: 'contact', key: 'details', title: 'Details',
     description: 'WhatsApp number and email come from Design & Theme → Site details.',
     fields: [t('title', 'Title'), ta('text', 'Text'), t('hours', 'Support hours (optional)')],
-    defaults: { title: 'Where we work', text: 'We serve pet parents in Bengaluru, Bhilai and Raipur.', hours: '' },
+    defaults: { title: 'Where we work', text: 'We connect pet parents with vetted handlers in their own neighbourhood. Share your location or PIN code and we will find someone near your home.', hours: '' },
   },
   // GLOBAL
+  {
+    page: 'global', key: 'unlock', title: 'Find care near your home (sign-up and pet unlock screens)',
+    description: 'Shown on the provider directory to visitors who are logged out, and to customers who have not listed a pet yet.',
+    fields: [t('title', 'Headline'), ta('text', 'Text under the headline'), t('step_1', 'Step 1'), t('step_2', 'Step 2'), t('step_3', 'Step 3'),
+      t('cta_text', 'Sign-up button'), t('login_text', 'Log-in button'), t('pet_title', 'Headline when a pet is still needed'), ta('pet_text', 'Text when a pet is still needed')],
+    defaults: {
+      title: 'Find care providers near your home',
+      text: 'Petixa shows vetted sitters, walkers and groomers in your own neighbourhood, to registered pet parents. It takes about two minutes.',
+      step_1: 'Sign up & share your neighbourhood location', step_2: 'Add your pet’s details', step_3: 'Unlock vetted providers near you',
+      cta_text: 'Sign up to find care', login_text: 'I already have an account',
+      pet_title: 'One quick step: list your pet to unlock nearby care providers',
+      pet_text: 'Providers are matched to your pet, and you can add more pets any time.',
+    },
+  },
   {
     page: 'global', key: 'meetgreet', title: 'Meet-and-greet and compatibility process',
     description: 'Shown on the homepage, the provider directory and every provider page.',
@@ -190,7 +204,7 @@ export const SECTIONS: SectionDef[] = [
       eyebrow: 'Compatibility guarantee', title: 'Your pet meets the handler before anything is booked',
       subtitle: 'A good match matters more than a fast booking. This is how every Petixa booking starts.',
       items: [
-        { title: 'Choose a provider, or let Petixa appoint one', text: 'Pick an approved sitter or walker near your PIN code, or ask our team to match one for you.' },
+        { title: 'Choose a provider, or let Petixa appoint one', text: 'Pick an approved sitter or walker near your home, or ask our team to match one for you.' },
         { title: 'Compatibility meet-and-greet first', text: 'Before any paid booking begins, the provider visits your home, or you bring your pet to the provider’s place, so your pet can meet them in a relaxed setting.' },
         { title: 'Proceed only if they click', text: 'You move ahead only when you and your pet feel genuinely comfortable and compatible with the handler.' },
         { title: 'Free reassignment if it is not a match', text: 'If your pet is not comfortable with the first match, Petixa appoints a different vetted provider right away. Your pet’s comfort comes first.' },
@@ -200,7 +214,7 @@ export const SECTIONS: SectionDef[] = [
   {
     page: 'global', key: 'footer', title: 'Footer',
     fields: [ta('text', 'Footer description'), t('legal_note', 'Extra line under the copyright (optional)')],
-    defaults: { text: 'Walks, stays, grooming and community events for pets in Bengaluru, Bhilai and Raipur. Every visit is done by a handler Petixa has vetted and trained.', legal_note: '' },
+    defaults: { text: 'Walks, stays, grooming and community events for pets in your neighbourhood. Every visit is done by a handler Petixa has vetted and trained.', legal_note: '' },
   },
 ];
 

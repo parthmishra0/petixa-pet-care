@@ -2,10 +2,11 @@ import { redirect } from 'next/navigation';
 import { headers } from 'next/headers';
 import { createClient } from '@/lib/supabase/server';
 
+/** Profile columns any signed-in user may read. Raw latitude and longitude are deliberately excluded. */
+export const PROFILE_COLS = 'id,email,full_name,phone,city,role,is_verified,onboarded,avatar_url,created_at,updated_at,wants_handler,pincode,locality,state,location_source,location_updated_at';
+
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export type Row = Record<string, any>;
-
-export const CITIES = ['Bengaluru', 'Bhilai', 'Raipur'] as const;
 
 export const inr = (n: number | null | undefined) =>
   new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 }).format(n ?? 0);
@@ -49,7 +50,7 @@ export async function getSessionProfile() {
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) return { supabase, user: null, profile: null as Row | null };
-  const { data: profile } = await supabase.from('profiles').select('*').eq('id', user.id).maybeSingle();
+  const { data: profile } = await supabase.from('profiles').select(PROFILE_COLS).eq('id', user.id).maybeSingle();
   return { supabase, user, profile: profile as Row | null };
 }
 

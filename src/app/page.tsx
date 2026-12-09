@@ -1,5 +1,5 @@
 import { Fragment } from 'react';
-import { getLandingData, listProviders } from '@/lib/providers';
+import { getLandingData, getRateHints } from '@/lib/providers';
 import { getPublicStats } from '@/lib/stats';
 import { MeetGreet, NgoStrip, VettingRoadmap, Guarantees, Impact, CalculatorSection } from '@/components/home';
 import { getPage } from '@/lib/content';
@@ -15,7 +15,7 @@ export async function generateMetadata() {
 }
 
 export default async function Landing() {
-  const [sections, data, all, { theme, general }, ld, stats] = await Promise.all([getPage('home'), getLandingData(), listProviders({}), getSiteSettings(), businessLd(), getPublicStats()]);
+  const [sections, data, rateHints, { theme, general }, ld, stats] = await Promise.all([getPage('home'), getLandingData(), getRateHints(), getSiteSettings(), businessLd(), getPublicStats()]);
   const wa = whatsappLink(general.whatsapp);
   return (
     <>
@@ -25,11 +25,11 @@ export default async function Landing() {
         const c = s.content;
         const body = (() => {
           switch (s.key) {
-            case 'hero': return <Hero c={c} layout={theme.hero} stats={stats} featured={(data.providers[0] as never) ?? null} />;
-            case 'matcher': return <MatcherSection c={c} providers={all} waHref={wa} />;
-            case 'providers': return <ProvidersTeaser c={c} providers={data.providers} />;
+            case 'hero': return <Hero c={c} layout={theme.hero} stats={stats} />;
+            case 'matcher': return <MatcherSection c={c} waHref={wa} />;
+            case 'providers': return <ProvidersTeaser c={c} />;
             case 'trust': return <Trust c={c} />;
-            case 'services': return <Services c={c} services={data.services} providers={all} />;
+            case 'services': return <Services c={c} services={data.services} rateHints={rateHints} />;
             case 'how': return <How c={c} />;
             case 'rescues': return <Rescues c={c} rescues={data.rescues} />;
             case 'testimonials': return <Testimonials c={c} />;
@@ -43,7 +43,7 @@ export default async function Landing() {
           matcher: <NgoStrip />,
           providers: <VettingRoadmap />,
           trust: <Guarantees />,
-          services: <CalculatorSection providers={all} waHref={wa} />,
+          services: <CalculatorSection rateHints={rateHints} waHref={wa} />,
           how: <MeetGreet />,
         };
         const before = s.key === 'how' ? <Impact stats={stats} /> : null;

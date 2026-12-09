@@ -1,6 +1,5 @@
 import { z } from 'zod';
 
-export const CITY_LIST = ['Bengaluru', 'Bhilai', 'Raipur'] as const;
 
 export const pincode = z.string().trim().regex(/^[1-9][0-9]{5}$/, 'Enter a valid 6-digit PIN code');
 const cityName = z.string().trim().min(2, 'Enter your city or town').max(60);
@@ -66,7 +65,7 @@ export const b2bSchema = z.object({
   brand_name: z.string().trim().min(2).max(120),
   contact_name: z.string().trim().min(2).max(120),
   contact_email: z.string().trim().email(),
-  city: z.enum(CITY_LIST),
+  city: cityName,
   campaign_type: z.string().trim().min(3).max(160),
   budget_inr: z.coerce.number().int().min(0).optional(),
   status: z.enum(['lead', 'active', 'completed']).default('lead'),
@@ -78,7 +77,7 @@ export const rescueSchema = z.object({
   breed_mix: z.string().trim().max(80).optional().or(z.literal('')),
   age_estimate: z.string().trim().max(60).optional().or(z.literal('')),
   health_status: z.string().trim().max(300).optional().or(z.literal('')),
-  city: z.enum(CITY_LIST),
+  city: cityName,
   story: z.string().trim().max(1000).optional().or(z.literal('')),
 });
 

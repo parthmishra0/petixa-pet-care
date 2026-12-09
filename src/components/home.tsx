@@ -6,13 +6,11 @@ import {
 import Photo from '@/components/Photo';
 import Calculator from '@/components/Calculator';
 import CountUp from '@/components/CountUp';
-import { TYPE_META, type ProviderType } from '@/lib/providers';
-import { CITIES, type Row } from '@/lib/utils';
+import type { Row } from '@/lib/utils';
 import { getSection } from '@/lib/content';
 import type { PublicStats } from '@/lib/stats';
 
 const H2 = 'mt-3 text-3xl font-semibold tracking-tight sm:text-4xl';
-const initials = (n: string) => n.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]?.toUpperCase()).join('');
 
 export function SectionHead({ eyebrow, title, text, center = false }: { eyebrow: string; title: string; text?: string; center?: boolean }) {
   return (
@@ -31,8 +29,7 @@ function FloatCard({ className = '', children, href, delay = 0 }: { className?: 
   return href ? <Link href={href} className={`block ${cls}`} style={style}>{children}</Link> : <div className={cls} style={style}>{children}</div>;
 }
 
-export function HeroVisual({ image, alt, sample, featured, stats }: { image: string; alt: string; sample: React.ReactNode; featured: Row | null; stats: PublicStats }) {
-  const f = featured as (Row & { full_name: string; provider_type: ProviderType; city: string; area: string; slug: string }) | null;
+export function HeroVisual({ image, alt, sample, stats }: { image: string; alt: string; sample: React.ReactNode; stats: PublicStats }) {
   return (
     <div className="relative">
       <div aria-hidden className="absolute -inset-3 hidden rounded-[0.75rem] border border-gray-100 bg-surface lg:block" />
@@ -45,21 +42,20 @@ export function HeroVisual({ image, alt, sample, featured, stats }: { image: str
       </div>
 
       <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:contents">
-        <FloatCard href={f ? `/providers/${f.slug}` : '/providers/apply'} delay={150} className="lg:absolute lg:-left-6 lg:top-0 lg:w-64">
+        <FloatCard href="/providers" delay={150} className="lg:absolute lg:-left-6 lg:top-0 lg:w-64">
           <div className="flex items-center gap-3">
-            <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-gray-200 bg-surface text-sm font-semibold">{f ? initials(f.full_name) : <PawPrint className="h-4 w-4" />}</span>
+            <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-gray-200 bg-surface"><MapPin className="h-4 w-4 text-brand" /></span>
             <div className="min-w-0">
-              <p className="truncate text-sm font-semibold">{f ? f.full_name : 'Handlers being interviewed'}</p>
-              <p className="flex items-center gap-1 text-xs text-slate-600"><CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-brand" />{f ? `Verified ${TYPE_META[f.provider_type].label.toLowerCase()}` : 'Apply to be one of the first'}</p>
+              <p className="truncate text-sm font-semibold">Care providers near your home</p>
+              <p className="flex items-center gap-1 text-xs text-slate-600"><CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-brand" />Vetted, interviewed, trained</p>
             </div>
           </div>
-          {f && <p className="mt-2.5 flex items-center gap-1 border-t border-gray-100 pt-2.5 text-xs text-slate-600"><MapPin className="h-3.5 w-3.5" />{f.area}, {f.city}</p>}
         </FloatCard>
 
         <FloatCard href="/aasra-ghar" delay={300} className="lg:absolute lg:-right-4 lg:bottom-24 lg:w-64">
           <p className="eyebrow">Aasra Ghar</p>
           <p className="mt-1 text-sm font-semibold">{stats.fosters > 0 ? `${stats.fosters} verified foster ${stats.fosters > 1 ? 'homes' : 'home'}` : 'Foster homes opening soon'}</p>
-          <p className="mt-0.5 text-xs text-slate-600">{stats.fosters > 0 ? 'Temporary safe space for rescued dogs and cats.' : 'Bengaluru, Bhilai and Raipur. Join the network.'}</p>
+          <p className="mt-0.5 text-xs text-slate-600">{stats.fosters > 0 ? 'Temporary safe space for rescued dogs and cats.' : 'Join the neighbourhood foster network.'}</p>
         </FloatCard>
 
         <FloatCard delay={450} className="flex items-center gap-2.5 !rounded-full !py-2.5 sm:col-span-2 lg:absolute lg:bottom-2 lg:left-10 lg:w-auto lg:!p-0 lg:!px-4 lg:!py-2.5">
@@ -76,11 +72,8 @@ export function NgoStrip() {
   return (
     <section className="border-y border-gray-100 bg-surface" aria-label="Rescue partners">
       <div className="container-page flex flex-col gap-5 py-7 md:flex-row md:items-center md:justify-between">
-        <p className="max-w-xl text-sm leading-relaxed text-slate-700 md:text-base">Working alongside independent rescuers and animal welfare groups across Bengaluru, Bhilai and Raipur.</p>
-        <div className="flex flex-wrap items-center gap-2">
-          {[...CITIES].map((c) => <span key={c} className="inline-flex items-center gap-1.5 rounded-full border border-gray-200 bg-white px-3 py-1.5 text-xs font-medium"><MapPin className="h-3.5 w-3.5 text-brand" />{c}</span>)}
-          <Link href="/contact?topic=rescue" className="inline-flex items-center gap-1 px-2 text-sm font-medium text-ink underline-offset-4 hover:underline">Rescuer or NGO? Partner with us <ArrowRight className="h-4 w-4" /></Link>
-        </div>
+        <p className="max-w-xl text-sm leading-relaxed text-slate-700 md:text-base">Working with local rescuers and NGOs across neighbourhoods to give rescued dogs and cats a safe place to stay.</p>
+        <Link href="/contact?topic=rescue" className="inline-flex items-center gap-1 text-sm font-medium text-ink underline-offset-4 hover:underline">Rescuer or NGO? Partner with us <ArrowRight className="h-4 w-4" /></Link>
       </div>
     </section>
   );
@@ -146,7 +139,6 @@ export function Impact({ stats }: { stats: PublicStats }) {
     { v: stats.handlers, l: 'Approved handlers', icon: ShieldCheck },
     { v: stats.fosters, l: 'Verified foster homes', icon: HeartHandshake },
     { v: stats.visits, l: 'Visits completed', icon: PawPrint },
-    { v: CITIES.length, l: 'Cities', icon: MapPin },
   ].filter((t) => t.v > 0);
   if (stats.handlers + stats.fosters + stats.visits === 0) return null;
   return (
@@ -166,7 +158,7 @@ export function Impact({ stats }: { stats: PublicStats }) {
 }
 
 /* ---------- Calculator section ---------- */
-export function CalculatorSection({ providers, waHref }: { providers: Row[]; waHref: string }) {
+export function CalculatorSection({ rateHints, waHref }: { rateHints: Record<string, number>; waHref: string }) {
   return (
     <section className="container-page section">
       <div className="grid gap-10 lg:grid-cols-[1fr_2fr] lg:gap-14">
@@ -176,7 +168,7 @@ export function CalculatorSection({ providers, waHref }: { providers: Row[]; waH
           <p className="mt-4 text-slate-600">Rates come from handlers who have passed our interview. Pick a service and the number of visits.</p>
           <p className="mt-6 inline-flex items-center gap-2 text-sm text-slate-600"><UserCheck className="h-4 w-4" />Price confirmed with you before any booking.</p>
         </div>
-        <Calculator providers={providers as never} cities={[...CITIES]} waHref={waHref} />
+        <Calculator rateHints={rateHints} waHref={waHref} />
       </div>
     </section>
   );

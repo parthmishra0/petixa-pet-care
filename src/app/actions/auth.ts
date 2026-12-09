@@ -6,6 +6,7 @@ import { createClient } from '@/lib/supabase/server';
 import { loginSchema, signupSchema, emailSchema, resetSchema, onboardingSchema, petSchema, firstError } from '@/lib/schemas';
 import { fail, done, siteUrl, homeFor, safeNext, getSessionProfile } from '@/lib/utils';
 import { sendEmail } from '@/lib/adapters';
+import { saveLocationFromForm, flagLocationSync } from '@/lib/location';
 
 const str = (f: FormData, k: string) => String(f.get(k) ?? '');
 
@@ -18,7 +19,8 @@ export async function login(formData: FormData) {
   const { data, error } = await supabase.auth.signInWithPassword(parsed.data!);
   if (error || !data.user) fail(back, error?.message === 'Email not confirmed' ? 'Please confirm your email first. Check your inbox for the link.' : 'Incorrect email or password');
   const { data: profile } = await supabase.from('profiles').select('role, onboarded').eq('id', data!.user!.id).maybeSingle();
-  if (profile && !profile.onboarded) redirect('/onboarding');
+  await flagLocationSync();
+  if (profile && !profile.onboarded) redirect(`/onboarding${next ? `?next=${encodeURIComponent(next)}` : ''}`);
   redirect(next || homeFor(profile?.role ?? 'pet_parent'));
 }
 
@@ -30,7 +32,11 @@ export async function signup(formData: FormData) {
     phone: str(formData, 'phone'),
     city: str(formData, 'city'),
   });
-  if (!parsed.success) fail('/signup', firstError(parsed.error));
+  const next = safeNext(str(formData, 'next'), '');
+  const nq = next ? `?next=${encodeURIComponent(next)}` : '';
+  const pin = str(formData, 'pincode').trim();
+  if (!/^[1-9][0-9]{5}$/.test(pin)) fail(`/signup${nq}`, 'Enter a valid 6-digit PIN code');
+  if (!parsed.success) fail(`/signup${nq}`, firstError(parsed.error));
   const v = parsed.data!;
   const supabase = await createClient();
   const origin = await siteUrl();
@@ -38,12 +44,15 @@ export async function signup(formData: FormData) {
     email: v.email,
     password: v.password,
     options: {
-      emailRedirectTo: `${origin}/auth/callback?next=/onboarding`,
-      data: { full_name: v.full_name, phone: v.phone, city: v.city },
+      emailRedirectTo: `${origin}/auth/callback?next=${encodeURIComponent(`/onboarding${nq}`)}`,
+      data: { full_name: v.full_name, phone: v.phone, city: v.city, pincode: pin, state: str(formData, 'state').trim(), locality: str(formData, 'area').trim() },
     },
   });
-  if (error) fail('/signup', error.message);
-  if (data.session) redirect('/onboarding');
+  if (error) fail(`/signup${nq}`, error.message);
+  if (data.session) {
+    await saveLocationFromForm(supabase, formData);
+    redirect(`/onboarding${nq}`);
+  }
   done('/login', 'Account created. Check your email and tap the confirmation link to continue.');
 }
 
@@ -92,7 +101,10 @@ export async function completeOnboarding(formData: FormData) {
   const { supabase, user, profile } = await getSessionProfile();
   if (!user) redirect('/login');
   const parsed = onboardingSchema.safeParse({ phone: str(formData, 'phone'), city: str(formData, 'city') });
-  if (!parsed.success) fail('/onboarding', firstError(parsed.error));
+  const next = safeNext(str(formData, 'next'), '');
+  const nq = next ? `?next=${encodeURIComponent(next)}` : '';
+  if (!parsed.success) fail(`/onboarding${nq}`, firstError(parsed.error));
+  if (!/^[1-9][0-9]{5}$/.test(str(formData, 'pincode').trim())) fail(`/onboarding${nq}`, 'Enter a valid 6-digit PIN code');
   const wantsHandler = formData.get('wants_handler') === 'on';
 
   const petName = str(formData, 'pet_name').trim();
@@ -105,7 +117,7 @@ export async function completeOnboarding(formData: FormData) {
       weight_kg: undefined,
       vaccination_status: str(formData, 'pet_vaccination') || 'unknown',
     });
-    if (!pet.success) fail('/onboarding', firstError(pet.error));
+    if (!pet.success) fail(`/onboarding${nq}`, firstError(pet.error));
     const { error } = await supabase.from('pets').insert({
       owner_id: user!.id,
       name: pet.data!.name,
@@ -114,14 +126,15 @@ export async function completeOnboarding(formData: FormData) {
       age_months: pet.data!.age_months ?? null,
       vaccination_status: pet.data!.vaccination_status,
     });
-    if (error) fail('/onboarding', 'Could not save your pet. Please try again.');
+    if (error) fail(`/onboarding${nq}`, 'Could not save your pet. Please try again.');
   }
 
   const { error } = await supabase
     .from('profiles')
     .update({ phone: parsed.data!.phone, city: parsed.data!.city, onboarded: true, wants_handler: wantsHandler })
     .eq('id', user!.id);
-  if (error) fail('/onboarding', 'Could not save your details. Please try again.');
+  if (error) fail(`/onboarding${nq}`, 'Could not save your details. Please try again.');
+  await saveLocationFromForm(supabase, formData);
 
   if (profile?.email) {
     await sendEmail(
@@ -131,6 +144,7 @@ export async function completeOnboarding(formData: FormData) {
     );
   }
   revalidatePath('/', 'layout');
+  if (next) redirect(next);
   redirect(wantsHandler && profile?.role === 'pet_parent' ? '/dashboard?message=Thanks. Our team will contact you about handler training.' : '/dashboard');
 }
 

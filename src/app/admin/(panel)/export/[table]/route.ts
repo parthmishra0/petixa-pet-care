@@ -13,7 +13,8 @@ export async function GET(_req: Request, { params }: { params: Promise<{ table: 
   const { data: me } = await supabase.from('profiles').select('role').eq('id', user.id).maybeSingle();
   if (me?.role !== 'admin') return new NextResponse('Forbidden', { status: 403 });
 
-  const { data, error } = await supabase.from(table).select('*').order('created_at', { ascending: false }).limit(10000);
+  const cols = table === 'profiles' ? 'id,email,full_name,phone,city,role,is_verified,onboarded,created_at,updated_at,wants_handler,pincode,locality,state,location_source,location_updated_at' : '*';
+  const { data, error } = await supabase.from(table).select(cols).order('created_at', { ascending: false }).limit(10000);
   if (error) return new NextResponse('Export failed', { status: 500 });
   const stamp = new Date().toISOString().slice(0, 10);
   return new NextResponse('\uFEFF' + toCsv(data ?? []), {

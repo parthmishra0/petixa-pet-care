@@ -1,58 +1,50 @@
 import Link from 'next/link';
 import { cache } from 'react';
-import { notFound } from 'next/navigation';
+import { redirect } from 'next/navigation';
 import { MapPin, Briefcase, CalendarDays, ShieldCheck, Clock } from 'lucide-react';
 import { createClient } from '@/lib/supabase/server';
 import { sendInquiry } from '@/app/actions/providers';
 import { TYPE_META, DAY_LABEL, type ProviderType } from '@/lib/providers';
 import { Field, Flash, TextArea } from '@/components/ui';
 import { inr } from '@/lib/utils';
-import { pageMeta, abs } from '@/lib/seo';
-import JsonLd from '@/components/JsonLd';
 import LocationFields from '@/components/LocationFields';
 import { MeetGreet } from '@/components/home';
 
-const getProvider = cache(async (slug: string) => {
+type Prov = {
+  id: string; slug: string; full_name: string; provider_type: string; city: string; area: string; headline: string | null; bio: string;
+  experience_years: number; starting_rate_inr: number; available_days: string[]; status: string; pet_types: string;
+  provider_services: Array<{ title: string; price_inr: number; unit: string }>; distance_km: number | null;
+};
+
+/** Gated: approved profiles come only from a database function that checks sign-in and a listed pet. Owners and admins may also open their own non-approved profile. */
+const getProvider = cache(async (slug: string): Promise<Prov | null> => {
   const supabase = await createClient();
+  const { data: rows } = await supabase.rpc('get_provider_public', { p_slug: slug });
+  const r = (rows as Array<Record<string, unknown>> | null)?.[0];
+  if (r) return { ...(r as unknown as Prov), status: 'approved', provider_services: (r.services as Prov['provider_services']) ?? [], distance_km: r.distance_km === null ? null : Number(r.distance_km) };
   const { data } = await supabase.from('providers').select('id, slug, full_name, provider_type, city, area, headline, bio, experience_years, starting_rate_inr, available_days, status, pet_types, provider_services(id, title, price_inr, unit)').eq('slug', slug).maybeSingle();
-  return data;
+  return data ? ({ ...(data as unknown as Prov), distance_km: null }) : null;
 });
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const p = await getProvider(slug);
-  if (!p) return { title: 'Provider not found', robots: { index: false } };
-  const label = TYPE_META[p.provider_type as ProviderType]?.label ?? 'Pet care provider';
-  const summary = (p.headline ? `${p.headline}. ` : '') + p.bio.replace(/\s+/g, ' ');
-  return pageMeta({
-    title: `${p.full_name}, ${label.toLowerCase()} in ${p.area}, ${p.city}`,
-    description: `${label} in ${p.area}, ${p.city}, from ${inr(p.starting_rate_inr)}. ${summary}`.slice(0, 158),
-    path: `/providers/${p.slug}`, noindex: p.status !== 'approved',
-  });
+  return { title: p ? `${p.full_name}, ${TYPE_META[p.provider_type as ProviderType]?.label ?? 'pet care provider'}` : 'Care providers near your home', robots: { index: false, follow: false } };
 }
 
 export default async function ProviderProfile({ params, searchParams }: { params: Promise<{ slug: string }>; searchParams: Promise<{ error?: string; message?: string }> }) {
   const { slug } = await params;
   const sp = await searchParams;
   const p = await getProvider(slug);
-  if (!p) notFound();
+  if (!p) redirect('/providers');
   const approved = p.status === 'approved';
   const meta = TYPE_META[p.provider_type as ProviderType];
-  const services = [...(p.provider_services ?? [])].sort((a: { price_inr: number }, b: { price_inr: number }) => a.price_inr - b.price_inr);
+  const services = [...(p.provider_services ?? [])].sort((a, b) => a.price_inr - b.price_inr);
   const today = new Date().toISOString().slice(0, 10);
 
   return (
     <div className="container-page max-w-5xl py-10">
-      {approved && (
-        <JsonLd data={{
-          '@context': 'https://schema.org', '@type': 'Service', name: `${p.full_name}, ${meta?.label ?? 'pet care'}`, serviceType: meta?.label,
-          description: p.headline ?? p.bio.slice(0, 200), url: abs(`/providers/${p.slug}`),
-          provider: { '@type': 'Person', name: p.full_name },
-          areaServed: { '@type': 'Place', name: `${p.area}, ${p.city}` },
-          offers: services.length ? services.map((x: { title: string; price_inr: number }) => ({ '@type': 'Offer', name: x.title, price: x.price_inr, priceCurrency: 'INR' })) : { '@type': 'Offer', price: p.starting_rate_inr, priceCurrency: 'INR' },
-        }} />
-      )}
-      <Link href="/providers" className="text-sm font-medium text-brand hover:underline">← All providers</Link>
+      <Link href="/providers" className="text-sm font-medium text-brand hover:underline">← Providers near you</Link>
       {!approved && (
         <p className="mt-4 flex items-center gap-2 rounded-[var(--r-input)] border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800"><Clock className="h-4 w-4" />This profile is {p.status} and is only visible to you and the Petixa team.</p>
       )}
@@ -66,7 +58,7 @@ export default async function ProviderProfile({ params, searchParams }: { params
                 <h1 className="mt-2 text-3xl font-semibold tracking-tight">{p.full_name}</h1>
                 {p.headline && <p className="mt-1 text-gray-700">{p.headline}</p>}
                 <div className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm font-medium text-gray-600">
-                  <span className="flex items-center gap-1.5"><MapPin className="h-4 w-4 text-brand" />{p.area}, {p.city}</span>
+                  <span className="flex items-center gap-1.5"><MapPin className="h-4 w-4 text-brand" />{p.area}, {p.city}{p.distance_km !== null && ` · ${p.distance_km} km away`}</span>
                   <span className="flex items-center gap-1.5"><Briefcase className="h-4 w-4 text-brand" />{p.experience_years} year{p.experience_years === 1 ? '' : 's'} of experience</span>
                 </div>
               </div>
@@ -81,8 +73,8 @@ export default async function ProviderProfile({ params, searchParams }: { params
               <p className="mt-2 text-sm text-gray-600">Starting from <strong>{inr(p.starting_rate_inr)}</strong>. Send an inquiry for a detailed quote.</p>
             ) : (
               <ul className="mt-3 divide-y divide-line">
-                {services.map((s: { id: string; title: string; price_inr: number; unit: string }) => (
-                  <li key={s.id} className="flex items-center justify-between gap-4 py-3">
+                {services.map((s, i) => (
+                  <li key={i} className="flex items-center justify-between gap-4 py-3">
                     <span className="font-medium">{s.title}</span>
                     <span className="text-right"><span className="text-lg font-semibold">{inr(s.price_inr)}</span> <span className="text-xs text-gray-500">{s.unit}</span></span>
                   </li>

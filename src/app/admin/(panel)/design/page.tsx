@@ -91,7 +91,7 @@ export default async function Design({ searchParams }: { searchParams: Promise<{
           </div>
           <div className="rounded-lg border border-line p-4">
             <label className="flex items-center gap-2 text-sm font-semibold"><input type="checkbox" name="announcement_on" defaultChecked={g.announcement_on} className="accent-brand" />Show the announcement bar at the top of every page</label>
-            <input name="announcement_text" defaultValue={g.announcement_text} maxLength={200} placeholder="e.g. Now serving Raipur" className="input mt-3" aria-label="Announcement text" />
+            <input name="announcement_text" defaultValue={g.announcement_text} maxLength={200} placeholder="e.g. New handlers joining every week" className="input mt-3" aria-label="Announcement text" />
           </div>
           <div className="space-y-3 rounded-lg border border-line p-4">
             <h3 className="text-sm font-semibold">Search engine defaults (SEO)</h3>
@@ -102,7 +102,7 @@ export default async function Design({ searchParams }: { searchParams: Promise<{
             </div>
             <div>
               <label className="label" htmlFor="seo_description">Default meta description</label>
-              <textarea id="seo_description" name="seo_description" rows={3} maxLength={200} defaultValue={g.seo_description} placeholder="Book trained, vetted pet sitters, dog walkers and groomers in Bengaluru, Bhilai and Raipur." className="input" />
+              <textarea id="seo_description" name="seo_description" rows={3} maxLength={200} defaultValue={g.seo_description} placeholder="Book trained, vetted pet sitters, dog walkers and groomers in your neighbourhood." className="input" />
               <p className="mt-1 text-xs text-gray-500">Shown under your link in Google. Around 155 characters works best. Provider and blog pages write their own.</p>
             </div>
           </div>

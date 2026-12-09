@@ -4,6 +4,7 @@ import { TYPE_META, DAY_LABEL, PET_LABEL, type PetTypes, type ProviderType } fro
 import { EXPERIENCE_WITH } from '@/lib/schemas';
 import { Flash, PageHeader, StatusBadge } from '@/components/ui';
 import { MessageCircle } from 'lucide-react';
+import { mapsLink } from '@/lib/admin';
 import Link from 'next/link';
 
 export const metadata = { title: 'Provider directory admin' };
@@ -58,6 +59,7 @@ export default async function AdminProviders({ searchParams }: { searchParams: P
                 <p className="text-lg font-semibold">{p.full_name} <span className="text-base font-normal text-gray-500">· {TYPE_META[p.provider_type as ProviderType]?.label}</span></p>
                 <p className="text-sm text-gray-600">{p.area}, {p.city}{p.state ? `, ${p.state}` : ''}{p.pincode ? ` ${p.pincode}` : ''} · {p.experience_years} yrs · {PET_LABEL[(p.pet_types ?? 'both') as PetTypes]} · from {inr(p.starting_rate_inr)}</p>
                 <p className="text-sm text-gray-600">{p.phone} · {p.email} · applied {fmtDateTime(p.created_at)}</p>
+                <p className="text-sm text-gray-600">Location: {p.location_updated_at ? `${p.location_source === 'gps' ? 'GPS' : 'PIN code'} updated ${fmtDateTime(p.location_updated_at)}` : 'not captured yet'}{mapsLink(p.latitude, p.longitude) && <> · <a href={mapsLink(p.latitude, p.longitude)} target="_blank" rel="noopener noreferrer" className="font-medium text-brand underline">Open on Google Maps</a> <span className="text-xs text-gray-500">(admin only)</span></>}</p>
                 <p className="mt-1 text-sm text-gray-600">Available: {(p.available_days ?? []).map((d: string) => DAY_LABEL[d]).join(', ') || '-'}</p>
                 {p.interview_at && <p className="mt-1 text-sm font-medium">Interview: {fmtDateTime(p.interview_at)}</p>}
               </div>

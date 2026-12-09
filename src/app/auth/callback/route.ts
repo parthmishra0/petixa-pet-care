@@ -9,7 +9,11 @@ export async function GET(request: NextRequest) {
   if (code) {
     const supabase = await createClient();
     const { error } = await supabase.auth.exchangeCodeForSession(code);
-    if (!error) return NextResponse.redirect(`${origin}${next}`);
+    if (!error) {
+      const res = NextResponse.redirect(`${origin}${next}`);
+      res.cookies.set('petixa_loc_sync', '1', { path: '/', maxAge: 600, sameSite: 'lax', httpOnly: false });
+      return res;
+    }
   }
   return NextResponse.redirect(`${origin}/login?error=${encodeURIComponent('That link has expired or was already used. Please sign in again.')}`);
 }

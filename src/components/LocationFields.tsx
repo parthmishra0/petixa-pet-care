@@ -1,6 +1,20 @@
 'use client';
 import { useEffect, useId, useRef, useState } from 'react';
 import { ALL_CITIES, CITY_STATE, STATES, PIN_RE } from '@/lib/places';
+import { Crosshair, Check } from 'lucide-react';
+
+export type GpsFix = { latitude: number; longitude: number };
+/** Ask the browser for the current position. Resolves null when blocked, unsupported or slow. */
+export function getPosition(timeoutMs = 10000): Promise<GpsFix | null> {
+  return new Promise((resolve) => {
+    if (typeof navigator === 'undefined' || !navigator.geolocation) return resolve(null);
+    navigator.geolocation.getCurrentPosition(
+      (p) => resolve({ latitude: p.coords.latitude, longitude: p.coords.longitude }),
+      () => resolve(null),
+      { enableHighAccuracy: false, timeout: timeoutMs, maximumAge: 60_000 },
+    );
+  });
+}
 
 type Lookup = { ok: boolean; city?: string; state?: string; localities?: string[] };
 type Status = 'idle' | 'loading' | 'ok' | 'notfound' | 'unavailable';
@@ -33,10 +47,21 @@ const note = (s: Status) =>
 type Props = {
   defaults?: { pincode?: string; city?: string; state?: string; area?: string };
   localityName?: string; localityLabel?: string; showLocality?: boolean; required?: boolean;
+  /** Show a "use my current location" button. Coordinates are posted as latitude and longitude. */
+  gps?: boolean;
+  /** With gps, the PIN code becomes optional once a location is captured. */
+  pinOptionalWithGps?: boolean;
 };
 
 /** PIN code first, then state, city and locality. Auto-fills from the PIN; every field stays editable. */
-export default function LocationFields({ defaults, localityName = 'area', localityLabel = 'Locality or area', showLocality = true, required = true }: Props) {
+export default function LocationFields({ defaults, localityName = 'area', localityLabel = 'Locality or area', showLocality = true, required = true, gps = false, pinOptionalWithGps = false }: Props) {
+  const [fix, setFix] = useState<GpsFix | null>(null);
+  const [gpsState, setGpsState] = useState<'idle' | 'asking' | 'ok' | 'denied'>('idle');
+  const askGps = async () => {
+    setGpsState('asking');
+    const f = await getPosition();
+    if (f) { setFix(f); setGpsState('ok'); } else setGpsState('denied');
+  };
   const id = useId();
   const [pin, setPin] = useState(defaults?.pincode ?? '');
   const [state, setState] = useState(defaults?.state ?? '');
@@ -60,9 +85,23 @@ export default function LocationFields({ defaults, localityName = 'area', locali
 
   return (
     <div className="grid gap-4 sm:grid-cols-2">
+      {gps && (
+        <div className="sm:col-span-2">
+          <button type="button" onClick={askGps} disabled={gpsState === 'asking'} className="btn-outline w-full sm:w-auto">
+            {gpsState === 'ok' ? <Check className="h-4 w-4 text-brand" aria-hidden /> : <Crosshair className="h-4 w-4" aria-hidden />}
+            {gpsState === 'asking' ? 'Finding your location…' : gpsState === 'ok' ? 'Location captured' : 'Use my current location'}
+          </button>
+          {fix && <><input type="hidden" name="latitude" value={fix.latitude} /><input type="hidden" name="longitude" value={fix.longitude} /></>}
+          <p className="mt-1.5 text-xs text-slate-500" aria-live="polite">
+            {gpsState === 'ok' ? 'Saved privately. Other users never see your exact location.'
+              : gpsState === 'denied' ? 'Location is blocked or unavailable. No problem, enter your PIN code below instead.'
+              : 'Optional. Your exact location stays private; it is only used to find care near you.'}
+          </p>
+        </div>
+      )}
       <div className="sm:col-span-2">
         <label htmlFor={`${id}-pin`} className="label">PIN code</label>
-        <input id={`${id}-pin`} name="pincode" inputMode="numeric" autoComplete="postal-code" maxLength={6} pattern="[1-9][0-9]{5}" required
+        <input id={`${id}-pin`} name="pincode" inputMode="numeric" autoComplete="postal-code" maxLength={6} pattern="[1-9][0-9]{5}" required={!(gps && pinOptionalWithGps && !!fix)}
           value={pin} onChange={(e) => setPin(e.target.value.replace(/\D/g, '').slice(0, 6))} placeholder="560001" className="input max-w-[12rem] tabular-nums" aria-describedby={`${id}-note`} />
         <p id={`${id}-note`} className={`mt-1.5 text-xs ${status === 'unavailable' || status === 'notfound' ? 'text-slate-700' : 'text-slate-500'}`} aria-live="polite">{note(status)}</p>
       </div>

@@ -61,7 +61,7 @@ export default async function HandlerHome({ searchParams }: { searchParams: Prom
 
       <h2 className="mb-3 mt-10 flex items-center gap-2 text-lg font-semibold"><CalendarClock className="h-5 w-5 text-brand" />My sessions</h2>
       {!active.length ? (
-        <Empty title="No sessions assigned" hint="New bookings from your city show up here as soon as they are assigned to you." />
+        <Empty title="No sessions assigned" hint="New bookings near you show up here as soon as they are assigned to you." />
       ) : (
         <div className="grid gap-4 md:grid-cols-2">
           {active.map((b: Row) => (
@@ -85,7 +85,7 @@ export default async function HandlerHome({ searchParams }: { searchParams: Prom
         <>
           <h2 className="mb-3 mt-10 flex items-center gap-2 text-lg font-semibold"><BadgeCheck className="h-5 w-5 text-brand" />City operations: bookings to assign</h2>
           {!cityQueue.length ? (
-            <Empty title="Nothing waiting" hint="Every open booking in your city has a handler." />
+            <Empty title="Nothing waiting" hint="Every open booking near you has a handler." />
           ) : (
             <div className="card overflow-x-auto">
               <table className="w-full min-w-[720px]">

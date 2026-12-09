@@ -1,5 +1,6 @@
 import Link from 'next/link';
-import { requireRole, label, fmtDate, type Row } from '@/lib/utils';
+import { requireRole, label, fmtDate, fmtDateTime, PROFILE_COLS, type Row } from '@/lib/utils';
+import { mapsLink } from '@/lib/admin';
 import { saveRoleAndVerification } from '@/app/actions/admin';
 import { Flash, PageHeader } from '@/components/ui';
 
@@ -10,9 +11,16 @@ const ROLES = ['pet_parent', 'handler', 'city_host', 'admin'];
 export default async function People({ searchParams }: { searchParams: Promise<{ error?: string; message?: string; role?: string }> }) {
   const sp = await searchParams;
   const { supabase, user } = await requireRole(['admin'], '/admin/people');
-  let q = supabase.from('profiles').select('*').order('created_at', { ascending: false }).limit(300);
+  let q = supabase.from('profiles').select(PROFILE_COLS).order('created_at', { ascending: false }).limit(300);
   if (sp.role && ROLES.includes(sp.role)) q = q.eq('role', sp.role);
   const { data: people } = await q;
+  const ids = (people ?? []).map((p: Row) => p.id);
+  const [{ data: petRows }, { data: locRows }] = ids.length
+    ? await Promise.all([supabase.from('pets').select('owner_id, name, species, breed').in('owner_id', ids), supabase.rpc('admin_user_locations')])
+    : [{ data: [] as Row[] }, { data: [] as Row[] }];
+  const petsBy = new Map<string, Row[]>();
+  for (const pt of (petRows ?? []) as Row[]) petsBy.set(pt.owner_id, [...(petsBy.get(pt.owner_id) ?? []), pt]);
+  const locBy = new Map<string, Row>(((locRows ?? []) as Row[]).filter((l) => l.kind === 'customer').map((l) => [l.id, l]));
   const back = `/admin/people${sp.role ? `?role=${sp.role}` : ''}`;
   return (
     <div className="container-page py-10">
@@ -24,7 +32,7 @@ export default async function People({ searchParams }: { searchParams: Promise<{
       </div>
       <div className="card overflow-x-auto">
         <table className="w-full min-w-[820px]">
-          <thead className="border-b border-line bg-surface"><tr><th className="th">Person</th><th className="th">City</th><th className="th">Joined</th><th className="th" colSpan={3}>Role and verification</th></tr></thead>
+          <thead className="border-b border-line bg-surface"><tr><th className="th">Person</th><th className="th">Location and pets</th><th className="th">Joined</th><th className="th" colSpan={3}>Role and verification</th></tr></thead>
           <tbody className="divide-y divide-line">
             {(people ?? []).map((p: Row) => (
               <tr key={p.id}>
@@ -33,7 +41,13 @@ export default async function People({ searchParams }: { searchParams: Promise<{
                   <p className="text-xs text-gray-500">{p.email}{p.phone ? ` · ${p.phone}` : ''}</p>
                   {p.wants_handler && p.role === 'pet_parent' && <span className="badge mt-1 bg-red-50 text-red-700">Wants to be a handler</span>}
                 </td>
-                <td className="td">{p.city ?? '—'}</td>
+                <td className="td text-sm">
+                  <p>{[p.locality, p.city, p.state].filter(Boolean).join(', ') || '—'}{p.pincode ? ` · ${p.pincode}` : ''}</p>
+                  <p className="text-xs text-gray-500">{p.location_updated_at ? `${p.location_source === 'gps' ? 'GPS' : 'PIN'} updated ${fmtDateTime(p.location_updated_at)}` : 'No location yet'}
+                    {mapsLink(locBy.get(p.id)?.latitude, locBy.get(p.id)?.longitude) && <> · <a href={mapsLink(locBy.get(p.id)?.latitude, locBy.get(p.id)?.longitude)} target="_blank" rel="noopener noreferrer" className="font-medium text-brand underline">Google Maps</a></>}
+                  </p>
+                  {!!petsBy.get(p.id)?.length && <p className="mt-1 text-xs text-gray-700">Pets: {petsBy.get(p.id)!.map((pt) => `${pt.name} (${pt.species}${pt.breed ? `, ${pt.breed}` : ''})`).join(', ')}</p>}
+                </td>
                 <td className="td whitespace-nowrap">{fmtDate(p.created_at)}</td>
                 <td className="td" colSpan={3}>
                   <form action={saveRoleAndVerification} className="flex flex-wrap items-center gap-3">

@@ -1,13 +1,14 @@
 'use client';
 import Link from 'next/link';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { MapPin, Briefcase, Star, X, Eye, CalendarDays, ShieldCheck, ArrowRight } from 'lucide-react';
+import { MapPin, Briefcase, Star, X, Eye, CalendarDays, ShieldCheck, ArrowRight, Check } from 'lucide-react';
 import { inr } from '@/lib/format';
 
 export type GridProvider = {
   id: string; slug: string; pet_types?: string | null; full_name: string; provider_type: string; city: string; area: string; headline?: string | null; bio?: string | null;
   experience_years: number; starting_rate_inr: number; available_days?: string[] | null; is_featured?: boolean | null;
   provider_services?: Array<{ title: string; price_inr: number; unit: string }> | null;
+  distance_km?: number | null; pet_match?: boolean | null; match_scope?: string | null;
 };
 const PET_LABEL: Record<string, string> = { dogs: 'Dogs', cats: 'Cats', both: 'Dogs and cats' };
 const TYPE_LABEL: Record<string, string> = { pet_sitter: 'Pet sitter', dog_walker: 'Dog walker', groomer: 'Groomer' };
@@ -52,12 +53,13 @@ export default function ProviderGrid({ providers }: { providers: GridProvider[] 
                   <Link href={`/providers/${p.slug}`} className="after:absolute after:inset-0 after:content-['']">{p.full_name}</Link>
                 </h3>
                 <p className="text-sm text-gray-600">{TYPE_LABEL[p.provider_type]} · {PET_LABEL[p.pet_types ?? 'both'] ?? PET_LABEL.both}</p>
-                {p.is_featured && <span className="badge mt-1 bg-surface text-ink"><Star className="mr-1 h-3 w-3" aria-hidden />Featured</span>}
+                {p.is_featured && <span className="badge mt-1 mr-1 bg-surface text-ink"><Star className="mr-1 h-3 w-3" aria-hidden />Featured</span>}
+                {p.pet_match && <span className="badge mt-1 border border-brand/30 bg-white text-brand"><Check className="mr-1 h-3 w-3" aria-hidden />Fits your pet</span>}
               </div>
             </div>
             {p.headline && <p className="mt-3 line-clamp-2 text-sm text-gray-700">{p.headline}</p>}
             <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs font-medium text-gray-600">
-              <span className="flex items-center gap-1"><MapPin className="h-3.5 w-3.5 text-brand" aria-hidden />{p.area}, {p.city}</span>
+              <span className="flex items-center gap-1"><MapPin className="h-3.5 w-3.5 text-brand" aria-hidden />{p.area}, {p.city}{p.distance_km != null ? ` · ${p.distance_km} km away` : ''}</span>
               <span className="flex items-center gap-1"><Briefcase className="h-3.5 w-3.5 text-brand" aria-hidden />{p.experience_years} yr{p.experience_years === 1 ? '' : 's'}</span>
             </div>
             {p.available_days && p.available_days.length > 0 && (

@@ -5,7 +5,7 @@ import { Cta, Eyebrow } from '@/components/sections';
 import { pageMeta, businessLd } from '@/lib/seo';
 import JsonLd from '@/components/JsonLd';
 
-export const generateMetadata = () => pageMeta({ title: 'About Petixa Pet Care', description: 'Petixa trains its own handlers, shows you every visit with photo check-ins and runs the Aasra Ghar rescue foster wing in Bengaluru, Bhilai and Raipur.', path: '/about' });
+export const generateMetadata = () => pageMeta({ title: 'About Petixa Pet Care', description: 'Petixa trains its own handlers, shows you every visit with photo check-ins and runs the Aasra Ghar rescue foster wing, neighbourhood by neighbourhood.', path: '/about' });
 
 export default async function About() {
   const [all, ld] = await Promise.all([getPage('about'), businessLd()]);

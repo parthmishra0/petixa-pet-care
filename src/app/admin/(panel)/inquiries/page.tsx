@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { requireAdmin } from '@/lib/admin';
+import { requireAdmin, mapsLink } from '@/lib/admin';
 import { setInquiryStatus } from '@/app/actions/providers';
 import { setContactStatus } from '@/app/actions/contact';
 import { CONTACT_TOPICS } from '@/lib/contact-topics';
@@ -22,6 +22,17 @@ export default async function Inquiries({ searchParams }: { searchParams: Promis
     supabase.from('provider_inquiries').select('id', { count: 'exact', head: true }).eq('status', 'new'),
     supabase.from('contact_messages').select('id', { count: 'exact', head: true }).eq('status', 'new'),
   ]);
+  // Pets and account location of each pet parent who inquired (admin-only views).
+  const parentIds = Array.from(new Set((rows ?? []).map((r: Row) => r.parent_id).filter(Boolean)));
+  const [{ data: petRows }, { data: locRows }] = parentIds.length
+    ? await Promise.all([
+        supabase.from('pets').select('owner_id, name, species, breed, age_months, temperament, medical_notes').in('owner_id', parentIds),
+        supabase.rpc('admin_user_locations'),
+      ])
+    : [{ data: [] as Row[] }, { data: [] as Row[] }];
+  const petsBy = new Map<string, Row[]>();
+  for (const pt of (petRows ?? []) as Row[]) petsBy.set(pt.owner_id, [...(petsBy.get(pt.owner_id) ?? []), pt]);
+  const locBy = new Map<string, Row>(((locRows ?? []) as Row[]).filter((l) => l.kind === 'customer').map((l) => [l.id, l]));
   if (tab === 'contact') return <ContactMessages sp={sp} supabase={supabase} filter={filter} pNew={pCount ?? 0} cNew={cCount ?? 0} />;
   const back = `/admin/inquiries${filter ? `?status=${filter}` : ''}`;
   return (
@@ -49,6 +60,20 @@ export default async function Inquiries({ searchParams }: { searchParams: Promis
             </div>
             {(i.pincode || i.city) && <p className="mt-2 text-sm font-medium text-gray-800">{[i.locality, i.city, i.state].filter(Boolean).join(', ')}{i.pincode ? ` · PIN ${i.pincode}` : ''}{i.service_needed ? ` · needs ${label(i.service_needed)}` : ''}</p>}
             <p className="mt-3 whitespace-pre-line text-sm text-gray-800">{i.message}</p>
+            {i.parent_id && (petsBy.get(i.parent_id)?.length || locBy.get(i.parent_id)) && (
+              <div className="mt-3 rounded-[var(--r-input)] border border-gray-100 bg-surface p-3 text-sm">
+                {!!petsBy.get(i.parent_id)?.length && (
+                  <p><span className="font-semibold">Pets listed:</span> {petsBy.get(i.parent_id)!.map((pt) => `${pt.name} (${pt.species}${pt.breed ? `, ${pt.breed}` : ''}${pt.age_months != null ? `, ${pt.age_months >= 12 ? `${Math.round(pt.age_months / 12)} yr` : `${pt.age_months} mo`}` : ''}${pt.temperament ? `; ${pt.temperament}` : ''}${pt.medical_notes ? `; care: ${pt.medical_notes}` : ''})`).join(' · ')}</p>
+                )}
+                {locBy.get(i.parent_id) && (
+                  <p className="mt-1 text-gray-700">
+                    Account location: {[locBy.get(i.parent_id)!.locality, locBy.get(i.parent_id)!.city, locBy.get(i.parent_id)!.state].filter(Boolean).join(', ') || '-'}{locBy.get(i.parent_id)!.pincode ? ` · PIN ${locBy.get(i.parent_id)!.pincode}` : ''}
+                    {locBy.get(i.parent_id)!.location_updated_at ? ` · ${locBy.get(i.parent_id)!.location_source === 'gps' ? 'GPS' : 'PIN'} updated ${fmtDateTime(locBy.get(i.parent_id)!.location_updated_at)}` : ''}
+                    {mapsLink(locBy.get(i.parent_id)!.latitude, locBy.get(i.parent_id)!.longitude) && <> · <a href={mapsLink(locBy.get(i.parent_id)!.latitude, locBy.get(i.parent_id)!.longitude)} target="_blank" rel="noopener noreferrer" className="font-medium text-brand underline">Open on Google Maps</a> <span className="text-xs text-gray-500">(admin only)</span></>}
+                  </p>
+                )}
+              </div>
+            )}
             <p className="mt-1 text-xs text-gray-500">{i.pet_details && `Pet: ${i.pet_details}`}{i.pet_details && i.preferred_date ? ' · ' : ''}{i.preferred_date && `${i.kind === 'appoint' ? 'From' : 'Preferred date'}: ${i.preferred_date}`}{i.end_date && ` · until ${i.end_date}`}</p>
             <form action={setInquiryStatus} className="mt-4 flex flex-wrap items-center gap-2 border-t border-line pt-4">
               <input type="hidden" name="id" value={i.id} /><input type="hidden" name="back" value={back} />

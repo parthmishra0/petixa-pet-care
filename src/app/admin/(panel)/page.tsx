@@ -62,7 +62,7 @@ export default async function AdminHome() {
 
   return (
     <div className="container-page py-10">
-      <PageHeader title="Control center" subtitle="Live numbers across Bengaluru, Bhilai and Raipur." />
+      <PageHeader title="Control center" subtitle="Live numbers across all neighbourhoods." />
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <Stat title="Revenue collected" value={inr(revenue)} hint={`${paid.length} paid payments`} />
         <Stat title="Total bookings" value={B.length} hint={`${B.filter((b) => ['confirmed', 'handler_assigned', 'in_progress'].includes(b.status)).length} active`} />

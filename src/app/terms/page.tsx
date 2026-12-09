@@ -15,7 +15,7 @@ export default function Terms() {
       <p className="mt-2 text-sm text-gray-500">Last updated: 9 December 2026</p>
       <p className="mt-6 leading-relaxed text-gray-700">By creating an account or booking a service you agree to these terms.</p>
       <S t="The service">
-        <p>Petixa connects pet parents with handlers who have been vetted and trained by Petixa, and organises community pet events and the Aasra Ghar foster programme. Services are currently offered in Bengaluru, Bhilai and Raipur.</p>
+        <p>Petixa connects pet parents with handlers who have been vetted and trained by Petixa, and organises community pet events and the Aasra Ghar foster programme. Services are offered neighbourhood by neighbourhood, wherever approved handlers are available near the pet parent’s home.</p>
       </S>
       <S t="Your account">
         <p>Give accurate information and keep your password safe. You are responsible for activity on your account. You must be at least 18 years old to book.</p>

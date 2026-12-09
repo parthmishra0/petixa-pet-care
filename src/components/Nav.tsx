@@ -3,6 +3,7 @@ import { signOut } from '@/app/actions/auth';
 import { Logo } from '@/components/ui';
 import { getSiteSettings, whatsappLink } from '@/lib/theme';
 import NavClient, { type NavLink } from '@/components/NavClient';
+import LocationSync from '@/components/LocationSync';
 
 export default async function Nav() {
   const supabase = await createClient();
@@ -11,19 +12,21 @@ export default async function Nav() {
   let role: string | null = null;
   let name = '';
   let unread = 0;
+  let hasLocation = false;
   if (uid) {
     const [{ data: p }, { count }] = await Promise.all([
-      supabase.from('profiles').select('role, full_name').eq('id', uid).maybeSingle(),
+      supabase.from('profiles').select('role, full_name, location_updated_at').eq('id', uid).maybeSingle(),
       supabase.from('notifications').select('id', { count: 'exact', head: true }).eq('user_id', uid).eq('is_read', false),
     ]);
     role = p?.role ?? 'pet_parent';
     name = p?.full_name ?? '';
     unread = count ?? 0;
+    hasLocation = !!p?.location_updated_at;
   }
 
   const links: NavLink[] = [
     { label: 'Home', href: '/' },
-    { label: 'Find handlers', href: '/providers' },
+    { label: 'Find care near you', href: '/providers' },
     { label: 'Aasra Ghar', href: '/aasra-ghar' },
     { label: 'Blog', href: '/blog' },
     { label: 'Contact', href: '/contact' },
@@ -39,10 +42,13 @@ export default async function Nav() {
   const tel = digits ? `tel:+${digits.length === 10 ? '91' + digits : digits}` : '';
 
   return (
+    <>
     <NavClient
       logo={<Logo />} drawerLogo={<span className="flex items-center gap-2.5"><Logo showName={false} height={32} /><span className="text-base font-semibold tracking-tight">{general.site_name}</span></span>}
       links={links} account={account} role={role} signedIn={!!uid} name={name} unread={unread}
       wa={wa} tel={tel} signOutAction={signOut}
     />
+    {uid && role !== 'admin' && <LocationSync signedIn hasLocation={hasLocation} />}
+    </>
   );
 }

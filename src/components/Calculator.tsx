@@ -1,10 +1,9 @@
 'use client';
-import { useMemo, useState } from 'react';
+import { useState } from 'react';
 import Link from 'next/link';
 import { Footprints, Home as HomeIcon, Scissors, MessageCircle, ArrowRight } from 'lucide-react';
 import { inr } from '@/lib/format';
 
-type P = { provider_type: string; city: string; starting_rate_inr: number };
 const SVC = [
   { key: 'dog_walker', label: 'Dog walking', unit: 'walk', icon: Footprints },
   { key: 'pet_sitter', label: 'Pet sitting', unit: 'visit', icon: HomeIcon },
@@ -12,16 +11,13 @@ const SVC = [
 ] as const;
 const STEPS = ['Pick a handler and send an inquiry', 'The handler confirms on WhatsApp', 'Petixa verifies the booking details', 'Photo and WhatsApp updates every visit'];
 
-export default function Calculator({ providers, cities, waHref }: { providers: P[]; cities: string[]; waHref: string }) {
+export default function Calculator({ rateHints, waHref }: { rateHints: Record<string, number>; waHref: string }) {
   const [svc, setSvc] = useState<(typeof SVC)[number]['key']>('dog_walker');
-  const [city, setCity] = useState('');
   const [days, setDays] = useState(5);
   const cur = SVC.find((s) => s.key === svc)!;
-  const rates = useMemo(() => providers.filter((p) => p.provider_type === svc && (!city || p.city === city)).map((p) => p.starting_rate_inr).filter((r) => r > 0), [providers, svc, city]);
-  const lo = rates.length ? Math.min(...rates) : 0;
-  const hi = rates.length ? Math.max(...rates) : 0;
-  const qs = new URLSearchParams({ type: svc, ...(city ? { city } : {}) });
-  const msg = encodeURIComponent(`Hi Petixa, I would like a quote for ${cur.label.toLowerCase()}, ${days} ${cur.unit}s${city ? ` in ${city}` : ''}.`);
+  const lo = Number(rateHints[svc] ?? 0);
+  const qs = new URLSearchParams({ type: svc });
+  const msg = encodeURIComponent(`Hi Petixa, I would like a quote for ${cur.label.toLowerCase()}, ${days} ${cur.unit}s near my home.`);
 
   return (
     <div className="card grid overflow-hidden lg:grid-cols-[1.1fr_1fr]">
@@ -38,13 +34,6 @@ export default function Calculator({ providers, cities, waHref }: { providers: P
           </div>
         </fieldset>
         <div className="mt-6">
-          <label htmlFor="calc-city" className="text-sm font-semibold">City</label>
-          <select id="calc-city" value={city} onChange={(e) => setCity(e.target.value)} className="input mt-2">
-            <option value="">Any city</option>
-            {cities.map((c) => <option key={c}>{c}</option>)}
-          </select>
-        </div>
-        <div className="mt-6">
           <div className="flex items-baseline justify-between">
             <label htmlFor="calc-days" className="text-sm font-semibold">How many {cur.unit}s</label>
             <span className="text-2xl font-semibold tabular-nums tracking-tight">{days}</span>
@@ -56,16 +45,16 @@ export default function Calculator({ providers, cities, waHref }: { providers: P
 
       <div className="border-t border-gray-100 bg-surface p-6 sm:p-8 lg:border-l lg:border-t-0" aria-live="polite">
         <p className="eyebrow">Estimate</p>
-        {rates.length ? (
+        {lo > 0 ? (
           <>
-            <p className="mt-3 text-4xl font-semibold tracking-[-0.03em]">{lo === hi ? inr(lo * days) : `${inr(lo * days)} – ${inr(hi * days)}`}</p>
-            <p className="mt-2 text-sm text-slate-600">For {days} {cur.unit}{days > 1 ? 's' : ''}, from {rates.length} approved {rates.length > 1 ? 'handlers' : 'handler'}{city ? ` in ${city}` : ''}. Based on starting rates; the handler confirms the final price before you book.</p>
-            <Link href={`/providers?${qs}`} className="btn-primary btn-lg mt-5">See these handlers <ArrowRight className="h-4 w-4" /></Link>
+            <p className="mt-3 text-4xl font-semibold tracking-[-0.03em]">From {inr(lo * days)}</p>
+            <p className="mt-2 text-sm text-slate-600">For {days} {cur.unit}{days > 1 ? 's' : ''}, based on the lowest starting rate among approved handlers. Rates vary by neighbourhood and handler; the handler confirms the final price before you book.</p>
+            <Link href={`/providers?${qs}`} className="btn-primary btn-lg mt-5">Find care providers near your home <ArrowRight className="h-4 w-4" /></Link>
           </>
         ) : (
           <div className="mt-3">
-            <p className="text-lg font-semibold tracking-tight">No approved {cur.label.toLowerCase()} handlers{city ? ` in ${city}` : ''} yet</p>
-            <p className="mt-2 text-sm text-slate-600">We only list handlers after an interview, so the first profiles are still being approved. Message us and we will tell you when someone is ready near you.</p>
+            <p className="text-lg font-semibold tracking-tight">No {cur.label.toLowerCase()} rates to show yet</p>
+            <p className="mt-2 text-sm text-slate-600">We only list handlers after an interview, so the first profiles are still being approved. Message us and we will tell you when someone is ready near your home.</p>
             {waHref && <a href={`${waHref}?text=${msg}`} target="_blank" rel="noopener noreferrer" className="btn-primary btn-lg mt-5"><MessageCircle className="h-4 w-4" />Ask for a quote</a>}
           </div>
         )}

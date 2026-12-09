@@ -21,7 +21,7 @@ function YesNo({ name, value, onChange, legend }: { name: string; value: boolean
   );
 }
 
-export default function AasraApplyForm({ cities, initialError }: { cities: string[]; initialError?: string }) {
+export default function AasraApplyForm({ initialError }: { initialError?: string }) {
   const [error, setError] = useState(initialError ?? '');
   const [files, setFiles] = useState<File[]>([]);
   const [pets, setPets] = useState(false);

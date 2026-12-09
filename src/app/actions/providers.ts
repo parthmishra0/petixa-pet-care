@@ -3,7 +3,8 @@
 import { revalidatePath, revalidateTag } from 'next/cache';
 import { createClient } from '@/lib/supabase/server';
 import { providerSchema, inquirySchema, appointSchema, firstError, DAYS } from '@/lib/schemas';
-import { done, fail, requireRole } from '@/lib/utils';
+import { done, fail, requireRole, requireUser } from '@/lib/utils';
+import { saveLocationFromForm } from '@/lib/location';
 
 const str = (f: FormData, k: string) => String(f.get(k) ?? '');
 
@@ -42,9 +43,10 @@ export async function applyProvider(formData: FormData) {
     services,
   });
   if (!parsed.success) fail('/providers/apply', firstError(parsed.error));
-  const supabase = await createClient();
+  const { supabase } = await requireUser('/providers/apply');
   const { error } = await supabase.rpc('submit_provider', { p: { ...parsed.data!, website: str(formData, 'website') } });
   if (error) fail('/providers/apply', 'We could not save your profile. Please check the details and try again.');
+  await saveLocationFromForm(supabase, formData);
   done('/providers/apply', 'Your application has been submitted for manual review. Shortlisted candidates will be contacted by the Petixa team to schedule a manual interview before approval. Approved handlers must also complete Petixa’s mandatory handler training before their profile goes live.');
 }
 

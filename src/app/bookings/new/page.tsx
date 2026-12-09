@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import BookingWizard from '@/components/BookingWizard';
 import { PageHeader } from '@/components/ui';
-import { CITIES, requireUser } from '@/lib/utils';
+import { requireUser } from '@/lib/utils';
 
 export const metadata = { title: 'Book a service' };
 
@@ -16,12 +16,11 @@ export default async function NewBooking({ searchParams }: { searchParams: Promi
   return (
     <div className="container-page max-w-3xl py-10">
       <Link href="/bookings" className="text-sm font-medium text-brand hover:underline">← Back to bookings</Link>
-      <div className="mt-3"><PageHeader title="Book a service" subtitle="Choose what you need and we will assign a trained handler from your city." /></div>
+      <div className="mt-3"><PageHeader title="Book a service" subtitle="Choose what you need and we will assign a trained handler near your home." /></div>
       <BookingWizard
         services={services ?? []}
         pets={pets ?? []}
-        cities={[...CITIES]}
-        defaultCity={profile.city ?? 'Bengaluru'}
+        defaultCity={profile.city ?? ''}
         defaultAddress={last?.[0]?.address ?? ''}
         error={sp.error}
       />
