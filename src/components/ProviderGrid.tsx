@@ -5,10 +5,11 @@ import { MapPin, Briefcase, Star, X, Eye, CalendarDays, ShieldCheck, ArrowRight 
 import { inr } from '@/lib/format';
 
 export type GridProvider = {
-  id: string; slug: string; full_name: string; provider_type: string; city: string; area: string; headline?: string | null; bio?: string | null;
+  id: string; slug: string; pet_types?: string | null; full_name: string; provider_type: string; city: string; area: string; headline?: string | null; bio?: string | null;
   experience_years: number; starting_rate_inr: number; available_days?: string[] | null; is_featured?: boolean | null;
   provider_services?: Array<{ title: string; price_inr: number; unit: string }> | null;
 };
+const PET_LABEL: Record<string, string> = { dogs: 'Dogs', cats: 'Cats', both: 'Dogs and cats' };
 const TYPE_LABEL: Record<string, string> = { pet_sitter: 'Pet sitter', dog_walker: 'Dog walker', groomer: 'Groomer' };
 const DAYS: Array<[string, string]> = [['mon', 'Mon'], ['tue', 'Tue'], ['wed', 'Wed'], ['thu', 'Thu'], ['fri', 'Fri'], ['sat', 'Sat'], ['sun', 'Sun']];
 
@@ -50,7 +51,7 @@ export default function ProviderGrid({ providers }: { providers: GridProvider[] 
                 <h3 className="truncate text-lg font-bold group-hover:text-brand">
                   <Link href={`/providers/${p.slug}`} className="after:absolute after:inset-0 after:content-['']">{p.full_name}</Link>
                 </h3>
-                <p className="text-sm text-gray-600">{TYPE_LABEL[p.provider_type]}</p>
+                <p className="text-sm text-gray-600">{TYPE_LABEL[p.provider_type]} · {PET_LABEL[p.pet_types ?? 'both'] ?? PET_LABEL.both}</p>
                 {p.is_featured && <span className="badge mt-1 bg-brand-soft text-brand"><Star className="mr-1 h-3 w-3" aria-hidden />Featured</span>}
               </div>
             </div>

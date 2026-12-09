@@ -25,6 +25,7 @@ export async function applyProvider(formData: FormData) {
     starting_rate_inr: str(formData, 'starting_rate_inr'),
     phone: str(formData, 'phone'),
     email: str(formData, 'email'),
+    pet_types: str(formData, 'pet_types'),
     available_days: DAYS.filter((d) => formData.get(`day_${d}`) === 'on'),
     services,
   });
@@ -61,9 +62,9 @@ export async function setProviderStatus(formData: FormData) {
   if (!['pending', 'approved', 'rejected'].includes(status)) fail(back, 'Unknown status');
   const { error } = await supabase
     .from('providers')
-    .update({ status, is_featured: status === 'approved' && formData.get('is_featured') === 'on', admin_note: str(formData, 'admin_note').slice(0, 300) || null })
+    .update({ status, is_featured: status === 'approved' && formData.get('is_featured') === 'on', pet_types: ['dogs', 'cats', 'both'].includes(str(formData, 'pet_types')) ? str(formData, 'pet_types') : 'both', admin_note: str(formData, 'admin_note').slice(0, 300) || null })
     .eq('id', str(formData, 'provider_id'));
-  if (error) fail(back, 'Could not update this profile.');
+  if (error) { console.error('setProviderStatus failed', error.code, error.message); fail(back, 'Could not update this profile.'); }
   revalidateTag('providers');
   revalidatePath('/providers');
   done(back, status === 'approved' ? 'Approved. The profile is now public.' : status === 'rejected' ? 'Profile rejected.' : 'Moved back to pending.');

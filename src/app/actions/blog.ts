@@ -52,6 +52,8 @@ export async function savePost(formData: FormData) {
   const row = { slug, title: v.title, category: v.category, excerpt: v.excerpt, content: v.content, meta_description: v.meta_description, cover_url: cover || null, status, published_at };
 
   const res = id ? await supabase.from('blog_posts').update(row).eq('id', id).select('id').maybeSingle() : await supabase.from('blog_posts').insert(row).select('id').maybeSingle();
+  if (res.error) console.error('[admin] savePost failed', res.error.code, res.error.message);
+  if (!res.error && !res.data) fail(back, 'The post was not saved. Sign out and back in as an admin.');
   if (res.error) fail(back, res.error.code === '23505' ? 'Another post already uses that URL slug. Change the slug.' : 'Could not save the post.');
   refresh(slug);
   if (existing && existing.slug !== slug) revalidatePath(`/blog/${existing.slug}`);
@@ -65,8 +67,9 @@ export async function deletePost(formData: FormData) {
   const { supabase } = await requireAdmin();
   if (formData.get('confirm') !== 'yes') fail(back, 'Tick the box to confirm you want to delete this post.');
   const { data } = await supabase.from('blog_posts').select('slug').eq('id', id).maybeSingle();
-  const { error } = await supabase.from('blog_posts').delete().eq('id', id);
-  if (error) fail(back, 'Could not delete the post.');
+  const { data: gone, error } = await supabase.from('blog_posts').delete().eq('id', id).select('id');
+  if (error) console.error('[admin] deletePost failed', error.code, error.message);
+  if (error || !gone?.length) fail(back, 'Could not delete the post.');
   refresh(data?.slug);
   redirect('/admin/blog?message=' + encodeURIComponent('Post deleted.'));
 }

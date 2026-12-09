@@ -4,7 +4,7 @@ import { useMemo, useState } from 'react';
 import { Dog, Cat, Home as HomeIcon, Footprints, Scissors, ArrowRight, RotateCcw, MapPin, MessageCircle, Check } from 'lucide-react';
 import { inr } from '@/lib/format';
 
-export type MatchProvider = { slug: string; full_name: string; provider_type: string; city: string; area: string; starting_rate_inr: number; available_days?: string[] | null };
+export type MatchProvider = { slug: string; full_name: string; provider_type: string; city: string; area: string; starting_rate_inr: number; available_days?: string[] | null; pet_types?: string | null };
 type Props = { providers: MatchProvider[]; cities: string[]; waHref: string; eyebrow: string; title: string; subtitle: string };
 
 const SERVICES = [
@@ -25,14 +25,15 @@ export default function Matcher({ providers, cities, waHref, eyebrow, title, sub
   const step = !pet ? 1 : !service ? 2 : 3;
 
   const matches = useMemo(
-    () => providers.filter((p) => (!service || p.provider_type === service) && (!city || p.city === city) && (!day || (p.available_days ?? []).includes(day))),
-    [providers, service, city, day],
+    () => providers.filter((p) => (!service || p.provider_type === service) && (!pet || (p.pet_types ?? 'both') === 'both' || p.pet_types === (pet === 'dog' ? 'dogs' : 'cats')) && (!city || p.city === city) && (!day || (p.available_days ?? []).includes(day))),
+    [providers, pet, service, city, day],
   );
   const svc = SERVICES.find((s) => s.key === service);
   const reset = () => { setPet(''); setService(''); setCity(''); setDay(''); };
   const pickPet = (p: 'dog' | 'cat') => { setPet(p); if (p === 'cat' && service === 'dog_walker') setService(''); };
 
   const qs = new URLSearchParams();
+  if (pet) qs.set('pet', pet);
   if (service) qs.set('type', service);
   if (city) qs.set('city', city);
   if (day) qs.set('day', day);

@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { applyProvider } from '@/app/actions/providers';
 import { Field, Flash, SelectField, TextArea } from '@/components/ui';
 import { CITIES } from '@/lib/utils';
-import { TYPE_META, DAY_LABEL, type ProviderType } from '@/lib/providers';
+import { TYPE_META, DAY_LABEL, PET_LABEL, type ProviderType } from '@/lib/providers';
 import { CheckCircle2 } from 'lucide-react';
 
 export const generateMetadata = () => pageMeta({ title: 'List your pet care profile', description: 'Pet sitters, dog walkers and groomers: apply to be listed on Petixa. Profiles go live after a review by our team.', path: '/providers/apply' });
@@ -36,6 +36,7 @@ export default async function Apply({ searchParams }: { searchParams: Promise<{ 
           <div className="grid gap-4 sm:grid-cols-2">
             <Field name="full_name" label="Full name" required autoComplete="name" />
             <SelectField name="provider_type" label="I am a" options={(Object.keys(TYPE_META) as ProviderType[]).map((t) => ({ value: t, label: TYPE_META[t].label }))} required />
+            <SelectField name="pet_types" label="Pets I look after" options={[{ value: 'dogs', label: PET_LABEL.dogs }, { value: 'cats', label: PET_LABEL.cats }, { value: 'both', label: PET_LABEL.both }]} required />
             <SelectField name="city" label="City" options={[...CITIES]} required />
             <Field name="area" label="Area or neighbourhood" required placeholder="Indiranagar" />
             <Field name="phone" label="Mobile number" type="tel" required autoComplete="tel" placeholder="98450 12345" />

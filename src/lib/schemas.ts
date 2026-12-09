@@ -96,6 +96,7 @@ export const providerSchema = z.object({
   starting_rate_inr: z.coerce.number({ invalid_type_error: 'Enter your starting rate' }).int().min(50, 'Rate must be at least ₹50').max(100000),
   phone,
   email: z.string().trim().email('Enter a valid email'),
+  pet_types: z.enum(['dogs', 'cats', 'both'], { errorMap: () => ({ message: 'Choose which pets you look after' }) }),
   available_days: z.array(z.enum(DAYS)).min(1, 'Choose at least one day you are available'),
   services: z
     .array(

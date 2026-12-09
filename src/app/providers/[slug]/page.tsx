@@ -12,7 +12,7 @@ import JsonLd from '@/components/JsonLd';
 
 const getProvider = cache(async (slug: string) => {
   const supabase = await createClient();
-  const { data } = await supabase.from('providers').select('id, slug, full_name, provider_type, city, area, headline, bio, experience_years, starting_rate_inr, available_days, status, provider_services(id, title, price_inr, unit)').eq('slug', slug).maybeSingle();
+  const { data } = await supabase.from('providers').select('id, slug, full_name, provider_type, city, area, headline, bio, experience_years, starting_rate_inr, available_days, status, pet_types, provider_services(id, title, price_inr, unit)').eq('slug', slug).maybeSingle();
   return data;
 });
 

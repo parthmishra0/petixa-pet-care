@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { Search, Footprints, Scissors, Home as HomeIcon, X, RotateCcw } from 'lucide-react';
-import { listProviders, TYPE_META, DAY_LABEL, type ProviderType } from '@/lib/providers';
+import { listProviders, TYPE_META, DAY_LABEL, PET_FILTERS, type ProviderType } from '@/lib/providers';
 import { CITIES } from '@/lib/utils';
 import { pageMeta } from '@/lib/seo';
 import ProviderGrid, { type GridProvider } from '@/components/ProviderGrid';
@@ -14,25 +14,26 @@ export async function generateMetadata({ searchParams }: { searchParams: Promise
     title: `${type}${city}`,
     description: `Browse approved ${type.toLowerCase()}${city}. Every profile is reviewed by the Petixa team. Compare rates and availability, then send an inquiry.`,
     path: '/providers',
-    noindex: filtered && !!(sp.area || sp.max || sp.day),
+    noindex: filtered && !!(sp.area || sp.max || sp.day || sp.pet),
   });
 }
 
 const ICON: Record<ProviderType, typeof Footprints> = { pet_sitter: HomeIcon, dog_walker: Footprints, groomer: Scissors };
-type Filters = { type?: string; city?: string; area?: string; max?: number; day?: string };
+type Filters = { type?: string; city?: string; area?: string; max?: number; day?: string; pet?: string };
 
 const href = (f: Filters) => {
   const q = new URLSearchParams();
   if (f.type) q.set('type', f.type);
   if (f.city) q.set('city', f.city);
   if (f.day) q.set('day', f.day);
+  if (f.pet) q.set('pet', f.pet);
   if (f.area) q.set('area', f.area);
   if (f.max) q.set('max', String(f.max));
   return q.size ? `/providers?${q}` : '/providers';
 };
 const chip = (on: boolean) => `press inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-semibold transition ${on ? 'border-brand bg-brand text-white' : 'border-line bg-white hover:border-ink'}`;
 
-export default async function Providers({ searchParams }: { searchParams: Promise<{ type?: string; city?: string; area?: string; max?: string; day?: string }> }) {
+export default async function Providers({ searchParams }: { searchParams: Promise<{ type?: string; city?: string; area?: string; max?: string; day?: string; pet?: string }> }) {
   const sp = await searchParams;
   const max = Number(sp.max);
   const f: Filters = {
@@ -41,16 +42,18 @@ export default async function Providers({ searchParams }: { searchParams: Promis
     area: sp.area?.trim().slice(0, 40) || undefined,
     max: Number.isFinite(max) && max > 0 ? Math.min(max, 100000) : undefined,
     day: sp.day && sp.day in DAY_LABEL ? sp.day : undefined,
+    pet: sp.pet && sp.pet in PET_FILTERS ? sp.pet : undefined,
   };
   const list = (await listProviders(f)) as unknown as GridProvider[];
   const activeChips: Array<[string, Filters]> = [];
   if (f.type) activeChips.push([TYPE_META[f.type as ProviderType].plural, { ...f, type: undefined }]);
+  if (f.pet) activeChips.push([f.pet === 'dog' ? 'Dogs' : 'Cats', { ...f, pet: undefined }]);
   if (f.city) activeChips.push([f.city, { ...f, city: undefined }]);
   if (f.day) activeChips.push([`Available ${DAY_LABEL[f.day]}`, { ...f, day: undefined }]);
   if (f.area) activeChips.push([`Area: ${f.area}`, { ...f, area: undefined }]);
   if (f.max) activeChips.push([`Up to ₹${f.max}`, { ...f, max: undefined }]);
   const count = activeChips.length;
-  const toggle = (k: 'type' | 'city' | 'day', v: string): Filters => ({ ...f, [k]: f[k] === v ? undefined : v });
+  const toggle = (k: 'type' | 'city' | 'day' | 'pet', v: string): Filters => ({ ...f, [k]: f[k] === v ? undefined : v });
 
   return (
     <div>
@@ -73,6 +76,10 @@ export default async function Providers({ searchParams }: { searchParams: Promis
             {count > 0 && <Link href="/providers" className="inline-flex items-center gap-1 text-sm font-semibold text-brand hover:underline"><RotateCcw className="h-3.5 w-3.5" aria-hidden />Reset</Link>}
           </div>
           <div>
+            <p className="label">Pet</p>
+            <div className="flex flex-wrap gap-2">{(['dog', 'cat'] as const).map((k) => <Link key={k} href={href(toggle('pet', k))} className={chip(f.pet === k)} aria-pressed={f.pet === k}>{k === 'dog' ? 'Dogs' : 'Cats'}</Link>)}</div>
+          </div>
+          <div>
             <p className="label">City</p>
             <div className="flex flex-wrap gap-2">{CITIES.map((c) => <Link key={c} href={href(toggle('city', c))} className={chip(f.city === c)} aria-pressed={f.city === c}>{c}</Link>)}</div>
           </div>
@@ -84,6 +91,7 @@ export default async function Providers({ searchParams }: { searchParams: Promis
             {f.type && <input type="hidden" name="type" value={f.type} />}
             {f.city && <input type="hidden" name="city" value={f.city} />}
             {f.day && <input type="hidden" name="day" value={f.day} />}
+            {f.pet && <input type="hidden" name="pet" value={f.pet} />}
             <div>
               <label htmlFor="area" className="label">Area</label>
               <input id="area" name="area" defaultValue={f.area ?? ''} placeholder="Indiranagar, Civic Center…" className="input" />
