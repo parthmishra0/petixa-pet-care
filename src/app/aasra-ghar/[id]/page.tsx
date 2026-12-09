@@ -36,7 +36,7 @@ export default async function Rescue({ params, searchParams }: { params: Promise
       <Link href="/aasra-ghar" className="text-sm font-medium text-brand hover:underline">← All animals</Link>
       <div className="mt-4 grid gap-8 md:grid-cols-5">
         <div className="md:col-span-2">
-          <div className="grid aspect-square place-items-center overflow-hidden rounded-xl border border-line bg-brand-soft">
+          <div className="grid aspect-square place-items-center overflow-hidden rounded-[var(--r-input)] border border-line bg-brand-soft">
             {r.photo_url ? (
               <Photo src={r.photo_url} alt={r.animal_name} />
             ) : (
@@ -46,20 +46,20 @@ export default async function Rescue({ params, searchParams }: { params: Promise
         </div>
         <div className="md:col-span-3">
           <div className="flex items-start justify-between gap-3">
-            <h1 className="text-4xl font-extrabold tracking-tight">{r.animal_name}</h1>
+            <h1 className="text-4xl font-semibold tracking-tight">{r.animal_name}</h1>
             <StatusBadge status={r.foster_status} />
           </div>
           <p className="mt-1 text-gray-600">{label(r.species)} · {r.breed_mix ?? 'Mixed'} · {r.age_estimate}</p>
           <p className="mt-2 flex items-center gap-1.5 text-sm font-medium"><MapPin className="h-4 w-4 text-brand" />{r.city}</p>
           <p className="mt-5 leading-relaxed text-gray-800">{r.story}</p>
           {r.health_status && (
-            <p className="mt-5 flex gap-2 rounded-lg border border-line bg-gray-50 p-4 text-sm"><Stethoscope className="mt-0.5 h-4 w-4 shrink-0 text-brand" /><span><strong>Health:</strong> {r.health_status}</span></p>
+            <p className="mt-5 flex gap-2 rounded-lg border border-line bg-surface p-4 text-sm"><Stethoscope className="mt-0.5 h-4 w-4 shrink-0 text-brand" /><span><strong>Health:</strong> {r.health_status}</span></p>
           )}
         </div>
       </div>
 
       <section className="mt-10 card p-6" id="apply">
-        <h2 className="text-xl font-bold">Apply to foster or adopt {r.animal_name}</h2>
+        <h2 className="text-xl font-semibold">Apply to foster or adopt {r.animal_name}</h2>
         <Flash error={sp.error} message={sp.message} />
         {r.foster_status === 'adopted' ? (
           <p className="mt-3 text-sm text-gray-600">{r.animal_name} has found a family. <Link href="/aasra-ghar?status=needs_foster" className="font-semibold text-brand underline">See who still needs a home</Link>.</p>

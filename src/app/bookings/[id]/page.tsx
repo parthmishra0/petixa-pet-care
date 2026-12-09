@@ -79,7 +79,7 @@ export default async function BookingDetail({
       <div className="mb-6 mt-3 flex flex-wrap items-start justify-between gap-3">
         <div>
           <p className="font-mono text-sm text-gray-500">{b.booking_code}</p>
-          <h1 className="text-2xl font-extrabold tracking-tight sm:text-3xl">{b.services?.title}</h1>
+          <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">{b.services?.title}</h1>
           <p className="text-sm text-gray-600">For {b.pets?.name ?? 'your pet'} · {fmtDateTime(b.scheduled_at)}</p>
         </div>
         <StatusBadge status={b.status} />
@@ -103,7 +103,7 @@ export default async function BookingDetail({
             <div className="card flex items-start gap-3 border-brand bg-brand-soft p-5">
               <Clock className="mt-0.5 h-5 w-5 shrink-0 text-brand" />
               <div className="text-sm">
-                <p className="font-bold">Waiting for payment confirmation</p>
+                <p className="font-semibold">Waiting for payment confirmation</p>
                 <p className="text-gray-700">
                   {pending.method === 'cash' ? 'You chose to pay cash at the visit.' : `We received your ${label(pending.method)} details${pending.transaction_ref ? ` (ref ${pending.transaction_ref})` : ''}.`} Our team will confirm it shortly.
                 </p>
@@ -112,7 +112,7 @@ export default async function BookingDetail({
           )}
 
           <section className="card p-6">
-            <h2 className="text-lg font-bold">Live updates</h2>
+            <h2 className="text-lg font-semibold">Live updates</h2>
             <p className="text-sm text-gray-600">Your handler’s check-ins and photos appear here as they happen.</p>
             <ol className="mt-5 space-y-6 border-l-2 border-line pl-6">
               {timeline.map((t, i) => (
@@ -134,7 +134,7 @@ export default async function BookingDetail({
 
         <aside className="space-y-6">
           <section className="card p-5">
-            <h2 className="font-bold">Your handler</h2>
+            <h2 className="font-semibold">Your handler</h2>
             {handler ? (
               <div className="mt-3 space-y-2 text-sm">
                 <p className="flex items-center gap-2 font-semibold"><UserCheck className="h-4 w-4 text-brand" />{handler.full_name}{handler.is_verified && <span className="badge bg-green-100 text-green-800">Verified</span>}</p>
@@ -146,12 +146,12 @@ export default async function BookingDetail({
           </section>
 
           <section className="card space-y-3 p-5 text-sm">
-            <h2 className="font-bold">Details</h2>
+            <h2 className="font-semibold">Details</h2>
             <p className="flex gap-2"><MapPin className="mt-0.5 h-4 w-4 shrink-0 text-brand" />{b.address}</p>
             {b.special_instructions && <p className="text-gray-600"><span className="font-semibold text-ink">Instructions:</span> {b.special_instructions}</p>}
             <div className="flex justify-between border-t border-line pt-3">
               <span className="text-gray-500">Total</span>
-              <span className="font-extrabold">{inr(b.total_amount_inr)}</span>
+              <span className="font-semibold">{inr(b.total_amount_inr)}</span>
             </div>
             <div className="flex justify-between">
               <span className="text-gray-500">Payment</span>

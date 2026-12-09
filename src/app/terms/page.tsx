@@ -3,7 +3,7 @@ export const generateMetadata = () => pageMeta({ title: 'Terms of service', desc
 
 const S = ({ t, children }: { t: string; children: React.ReactNode }) => (
   <section className="mt-8">
-    <h2 className="text-xl font-bold">{t}</h2>
+    <h2 className="text-xl font-semibold">{t}</h2>
     <div className="mt-2 space-y-3 leading-relaxed text-gray-700">{children}</div>
   </section>
 );
@@ -11,7 +11,7 @@ const S = ({ t, children }: { t: string; children: React.ReactNode }) => (
 export default function Terms() {
   return (
     <div className="container-page max-w-3xl py-14">
-      <h1 className="text-4xl font-extrabold tracking-tight">Terms of service</h1>
+      <h1 className="text-4xl font-semibold tracking-tight">Terms of service</h1>
       <p className="mt-2 text-sm text-gray-500">Last updated: 9 December 2026</p>
       <p className="mt-6 leading-relaxed text-gray-700">By creating an account or booking a service you agree to these terms.</p>
       <S t="The service">

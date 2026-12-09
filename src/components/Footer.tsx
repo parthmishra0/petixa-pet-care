@@ -9,7 +9,7 @@ export default async function Footer() {
   const socials: Array<[string, string]> = ([['Instagram', general.instagram], ['Facebook', general.facebook], ['YouTube', general.youtube], ['X', general.x], ['LinkedIn', general.linkedin]] as Array<[string, string]>).filter(([, u]) => u);
   const wa = whatsappLink(general.whatsapp);
   return (
-    <footer className="mt-20 bg-accent text-gray-300">
+    <footer className="mt-24 bg-accent text-gray-300">
       <div className="container-page grid gap-10 py-12 md:grid-cols-4">
         <div className="md:col-span-2">
           <Logo light />
@@ -30,6 +30,7 @@ export default async function Footer() {
             <li><Link href="/providers/apply" className="hover:text-white">Become a provider</Link></li>
             <li><Link href="/#services" className="hover:text-white">Services and events</Link></li>
             <li><Link href="/aasra-ghar" className="hover:text-white">Aasra Ghar</Link></li>
+            <li><Link href="/aasra-ghar/apply" className="hover:text-white">Join as a foster home</Link></li>
             <li><Link href="/blog" className="hover:text-white">Blog</Link></li>
             <li><Link href="/about" className="hover:text-white">About</Link></li>
             <li><Link href="/contact" className="hover:text-white">Contact</Link></li>

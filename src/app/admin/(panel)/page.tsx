@@ -79,7 +79,7 @@ export default async function AdminHome() {
       </div>
 
       <section className="mt-10 card p-6">
-        <h2 className="flex items-center gap-2 text-lg font-bold"><Download className="h-5 w-5 text-brand" />Export data (CSV)</h2>
+        <h2 className="flex items-center gap-2 text-lg font-semibold"><Download className="h-5 w-5 text-brand" />Export data (CSV)</h2>
         <div className="mt-4 flex flex-wrap gap-2">
           {EXPORTS.map((t) => (
             <Link key={t} href={`/admin/export/${t}`} prefetch={false} className="btn-outline btn-sm">{t.replace(/_/g, ' ')}</Link>

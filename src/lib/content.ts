@@ -100,7 +100,7 @@ export const SECTIONS: SectionDef[] = [
   {
     page: 'home', key: 'rescues', title: 'Aasra Ghar rescue band', description: 'Animals shown here come from the Aasra Ghar admin tab.',
     fields: [t('eyebrow', 'Small label'), t('title', 'Title'), ta('subtitle', 'Text'), t('cta_text', 'Button text')],
-    defaults: { eyebrow: 'Aasra Ghar', title: 'Every rescue needs a home to heal in', subtitle: 'Aasra Ghar is Petixa’s rescue foster wing. We treat and vaccinate rescued animals, then place them with foster families until they are adopted.', cta_text: 'Meet all the animals' },
+    defaults: { eyebrow: 'Aasra Ghar', title: 'A few days in a safe home can change everything for a rescued animal', subtitle: 'Aasra Ghar is Petixa’s temporary foster network. Partner NGOs and rescuers place a dog or cat with a verified foster family for a few days. If the family gets attached, they can adopt.', cta_text: 'See animals needing a home' },
   },
   {
     page: 'home', key: 'testimonials', title: 'Testimonials', description: 'Add real quotes from pet parents. The section stays hidden until you add one.',
@@ -121,14 +121,14 @@ export const SECTIONS: SectionDef[] = [
         { q: 'Which cities do you serve?', a: 'Bengaluru, Bhilai and Raipur. We open a new city only after we have trained a local team of handlers and a city host.' },
         { q: 'What if my pet has a medical condition or special diet?', a: 'Add it to your pet profile once. Your handler sees the temperament, diet and medical notes before every visit.' },
         { q: 'Can I cancel a booking?', a: 'Yes. You can cancel any booking that has not started from its page. If you have already paid, our team will contact you about the refund.' },
-        { q: 'What is Aasra Ghar?', a: 'Aasra Ghar is our rescue foster wing. We rescue street and surrendered animals, treat and vaccinate them, and place them with foster families until they are adopted.' },
+        { q: 'What is Aasra Ghar?', a: 'Aasra Ghar is our temporary foster home network. Anyone with a small safe space at home can join. Partner NGOs and rescuers reach us when a dog or cat needs a few days of safety, and we place the animal with a verified foster. The animal goes back to the NGO when ready, or the family can choose to adopt.' },
       ],
     },
   },
   {
     page: 'home', key: 'cta', title: 'Closing call to action',
     fields: [t('title', 'Title'), ta('text', 'Text'), t('button_text', 'Button text'), ln('button_href', 'Button link')],
-    defaults: { title: 'Book your first visit today', text: 'Set up your pet’s profile in a minute and see which handler is assigned to you.', button_text: 'Create your account', button_href: '/signup' },
+    defaults: { title: 'Ready to book a first visit?', text: 'Add your pet’s profile once. We show you who is assigned before the visit starts.', button_text: 'Create an account', button_href: '/signup' },
   },
   // ABOUT
   {

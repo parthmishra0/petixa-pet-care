@@ -19,11 +19,11 @@ export default async function About() {
         const items = (c.items ?? []) as Array<Record<string, string>>;
         if (s.key === 'hero') {
           return (
-            <section key={s.key} className="border-b border-line bg-gradient-to-b from-brand-soft to-page">
+            <section key={s.key} className="border-b border-line bg-white">
               <div className="container-page grid items-center gap-10 py-14 md:py-20 md:grid-cols-2">
                 <div>
                   <Eyebrow>{str('eyebrow')}</Eyebrow>
-                  <h1 className="mt-2 text-4xl font-extrabold tracking-tight sm:text-5xl">{str('headline')}</h1>
+                  <h1 className="mt-2 text-4xl font-semibold tracking-tight sm:text-5xl">{str('headline')}</h1>
                   <p className="mt-4 max-w-xl text-lg leading-relaxed text-gray-600">{str('subheadline')}</p>
                 </div>
                 {str('image_url') && <div className="relative aspect-[4/3] overflow-hidden rounded-[var(--r-card)] border border-line"><Photo src={str('image_url')} alt={str('headline')} sizes="(min-width: 768px) 50vw, 100vw" priority /></div>}
@@ -35,7 +35,7 @@ export default async function About() {
           return (
             <section key={s.key} className="container-page py-14">
               <div className="mx-auto max-w-3xl">
-                <h2 className="text-3xl font-extrabold tracking-tight">{str('title')}</h2>
+                <h2 className="text-3xl font-semibold tracking-tight">{str('title')}</h2>
                 <div className="mt-5 space-y-4 text-lg leading-relaxed text-gray-700">
                   {str('body').split(/\n\s*\n/).filter(Boolean).map((p, i) => <p key={i}>{p}</p>)}
                 </div>
@@ -45,12 +45,12 @@ export default async function About() {
         }
         if (s.key === 'values') {
           return (
-            <section key={s.key} className="border-y border-line bg-gray-50 py-14">
+            <section key={s.key} className="border-y border-line bg-surface py-14">
               <div className="container-page">
-                <h2 className="text-3xl font-extrabold tracking-tight">{str('title')}</h2>
+                <h2 className="text-3xl font-semibold tracking-tight">{str('title')}</h2>
                 <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
                   {items.map((it, i) => (
-                    <div key={i} className="card p-6"><h3 className="font-bold">{it.title}</h3><p className="mt-2 text-sm leading-relaxed text-gray-600">{it.text}</p></div>
+                    <div key={i} className="card p-6"><h3 className="font-semibold">{it.title}</h3><p className="mt-2 text-sm leading-relaxed text-gray-600">{it.text}</p></div>
                   ))}
                 </div>
               </div>

@@ -46,7 +46,7 @@ export default async function HandlerHome({ searchParams }: { searchParams: Prom
       <Flash error={sp.error} message={sp.message} />
 
       {!profile.is_verified && profile.role === 'handler' && (
-        <div className="mb-6 flex items-start gap-3 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-800">
+        <div className="mb-6 flex items-start gap-3 rounded-[var(--r-input)] border border-red-200 bg-red-50 p-4 text-sm text-red-800">
           <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
           <p>Your profile is waiting for verification by the Petixa team. You will start receiving bookings once it is approved.</p>
         </div>
@@ -59,7 +59,7 @@ export default async function HandlerHome({ searchParams }: { searchParams: Prom
         <Stat title="Paid out so far" value={inr(paidPay)} />
       </div>
 
-      <h2 className="mb-3 mt-10 flex items-center gap-2 text-lg font-bold"><CalendarClock className="h-5 w-5 text-brand" />My sessions</h2>
+      <h2 className="mb-3 mt-10 flex items-center gap-2 text-lg font-semibold"><CalendarClock className="h-5 w-5 text-brand" />My sessions</h2>
       {!active.length ? (
         <Empty title="No sessions assigned" hint="New bookings from your city show up here as soon as they are assigned to you." />
       ) : (
@@ -69,7 +69,7 @@ export default async function HandlerHome({ searchParams }: { searchParams: Prom
               <div className="flex items-start justify-between gap-3">
                 <div>
                   <p className="font-mono text-xs text-gray-500">{b.booking_code}</p>
-                  <p className="text-lg font-bold">{b.services?.title}</p>
+                  <p className="text-lg font-semibold">{b.services?.title}</p>
                 </div>
                 <StatusBadge status={b.status} />
               </div>
@@ -83,13 +83,13 @@ export default async function HandlerHome({ searchParams }: { searchParams: Prom
 
       {isHost && (
         <>
-          <h2 className="mb-3 mt-10 flex items-center gap-2 text-lg font-bold"><BadgeCheck className="h-5 w-5 text-brand" />City operations: bookings to assign</h2>
+          <h2 className="mb-3 mt-10 flex items-center gap-2 text-lg font-semibold"><BadgeCheck className="h-5 w-5 text-brand" />City operations: bookings to assign</h2>
           {!cityQueue.length ? (
             <Empty title="Nothing waiting" hint="Every open booking in your city has a handler." />
           ) : (
             <div className="card overflow-x-auto">
               <table className="w-full min-w-[720px]">
-                <thead className="border-b border-line bg-gray-50"><tr><th className="th">Booking</th><th className="th">Service</th><th className="th">When</th><th className="th">Status</th><th className="th">Assign handler</th></tr></thead>
+                <thead className="border-b border-line bg-surface"><tr><th className="th">Booking</th><th className="th">Service</th><th className="th">When</th><th className="th">Status</th><th className="th">Assign handler</th></tr></thead>
                 <tbody className="divide-y divide-line">
                   {cityQueue.map((b: Row) => (
                     <tr key={b.id}>
@@ -117,13 +117,13 @@ export default async function HandlerHome({ searchParams }: { searchParams: Prom
         </>
       )}
 
-      <h2 className="mb-3 mt-10 flex items-center gap-2 text-lg font-bold"><Wallet className="h-5 w-5 text-brand" />Payouts</h2>
+      <h2 className="mb-3 mt-10 flex items-center gap-2 text-lg font-semibold"><Wallet className="h-5 w-5 text-brand" />Payouts</h2>
       {!payouts?.length ? (
         <Empty title="No payouts yet" hint="A payout is created automatically when you complete a session." />
       ) : (
         <div className="card overflow-x-auto">
           <table className="w-full min-w-[520px]">
-            <thead className="border-b border-line bg-gray-50"><tr><th className="th">Booking</th><th className="th">Service</th><th className="th">Amount</th><th className="th">Status</th></tr></thead>
+            <thead className="border-b border-line bg-surface"><tr><th className="th">Booking</th><th className="th">Service</th><th className="th">Amount</th><th className="th">Status</th></tr></thead>
             <tbody className="divide-y divide-line">
               {payouts.map((p: Row) => (
                 <tr key={p.id}>
@@ -140,10 +140,10 @@ export default async function HandlerHome({ searchParams }: { searchParams: Prom
 
       {!!done.length && (
         <>
-          <h2 className="mb-3 mt-10 flex items-center gap-2 text-lg font-bold"><CheckCheck className="h-5 w-5 text-brand" />Completed sessions</h2>
+          <h2 className="mb-3 mt-10 flex items-center gap-2 text-lg font-semibold"><CheckCheck className="h-5 w-5 text-brand" />Completed sessions</h2>
           <div className="card divide-y divide-line">
             {done.slice(0, 10).map((b: Row) => (
-              <Link key={b.id} href={`/handler/${b.id}`} className="flex items-center justify-between p-4 hover:bg-gray-50">
+              <Link key={b.id} href={`/handler/${b.id}`} className="flex items-center justify-between p-4 hover:bg-surface">
                 <span><span className="font-semibold">{b.services?.title}</span> <span className="text-sm text-gray-500">· {b.pets?.name} · {fmtDateTime(b.scheduled_at)}</span></span>
                 <StatusBadge status="completed" />
               </Link>

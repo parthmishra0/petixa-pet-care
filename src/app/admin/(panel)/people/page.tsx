@@ -24,7 +24,7 @@ export default async function People({ searchParams }: { searchParams: Promise<{
       </div>
       <div className="card overflow-x-auto">
         <table className="w-full min-w-[820px]">
-          <thead className="border-b border-line bg-gray-50"><tr><th className="th">Person</th><th className="th">City</th><th className="th">Joined</th><th className="th" colSpan={3}>Role and verification</th></tr></thead>
+          <thead className="border-b border-line bg-surface"><tr><th className="th">Person</th><th className="th">City</th><th className="th">Joined</th><th className="th" colSpan={3}>Role and verification</th></tr></thead>
           <tbody className="divide-y divide-line">
             {(people ?? []).map((p: Row) => (
               <tr key={p.id}>

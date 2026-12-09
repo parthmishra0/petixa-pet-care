@@ -4,19 +4,29 @@ import { applyProvider } from '@/app/actions/providers';
 import { Field, Flash, SelectField, TextArea } from '@/components/ui';
 import { CITIES } from '@/lib/utils';
 import { TYPE_META, DAY_LABEL, PET_LABEL, type ProviderType } from '@/lib/providers';
+import { EXPERIENCE_WITH } from '@/lib/schemas';
 import { CheckCircle2 } from 'lucide-react';
 
-export const generateMetadata = () => pageMeta({ title: 'List your pet care profile', description: 'Pet sitters, dog walkers and groomers: apply to be listed on Petixa. Profiles go live after a review by our team.', path: '/providers/apply' });
+export const generateMetadata = () => pageMeta({ title: 'Apply to work with Petixa', description: 'Petixa hires and vets trained pet sitters, dog walkers and groomers. Apply in detail, pass a manual review and a one-on-one interview before a profile goes live.', path: '/providers/apply' });
+
+const STEPS = [
+  ['Detailed application', 'Experience, safety questions and commitments.'],
+  ['Manual review', 'The Petixa team reads every application.'],
+  ['Scheduled 1-on-1 interview', 'Shortlisted candidates only, before any approval.'],
+];
+
+const sect = 'rounded-[var(--r-card)] border border-line bg-white p-6 space-y-5';
+const check = 'flex cursor-pointer items-start gap-3 text-sm';
 
 export default async function Apply({ searchParams }: { searchParams: Promise<{ error?: string; message?: string }> }) {
   const sp = await searchParams;
   if (sp.message) {
     return (
-      <div className="container-page max-w-xl py-16 text-center">
-        <CheckCircle2 className="mx-auto h-12 w-12 text-brand" />
-        <h1 className="mt-4 text-3xl font-extrabold tracking-tight">Application received</h1>
-        <p className="mt-3 text-gray-600">{sp.message}</p>
-        <div className="mt-6 flex justify-center gap-3">
+      <div className="mx-auto max-w-xl px-4 py-24 text-center">
+        <CheckCircle2 className="mx-auto h-10 w-10 text-brand" strokeWidth={1.5} />
+        <h1 className="mt-5 text-3xl font-semibold tracking-tight">Application submitted</h1>
+        <p className="mt-3 text-slate-600">{sp.message}</p>
+        <div className="mt-8 flex justify-center gap-3">
           <Link href="/providers" className="btn-primary">Browse providers</Link>
           <Link href="/" className="btn-outline">Back to home</Link>
         </div>
@@ -24,33 +34,81 @@ export default async function Apply({ searchParams }: { searchParams: Promise<{ 
     );
   }
   return (
-    <div className="container-page max-w-3xl py-10">
-      <p className="text-sm font-bold uppercase tracking-wide text-brand">For providers</p>
-      <h1 className="mt-1 text-3xl font-extrabold tracking-tight sm:text-4xl">List your profile on Petixa</h1>
-      <p className="mt-2 text-gray-600">Tell pet parents who you are and what you offer. Your profile stays private until the Petixa team approves it.</p>
-      <div className="mt-6"><Flash error={sp.error} /></div>
+    <div className="container-page max-w-3xl py-16 md:py-20">
+      <p className="eyebrow">Work with Petixa</p>
+      <h1 className="mt-2 text-4xl font-semibold tracking-tight">Apply to become a Petixa handler</h1>
+      <p className="mt-3 max-w-2xl text-slate-600">Petixa hires and vets trained handlers. This is not an open marketplace: every profile is reviewed and every candidate is interviewed before anyone is approved.</p>
+
+      <ol className="mt-8 grid border-y border-line sm:grid-cols-3" aria-label="Vetting process">
+        {STEPS.map(([t, d], i) => (
+          <li key={t} className="border-b border-line py-4 last:border-b-0 sm:border-b-0 sm:border-r sm:px-5 sm:first:pl-0 sm:last:border-r-0 sm:last:pr-0">
+            <span className="text-sm font-medium tabular-nums text-brand">{i + 1}.</span>
+            <p className="mt-1 text-sm font-semibold">{t}</p>
+            <p className="mt-0.5 text-sm text-slate-600">{d}</p>
+          </li>
+        ))}
+      </ol>
+
+      <div className="mt-8"><Flash error={sp.error} /></div>
       <form action={applyProvider} className="space-y-6">
         <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden className="hidden" />
-        <section className="card space-y-4 p-6">
-          <h2 className="font-bold">About you</h2>
+
+        <section className={sect}>
+          <h2 className="text-base font-semibold tracking-tight">About you</h2>
           <div className="grid gap-4 sm:grid-cols-2">
             <Field name="full_name" label="Full name" required autoComplete="name" />
-            <SelectField name="provider_type" label="I am a" options={(Object.keys(TYPE_META) as ProviderType[]).map((t) => ({ value: t, label: TYPE_META[t].label }))} required />
-            <SelectField name="pet_types" label="Pets I look after" options={[{ value: 'dogs', label: PET_LABEL.dogs }, { value: 'cats', label: PET_LABEL.cats }, { value: 'both', label: PET_LABEL.both }]} required />
+            <SelectField name="provider_type" label="Service focus" options={(Object.keys(TYPE_META) as ProviderType[]).map((t) => ({ value: t, label: TYPE_META[t].label }))} required />
+            <SelectField name="pet_types" label="Pets you look after" options={Object.entries(PET_LABEL).map(([value, label]) => ({ value, label }))} required />
             <SelectField name="city" label="City" options={[...CITIES]} required />
             <Field name="area" label="Area or neighbourhood" required placeholder="Indiranagar" />
             <Field name="phone" label="Mobile number" type="tel" required autoComplete="tel" placeholder="98450 12345" />
             <Field name="email" label="Email" type="email" required autoComplete="email" />
             <Field name="experience_years" label="Years of experience" type="number" required defaultValue={0} />
-            <Field name="starting_rate_inr" label="Starting rate (₹)" type="number" required hint="Your lowest price, shown on your card." />
+            <Field name="starting_rate_inr" label="Starting rate (₹)" type="number" required hint="Your lowest price, shown on your card if approved." />
           </div>
           <Field name="headline" label="One-line headline" placeholder="Calm, reliable walker for small and senior dogs" />
-          <TextArea name="bio" label="About you" rows={5} required placeholder="Your experience with animals, how you work, anything pet parents should know." />
+          <TextArea name="bio" label="About you" rows={5} required placeholder="Your background with animals, how you work, and anything a pet parent should know." />
         </section>
-        <section className="card space-y-4 p-6">
+
+        <section className={sect}>
           <div>
-            <h2 className="font-bold">Services and rates</h2>
-            <p className="text-xs text-gray-500">Add up to three. Optional, but profiles with rates get more inquiries.</p>
+            <h2 className="text-base font-semibold tracking-tight">Hands-on experience</h2>
+            <p className="mt-1 text-sm text-slate-600">Tick everything you have real, practical experience with.</p>
+          </div>
+          <div className="grid gap-3 sm:grid-cols-2">
+            {Object.entries(EXPERIENCE_WITH).map(([k, v]) => (
+              <label key={k} className={check}><input type="checkbox" name={`exp_${k}`} className="mt-0.5 h-4 w-4 accent-brand" />{v}</label>
+            ))}
+          </div>
+        </section>
+
+        <section className={sect}>
+          <div>
+            <h2 className="text-base font-semibold tracking-tight">Scenario questions</h2>
+            <p className="mt-1 text-sm text-slate-600">Both are required. Be specific: we read these closely and discuss them in the interview.</p>
+          </div>
+          <TextArea name="scenario_leash" label="What exact steps would you take if a dog slips its collar or reacts aggressively toward another dog during a walk?" rows={5} required />
+          <TextArea name="scenario_sick" label="What would you do if a pet in your care suddenly vomits, gets injured, or refuses food?" rows={5} required />
+        </section>
+
+        <section className={sect}>
+          <h2 className="text-base font-semibold tracking-tight">Safety and reliability</h2>
+          <div className="grid gap-4 sm:grid-cols-2">
+            <Field name="emergency_vet" label="Nearest emergency vet you know" required placeholder="Clinic name and area" />
+            <Field name="backup_plan" label="Your backup plan if you are unavailable" required placeholder="Who covers, and how you tell the pet parent" />
+          </div>
+          <div className="space-y-3 border-t border-line pt-5">
+            <label className={check}><input type="checkbox" name="agrees_id_check" required className="mt-0.5 h-4 w-4 accent-brand" />I will submit government ID for verification before I am approved.</label>
+            <label className={check}><input type="checkbox" name="agrees_no_offleash" required className="mt-0.5 h-4 w-4 accent-brand" />I will never walk a dog off-leash in public.</label>
+            <label className={check}><input type="checkbox" name="agrees_updates" required className="mt-0.5 h-4 w-4 accent-brand" />I will send regular photo or video updates during every visit.</label>
+          </div>
+          <TextArea name="reference_note" label="References or proof of past work (optional)" rows={3} placeholder="Names and phone numbers of people we can speak to, or links to past work" />
+        </section>
+
+        <section className={sect}>
+          <div>
+            <h2 className="text-base font-semibold tracking-tight">Services and rates</h2>
+            <p className="mt-1 text-sm text-slate-600">Add up to three. Optional.</p>
           </div>
           {[0, 1, 2].map((i) => (
             <div key={i} className="grid gap-3 sm:grid-cols-[2fr_1fr_1fr]">
@@ -60,18 +118,20 @@ export default async function Apply({ searchParams }: { searchParams: Promise<{ 
             </div>
           ))}
         </section>
-        <section className="card p-6">
-          <h2 className="font-bold">Days you are available</h2>
-          <div className="mt-3 flex flex-wrap gap-3">
+
+        <section className={sect}>
+          <h2 className="text-base font-semibold tracking-tight">Days you are available</h2>
+          <div className="flex flex-wrap gap-2">
             {Object.entries(DAY_LABEL).map(([k, v]) => (
-              <label key={k} className="flex cursor-pointer items-center gap-2 rounded-lg border border-line px-3 py-2 text-sm font-semibold has-[:checked]:border-brand has-[:checked]:bg-brand-soft has-[:checked]:text-brand">
-                <input type="checkbox" name={`day_${k}`} className="h-4 w-4 accent-brand" />{v}
+              <label key={k} className="flex cursor-pointer items-center gap-2 rounded-[var(--r-btn)] border border-line px-3 py-2 text-sm font-medium transition-colors duration-150 hover:border-ink has-[:checked]:border-ink has-[:checked]:bg-ink has-[:checked]:text-white">
+                <input type="checkbox" name={`day_${k}`} className="sr-only" />{v}
               </label>
             ))}
           </div>
         </section>
-        <button className="btn-primary btn-lg w-full">Submit my profile for review</button>
-        <p className="text-center text-xs text-gray-500">By applying you agree to our <Link href="/terms" className="underline">Terms</Link> and <Link href="/privacy" className="underline">Privacy Policy</Link>. Your phone and email are shared only with the Petixa team.</p>
+
+        <button className="btn-primary btn-lg w-full">Submit my application</button>
+        <p className="text-center text-xs text-slate-500">By applying you agree to our <Link href="/terms" className="underline">Terms</Link> and <Link href="/privacy" className="underline">Privacy Policy</Link>. Your phone, email and answers are seen only by the Petixa team.</p>
       </form>
     </div>
   );

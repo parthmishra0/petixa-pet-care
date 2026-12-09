@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import {
-  ShieldCheck, GraduationCap, Camera, HeartHandshake, Footprints, Home as HomeIcon, Scissors, PartyPopper,
-  CalendarCheck, UserCheck, MapPin, ArrowRight, PawPrint, CheckCircle2, Search,
+  ShieldCheck, GraduationCap, Camera, HeartHandshake, Footprints, Home as HomeIcon, Scissors,
+  MapPin, ArrowRight, PawPrint, CheckCircle2, Search, Heart,
 } from 'lucide-react';
 import Photo from '@/components/Photo';
 import JsonLd from '@/components/JsonLd';
@@ -20,13 +20,13 @@ type C = SectionContent;
 const s = (c: C, k: string) => String(c[k] ?? '');
 const items = (c: C): Item[] => (c.items ?? []) as Item[];
 const TRUST_ICONS = [ShieldCheck, GraduationCap, Camera, HeartHandshake, MapPin, PawPrint];
-const HOW_ICONS = [PawPrint, CalendarCheck, UserCheck, Camera, CheckCircle2];
-const CAT_ICONS: Record<string, typeof Footprints> = { walking: Footprints, boarding: HomeIcon, grooming: Scissors, event: PartyPopper };
 const TYPE_ICONS: Record<ProviderType, typeof Footprints> = { pet_sitter: HomeIcon, dog_walker: Footprints, groomer: Scissors };
 
 export function Eyebrow({ children, light = false }: { children: React.ReactNode; light?: boolean }) {
-  return children ? <p className={`text-sm font-bold uppercase tracking-wide ${light ? 'text-white/70' : 'text-brand'}`}>{children}</p> : null;
+  return children ? <p className={`eyebrow ${light ? '!text-white/60' : ''}`}>{children}</p> : null;
 }
+
+const H2 = 'mt-3 text-3xl font-semibold tracking-tight sm:text-4xl';
 
 function Buttons({ c, light = false, center = false }: { c: C; light?: boolean; center?: boolean }) {
   return (
@@ -46,25 +46,25 @@ function Buttons({ c, light = false, center = false }: { c: C; light?: boolean; 
 
 function SampleCard() {
   return (
-    <div className="card overflow-hidden shadow-xl">
-      <div className="flex items-center justify-between bg-brand px-5 py-4 text-white">
+    <div className="card overflow-hidden">
+      <div className="flex items-center justify-between border-b border-line bg-surface px-5 py-4">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-wide text-white/80">Sample booking</p>
-          <p className="font-bold">60-minute Dog Walk · Bruno</p>
+          <p className="eyebrow">Sample visit log</p>
+          <p className="mt-1 font-semibold">60-minute dog walk, Bruno</p>
         </div>
-        <span className="badge bg-white text-brand">In progress</span>
+        <span className="badge border border-line bg-white text-slate-700">In progress</span>
       </div>
-      <ol className="space-y-5 p-5">
+      <ol className="divide-y divide-line">
         {[
-          ['4:02 pm', 'Handler checked in', 'Picked Bruno up at the gate. He is in a great mood.'],
+          ['4:02 pm', 'Checked in', 'Picked Bruno up at the gate. Photo sent.'],
           ['4:30 pm', 'Update from your handler', 'Water break at the park. Keeping it slow for his hip.'],
-          ['5:03 pm', 'Handler checked out', 'Home safe, fresh water in his bowl.'],
+          ['5:03 pm', 'Checked out', 'Home safe, fresh water in his bowl.'],
         ].map(([t, h, b]) => (
-          <li key={t} className="flex gap-3">
-            <span className="mt-1 h-2.5 w-2.5 shrink-0 rounded-full bg-brand" />
+          <li key={t} className="grid grid-cols-[4.5rem_1fr] gap-3 px-5 py-4">
+            <span className="text-xs font-medium tabular-nums text-slate-500">{t}</span>
             <div>
-              <p className="text-sm font-semibold">{h} <span className="font-normal text-gray-500">· {t}</span></p>
-              <p className="text-sm text-gray-600">{b}</p>
+              <p className="text-sm font-semibold">{h}</p>
+              <p className="mt-0.5 text-sm text-slate-600">{b}</p>
             </div>
           </li>
         ))}
@@ -80,15 +80,16 @@ export function Hero({ c, layout }: { c: C; layout: HeroKey }) {
       {s(c, 'headline')} {s(c, 'highlight') && <span className="text-brand">{s(c, 'highlight')}</span>}
     </>
   );
+  const h1 = 'font-semibold leading-[1.06] tracking-[-0.03em]';
   if (layout === 'overlay' && img) {
     return (
       <section className="relative isolate overflow-hidden border-b border-line text-white">
         <div className="absolute inset-0 -z-10"><Photo src={img} alt={s(c, 'headline')} sizes="100vw" priority /></div>
-        <div className="absolute inset-0 -z-10 bg-black/55" />
-        <div className="container-page py-20 md:py-32">
-          {s(c, 'eyebrow') && <p className="inline-flex items-center gap-2 rounded-full bg-white/15 px-3 py-1 text-xs font-bold uppercase tracking-wide"><MapPin className="h-3.5 w-3.5" />{s(c, 'eyebrow')}</p>}
-          <h1 className="mt-5 max-w-3xl text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl">{title}</h1>
-          <p className="mt-5 max-w-xl text-lg leading-relaxed text-white/90">{s(c, 'subheadline')}</p>
+        <div className="absolute inset-0 -z-10 bg-black/60" />
+        <div className="container-page py-24 md:py-32">
+          {s(c, 'eyebrow') && <p className="eyebrow !text-white/70">{s(c, 'eyebrow')}</p>}
+          <h1 className={`mt-4 max-w-3xl text-4xl sm:text-5xl lg:text-6xl ${h1}`}>{title}</h1>
+          <p className="mt-5 max-w-xl text-lg leading-relaxed text-white/85">{s(c, 'subheadline')}</p>
           <Buttons c={c} light />
         </div>
       </section>
@@ -96,33 +97,33 @@ export function Hero({ c, layout }: { c: C; layout: HeroKey }) {
   }
   if (layout === 'centered') {
     return (
-      <section className="border-b border-line bg-gradient-to-b from-brand-soft to-page">
-        <div className="container-page py-16 text-center md:py-24">
-          {s(c, 'eyebrow') && <p className="inline-flex items-center gap-2 rounded-full bg-brand-soft px-3 py-1 text-xs font-bold uppercase tracking-wide text-brand"><MapPin className="h-3.5 w-3.5" />{s(c, 'eyebrow')}</p>}
-          <h1 className="mx-auto mt-5 max-w-3xl text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl">{title}</h1>
-          <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-gray-600">{s(c, 'subheadline')}</p>
+      <section className="border-b border-line bg-white">
+        <div className="container-page py-20 text-center md:py-28">
+          {s(c, 'eyebrow') && <p className="eyebrow">{s(c, 'eyebrow')}</p>}
+          <h1 className={`mx-auto mt-4 max-w-3xl text-4xl sm:text-5xl lg:text-6xl ${h1}`}>{title}</h1>
+          <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-slate-600">{s(c, 'subheadline')}</p>
           <Buttons c={c} center />
-          {img && <div className="relative mx-auto mt-12 aspect-[16/7] max-w-4xl overflow-hidden rounded-[var(--r-card)] border border-line"><Photo src={img} alt={s(c, 'headline')} sizes="(min-width: 1024px) 896px, 100vw" priority /></div>}
+          {img && <div className="relative mx-auto mt-14 aspect-[16/7] max-w-4xl overflow-hidden rounded-[var(--r-card)] border border-line"><Photo src={img} alt={s(c, 'headline')} sizes="(min-width: 1024px) 896px, 100vw" priority /></div>}
         </div>
       </section>
     );
   }
   return (
-    <section className="border-b border-line bg-gradient-to-b from-brand-soft to-page">
-      <div className="container-page grid items-center gap-12 py-14 md:grid-cols-2 md:py-20">
+    <section className="border-b border-line bg-white">
+      <div className="container-page grid items-center gap-14 py-16 md:grid-cols-[1.1fr_1fr] md:py-24">
         <div>
-          {s(c, 'eyebrow') && <p className="inline-flex items-center gap-2 rounded-full bg-brand-soft px-3 py-1 text-xs font-bold uppercase tracking-wide text-brand"><MapPin className="h-3.5 w-3.5" />{s(c, 'eyebrow')}</p>}
-          <h1 className="mt-5 text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl">{title}</h1>
-          <p className="mt-5 max-w-xl text-lg leading-relaxed text-gray-600">{s(c, 'subheadline')}</p>
+          {s(c, 'eyebrow') && <p className="eyebrow">{s(c, 'eyebrow')}</p>}
+          <h1 className={`mt-4 text-4xl sm:text-5xl lg:text-[3.5rem] ${h1}`}>{title}</h1>
+          <p className="mt-5 max-w-xl text-lg leading-relaxed text-slate-600">{s(c, 'subheadline')}</p>
           <Buttons c={c} />
-          <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-gray-700">
+          <ul className="mt-10 grid gap-3 border-t border-line pt-6 text-sm text-slate-700 sm:grid-cols-3">
             {['Identity-verified handlers', 'Photo check-in and check-out', 'Pay by UPI, card or cash'].map((t) => (
-              <li key={t} className="flex items-center gap-2"><CheckCircle2 className="h-4 w-4 text-brand" />{t}</li>
+              <li key={t} className="flex items-start gap-2"><CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-brand" />{t}</li>
             ))}
           </ul>
         </div>
         {img ? (
-          <div className="relative aspect-[4/3] overflow-hidden rounded-[var(--r-card)] border border-line shadow-xl"><Photo src={img} alt={s(c, 'headline')} sizes="(min-width: 768px) 50vw, 100vw" priority /></div>
+          <div className="relative aspect-[4/3] overflow-hidden rounded-[var(--r-card)] border border-line"><Photo src={img} alt={s(c, 'headline')} sizes="(min-width: 768px) 50vw, 100vw" priority /></div>
         ) : <SampleCard />}
       </div>
     </section>
@@ -131,51 +132,56 @@ export function Hero({ c, layout }: { c: C; layout: HeroKey }) {
 
 export function ProvidersTeaser({ c, providers }: { c: C; providers: Row[] }) {
   return (
-    <section className="container-page py-16 md:py-20">
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <div className="max-w-2xl">
+    <section className="container-page section">
+      <div className="grid gap-10 md:grid-cols-[1fr_1.4fr] md:gap-16">
+        <div>
           <Eyebrow>{s(c, 'eyebrow')}</Eyebrow>
-          <h2 className="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl">{s(c, 'title')}</h2>
-          <p className="mt-3 text-gray-600">{s(c, 'subtitle')}</p>
+          <h2 className={H2}>{s(c, 'title')}</h2>
+          <p className="mt-4 text-slate-600">{s(c, 'subtitle')}</p>
+          {s(c, 'cta_text') && <Link href={s(c, 'cta_href') || '/providers'} className="btn-outline mt-6">{s(c, 'cta_text')} <ArrowRight className="h-4 w-4" /></Link>}
         </div>
-        {s(c, 'cta_text') && <Link href={s(c, 'cta_href') || '/providers'} className="btn-outline">{s(c, 'cta_text')} <ArrowRight className="h-4 w-4" /></Link>}
+        <div className="divide-y divide-line border-y border-line">
+          {(Object.keys(TYPE_META) as ProviderType[]).map((t) => {
+            const I = TYPE_ICONS[t];
+            return (
+              <Link key={t} href={`/providers?type=${t}`} className="group flex items-center gap-4 py-5 transition-colors duration-150 hover:bg-surface md:px-3">
+                <I className="h-5 w-5 shrink-0 text-slate-500 group-hover:text-brand" />
+                <span className="min-w-0 flex-1"><span className="block font-semibold">{TYPE_META[t].plural}</span><span className="block text-sm text-slate-600">{TYPE_META[t].blurb}</span></span>
+                <ArrowRight className="h-4 w-4 text-slate-400 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:text-ink" />
+              </Link>
+            );
+          })}
+        </div>
       </div>
-      <div className="mt-8 grid gap-4 sm:grid-cols-3">
-        {(Object.keys(TYPE_META) as ProviderType[]).map((t) => {
-          const I = TYPE_ICONS[t];
-          return (
-            <Link key={t} href={`/providers?type=${t}`} className="card lift group flex items-center gap-4 p-5">
-              <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-brand-soft text-brand"><I className="h-6 w-6" /></span>
-              <span><span className="block font-bold group-hover:text-brand">{TYPE_META[t].plural}</span><span className="block text-sm text-gray-600">{TYPE_META[t].blurb}</span></span>
-            </Link>
-          );
-        })}
-      </div>
-      {providers.length > 0 && <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{providers.map((p) => <ProviderCard key={p.id} p={p as never} />)}</div>}
-      {providers.length === 0 && <p className="mt-6 flex items-center gap-2 text-sm text-gray-600"><Search className="h-4 w-4 text-brand" />Providers appear here as soon as they are approved.</p>}
+      {providers.length > 0 && <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{providers.map((p) => <ProviderCard key={p.id} p={p as never} />)}</div>}
+      {providers.length === 0 && <p className="mt-8 flex items-center gap-2 text-sm text-slate-600"><Search className="h-4 w-4" />Provider profiles appear here once the Petixa team has reviewed and interviewed them.</p>}
     </section>
   );
 }
 
 export function Trust({ c }: { c: C }) {
   return (
-    <section className="container-page py-16 md:py-20">
-      <div className="max-w-2xl">
-        <Eyebrow>{s(c, 'eyebrow')}</Eyebrow>
-        <h2 className="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl">{s(c, 'title')}</h2>
-        <p className="mt-3 text-gray-600">{s(c, 'subtitle')}</p>
-      </div>
-      <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-        {items(c).map((it, i) => {
-          const I = TRUST_ICONS[i % TRUST_ICONS.length];
-          return (
-            <div key={i} className="card lift p-6">
-              <span className="grid h-11 w-11 place-items-center rounded-xl bg-brand-soft text-brand"><I className="h-5 w-5" /></span>
-              <h3 className="mt-4 font-bold">{it.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-gray-600">{it.text}</p>
-            </div>
-          );
-        })}
+    <section className="border-y border-line bg-surface">
+      <div className="container-page section grid gap-12 md:grid-cols-[1fr_1.6fr] md:gap-16">
+        <div className="md:sticky md:top-28 md:self-start">
+          <Eyebrow>{s(c, 'eyebrow')}</Eyebrow>
+          <h2 className={H2}>{s(c, 'title')}</h2>
+          <p className="mt-4 text-slate-600">{s(c, 'subtitle')}</p>
+        </div>
+        <ul className="divide-y divide-line border-y border-line bg-white">
+          {items(c).map((it, i) => {
+            const I = TRUST_ICONS[i % TRUST_ICONS.length];
+            return (
+              <li key={i} className="grid grid-cols-[2rem_1fr] gap-4 p-5 sm:p-6">
+                <I className="mt-0.5 h-5 w-5 text-brand" />
+                <div>
+                  <h3 className="font-semibold">{it.title}</h3>
+                  <p className="mt-1 text-sm leading-relaxed text-slate-600">{it.text}</p>
+                </div>
+              </li>
+            );
+          })}
+        </ul>
       </div>
     </section>
   );
@@ -194,25 +200,25 @@ export function Services({ c, services, providers }: { c: C; services: Row[]; pr
   });
   const events = services.filter((x) => x.category === 'event' && x.event_starts_at && new Date(x.event_starts_at) > new Date());
   return (
-    <section id="services" className="scroll-mt-20 border-y border-line bg-gray-50 py-16 md:py-20">
-      <div className="container-page">
+    <section id="services" className="container-page section scroll-mt-20">
+      <div className="max-w-2xl">
         <Eyebrow>{s(c, 'eyebrow')}</Eyebrow>
-        <h2 className="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl">{s(c, 'title')}</h2>
-        {tabs.length > 0 && <ServiceTabs tabs={tabs} />}
-        {events.length > 0 && (
-          <div className="mt-10">
-            <h3 className="font-bold">Coming up</h3>
-            <div className="mt-3 grid gap-4 md:grid-cols-2">
-              {events.map((e) => (
-                <div key={e.id} className="card lift flex items-center justify-between gap-4 p-5">
-                  <div><p className="font-bold">{e.title}</p><p className="text-sm text-gray-600">{e.city} · {fmtDateTime(e.event_starts_at)}</p></div>
-                  <p className="whitespace-nowrap text-lg font-extrabold text-brand">{inr(e.base_price_inr)}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        )}
+        <h2 className={H2}>{s(c, 'title')}</h2>
       </div>
+      {tabs.length > 0 && <ServiceTabs tabs={tabs} />}
+      {events.length > 0 && (
+        <div className="mt-14">
+          <p className="eyebrow">Coming up</p>
+          <div className="mt-4 divide-y divide-line border-y border-line">
+            {events.map((e) => (
+              <div key={e.id} className="flex items-center justify-between gap-4 py-4">
+                <div><p className="font-semibold">{e.title}</p><p className="text-sm text-slate-600">{e.city} · {fmtDateTime(e.event_starts_at)}</p></div>
+                <p className="whitespace-nowrap font-semibold">{inr(e.base_price_inr)}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
     </section>
   );
 }
@@ -224,52 +230,73 @@ export function MatcherSection({ c, providers, waHref }: { c: C; providers: Row[
 export function How({ c }: { c: C }) {
   const list = items(c);
   return (
-    <section id="how" className="container-page scroll-mt-20 py-16 md:py-20">
-      <Eyebrow>{s(c, 'eyebrow')}</Eyebrow>
-      <h2 className="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl">{s(c, 'title')}</h2>
-      <div className={`mt-10 grid gap-5 sm:grid-cols-2 ${list.length >= 4 ? 'md:grid-cols-4' : 'md:grid-cols-3'}`}>
-        {list.map((it, i) => {
-          const I = HOW_ICONS[i % HOW_ICONS.length];
-          return (
-            <div key={i}>
-              <span className="text-5xl font-extrabold text-brand/20">{i + 1}</span>
-              <span className="mt-2 grid h-10 w-10 place-items-center rounded-xl bg-brand-soft text-brand"><I className="h-5 w-5" /></span>
-              <h3 className="mt-3 font-bold">{it.title}</h3>
-              <p className="mt-1 text-sm leading-relaxed text-gray-600">{it.text}</p>
-            </div>
-          );
-        })}
+    <section id="how" className="container-page section scroll-mt-20">
+      <div className="max-w-2xl">
+        <Eyebrow>{s(c, 'eyebrow')}</Eyebrow>
+        <h2 className={H2}>{s(c, 'title')}</h2>
       </div>
+      <ol className={`mt-12 grid border-t border-line ${list.length >= 4 ? 'md:grid-cols-4' : 'md:grid-cols-3'}`}>
+        {list.map((it, i) => (
+          <li key={i} className="border-b border-line py-6 md:border-b-0 md:border-r md:px-6 md:first:pl-0 md:last:border-r-0 md:last:pr-0">
+            <span className="text-sm font-medium tabular-nums text-brand">{String(i + 1).padStart(2, '0')}</span>
+            <h3 className="mt-3 font-semibold">{it.title}</h3>
+            <p className="mt-2 text-sm leading-relaxed text-slate-600">{it.text}</p>
+          </li>
+        ))}
+      </ol>
     </section>
   );
 }
 
 export function Rescues({ c, rescues }: { c: C; rescues: Row[] }) {
+  const steps = [
+    ['A rescuer or partner NGO contacts Petixa', 'They tell us about an animal that needs a safe place for a few days.'],
+    ['We place the animal with a verified foster', 'Matched by city, space and the animal’s needs.'],
+    ['The animal goes back, or stays', 'It returns to the NGO when ready. If you get attached, you can adopt.'],
+  ];
   return (
-    <section className="bg-accent py-16 text-white md:py-20">
-      <div className="container-page">
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <div className="max-w-2xl">
-            <Eyebrow light>{s(c, 'eyebrow')}</Eyebrow>
-            <h2 className="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl">{s(c, 'title')}</h2>
-            <p className="mt-3 text-gray-300">{s(c, 'subtitle')}</p>
+    <section className="bg-accent text-white">
+      <div className="container-page section grid gap-14 md:grid-cols-2 md:gap-20">
+        <div>
+          <Eyebrow light>{s(c, 'eyebrow')}</Eyebrow>
+          <h2 className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">{s(c, 'title')}</h2>
+          <p className="mt-4 text-white/70">{s(c, 'subtitle')}</p>
+          <ol className="mt-10 divide-y divide-white/10 border-y border-white/10">
+            {steps.map(([t, d], i) => (
+              <li key={t} className="grid grid-cols-[2.5rem_1fr] gap-3 py-4">
+                <span className="text-sm font-medium tabular-nums text-white/50">{String(i + 1).padStart(2, '0')}</span>
+                <div><p className="font-medium">{t}</p><p className="mt-0.5 text-sm text-white/60">{d}</p></div>
+              </li>
+            ))}
+          </ol>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Link href="/aasra-ghar/apply" className="btn-primary btn-lg"><Heart className="h-4 w-4" />Join as a foster home</Link>
+            {s(c, 'cta_text') && <Link href="/aasra-ghar" className="btn btn-lg border border-white/25 text-white hover:border-white">{s(c, 'cta_text')}</Link>}
           </div>
-          {s(c, 'cta_text') && <Link href="/aasra-ghar" className="btn bg-white text-ink hover:bg-gray-100">{s(c, 'cta_text')} <ArrowRight className="h-4 w-4" /></Link>}
         </div>
-        <div className="mt-10 grid gap-5 md:grid-cols-3">
-          {rescues.map((r) => (
-            <Link key={r.id} href={`/aasra-ghar/${r.id}`} className="rounded-[var(--r-card)] border border-white/15 bg-white/5 p-6 transition duration-200 hover:-translate-y-1 hover:border-brand hover:bg-white/10">
-              <div className="flex items-start justify-between">
-                <div>
-                  <p className="text-xl font-bold">{r.animal_name}</p>
-                  <p className="text-sm text-gray-300">{label(r.species)} · {r.breed_mix ?? 'Mixed'} · {r.age_estimate}</p>
-                </div>
-                <StatusBadge status={r.foster_status} />
-              </div>
-              <p className="mt-4 line-clamp-3 text-sm leading-relaxed text-gray-300">{r.story}</p>
-              <p className="mt-4 flex items-center gap-1 text-xs font-semibold text-white/80"><MapPin className="h-3.5 w-3.5" />{r.city}</p>
-            </Link>
-          ))}
+        <div>
+          <p className="eyebrow !text-white/60">Waiting for a safe place</p>
+          {rescues.length === 0 ? (
+            <p className="mt-4 border-y border-white/10 py-8 text-sm text-white/60">No animals are listed right now. Partner NGOs can reach us any time through the Aasra Ghar page.</p>
+          ) : (
+            <ul className="mt-4 divide-y divide-white/10 border-y border-white/10">
+              {rescues.map((r) => (
+                <li key={r.id}>
+                  <Link href={`/aasra-ghar/${r.id}`} className="group block py-5 transition-colors duration-150 hover:bg-white/[0.04] md:px-3">
+                    <div className="flex items-start justify-between gap-3">
+                      <div>
+                        <p className="text-lg font-semibold">{r.animal_name}</p>
+                        <p className="text-sm text-white/60">{label(r.species)} · {r.breed_mix ?? 'Mixed'} · {r.age_estimate}</p>
+                      </div>
+                      <StatusBadge status={r.foster_status} />
+                    </div>
+                    <p className="mt-3 line-clamp-2 text-sm leading-relaxed text-white/70">{r.story}</p>
+                    <p className="mt-3 flex items-center gap-1 text-xs text-white/50"><MapPin className="h-3.5 w-3.5" />{r.city}</p>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
       </div>
     </section>
@@ -280,10 +307,10 @@ export function Testimonials({ c }: { c: C }) {
   const list = items(c).filter((i) => i.quote).map((i) => ({ quote: i.quote, name: i.name, role: i.role }));
   if (!list.length) return null;
   return (
-    <section className="border-y border-line bg-gray-50 py-16 md:py-20">
-      <div className="container-page">
+    <section className="border-y border-line bg-surface">
+      <div className="container-page section">
         <Eyebrow>{s(c, 'eyebrow')}</Eyebrow>
-        <h2 className="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl">{s(c, 'title')}</h2>
+        <h2 className={H2}>{s(c, 'title')}</h2>
         <TestimonialCarousel items={list} />
       </div>
     </section>
@@ -294,11 +321,13 @@ export function Faq({ c }: { c: C }) {
   const list = items(c).filter((i) => i.q).map((i) => ({ q: i.q, a: i.a ?? '' }));
   if (!list.length) return null;
   return (
-    <section id="faq" className="container-page scroll-mt-20 py-16 md:py-20">
+    <section id="faq" className="container-page section scroll-mt-20">
       <JsonLd data={{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: list.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }} />
-      <div className="mx-auto max-w-3xl">
-        <Eyebrow>{s(c, 'eyebrow')}</Eyebrow>
-        <h2 className="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl">{s(c, 'title')}</h2>
+      <div className="grid gap-10 md:grid-cols-[1fr_1.6fr] md:gap-16">
+        <div>
+          <Eyebrow>{s(c, 'eyebrow')}</Eyebrow>
+          <h2 className={H2}>{s(c, 'title')}</h2>
+        </div>
         <FaqAccordion items={list} />
       </div>
     </section>
@@ -307,11 +336,13 @@ export function Faq({ c }: { c: C }) {
 
 export function Cta({ c }: { c: C }) {
   return (
-    <section className="container-page py-6">
-      <div className="rounded-[var(--r-card)] bg-brand px-6 py-12 text-center text-white sm:px-12">
-        <h2 className="text-3xl font-extrabold tracking-tight sm:text-4xl">{s(c, 'title')}</h2>
-        <p className="mx-auto mt-3 max-w-xl text-white/90">{s(c, 'text')}</p>
-        {s(c, 'button_text') && <Link href={s(c, 'button_href') || '/signup'} className="btn mt-6 bg-white px-6 py-3.5 text-base text-brand hover:bg-gray-100">{s(c, 'button_text')}</Link>}
+    <section className="container-page pb-4">
+      <div className="flex flex-col items-start justify-between gap-6 rounded-[var(--r-card)] border border-line bg-surface px-6 py-10 sm:flex-row sm:items-center sm:px-10">
+        <div className="max-w-xl">
+          <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">{s(c, 'title')}</h2>
+          <p className="mt-2 text-slate-600">{s(c, 'text')}</p>
+        </div>
+        {s(c, 'button_text') && <Link href={s(c, 'button_href') || '/signup'} className="btn-primary btn-lg shrink-0">{s(c, 'button_text')} <ArrowRight className="h-4 w-4" /></Link>}
       </div>
     </section>
   );

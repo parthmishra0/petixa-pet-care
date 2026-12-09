@@ -36,7 +36,7 @@ export default async function Nav() {
         </Link>
         <nav className="hidden items-center gap-5 text-sm font-medium lg:flex" aria-label="Main">
           {links.map(([t, h]) => (
-            <Link key={h} href={h} className="text-gray-700 hover:text-brand">
+            <Link key={h} href={h} className="text-slate-600 transition-colors duration-150 hover:text-ink">
               {t}
             </Link>
           ))}
@@ -47,7 +47,7 @@ export default async function Nav() {
               <Link href="/notifications" className="btn-ghost btn-sm relative" aria-label={`Notifications${unread ? `, ${unread} unread` : ''}`}>
                 <Bell className="h-4 w-4" />
                 {unread > 0 && (
-                  <span className="absolute -right-0.5 -top-0.5 grid h-4 min-w-4 place-items-center rounded-full bg-brand px-1 text-[10px] font-bold text-white">
+                  <span className="absolute -right-0.5 -top-0.5 grid h-4 min-w-4 place-items-center rounded-full bg-brand px-1 text-[10px] font-semibold text-white">
                     {unread > 9 ? '9+' : unread}
                   </span>
                 )}

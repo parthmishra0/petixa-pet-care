@@ -27,12 +27,12 @@ export default async function Bookings({ searchParams }: { searchParams: Promise
       ) : (
         <div className="card overflow-x-auto">
           <table className="w-full min-w-[640px]">
-            <thead className="border-b border-line bg-gray-50">
+            <thead className="border-b border-line bg-surface">
               <tr><th className="th">Booking</th><th className="th">Service</th><th className="th">Pet</th><th className="th">When</th><th className="th">Total</th><th className="th">Status</th></tr>
             </thead>
             <tbody className="divide-y divide-line">
               {bookings.map((b: Row) => (
-                <tr key={b.id} className="hover:bg-gray-50">
+                <tr key={b.id} className="hover:bg-surface">
                   <td className="td font-mono text-xs"><Link href={`/bookings/${b.id}`} className="font-semibold text-brand hover:underline">{b.booking_code}</Link></td>
                   <td className="td">{b.services?.title}</td>
                   <td className="td">{b.pets?.name ?? '—'}</td>

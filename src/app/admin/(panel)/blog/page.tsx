@@ -21,7 +21,7 @@ export default async function BlogAdmin({ searchParams }: { searchParams: Promis
       </div>
       <div className="card overflow-x-auto">
         <table className="w-full min-w-[640px]">
-          <thead className="border-b border-line bg-gray-50"><tr><th className="th">Title</th><th className="th">Category</th><th className="th">Status</th><th className="th">Updated</th></tr></thead>
+          <thead className="border-b border-line bg-surface"><tr><th className="th">Title</th><th className="th">Category</th><th className="th">Status</th><th className="th">Updated</th></tr></thead>
           <tbody className="divide-y divide-line">
             {!data?.length && <tr><td colSpan={4} className="td py-10 text-center text-gray-500">No posts yet. <Link href="/admin/blog/new" className="font-semibold text-brand underline">Write the first one</Link>.</td></tr>}
             {(data ?? []).map((p: Row) => (

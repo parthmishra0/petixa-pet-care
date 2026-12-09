@@ -26,7 +26,7 @@ export default async function Receipt({ params }: { params: Promise<{ id: string
         <div className="flex items-start justify-between border-b border-line pb-6">
           <Logo />
           <div className="text-right">
-            <p className="text-2xl font-extrabold tracking-tight">Receipt</p>
+            <p className="text-2xl font-semibold tracking-tight">Receipt</p>
             <p className="font-mono text-sm text-gray-600">{b.booking_code}</p>
           </div>
         </div>
@@ -36,7 +36,7 @@ export default async function Receipt({ params }: { params: Promise<{ id: string
           <div className="sm:col-span-2"><dt className="text-gray-500">Address</dt><dd>{b.address}</dd></div>
         </dl>
         <table className="w-full border-y border-line text-sm">
-          <thead><tr className="bg-gray-50"><th className="th">Description</th><th className="th text-right">Amount</th></tr></thead>
+          <thead><tr className="bg-surface"><th className="th">Description</th><th className="th text-right">Amount</th></tr></thead>
           <tbody>
             <tr>
               <td className="td"><p className="font-semibold">{b.services?.title}</p><p className="text-gray-600">For {b.pets?.name ?? 'your pet'}{b.pets?.breed ? ` (${b.pets.breed})` : ''}</p></td>
@@ -44,12 +44,12 @@ export default async function Receipt({ params }: { params: Promise<{ id: string
             </tr>
           </tbody>
         </table>
-        <div className="mt-4 flex justify-between text-lg"><span className="font-bold">Total</span><span className="font-extrabold">{inr(b.total_amount_inr)}</span></div>
+        <div className="mt-4 flex justify-between text-lg"><span className="font-semibold">Total</span><span className="font-semibold">{inr(b.total_amount_inr)}</span></div>
         <div className="mt-6 rounded-lg border border-line p-4 text-sm">
           {paid ? (
-            <p><span className="font-bold text-green-700">Paid</span> by {label(paid.method)} on {fmtDateTime(paid.paid_at)}{paid.transaction_ref ? ` · Ref ${paid.transaction_ref}` : ''}</p>
+            <p><span className="font-semibold text-green-700">Paid</span> by {label(paid.method)} on {fmtDateTime(paid.paid_at)}{paid.transaction_ref ? ` · Ref ${paid.transaction_ref}` : ''}</p>
           ) : (
-            <p><span className="font-bold">Payment pending.</span> This receipt becomes final once payment is confirmed.</p>
+            <p><span className="font-semibold">Payment pending.</span> This receipt becomes final once payment is confirmed.</p>
           )}
         </div>
         <p className="mt-8 text-center text-xs text-gray-500">Thank you for choosing Petixa Pet Care. Your pet was looked after by a trained Petixa handler.</p>

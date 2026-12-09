@@ -15,30 +15,30 @@ export default async function Blog({ searchParams }: { searchParams: Promise<{ c
   const posts = cat ? all.filter((p) => p.category === cat) : all;
   return (
     <div>
-      <section className="border-b border-line bg-gradient-to-b from-brand-soft to-page">
+      <section className="border-b border-line bg-white">
         <div className="container-page py-12 md:py-16">
           <Eyebrow>Blog</Eyebrow>
-          <h1 className="mt-2 text-4xl font-extrabold tracking-tight sm:text-5xl">Pet care, explained</h1>
+          <h1 className="mt-2 text-4xl font-semibold tracking-tight sm:text-5xl">Pet care, explained</h1>
           <p className="mt-3 max-w-2xl text-lg text-gray-600">Advice, stories and updates from the Petixa team.</p>
           {categories.length > 1 && (
             <div className="mt-6 flex flex-wrap gap-2">
-              <Link href="/blog" className={`rounded-full border px-4 py-2 text-sm font-semibold ${!cat ? 'border-brand bg-brand text-white' : 'border-line bg-white hover:border-ink'}`}>All</Link>
-              {categories.map((c) => <Link key={c} href={`/blog?category=${encodeURIComponent(c)}`} className={`rounded-full border px-4 py-2 text-sm font-semibold ${cat === c ? 'border-brand bg-brand text-white' : 'border-line bg-white hover:border-ink'}`}>{c}</Link>)}
+              <Link href="/blog" className={`rounded-[var(--r-btn)] border px-3.5 py-2 text-sm font-medium transition-colors duration-150 ${!cat ? 'border-ink bg-ink text-white' : 'border-line bg-white hover:border-ink'}`}>All</Link>
+              {categories.map((c) => <Link key={c} href={`/blog?category=${encodeURIComponent(c)}`} className={`rounded-[var(--r-btn)] border px-3.5 py-2 text-sm font-medium transition-colors duration-150 ${cat === c ? 'border-ink bg-ink text-white' : 'border-line bg-white hover:border-ink'}`}>{c}</Link>)}
             </div>
           )}
         </div>
       </section>
       <div className="container-page py-10">
         {posts.length === 0 ? (
-          <div className="card px-6 py-14 text-center"><p className="text-lg font-bold">No posts yet</p><p className="mt-1 text-sm text-gray-600">Check back soon, or browse our providers in the meantime.</p><Link href="/providers" className="btn-primary mt-5">Find a provider</Link></div>
+          <div className="card px-6 py-14 text-center"><p className="text-lg font-semibold">No posts yet</p><p className="mt-1 text-sm text-gray-600">Check back soon, or browse our providers in the meantime.</p><Link href="/providers" className="btn-primary mt-5">Find a provider</Link></div>
         ) : (
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {posts.map((p, i) => (
-              <Link key={p.id} href={`/blog/${p.slug}`} className="card group flex flex-col overflow-hidden transition hover:-translate-y-0.5 hover:shadow-md">
+              <Link key={p.id} href={`/blog/${p.slug}`} className="card group flex flex-col overflow-hidden transition">
                 <div className="relative aspect-[16/9] bg-brand-soft">{p.cover_url && <Photo src={p.cover_url} alt="" priority={i < 3} />}</div>
                 <div className="flex flex-1 flex-col p-5">
-                  <span className="badge self-start bg-brand-soft text-brand">{p.category}</span>
-                  <h2 className="mt-3 text-lg font-bold group-hover:text-brand">{p.title}</h2>
+                  <span className="badge self-start bg-surface text-ink">{p.category}</span>
+                  <h2 className="mt-3 text-lg font-semibold group-hover:text-brand">{p.title}</h2>
                   {p.excerpt && <p className="mt-2 line-clamp-3 flex-1 text-sm text-gray-600">{p.excerpt}</p>}
                   <p className="mt-4 text-xs text-gray-500">{fmtDate(p.published_at)} · {p.minutes} min read</p>
                 </div>

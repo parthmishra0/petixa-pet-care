@@ -43,7 +43,7 @@ export default async function AdminBookings({ searchParams }: { searchParams: Pr
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
                   <Link href={`/bookings/${b.id}`} className="font-mono text-sm font-semibold text-brand hover:underline">{b.booking_code}</Link>
-                  <p className="text-lg font-bold">{b.services?.title} <span className="text-base font-normal text-gray-500">· {b.pets?.name}</span></p>
+                  <p className="text-lg font-semibold">{b.services?.title} <span className="text-base font-normal text-gray-500">· {b.pets?.name}</span></p>
                   <p className="text-sm text-gray-600">{fmtDateTime(b.scheduled_at)} · {b.city} · {inr(b.total_amount_inr)}</p>
                   <p className="text-sm text-gray-600">Parent: {b.parent?.full_name} {b.parent?.phone && `· ${b.parent.phone}`}</p>
                 </div>

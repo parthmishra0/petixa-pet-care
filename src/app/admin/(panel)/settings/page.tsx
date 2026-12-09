@@ -24,7 +24,7 @@ export default async function Settings({ searchParams }: { searchParams: Promise
       <Flash error={sp.error} message={sp.message} />
       <div className="grid gap-8 lg:grid-cols-3">
         <form action={saveSettings} className="card space-y-4 p-6 lg:col-span-2">
-          <h2 className="text-lg font-bold">Platform settings</h2>
+          <h2 className="text-lg font-semibold">Platform settings</h2>
           <Field name="handler_payout_percent" label="Handler payout (% of booking amount)" type="number" defaultValue={Number(get('handler_payout_percent') ?? 70)} required hint="Applied when a session is completed." />
           <Field name="upi_id" label="UPI ID shown on the payment QR" defaultValue={String(get('upi_id') ?? '')} required placeholder="petixa@upi" />
           <Field name="support_whatsapp" label="Support WhatsApp number" defaultValue={String(get('support_whatsapp') ?? '')} placeholder="+919000000000" />
@@ -35,7 +35,7 @@ export default async function Settings({ searchParams }: { searchParams: Promise
           <button className="btn-primary">Save settings</button>
         </form>
         <section className="card space-y-3 p-6">
-          <h2 className="text-lg font-bold">Integrations</h2>
+          <h2 className="text-lg font-semibold">Integrations</h2>
           {integrations.map(([n, live, how]) => (
             <div key={n} className="rounded-lg border border-line p-3 text-sm">
               <p className="flex items-center justify-between font-semibold">{n}<span className={`badge ${live ? 'bg-green-100 text-green-800' : 'bg-gray-100 text-gray-700'}`}>{live ? 'Live' : 'Sandbox'}</span></p>
@@ -45,10 +45,10 @@ export default async function Settings({ searchParams }: { searchParams: Promise
         </section>
       </div>
 
-      <h2 className="mb-3 mt-10 text-lg font-bold">Handler payouts</h2>
+      <h2 className="mb-3 mt-10 text-lg font-semibold">Handler payouts</h2>
       <div className="card overflow-x-auto">
         <table className="w-full min-w-[620px]">
-          <thead className="border-b border-line bg-gray-50"><tr><th className="th">Handler</th><th className="th">Booking</th><th className="th">Amount</th><th className="th">Status</th><th className="th"></th></tr></thead>
+          <thead className="border-b border-line bg-surface"><tr><th className="th">Handler</th><th className="th">Booking</th><th className="th">Amount</th><th className="th">Status</th><th className="th"></th></tr></thead>
           <tbody className="divide-y divide-line">
             {!payouts?.length && <tr><td colSpan={5} className="td text-center text-gray-500">Payouts appear when sessions are completed.</td></tr>}
             {(payouts ?? []).map((p: Row) => (

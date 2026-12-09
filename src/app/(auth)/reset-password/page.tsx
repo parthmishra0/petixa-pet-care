@@ -13,7 +13,7 @@ export default async function ResetPage({ searchParams }: { searchParams: Promis
   return (
     <div className="container-page grid min-h-[70vh] place-items-center py-12">
       <div className="w-full max-w-md">
-        <h1 className="text-3xl font-extrabold tracking-tight">Choose a new password</h1>
+        <h1 className="text-3xl font-semibold tracking-tight">Choose a new password</h1>
         <div className="card mt-6 p-6">
           <Flash error={sp.error} />
           <form action={resetPassword} className="space-y-4">

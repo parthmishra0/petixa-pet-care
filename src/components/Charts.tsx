@@ -15,7 +15,7 @@ const inrShort = (n: number) => (n >= 100000 ? `₹${(n / 100000).toFixed(1)}L` 
 function Card({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <div className="card p-5">
-      <h3 className="mb-4 text-sm font-bold">{title}</h3>
+      <h3 className="mb-4 text-sm font-semibold">{title}</h3>
       <div className="h-64">{children}</div>
     </div>
   );

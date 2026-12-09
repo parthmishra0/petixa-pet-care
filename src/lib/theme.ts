@@ -11,7 +11,7 @@ export type FontKey = keyof typeof FONTS;
 
 export const ROUNDNESS = {
   sharp: { label: 'Sharp', btn: '0.25rem', card: '0.25rem', input: '0.25rem' },
-  soft: { label: 'Soft', btn: '0.75rem', card: '1rem', input: '0.75rem' },
+  soft: { label: 'Soft', btn: '0.5rem', card: '0.5rem', input: '0.5rem' },
   pill: { label: 'Pill', btn: '9999px', card: '1.5rem', input: '1rem' },
 } as const;
 export type RoundKey = keyof typeof ROUNDNESS;

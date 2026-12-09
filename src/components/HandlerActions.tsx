@@ -67,7 +67,7 @@ export default function HandlerActions({ bookingId, status }: { bookingId: strin
 
   return (
     <div className="card space-y-4 p-5">
-      <h2 className="text-lg font-bold">{status === 'handler_assigned' ? 'Start this session' : 'Session in progress'}</h2>
+      <h2 className="text-lg font-semibold">{status === 'handler_assigned' ? 'Start this session' : 'Session in progress'}</h2>
       {error && <p role="alert" className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-800">{error}</p>}
       <div>
         <label htmlFor="proof" className="label">Photo</label>

@@ -11,15 +11,15 @@ type P = {
 export default function ProviderCard({ p }: { p: P }) {
   const meta = TYPE_META[p.provider_type as ProviderType];
   return (
-    <Link href={`/providers/${p.slug}`} className="card group flex flex-col p-5 transition hover:-translate-y-0.5 hover:border-brand hover:shadow-md">
+    <Link href={`/providers/${p.slug}`} className="card group flex flex-col p-5 transition hover:border-brand">
       <div className="flex items-start gap-4">
-        <span className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-brand text-xl font-extrabold text-white" aria-hidden>
+        <span className="grid h-14 w-14 shrink-0 place-items-center rounded-[var(--r-card)] border border-line bg-surface text-xl font-semibold text-ink" aria-hidden>
           {p.full_name.trim().charAt(0).toUpperCase()}
         </span>
         <div className="min-w-0">
-          <p className="truncate text-lg font-bold group-hover:text-brand">{p.full_name}</p>
+          <p className="truncate text-lg font-semibold group-hover:text-brand">{p.full_name}</p>
           <p className="text-sm text-gray-600">{meta?.label}</p>
-          {p.is_featured && <span className="badge mt-1 bg-brand-soft text-brand"><Star className="mr-1 h-3 w-3" />Featured</span>}
+          {p.is_featured && <span className="badge mt-1 bg-surface text-ink"><Star className="mr-1 h-3 w-3" />Featured</span>}
         </div>
       </div>
       {p.headline && <p className="mt-3 line-clamp-2 text-sm text-gray-700">{p.headline}</p>}
@@ -33,7 +33,7 @@ export default function ProviderCard({ p }: { p: P }) {
         </div>
       )}
       <div className="mt-4 flex items-end justify-between border-t border-line pt-4">
-        <p className="text-sm"><span className="text-gray-500">from</span> <span className="text-xl font-extrabold">{inr(p.starting_rate_inr)}</span></p>
+        <p className="text-sm"><span className="text-gray-500">from</span> <span className="text-xl font-semibold">{inr(p.starting_rate_inr)}</span></p>
         <span className="text-sm font-semibold text-brand">View profile →</span>
       </div>
     </Link>

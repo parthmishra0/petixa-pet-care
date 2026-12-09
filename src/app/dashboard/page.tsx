@@ -32,10 +32,10 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
       <Flash error={sp.error} message={sp.message} />
 
       {live && (
-        <Link href={`/bookings/${live.id}`} className="mb-6 flex items-center justify-between rounded-xl bg-brand p-5 text-white">
+        <Link href={`/bookings/${live.id}`} className="mb-6 flex items-center justify-between rounded-[var(--r-input)] bg-brand p-5 text-white">
           <div>
-            <p className="text-xs font-bold uppercase tracking-wide text-red-100">Happening now</p>
-            <p className="text-lg font-bold">{live.services?.title} with {live.pets?.name}</p>
+            <p className="text-xs font-semibold uppercase tracking-wide text-red-100">Happening now</p>
+            <p className="text-lg font-semibold">{live.services?.title} with {live.pets?.name}</p>
           </div>
           <span className="btn bg-white text-brand">See live updates</span>
         </Link>
@@ -49,13 +49,13 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
 
       <div className="mt-8 grid gap-6 lg:grid-cols-3">
         <section className="lg:col-span-2">
-          <h2 className="mb-3 flex items-center gap-2 text-lg font-bold"><CalendarDays className="h-5 w-5 text-brand" />Upcoming</h2>
+          <h2 className="mb-3 flex items-center gap-2 text-lg font-semibold"><CalendarDays className="h-5 w-5 text-brand" />Upcoming</h2>
           {!upcoming?.length ? (
             <Empty title="Nothing booked" hint="Book a walk, a stay, grooming or an event." href="/bookings/new" cta="Book a service" />
           ) : (
             <div className="card divide-y divide-line">
               {upcoming.map((b: Row) => (
-                <Link key={b.id} href={`/bookings/${b.id}`} className="flex items-center justify-between gap-4 p-4 hover:bg-gray-50">
+                <Link key={b.id} href={`/bookings/${b.id}`} className="flex items-center justify-between gap-4 p-4 hover:bg-surface">
                   <div>
                     <p className="font-semibold">{b.services?.title} <span className="font-normal text-gray-500">for {b.pets?.name ?? 'your pet'}</span></p>
                     <p className="text-sm text-gray-600">{fmtDateTime(b.scheduled_at)} · {inr(b.total_amount_inr)}</p>
@@ -68,10 +68,10 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
 
           {!!recent?.length && (
             <>
-              <h2 className="mb-3 mt-8 text-lg font-bold">Recent</h2>
+              <h2 className="mb-3 mt-8 text-lg font-semibold">Recent</h2>
               <div className="card divide-y divide-line">
                 {recent.map((b: Row) => (
-                  <Link key={b.id} href={`/bookings/${b.id}`} className="flex items-center justify-between gap-4 p-4 hover:bg-gray-50">
+                  <Link key={b.id} href={`/bookings/${b.id}`} className="flex items-center justify-between gap-4 p-4 hover:bg-surface">
                     <div>
                       <p className="font-semibold">{b.services?.title}</p>
                       <p className="text-sm text-gray-600">{fmtDateTime(b.scheduled_at)}</p>
@@ -83,7 +83,7 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
             </>
           )}
 
-          <h2 className="mb-3 mt-8 flex items-center gap-2 text-lg font-bold"><HeartHandshake className="h-5 w-5 text-brand" />My foster and adoption applications</h2>
+          <h2 className="mb-3 mt-8 flex items-center gap-2 text-lg font-semibold"><HeartHandshake className="h-5 w-5 text-brand" />My foster and adoption applications</h2>
           {!apps?.length ? (
             <div className="card p-5 text-sm text-gray-600">You have not applied yet. <Link href="/aasra-ghar" className="font-semibold text-brand underline">Meet the animals at Aasra Ghar</Link>.</div>
           ) : (
@@ -104,7 +104,7 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
         <aside className="space-y-6">
           <section>
             <div className="mb-3 flex items-center justify-between">
-              <h2 className="flex items-center gap-2 text-lg font-bold"><PawPrint className="h-5 w-5 text-brand" />My pets</h2>
+              <h2 className="flex items-center gap-2 text-lg font-semibold"><PawPrint className="h-5 w-5 text-brand" />My pets</h2>
               <Link href="/pets" className="text-sm font-semibold text-brand">Manage</Link>
             </div>
             {!pets?.length ? (
@@ -112,8 +112,8 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
             ) : (
               <div className="card divide-y divide-line">
                 {pets.map((p: Row) => (
-                  <Link key={p.id} href={`/pets/${p.id}`} className="flex items-center gap-3 p-3 hover:bg-gray-50">
-                    <span className="grid h-10 w-10 place-items-center overflow-hidden rounded-full bg-brand-soft text-brand">
+                  <Link key={p.id} href={`/pets/${p.id}`} className="flex items-center gap-3 p-3 hover:bg-surface">
+                    <span className="grid h-10 w-10 place-items-center overflow-hidden rounded-full bg-surface text-ink">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       {p.photo_url ? <img src={p.photo_url} alt="" className="h-full w-full object-cover" /> : <PawPrint className="h-5 w-5" />}
                     </span>
@@ -126,14 +126,14 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
 
           <section>
             <div className="mb-3 flex items-center justify-between">
-              <h2 className="text-lg font-bold">Latest updates</h2>
+              <h2 className="text-lg font-semibold">Latest updates</h2>
               <Link href="/notifications" className="text-sm font-semibold text-brand">All</Link>
             </div>
             <div className="card divide-y divide-line">
               {!notes?.length && <p className="p-4 text-sm text-gray-600">Updates from your handler show up here.</p>}
               {(notes ?? []).map((n: Row) => (
-                <Link key={n.id} href={n.link ?? '/notifications'} className="block p-3 hover:bg-gray-50">
-                  <p className={`text-sm ${n.is_read ? '' : 'font-bold'}`}>{n.title}</p>
+                <Link key={n.id} href={n.link ?? '/notifications'} className="block p-3 hover:bg-surface">
+                  <p className={`text-sm ${n.is_read ? '' : 'font-semibold'}`}>{n.title}</p>
                   <p className="text-xs text-gray-500">{fmtDateTime(n.created_at)}</p>
                 </Link>
               ))}

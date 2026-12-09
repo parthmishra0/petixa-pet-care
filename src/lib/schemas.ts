@@ -97,6 +97,15 @@ export const providerSchema = z.object({
   phone,
   email: z.string().trim().email('Enter a valid email'),
   pet_types: z.enum(['dogs', 'cats', 'both'], { errorMap: () => ({ message: 'Choose which pets you look after' }) }),
+  experience_with: z.array(z.enum(['reactive', 'pullers', 'young', 'senior'])).default([]),
+  scenario_leash: z.string().trim().min(40, 'Describe your steps for a slipped collar or an aggressive reaction (at least 40 characters)').max(1500),
+  scenario_sick: z.string().trim().min(40, 'Describe what you would do if a pet is sick, injured or refuses food (at least 40 characters)').max(1500),
+  agrees_id_check: z.literal(true, { errorMap: () => ({ message: 'You must agree to government ID verification' }) }),
+  emergency_vet: z.string().trim().min(3, 'Name the nearest emergency vet you know').max(200),
+  backup_plan: z.string().trim().min(10, 'Tell us your backup plan if you are unavailable').max(500),
+  agrees_no_offleash: z.literal(true, { errorMap: () => ({ message: 'You must agree to never walk dogs off-leash in public' }) }),
+  agrees_updates: z.literal(true, { errorMap: () => ({ message: 'You must agree to send regular photo or video updates' }) }),
+  reference_note: z.string().trim().max(600).optional(),
   available_days: z.array(z.enum(DAYS)).min(1, 'Choose at least one day you are available'),
   services: z
     .array(
@@ -118,3 +127,36 @@ export const inquirySchema = z.object({
   preferred_date: z.string().optional(),
   message: z.string().trim().min(5, 'Write a short message for the provider').max(1000),
 });
+
+export const aasraApplicationSchema = z
+  .object({
+    id: z.string().uuid(),
+    full_name: z.string().trim().min(2, 'Enter your full name').max(80),
+    phone,
+    email: z.string().trim().email('Enter a valid email').max(120),
+    city: z.enum(CITY_LIST, { errorMap: () => ({ message: 'Choose your city' }) }),
+    area: z.string().trim().min(2, 'Enter your locality or area').max(80),
+    home_type: z.enum(['apartment', 'independent_house'], { errorMap: () => ({ message: 'Choose your home type' }) }),
+    indoor_space: z.string().trim().min(10, 'Describe the indoor space you could offer (at least 10 characters)').max(800),
+    household_consent: z.literal(true, { errorMap: () => ({ message: 'Everyone you live with must agree before you apply' }) }),
+    has_pets: z.boolean(),
+    pets_note: z.string().trim().max(400).optional(),
+    animals: z.enum(['dogs', 'cats', 'both'], { errorMap: () => ({ message: 'Choose which animals you can foster' }) }),
+    duration: z.enum(['up_to_1_week', '1_to_2_weeks', '2_to_4_weeks', 'over_1_month'], { errorMap: () => ({ message: 'Choose how long you can host' }) }),
+    medical_training: z.boolean(),
+    medical_details: z.string().trim().max(600).optional(),
+    rescue_experience: z.boolean(),
+    rescue_details: z.string().trim().max(800).optional(),
+    photo_paths: z.array(z.string()).min(3, 'Add at least 3 photos of your home').max(6, 'You can add up to 6 photos'),
+  })
+  .superRefine((v, ctx) => {
+    if (v.medical_training && !v.medical_details) ctx.addIssue({ code: 'custom', path: ['medical_details'], message: 'Tell us about your medical or first-aid training' });
+    if (v.rescue_experience && !v.rescue_details) ctx.addIssue({ code: 'custom', path: ['rescue_details'], message: 'Tell us about your rescue or fostering experience' });
+  });
+
+export const EXPERIENCE_WITH = {
+  reactive: 'Reactive or anxious pets',
+  pullers: 'Strong leash-pullers',
+  young: 'Puppies and kittens',
+  senior: 'Senior pets',
+} as const;

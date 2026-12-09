@@ -20,10 +20,10 @@ export default async function EditPet({ params, searchParams }: { params: Promis
       <Flash error={sp.error} message={sp.message} />
       {pet.photo_url && (
         // eslint-disable-next-line @next/next/no-img-element
-        <img src={pet.photo_url} alt={pet.name} className="mb-5 h-48 w-48 rounded-xl border border-line object-cover" />
+        <img src={pet.photo_url} alt={pet.name} className="mb-5 h-48 w-48 rounded-[var(--r-input)] border border-line object-cover" />
       )}
       <PetForm action={updatePet} pet={pet} submitLabel="Save changes" />
-      <form action={deletePet} className="mt-6 flex items-center justify-between rounded-xl border border-red-200 bg-red-50 p-4">
+      <form action={deletePet} className="mt-6 flex items-center justify-between rounded-[var(--r-input)] border border-red-200 bg-red-50 p-4">
         <input type="hidden" name="id" value={pet.id} />
         <p className="text-sm text-red-800">Delete this profile. Past bookings are kept in your history.</p>
         <button className="btn-outline btn-sm border-red-300 text-red-700 hover:border-red-600">Delete pet</button>

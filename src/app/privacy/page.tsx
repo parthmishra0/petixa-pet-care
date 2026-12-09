@@ -3,7 +3,7 @@ export const generateMetadata = () => pageMeta({ title: 'Privacy policy', descri
 
 const S = ({ t, children }: { t: string; children: React.ReactNode }) => (
   <section className="mt-8">
-    <h2 className="text-xl font-bold">{t}</h2>
+    <h2 className="text-xl font-semibold">{t}</h2>
     <div className="mt-2 space-y-3 leading-relaxed text-gray-700">{children}</div>
   </section>
 );
@@ -11,7 +11,7 @@ const S = ({ t, children }: { t: string; children: React.ReactNode }) => (
 export default function Privacy() {
   return (
     <div className="container-page max-w-3xl py-14">
-      <h1 className="text-4xl font-extrabold tracking-tight">Privacy policy</h1>
+      <h1 className="text-4xl font-semibold tracking-tight">Privacy policy</h1>
       <p className="mt-2 text-sm text-gray-500">Last updated: 9 December 2026</p>
       <p className="mt-6 leading-relaxed text-gray-700">
         Petixa Pet Care (“Petixa”, “we”) runs a platform where pet parents book care from trained handlers and where we manage the Aasra Ghar rescue foster programme. This policy explains what we collect, why, and the choices you have.

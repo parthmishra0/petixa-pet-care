@@ -15,12 +15,12 @@ export default async function B2B({ searchParams }: { searchParams: Promise<{ er
       <Flash error={sp.error} message={sp.message} />
       <div className="mb-6 grid gap-4 sm:grid-cols-3">
         {(['lead', 'active', 'completed'] as const).map((s) => (
-          <div key={s} className="card p-5"><StatusBadge status={s} /><p className="mt-3 text-2xl font-extrabold">{inr(total(s))}</p><p className="text-xs text-gray-500">{(data ?? []).filter((c: Row) => c.status === s).length} campaign(s)</p></div>
+          <div key={s} className="card p-5"><StatusBadge status={s} /><p className="mt-3 text-2xl font-semibold">{inr(total(s))}</p><p className="text-xs text-gray-500">{(data ?? []).filter((c: Row) => c.status === s).length} campaign(s)</p></div>
         ))}
       </div>
       <div className="card mb-10 overflow-x-auto">
         <table className="w-full min-w-[760px]">
-          <thead className="border-b border-line bg-gray-50"><tr><th className="th">Brand</th><th className="th">Contact</th><th className="th">Campaign</th><th className="th">City</th><th className="th">Budget</th><th className="th">Status</th><th className="th"></th></tr></thead>
+          <thead className="border-b border-line bg-surface"><tr><th className="th">Brand</th><th className="th">Contact</th><th className="th">Campaign</th><th className="th">City</th><th className="th">Budget</th><th className="th">Status</th><th className="th"></th></tr></thead>
           <tbody className="divide-y divide-line">
             {!data?.length && <tr><td colSpan={7} className="td text-center text-gray-500">No campaigns yet.</td></tr>}
             {(data ?? []).map((c: Row) => (
@@ -46,7 +46,7 @@ export default async function B2B({ searchParams }: { searchParams: Promise<{ er
         </table>
       </div>
 
-      <h2 className="mb-3 text-lg font-bold">Add a campaign</h2>
+      <h2 className="mb-3 text-lg font-semibold">Add a campaign</h2>
       <form action={createCampaign} className="card space-y-4 p-6">
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           <Field name="brand_name" label="Brand" required />

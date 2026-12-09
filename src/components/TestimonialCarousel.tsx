@@ -24,7 +24,7 @@ export default function TestimonialCarousel({ items }: { items: Array<{ quote: s
           <figure key={i} className="card flex w-[88%] shrink-0 snap-center flex-col p-6 sm:w-[60%] lg:w-[calc(33.333%-14px)]" aria-label={`Testimonial ${i + 1} of ${items.length}`}>
             <Quote className="h-6 w-6 text-brand" aria-hidden />
             <blockquote className="mt-3 flex-1 leading-relaxed text-gray-700">{t.quote}</blockquote>
-            <figcaption className="mt-4 text-sm"><span className="font-bold">{t.name}</span>{t.role && <span className="text-gray-500"> · {t.role}</span>}</figcaption>
+            <figcaption className="mt-4 text-sm"><span className="font-semibold">{t.name}</span>{t.role && <span className="text-gray-500"> · {t.role}</span>}</figcaption>
           </figure>
         ))}
       </div>

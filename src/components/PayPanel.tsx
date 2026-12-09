@@ -104,7 +104,7 @@ export default function PayPanel({
 
   return (
     <div className="card p-5">
-      <h2 className="text-lg font-bold">Pay {amountLabel}</h2>
+      <h2 className="text-lg font-semibold">Pay {amountLabel}</h2>
       <p className="text-sm text-gray-600">Your booking is confirmed once the payment is received.</p>
       <div role="tablist" className="mt-4 grid grid-cols-3 gap-2">
         {tabs.map(([m, t, I]) => (
@@ -113,7 +113,7 @@ export default function PayPanel({
             role="tab"
             aria-selected={method === m}
             onClick={() => setMethod(m)}
-            className={cx('flex items-center justify-center gap-2 rounded-lg border px-3 py-2.5 text-sm font-semibold', method === m ? 'border-brand bg-brand-soft text-brand' : 'border-line hover:border-ink')}
+            className={cx('flex items-center justify-center gap-2 rounded-lg border px-3 py-2.5 text-sm font-semibold', method === m ? 'border-brand bg-surface text-ink' : 'border-line hover:border-ink')}
           >
             <I className="h-4 w-4" />{t}
           </button>
@@ -149,7 +149,7 @@ export default function PayPanel({
       {method === 'razorpay' && (
         <div className="mt-5 space-y-3">
           {sandbox && (
-            <p className="rounded-lg border border-line bg-gray-50 px-3 py-2 text-xs text-gray-600">
+            <p className="rounded-lg border border-line bg-surface px-3 py-2 text-xs text-gray-600">
               Razorpay is in sandbox mode. No real money moves, and the payment is recorded as paid so you can test the whole flow.
             </p>
           )}

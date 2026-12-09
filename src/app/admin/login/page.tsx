@@ -12,15 +12,15 @@ export default async function AdminLogin({ searchParams }: { searchParams: Promi
   const { user, profile } = await getSessionProfile();
   const wrongAccount = !!user && profile?.role !== 'admin';
   return (
-    <div className="grid min-h-[80vh] place-items-center bg-gray-50 px-4 py-12">
+    <div className="grid min-h-[80vh] place-items-center bg-surface px-4 py-12">
       <div className="w-full max-w-sm">
         <div className="mb-6 flex justify-center"><Logo height={64} /></div>
         <div className="card p-6">
-          <h1 className="flex items-center gap-2 text-xl font-extrabold tracking-tight"><ShieldCheck className="h-5 w-5 text-brand" />Admin sign in</h1>
+          <h1 className="flex items-center gap-2 text-xl font-semibold tracking-tight"><ShieldCheck className="h-5 w-5 text-brand" />Admin sign in</h1>
           <p className="mt-1 text-sm text-gray-600">Restricted to Petixa administrators.</p>
           <div className="mt-5"><Flash error={sp.error} /></div>
           {wrongAccount && (
-            <div className="mb-4 rounded-lg border border-line bg-gray-50 p-3 text-sm text-gray-700">
+            <div className="mb-4 rounded-lg border border-line bg-surface p-3 text-sm text-gray-700">
               You are signed in without admin access.
               <form action={adminSignOut} className="mt-2"><button className="btn-outline btn-sm">Sign out and use another account</button></form>
             </div>

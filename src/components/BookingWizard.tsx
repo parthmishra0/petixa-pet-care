@@ -116,13 +116,13 @@ export default function BookingWizard({
                 return (
                   <button key={s.id} type="button" onClick={() => setServiceId(s.id)} aria-pressed={on} className={cx('card p-5 text-left transition', on ? 'border-brand ring-2 ring-brand-soft' : 'hover:border-ink')}>
                     <div className="flex items-start justify-between gap-3">
-                      <span className="grid h-10 w-10 place-items-center rounded-lg bg-brand-soft text-brand"><I className="h-5 w-5" /></span>
+                      <span className="grid h-10 w-10 place-items-center rounded-lg bg-surface text-ink"><I className="h-5 w-5" /></span>
                       <span className="text-right">
-                        <span className="block text-lg font-extrabold">{inr(s.base_price_inr)}</span>
+                        <span className="block text-lg font-semibold">{inr(s.base_price_inr)}</span>
                         <span className="text-xs text-gray-500">{duration(s.duration_mins)}</span>
                       </span>
                     </div>
-                    <p className="mt-3 font-bold">{s.title}</p>
+                    <p className="mt-3 font-semibold">{s.title}</p>
                     <p className="mt-1 line-clamp-3 text-sm text-gray-600">{s.description}</p>
                     {s.event_starts_at && <p className="mt-2 text-xs font-semibold text-brand">{when(s.event_starts_at)}</p>}
                   </button>
@@ -187,7 +187,7 @@ export default function BookingWizard({
             ))}
             <div className="flex justify-between px-5 py-4">
               <span className="font-semibold">Total</span>
-              <span className="text-xl font-extrabold text-brand">{inr(service.base_price_inr)}</span>
+              <span className="text-xl font-semibold text-brand">{inr(service.base_price_inr)}</span>
             </div>
           </div>
           <fieldset>
@@ -195,7 +195,7 @@ export default function BookingWizard({
             <div className="grid gap-3 sm:grid-cols-3">
               {([['upi_qr', 'UPI QR', 'Scan and pay'], ['razorpay', 'Card or UPI', 'Through Razorpay'], ['cash', 'Cash', 'Pay your handler']] as const).map(([m, t, d]) => (
                 <button key={m} type="button" onClick={() => setMethod(m)} aria-pressed={method === m} className={cx('card p-4 text-left', method === m ? 'border-brand bg-brand-soft' : 'hover:border-ink')}>
-                  <span className="block font-bold">{t}</span>
+                  <span className="block font-semibold">{t}</span>
                   <span className="text-xs text-gray-600">{d}</span>
                 </button>
               ))}

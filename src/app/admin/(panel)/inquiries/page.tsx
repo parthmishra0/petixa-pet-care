@@ -39,7 +39,7 @@ export default async function Inquiries({ searchParams }: { searchParams: Promis
           <article key={i.id} className="card p-5">
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div>
-                <p className="font-bold">{i.name} <span className="font-normal text-gray-500">→ {i.providers?.full_name}</span></p>
+                <p className="font-semibold">{i.name} <span className="font-normal text-gray-500">→ {i.providers?.full_name}</span></p>
                 <p className="text-sm text-gray-600">
                   <a href={`tel:${i.phone}`} className="underline">{i.phone}</a>
                   {i.email && <> · <a href={`mailto:${i.email}`} className="underline">{i.email}</a></>} · {fmtDateTime(i.created_at)}
@@ -96,7 +96,7 @@ async function ContactMessages({ sp, supabase, filter, pNew, cNew }: { sp: { err
           <article key={i.id} className="card p-5">
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div>
-                <p className="font-bold">{i.name} <span className="font-normal text-gray-500">· {CONTACT_TOPICS.find((t) => t.value === i.topic)?.label ?? label(i.topic)}</span></p>
+                <p className="font-semibold">{i.name} <span className="font-normal text-gray-500">· {CONTACT_TOPICS.find((t) => t.value === i.topic)?.label ?? label(i.topic)}</span></p>
                 <p className="text-sm text-gray-600">
                   <a href={`tel:${i.phone}`} className="underline">{i.phone}</a>
                   {i.email && <> · <a href={`mailto:${i.email}`} className="underline">{i.email}</a></>} · {fmtDateTime(i.created_at)}

@@ -42,7 +42,7 @@ export default async function PagesAdmin({ searchParams }: { searchParams: Promi
             <details key={s.key} open={sp.open === s.key} className="card group">
               <summary className="flex cursor-pointer list-none flex-wrap items-center justify-between gap-3 p-4">
                 <div>
-                  <p className="font-bold">{s.def.title} {!s.enabled && <span className="badge ml-1 bg-gray-100 text-gray-600">Hidden</span>}</p>
+                  <p className="font-semibold">{s.def.title} {!s.enabled && <span className="badge ml-1 bg-gray-100 text-gray-600">Hidden</span>}</p>
                   {s.def.description && <p className="text-xs text-gray-500">{s.def.description}</p>}
                 </div>
                 <span className="text-xs font-semibold text-brand group-open:hidden">Edit</span>
@@ -65,8 +65,8 @@ export default async function PagesAdmin({ searchParams }: { searchParams: Promi
                     <div className="space-y-3">
                       <p className="text-sm font-semibold">{s.def.list.label}s <span className="font-normal text-gray-500">(leave a row empty to remove it, up to {s.def.list.max})</span></p>
                       {Array.from({ length: rowsToShow }).map((_, i) => (
-                        <div key={i} className="space-y-3 rounded-lg border border-line bg-gray-50 p-3">
-                          <p className="text-xs font-bold uppercase tracking-wide text-gray-500">{s.def.list!.label} {i + 1}</p>
+                        <div key={i} className="space-y-3 rounded-lg border border-line bg-surface p-3">
+                          <p className="text-xs font-semibold uppercase tracking-wide text-gray-500">{s.def.list!.label} {i + 1}</p>
                           {s.def.list!.fields.map((f) => <Input key={f.name} f={f} name={`i${i}_${f.name}`} value={items[i]?.[f.name] ?? ''} />)}
                         </div>
                       ))}

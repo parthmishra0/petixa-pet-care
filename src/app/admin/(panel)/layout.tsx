@@ -9,7 +9,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
   await requireAdmin();
   return (
     <div>
-      <div className="border-b border-line bg-gray-50">
+      <div className="border-b border-line bg-surface">
         <div className="container-page flex items-center justify-between gap-3">
           <div className="min-w-0 flex-1"><AdminTabs /></div>
           <form action={adminSignOut}><button className="btn-ghost btn-sm shrink-0 text-xs">Sign out</button></form>

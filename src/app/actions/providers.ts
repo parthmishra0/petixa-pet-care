@@ -26,6 +26,15 @@ export async function applyProvider(formData: FormData) {
     phone: str(formData, 'phone'),
     email: str(formData, 'email'),
     pet_types: str(formData, 'pet_types'),
+    experience_with: ['reactive', 'pullers', 'young', 'senior'].filter((k) => formData.get(`exp_${k}`) === 'on'),
+    scenario_leash: str(formData, 'scenario_leash'),
+    scenario_sick: str(formData, 'scenario_sick'),
+    agrees_id_check: formData.get('agrees_id_check') === 'on',
+    emergency_vet: str(formData, 'emergency_vet'),
+    backup_plan: str(formData, 'backup_plan'),
+    agrees_no_offleash: formData.get('agrees_no_offleash') === 'on',
+    agrees_updates: formData.get('agrees_updates') === 'on',
+    reference_note: str(formData, 'reference_note'),
     available_days: DAYS.filter((d) => formData.get(`day_${d}`) === 'on'),
     services,
   });
@@ -33,7 +42,7 @@ export async function applyProvider(formData: FormData) {
   const supabase = await createClient();
   const { error } = await supabase.rpc('submit_provider', { p: { ...parsed.data!, website: str(formData, 'website') } });
   if (error) fail('/providers/apply', 'We could not save your profile. Please check the details and try again.');
-  done('/providers/apply', 'Thank you. Your profile has been sent to the Petixa team. We review every profile and will contact you before it goes live.');
+  done('/providers/apply', 'Your application has been submitted for manual review. Shortlisted candidates will be contacted by the Petixa team to schedule a manual interview before approval.');
 }
 
 export async function sendInquiry(formData: FormData) {
@@ -55,19 +64,47 @@ export async function sendInquiry(formData: FormData) {
   done(`${back}#inquiry`, 'Your message has been sent. The Petixa team will connect you with this provider shortly.');
 }
 
+const PROVIDER_STATUSES = ['pending', 'shortlisted', 'interview', 'approved', 'rejected'];
+const PROVIDER_STATUS_MSG: Record<string, string> = {
+  pending: 'Moved back to pending review.',
+  shortlisted: 'Shortlisted. Contact the candidate to set up an interview.',
+  interview: 'Marked as interview scheduled.',
+  approved: 'Approved. The profile is now public.',
+  rejected: 'Application rejected.',
+};
+
 export async function setProviderStatus(formData: FormData) {
   const back = str(formData, 'back') || '/admin/providers';
   const { supabase } = await requireRole(['admin'], back);
   const status = str(formData, 'status');
-  if (!['pending', 'approved', 'rejected'].includes(status)) fail(back, 'Unknown status');
-  const { error } = await supabase
+  if (!PROVIDER_STATUSES.includes(status)) fail(back, 'Unknown status');
+  const rawAt = str(formData, 'interview_at');
+  let interview_at: string | null = null;
+  if (rawAt) {
+    // The admin enters Indian time (datetime-local has no zone).
+    const d = new Date(`${rawAt}:00+05:30`);
+    if (Number.isNaN(d.getTime())) fail(back, 'That interview date and time is not valid.');
+    interview_at = d.toISOString();
+  }
+  if (status === 'interview' && !interview_at) fail(back, 'Set the interview date and time first.');
+  const pet = str(formData, 'pet_types');
+  const { data, error } = await supabase
     .from('providers')
-    .update({ status, is_featured: status === 'approved' && formData.get('is_featured') === 'on', pet_types: ['dogs', 'cats', 'both'].includes(str(formData, 'pet_types')) ? str(formData, 'pet_types') : 'both', admin_note: str(formData, 'admin_note').slice(0, 300) || null })
-    .eq('id', str(formData, 'provider_id'));
-  if (error) { console.error('setProviderStatus failed', error.code, error.message); fail(back, 'Could not update this profile.'); }
+    .update({
+      status,
+      is_featured: status === 'approved' && formData.get('is_featured') === 'on',
+      pet_types: ['dogs', 'cats', 'both'].includes(pet) ? pet : 'both',
+      admin_note: str(formData, 'admin_note').slice(0, 300) || null,
+      screening_notes: str(formData, 'screening_notes').slice(0, 2000) || null,
+      interview_at,
+    })
+    .eq('id', str(formData, 'provider_id'))
+    .select('id');
+  if (error) console.error('setProviderStatus failed', error.code, error.message);
+  if (error || !data?.length) fail(back, 'Could not update this profile.');
   revalidateTag('providers');
   revalidatePath('/providers');
-  done(back, status === 'approved' ? 'Approved. The profile is now public.' : status === 'rejected' ? 'Profile rejected.' : 'Moved back to pending.');
+  done(back, PROVIDER_STATUS_MSG[status]);
 }
 
 export async function setInquiryStatus(formData: FormData) {

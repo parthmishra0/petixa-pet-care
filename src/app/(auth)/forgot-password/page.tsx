@@ -9,7 +9,7 @@ export default async function ForgotPage({ searchParams }: { searchParams: Promi
   return (
     <div className="container-page grid min-h-[70vh] place-items-center py-12">
       <div className="w-full max-w-md">
-        <h1 className="text-3xl font-extrabold tracking-tight">Reset your password</h1>
+        <h1 className="text-3xl font-semibold tracking-tight">Reset your password</h1>
         <p className="mt-1 text-sm text-gray-600">Enter your email and we will send you a link to set a new one.</p>
         <div className="card mt-6 p-6">
           <Flash error={sp.error} message={sp.message} />

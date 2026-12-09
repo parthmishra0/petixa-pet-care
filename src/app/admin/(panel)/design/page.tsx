@@ -25,7 +25,7 @@ export default async function Design({ searchParams }: { searchParams: Promise<{
 
       <form action={saveTheme} className="space-y-6">
         <section className="card space-y-5 p-6">
-          <h2 className="font-bold">Logo and icons</h2>
+          <h2 className="font-semibold">Logo and icons</h2>
           <ImageField name="logo_url" label="Site logo" defaultValue={t.logo_url} folder="brand" hint={`Default is the Petixa logo (${DEFAULT_LOGO}).`} />
           <RangeField name="logo_height" label="Logo height in the navbar" min={24} max={80} defaultValue={t.logo_height} />
           <ImageField name="favicon_url" label="Favicon (browser tab icon)" defaultValue={t.favicon_url} folder="brand" hint="Square image, at least 256 px. Leave empty for the default." />
@@ -33,7 +33,7 @@ export default async function Design({ searchParams }: { searchParams: Promise<{
         </section>
 
         <section className="card p-6">
-          <h2 className="font-bold">Colours</h2>
+          <h2 className="font-semibold">Colours</h2>
           <div className="mt-4 grid gap-5 sm:grid-cols-2">
             <ColorField name="primary" label="Brand primary" defaultValue={t.primary} />
             <ColorField name="accent" label="Secondary / accent (footer, dark bands)" defaultValue={t.accent} />
@@ -44,7 +44,7 @@ export default async function Design({ searchParams }: { searchParams: Promise<{
         </section>
 
         <section className="card space-y-5 p-6">
-          <h2 className="font-bold">Style</h2>
+          <h2 className="font-semibold">Style</h2>
           <div>
             <label className="label" htmlFor="font">Font pairing</label>
             <select id="font" name="font" defaultValue={t.font} className="input max-w-xs">
@@ -79,7 +79,7 @@ export default async function Design({ searchParams }: { searchParams: Promise<{
 
       <form action={saveGeneral} className="mt-10 space-y-6">
         <section className="card space-y-4 p-6">
-          <h2 className="font-bold">Site details</h2>
+          <h2 className="font-semibold">Site details</h2>
           <div className="grid gap-4 sm:grid-cols-2">
             <div><label className="label" htmlFor="site_name">Site name</label><input id="site_name" name="site_name" defaultValue={g.site_name} required className="input" /></div>
             <div><label className="label" htmlFor="email">Contact email</label><input id="email" name="email" type="email" defaultValue={g.email} className="input" /></div>
@@ -94,7 +94,7 @@ export default async function Design({ searchParams }: { searchParams: Promise<{
             <input name="announcement_text" defaultValue={g.announcement_text} maxLength={200} placeholder="e.g. Now serving Raipur" className="input mt-3" aria-label="Announcement text" />
           </div>
           <div className="space-y-3 rounded-lg border border-line p-4">
-            <h3 className="text-sm font-bold">Search engine defaults (SEO)</h3>
+            <h3 className="text-sm font-semibold">Search engine defaults (SEO)</h3>
             <div>
               <label className="label" htmlFor="seo_title">Default site title</label>
               <input id="seo_title" name="seo_title" defaultValue={g.seo_title} maxLength={70} placeholder="Petixa Pet Care | Trained pet sitters, dog walkers and groomers" className="input" />

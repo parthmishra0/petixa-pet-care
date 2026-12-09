@@ -3,11 +3,11 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
 const MAIN: Array<[string, string]> = [
-  ['Overview', '/admin'], ['Providers', '/admin/providers'], ['Inquiries', '/admin/inquiries'],
+  ['Overview', '/admin'], ['Providers', '/admin/providers'], ['Aasra Ghar', '/admin/aasra-ghar'], ['Inquiries', '/admin/inquiries'],
   ['Blog', '/admin/blog'], ['Pages & Sections', '/admin/pages'], ['Design & Theme', '/admin/design'],
 ];
 const MORE: Array<[string, string]> = [
-  ['Bookings', '/admin/bookings'], ['People', '/admin/people'], ['Aasra Ghar', '/admin/aasra-ghar'], ['B2B', '/admin/b2b'], ['Payouts', '/admin/settings'],
+  ['Bookings', '/admin/bookings'], ['People', '/admin/people'], ['B2B', '/admin/b2b'], ['Payouts', '/admin/settings'],
 ];
 
 export default function AdminTabs() {

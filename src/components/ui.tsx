@@ -15,8 +15,8 @@ export async function Logo({ light = false, height, showName = true }: { light?:
     <img src={theme.logo_url} alt="" style={{ height: h, width: 'auto' }} />
   );
   return (
-    <span className="inline-flex items-center gap-2.5 font-extrabold tracking-tight">
-      <span className={light ? 'rounded-xl bg-white p-1.5' : ''}>{mark}</span>
+    <span className="inline-flex items-center gap-2.5 font-semibold tracking-tight">
+      <span className={light ? 'rounded-[var(--r-input)] bg-white p-1.5' : ''}>{mark}</span>
       {showName && <span className={cx('hidden text-lg sm:inline', light ? 'text-white' : 'text-ink')}>{general.site_name}</span>}
       <span className="sr-only sm:hidden">{general.site_name}</span>
     </span>
@@ -47,7 +47,7 @@ export function PageHeader({ title, subtitle, action }: { title: string; subtitl
   return (
     <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
       <div>
-        <h1 className="text-2xl font-extrabold tracking-tight sm:text-3xl">{title}</h1>
+        <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">{title}</h1>
         {subtitle && <p className="mt-1 text-sm text-gray-600">{subtitle}</p>}
       </div>
       {action}
@@ -74,7 +74,7 @@ export function Stat({ title, value, hint }: { title: string; value: string | nu
   return (
     <div className="card p-5">
       <p className="text-xs font-semibold uppercase tracking-wide text-gray-500">{title}</p>
-      <p className="mt-2 text-3xl font-extrabold tracking-tight">{value}</p>
+      <p className="mt-2 text-3xl font-semibold tracking-tight">{value}</p>
       {hint && <p className="mt-1 text-xs text-gray-500">{hint}</p>}
     </div>
   );

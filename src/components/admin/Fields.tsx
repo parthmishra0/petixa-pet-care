@@ -31,7 +31,7 @@ export function ImageField({ name, label, defaultValue = '', folder, hint }: { n
     <div>
       <label className="label" htmlFor={`f-${name}`}>{label}</label>
       <div className="flex flex-wrap items-center gap-3">
-        <span className="grid h-16 w-16 shrink-0 place-items-center overflow-hidden rounded-lg border border-line bg-gray-50 bg-[length:12px_12px]">
+        <span className="grid h-16 w-16 shrink-0 place-items-center overflow-hidden rounded-lg border border-line bg-surface bg-[length:12px_12px]">
           {url ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img src={url} alt="" className="max-h-full max-w-full object-contain" />
@@ -71,7 +71,7 @@ export function RangeField({ name, label, min, max, defaultValue, unit = 'px' }:
   const [v, setV] = useState(defaultValue);
   return (
     <div>
-      <label className="label" htmlFor={`r-${name}`}>{label}: <span className="font-bold">{v}{unit}</span></label>
+      <label className="label" htmlFor={`r-${name}`}>{label}: <span className="font-semibold">{v}{unit}</span></label>
       <input id={`r-${name}`} name={name} type="range" min={min} max={max} value={v} onChange={(e) => setV(Number(e.target.value))} className="w-full accent-brand" />
     </div>
   );

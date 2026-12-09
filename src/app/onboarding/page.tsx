@@ -11,12 +11,12 @@ export default async function OnboardingPage({ searchParams }: { searchParams: P
     <div className="container-page py-12">
       <div className="mx-auto max-w-xl">
         <p className="text-sm font-semibold text-brand">Step 1 of 1</p>
-        <h1 className="mt-1 text-3xl font-extrabold tracking-tight">Let us get to know you and your pet</h1>
+        <h1 className="mt-1 text-3xl font-semibold tracking-tight">Let us get to know you and your pet</h1>
         <p className="mt-2 text-sm text-gray-600">This helps your handler arrive prepared. You can edit everything later.</p>
         <form action={completeOnboarding} className="mt-6 space-y-6">
           <Flash error={sp.error} />
           <section className="card space-y-4 p-6">
-            <h2 className="font-bold">About you</h2>
+            <h2 className="font-semibold">About you</h2>
             <Field name="phone" label="Mobile number" type="tel" required defaultValue={profile.phone} placeholder="98450 12345" />
             <SelectField name="city" label="City" options={[...CITIES]} defaultValue={profile.city} required />
             <label className="flex items-start gap-3 text-sm">
@@ -26,7 +26,7 @@ export default async function OnboardingPage({ searchParams }: { searchParams: P
           </section>
           <section className="card space-y-4 p-6">
             <div>
-              <h2 className="font-bold">Your first pet</h2>
+              <h2 className="font-semibold">Your first pet</h2>
               <p className="text-xs text-gray-500">Optional. You can skip this and add pets later.</p>
             </div>
             <Field name="pet_name" label="Pet name" />

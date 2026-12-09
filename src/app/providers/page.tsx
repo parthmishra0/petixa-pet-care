@@ -31,7 +31,7 @@ const href = (f: Filters) => {
   if (f.max) q.set('max', String(f.max));
   return q.size ? `/providers?${q}` : '/providers';
 };
-const chip = (on: boolean) => `press inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-semibold transition ${on ? 'border-brand bg-brand text-white' : 'border-line bg-white hover:border-ink'}`;
+const chip = (on: boolean) => `press inline-flex items-center gap-2 rounded-[var(--r-btn)] border px-3.5 py-2 text-sm font-medium transition-colors duration-150 ${on ? 'border-ink bg-ink text-white' : 'border-line bg-white hover:border-ink'}`;
 
 export default async function Providers({ searchParams }: { searchParams: Promise<{ type?: string; city?: string; area?: string; max?: string; day?: string; pet?: string }> }) {
   const sp = await searchParams;
@@ -57,10 +57,10 @@ export default async function Providers({ searchParams }: { searchParams: Promis
 
   return (
     <div>
-      <section className="border-b border-line bg-gradient-to-b from-brand-soft to-page">
+      <section className="border-b border-line bg-white">
         <div className="container-page py-12 md:py-16">
-          <p className="text-sm font-bold uppercase tracking-wide text-brand">Provider directory</p>
-          <h1 className="mt-2 max-w-3xl text-4xl font-extrabold tracking-tight sm:text-5xl">Find someone your pet will love</h1>
+          <p className="eyebrow">Provider directory</p>
+          <h1 className="mt-2 max-w-3xl text-4xl font-semibold tracking-tight sm:text-5xl">Find someone your pet will love</h1>
           <p className="mt-3 max-w-2xl text-lg text-gray-600">Every profile here has been reviewed by the Petixa team before it appears. Compare rates, check availability and send an inquiry.</p>
           <div className="mt-6 flex flex-wrap gap-2" role="group" aria-label="Service type">
             <Link href={href({ ...f, type: undefined })} className={chip(!f.type)} aria-pressed={!f.type}><Search className="h-4 w-4" aria-hidden />All providers</Link>
@@ -72,7 +72,7 @@ export default async function Providers({ searchParams }: { searchParams: Promis
       <div className="container-page grid gap-8 py-10 lg:grid-cols-4">
         <aside className="card h-fit space-y-5 p-5 lg:sticky lg:top-24" aria-label="Filters">
           <div className="flex items-center justify-between">
-            <h2 className="font-bold">Filters {count > 0 && <span className="badge ml-1 bg-brand text-white">{count}</span>}</h2>
+            <h2 className="font-semibold">Filters {count > 0 && <span className="badge ml-1 bg-brand text-white">{count}</span>}</h2>
             {count > 0 && <Link href="/providers" className="inline-flex items-center gap-1 text-sm font-semibold text-brand hover:underline"><RotateCcw className="h-3.5 w-3.5" aria-hidden />Reset</Link>}
           </div>
           <div>
@@ -109,7 +109,7 @@ export default async function Providers({ searchParams }: { searchParams: Promis
             <div className="mb-4 flex flex-wrap items-center gap-2" aria-label="Active filters">
               <span className="text-sm font-semibold">{count} filter{count === 1 ? '' : 's'} active:</span>
               {activeChips.map(([l, next]) => (
-                <Link key={l} href={href(next)} className="inline-flex items-center gap-1.5 rounded-full bg-brand-soft px-3 py-1 text-sm font-semibold text-brand transition hover:bg-brand hover:text-white" aria-label={`Remove filter ${l}`}>{l}<X className="h-3.5 w-3.5" aria-hidden /></Link>
+                <Link key={l} href={href(next)} className="inline-flex items-center gap-1.5 rounded-[var(--r-btn)] border border-line bg-white px-3 py-1 text-sm font-medium text-ink transition-colors duration-150 hover:border-ink" aria-label={`Remove filter ${l}`}>{l}<X className="h-3.5 w-3.5" aria-hidden /></Link>
               ))}
               <Link href="/providers" className="text-sm font-medium text-gray-600 underline">Clear all</Link>
             </div>
@@ -117,7 +117,7 @@ export default async function Providers({ searchParams }: { searchParams: Promis
           <p className="mb-4 text-sm text-gray-600" aria-live="polite">{list.length} provider{list.length === 1 ? '' : 's'}{count ? ' match your filters' : ''}</p>
           {list.length === 0 ? (
             <div className="card flex flex-col items-center gap-3 px-6 py-14 text-center">
-              <p className="text-lg font-bold">{count ? 'No providers match those filters yet' : 'Our first providers are being approved'}</p>
+              <p className="text-lg font-semibold">{count ? 'No providers match those filters yet' : 'Our first providers are being approved'}</p>
               <p className="max-w-md text-sm text-gray-600">{count ? 'Try fewer filters, or tell us what you need and the Petixa team will help you find someone.' : 'Profiles appear here as soon as the Petixa team approves them. Are you a sitter, walker or groomer?'}</p>
               <div className="flex flex-wrap justify-center gap-3">
                 {count > 0 && <Link href="/providers" className="btn-outline">Clear filters</Link>}
@@ -126,9 +126,9 @@ export default async function Providers({ searchParams }: { searchParams: Promis
               </div>
             </div>
           ) : <ProviderGrid providers={list} />}
-          <div className="mt-10 flex flex-wrap items-center justify-between gap-4 rounded-2xl bg-accent p-6 text-white">
+          <div className="mt-10 flex flex-wrap items-center justify-between gap-4 rounded-[var(--r-card)] bg-accent p-6 text-white">
             <div>
-              <h2 className="text-lg font-bold">Offer pet care in your city?</h2>
+              <h2 className="text-lg font-semibold">Offer pet care in your city?</h2>
               <p className="text-sm text-gray-300">Apply to be listed. Approved profiles go live after a quick review.</p>
             </div>
             <Link href="/providers/apply" className="btn bg-white text-ink hover:bg-gray-100">Apply as a provider</Link>

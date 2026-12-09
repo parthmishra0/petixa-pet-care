@@ -36,7 +36,7 @@ export default async function HandlerSession({ params }: { params: Promise<{ id:
       <div className="mb-6 mt-3 flex flex-wrap items-start justify-between gap-3">
         <div>
           <p className="font-mono text-sm text-gray-500">{b.booking_code}</p>
-          <h1 className="text-2xl font-extrabold tracking-tight sm:text-3xl">{b.services?.title}</h1>
+          <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">{b.services?.title}</h1>
           <p className="text-sm text-gray-600">{fmtDateTime(b.scheduled_at)} · {b.city}</p>
         </div>
         <StatusBadge status={b.status} />
@@ -51,7 +51,7 @@ export default async function HandlerSession({ params }: { params: Promise<{ id:
           )}
 
           <section className="card p-6">
-            <h2 className="text-lg font-bold">Session log</h2>
+            <h2 className="text-lg font-semibold">Session log</h2>
             {!logs?.length ? (
               <p className="mt-2 text-sm text-gray-600">Nothing logged yet.</p>
             ) : (
@@ -74,10 +74,10 @@ export default async function HandlerSession({ params }: { params: Promise<{ id:
 
         <aside className="space-y-6">
           <section className="card space-y-3 p-5 text-sm">
-            <h2 className="font-bold">Pet</h2>
+            <h2 className="font-semibold">Pet</h2>
             {pet ? (
               <>
-                <p className="text-lg font-extrabold">{pet.name}</p>
+                <p className="text-lg font-semibold">{pet.name}</p>
                 <p className="text-gray-600">{label(pet.species)}{pet.breed ? ` · ${pet.breed}` : ''}{pet.age_months != null ? ` · ${pet.age_months} months` : ''}{pet.weight_kg ? ` · ${pet.weight_kg} kg` : ''}</p>
                 <p className="flex gap-2"><Syringe className="mt-0.5 h-4 w-4 shrink-0 text-brand" />Vaccinations: {label(pet.vaccination_status)}</p>
                 {pet.temperament && <p className="flex gap-2"><Smile className="mt-0.5 h-4 w-4 shrink-0 text-brand" />{pet.temperament}</p>}
@@ -91,7 +91,7 @@ export default async function HandlerSession({ params }: { params: Promise<{ id:
             )}
           </section>
           <section className="card space-y-3 p-5 text-sm">
-            <h2 className="font-bold">Pet parent</h2>
+            <h2 className="font-semibold">Pet parent</h2>
             <p className="font-semibold">{parent?.full_name}</p>
             {parent?.phone && <a href={`tel:${parent.phone}`} className="flex items-center gap-2 text-brand"><Phone className="h-4 w-4" />{parent.phone}</a>}
             <p className="flex gap-2"><MapPin className="mt-0.5 h-4 w-4 shrink-0 text-brand" />{b.address}</p>
