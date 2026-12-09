@@ -30,7 +30,8 @@ export type Theme = {
 };
 export type General = {
   site_name: string; announcement_text: string; announcement_on: boolean;
-  whatsapp: string; email: string; instagram: string; facebook: string; youtube: string; x: string; linkedin: string;
+  whatsapp: string; whatsapp_button_on: boolean; seo_title: string; seo_description: string;
+  email: string; instagram: string; facebook: string; youtube: string; x: string; linkedin: string;
 };
 
 export const DEFAULT_LOGO = '/petixa-logo.png';
@@ -41,7 +42,8 @@ export const DEFAULT_THEME: Theme = {
 };
 export const DEFAULT_GENERAL: General = {
   site_name: 'Petixa Pet Care', announcement_text: '', announcement_on: false,
-  whatsapp: '', email: '', instagram: '', facebook: '', youtube: '', x: '', linkedin: '',
+  whatsapp: '', whatsapp_button_on: true, seo_title: '', seo_description: '',
+  email: '', instagram: '', facebook: '', youtube: '', x: '', linkedin: '',
 };
 
 export const HEX = /^#[0-9a-fA-F]{6}$/;
@@ -88,8 +90,8 @@ function mergeGeneral(raw: Raw): General {
   const g = { ...DEFAULT_GENERAL };
   for (const k of Object.keys(DEFAULT_GENERAL) as Array<keyof General>) {
     const v = raw[k];
-    if (k === 'announcement_on') { if (typeof v === 'boolean') g[k] = v; }
-    else if (typeof v === 'string') (g as Record<string, unknown>)[k] = v.slice(0, 300);
+    if (k === 'announcement_on' || k === 'whatsapp_button_on') { if (typeof v === 'boolean') g[k] = v; }
+    else if (typeof v === 'string') (g as Record<string, unknown>)[k] = v.slice(0, k === 'seo_description' ? 320 : 300);
   }
   if (!g.site_name.trim()) g.site_name = DEFAULT_GENERAL.site_name;
   return g;
@@ -108,4 +110,12 @@ export const getSiteSettings = unstable_cache(
 export const whatsappLink = (n: string) => {
   const d = n.replace(/\D/g, '');
   return d ? `https://wa.me/${d.length === 10 ? '91' + d : d}` : '';
+};
+
+export const DEFAULT_SEO_TITLE = 'Petixa Pet Care | Trained pet sitters, dog walkers and groomers';
+export const DEFAULT_SEO_DESCRIPTION = 'Book trained, vetted pet sitters, dog walkers and groomers in Bengaluru, Bhilai and Raipur. Photo check-ins on every visit.';
+export const phoneDisplay = (n: string) => {
+  const d = n.replace(/\D/g, '');
+  const t = d.length === 12 && d.startsWith('91') ? d.slice(2) : d;
+  return t.length === 10 ? `+91 ${t.slice(0, 5)} ${t.slice(5)}` : n;
 };

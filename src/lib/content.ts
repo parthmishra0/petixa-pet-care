@@ -43,6 +43,11 @@ export const SECTIONS: SectionDef[] = [
     },
   },
   {
+    page: 'home', key: 'matcher', title: 'Find Your Care matcher', description: 'The 3-step widget that matches visitors with approved providers. Matches come from the provider directory.',
+    fields: [t('eyebrow', 'Small label'), t('title', 'Title'), ta('subtitle', 'Text')],
+    defaults: { eyebrow: 'Find your care', title: 'Tell us what your pet needs. See who fits.', subtitle: 'Three taps. Matching providers show up instantly, and one more tap takes you to the directory with your choices applied.' },
+  },
+  {
     page: 'home', key: 'providers', title: 'Provider directory teaser', description: 'Links to the sitter, walker and groomer directory. Featured providers appear here once approved.',
     fields: [t('eyebrow', 'Small label'), t('title', 'Title'), ta('subtitle', 'Text'), t('cta_text', 'Button text'), ln('cta_href', 'Button link')],
     defaults: { eyebrow: 'Pet care providers', title: 'Find a sitter, walker or groomer near you', subtitle: 'Every profile is reviewed by the Petixa team before it appears. Compare rates and availability, then send an inquiry.', cta_text: 'Browse all providers', cta_href: '/providers' },
@@ -65,7 +70,18 @@ export const SECTIONS: SectionDef[] = [
   {
     page: 'home', key: 'services', title: 'Services and events', description: 'Prices and upcoming events come from the booking system.',
     fields: [t('eyebrow', 'Small label'), t('title', 'Title')],
-    defaults: { eyebrow: 'Services and events', title: 'Everyday care, and days out for you and your pet' },
+    list: { label: 'Category tab (in order: Pet sitters, Dog walkers, Groomers)', max: 3, fields: [t('title', 'Tab name'), ta('blurb', 'Short description'), ta('inclusions', 'What is included', 'One item per line'), ta('vetting', 'How we vet them', 'One item per line')] },
+    defaults: {
+      eyebrow: 'Services and events', title: 'Everyday care, and days out for you and your pet',
+      items: [
+        { title: 'Pet sitters', blurb: 'Someone you can trust at home with your pet, or looking after them in theirs, while you are away.',
+          inclusions: 'Home visits or stays\nFeeding and fresh water\nPlay, cuddles and company\nMedication as instructed\nPhoto and note updates', vetting: 'Identity and address checks\nReferences confirmed\nIn-person interview with our city team\nTrained by Petixa before a first booking' },
+        { title: 'Dog walkers', blurb: 'Regular walks with a handler who knows your dog’s pace, with a photo at pickup and drop.',
+          inclusions: 'Thirty or sixty minute walks\nSafe leash handling\nWater breaks on the way\nPhoto at pickup and drop\nNotes on how the walk went', vetting: 'Identity and address checks\nReferences confirmed\nTrained in dog body language and first aid\nCheck-in and check-out on every walk' },
+        { title: 'Groomers', blurb: 'Baths, brushing and coat care with gentle products, at your home or theirs.',
+          inclusions: 'Bath and blow dry\nBrushing and de-matting\nNail trim\nEar cleaning\nGentle handling for nervous pets', vetting: 'Identity and address checks\nReferences confirmed\nSkills checked in person\nReviewed by the Petixa team before listing' },
+      ],
+    },
   },
   {
     page: 'home', key: 'how', title: 'How it works',
@@ -152,6 +168,11 @@ export const SECTIONS: SectionDef[] = [
     page: 'contact', key: 'hero', title: 'Page header',
     fields: [t('eyebrow', 'Small label'), t('headline', 'Headline'), ta('subheadline', 'Sub-headline')],
     defaults: { eyebrow: 'Contact', headline: 'Talk to the Petixa team', subheadline: 'Questions about a booking, a provider profile or Aasra Ghar? Reach us on WhatsApp or email.' },
+  },
+  {
+    page: 'contact', key: 'form', title: 'Message form', description: 'Messages from this form arrive in Admin → Inquiries → Contact messages.',
+    fields: [t('title', 'Title'), ta('text', 'Text')],
+    defaults: { title: 'Send us a message', text: 'Tell us how we can help. The Petixa team will reply by phone or WhatsApp.' },
   },
   {
     page: 'contact', key: 'details', title: 'Details',

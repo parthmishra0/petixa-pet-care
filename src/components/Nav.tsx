@@ -21,7 +21,7 @@ export default async function Nav() {
     unread = count ?? 0;
   }
 
-  const links: Array<[string, string]> = [['Find a provider', '/providers'], ['Aasra Ghar', '/aasra-ghar'], ['Blog', '/blog'], ['About', '/about']];
+  const links: Array<[string, string]> = [['Find a provider', '/providers'], ['Aasra Ghar', '/aasra-ghar'], ['Blog', '/blog'], ['About', '/about'], ['Contact', '/contact']];
   if (role === 'pet_parent') links.unshift(['Dashboard', '/dashboard'], ['My pets', '/pets'], ['Bookings', '/bookings']);
   if (role === 'handler' || role === 'city_host') links.unshift(['Workspace', '/handler']);
   if (role === 'admin') links.unshift(['Admin', '/admin'], ['Bookings', '/bookings']);
@@ -34,7 +34,7 @@ export default async function Nav() {
         <Link href="/" aria-label="Home">
           <Logo />
         </Link>
-        <nav className="hidden items-center gap-6 text-sm font-medium lg:flex" aria-label="Main">
+        <nav className="hidden items-center gap-5 text-sm font-medium lg:flex" aria-label="Main">
           {links.map(([t, h]) => (
             <Link key={h} href={h} className="text-gray-700 hover:text-brand">
               {t}

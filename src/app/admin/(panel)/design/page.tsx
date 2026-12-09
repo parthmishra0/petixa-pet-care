@@ -86,8 +86,25 @@ export default async function Design({ searchParams }: { searchParams: Promise<{
             <div><label className="label" htmlFor="whatsapp">WhatsApp number</label><input id="whatsapp" name="whatsapp" defaultValue={g.whatsapp} placeholder="+91 98450 12345" className="input" /></div>
           </div>
           <div className="rounded-lg border border-line p-4">
+            <label className="flex items-center gap-2 text-sm font-semibold"><input type="checkbox" name="whatsapp_button_on" defaultChecked={g.whatsapp_button_on} className="accent-brand" />Show the floating WhatsApp button on every page</label>
+            <p className="mt-1 text-xs text-gray-500">It uses the WhatsApp number above and stays hidden while that number is empty.</p>
+          </div>
+          <div className="rounded-lg border border-line p-4">
             <label className="flex items-center gap-2 text-sm font-semibold"><input type="checkbox" name="announcement_on" defaultChecked={g.announcement_on} className="accent-brand" />Show the announcement bar at the top of every page</label>
             <input name="announcement_text" defaultValue={g.announcement_text} maxLength={200} placeholder="e.g. Now serving Raipur" className="input mt-3" aria-label="Announcement text" />
+          </div>
+          <div className="space-y-3 rounded-lg border border-line p-4">
+            <h3 className="text-sm font-bold">Search engine defaults (SEO)</h3>
+            <div>
+              <label className="label" htmlFor="seo_title">Default site title</label>
+              <input id="seo_title" name="seo_title" defaultValue={g.seo_title} maxLength={70} placeholder="Petixa Pet Care | Trained pet sitters, dog walkers and groomers" className="input" />
+              <p className="mt-1 text-xs text-gray-500">Used for the home page and as the fallback everywhere else. Around 60 characters works best.</p>
+            </div>
+            <div>
+              <label className="label" htmlFor="seo_description">Default meta description</label>
+              <textarea id="seo_description" name="seo_description" rows={3} maxLength={200} defaultValue={g.seo_description} placeholder="Book trained, vetted pet sitters, dog walkers and groomers in Bengaluru, Bhilai and Raipur." className="input" />
+              <p className="mt-1 text-xs text-gray-500">Shown under your link in Google. Around 155 characters works best. Provider and blog pages write their own.</p>
+            </div>
           </div>
           <div className="grid gap-4 sm:grid-cols-2">
             {([['instagram', 'Instagram'], ['facebook', 'Facebook'], ['youtube', 'YouTube'], ['x', 'X (Twitter)'], ['linkedin', 'LinkedIn']] as const).map(([k, l]) => (

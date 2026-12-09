@@ -1,13 +1,18 @@
 import Link from 'next/link';
 import {
   ShieldCheck, GraduationCap, Camera, HeartHandshake, Footprints, Home as HomeIcon, Scissors, PartyPopper,
-  CalendarCheck, UserCheck, MapPin, ChevronDown, ArrowRight, PawPrint, CheckCircle2, Quote, Search,
+  CalendarCheck, UserCheck, MapPin, ArrowRight, PawPrint, CheckCircle2, Search,
 } from 'lucide-react';
 import Photo from '@/components/Photo';
+import JsonLd from '@/components/JsonLd';
+import Matcher, { type MatchProvider } from '@/components/Matcher';
+import ServiceTabs, { type Tab } from '@/components/ServiceTabs';
+import FaqAccordion from '@/components/FaqAccordion';
+import TestimonialCarousel from '@/components/TestimonialCarousel';
 import ProviderCard from '@/components/ProviderCard';
 import { StatusBadge } from '@/components/ui';
 import { TYPE_META, type ProviderType } from '@/lib/providers';
-import { inr, fmtDateTime, label, type Row } from '@/lib/utils';
+import { inr, fmtDateTime, label, CITIES, type Row } from '@/lib/utils';
 import type { SectionContent, Item } from '@/lib/content';
 import type { HeroKey } from '@/lib/theme';
 
@@ -78,7 +83,7 @@ export function Hero({ c, layout }: { c: C; layout: HeroKey }) {
   if (layout === 'overlay' && img) {
     return (
       <section className="relative isolate overflow-hidden border-b border-line text-white">
-        <div className="absolute inset-0 -z-10"><Photo src={img} alt="" sizes="100vw" priority /></div>
+        <div className="absolute inset-0 -z-10"><Photo src={img} alt={s(c, 'headline')} sizes="100vw" priority /></div>
         <div className="absolute inset-0 -z-10 bg-black/55" />
         <div className="container-page py-20 md:py-32">
           {s(c, 'eyebrow') && <p className="inline-flex items-center gap-2 rounded-full bg-white/15 px-3 py-1 text-xs font-bold uppercase tracking-wide"><MapPin className="h-3.5 w-3.5" />{s(c, 'eyebrow')}</p>}
@@ -97,7 +102,7 @@ export function Hero({ c, layout }: { c: C; layout: HeroKey }) {
           <h1 className="mx-auto mt-5 max-w-3xl text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl">{title}</h1>
           <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-gray-600">{s(c, 'subheadline')}</p>
           <Buttons c={c} center />
-          {img && <div className="relative mx-auto mt-12 aspect-[16/7] max-w-4xl overflow-hidden rounded-[var(--r-card)] border border-line"><Photo src={img} alt="" sizes="(min-width: 1024px) 896px, 100vw" priority /></div>}
+          {img && <div className="relative mx-auto mt-12 aspect-[16/7] max-w-4xl overflow-hidden rounded-[var(--r-card)] border border-line"><Photo src={img} alt={s(c, 'headline')} sizes="(min-width: 1024px) 896px, 100vw" priority /></div>}
         </div>
       </section>
     );
@@ -117,7 +122,7 @@ export function Hero({ c, layout }: { c: C; layout: HeroKey }) {
           </ul>
         </div>
         {img ? (
-          <div className="relative aspect-[4/3] overflow-hidden rounded-[var(--r-card)] border border-line shadow-xl"><Photo src={img} alt="" sizes="(min-width: 768px) 50vw, 100vw" priority /></div>
+          <div className="relative aspect-[4/3] overflow-hidden rounded-[var(--r-card)] border border-line shadow-xl"><Photo src={img} alt={s(c, 'headline')} sizes="(min-width: 768px) 50vw, 100vw" priority /></div>
         ) : <SampleCard />}
       </div>
     </section>
@@ -139,7 +144,7 @@ export function ProvidersTeaser({ c, providers }: { c: C; providers: Row[] }) {
         {(Object.keys(TYPE_META) as ProviderType[]).map((t) => {
           const I = TYPE_ICONS[t];
           return (
-            <Link key={t} href={`/providers?type=${t}`} className="card group flex items-center gap-4 p-5 transition hover:-translate-y-0.5 hover:border-brand hover:shadow-md">
+            <Link key={t} href={`/providers?type=${t}`} className="card lift group flex items-center gap-4 p-5">
               <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-brand-soft text-brand"><I className="h-6 w-6" /></span>
               <span><span className="block font-bold group-hover:text-brand">{TYPE_META[t].plural}</span><span className="block text-sm text-gray-600">{TYPE_META[t].blurb}</span></span>
             </Link>
@@ -164,7 +169,7 @@ export function Trust({ c }: { c: C }) {
         {items(c).map((it, i) => {
           const I = TRUST_ICONS[i % TRUST_ICONS.length];
           return (
-            <div key={i} className="card p-6">
+            <div key={i} className="card lift p-6">
               <span className="grid h-11 w-11 place-items-center rounded-xl bg-brand-soft text-brand"><I className="h-5 w-5" /></span>
               <h3 className="mt-4 font-bold">{it.title}</h3>
               <p className="mt-2 text-sm leading-relaxed text-gray-600">{it.text}</p>
@@ -176,41 +181,30 @@ export function Trust({ c }: { c: C }) {
   );
 }
 
-export function Services({ c, services }: { c: C; services: Row[] }) {
-  const cats = [
-    { key: 'walking', title: 'Dog walking', blurb: 'Thirty or sixty minutes with a handler who knows your dog’s pace, with a photo at pickup and drop.' },
-    { key: 'boarding', title: 'Boarding', blurb: 'Stays in a verified handler home or partner resort, with daily updates and photos.' },
-    { key: 'grooming', title: 'Grooming', blurb: 'Bath, brush, nails and ears with gentle products, at your home or ours.' },
-    { key: 'event', title: 'Community events', blurb: 'Weekend meet-ups like Paint with Puppies, hosted by our team in your city.' },
-  ];
-  const byCat = (cat: string) => services.filter((x) => x.category === cat);
+export function Services({ c, services, providers }: { c: C; services: Row[]; providers: Row[] }) {
+  const ORDER = ['pet_sitter', 'dog_walker', 'groomer'] as const;
+  const FALLBACK_CAT = { pet_sitter: 'boarding', dog_walker: 'walking', groomer: 'grooming' } as const;
+  const lines = (v: string | undefined) => String(v ?? '').split('\n').map((x) => x.trim()).filter(Boolean);
+  const tabs: Tab[] = items(c).slice(0, 3).map((it, n) => {
+    const type = ORDER[n];
+    const rates = providers.filter((p) => p.provider_type === type).map((p) => Number(p.starting_rate_inr)).filter((x) => x > 0);
+    const base = services.filter((x) => x.category === FALLBACK_CAT[type]).map((x) => Number(x.base_price_inr)).filter((x) => x > 0);
+    const min = rates.length ? Math.min(...rates) : base.length ? Math.min(...base) : null;
+    return { type, title: it.title || TYPE_META[type].plural, blurb: it.blurb ?? '', inclusions: lines(it.inclusions), vetting: lines(it.vetting), rate: min === null ? null : inr(min) };
+  });
   const events = services.filter((x) => x.category === 'event' && x.event_starts_at && new Date(x.event_starts_at) > new Date());
   return (
     <section id="services" className="scroll-mt-20 border-y border-line bg-gray-50 py-16 md:py-20">
       <div className="container-page">
         <Eyebrow>{s(c, 'eyebrow')}</Eyebrow>
         <h2 className="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl">{s(c, 'title')}</h2>
-        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {cats.map((cat) => {
-            const list = byCat(cat.key);
-            const min = list.length ? Math.min(...list.map((x) => x.base_price_inr)) : null;
-            const I = CAT_ICONS[cat.key];
-            return (
-              <div key={cat.key} className="card flex flex-col p-6">
-                <span className="grid h-11 w-11 place-items-center rounded-xl bg-brand text-white"><I className="h-5 w-5" /></span>
-                <h3 className="mt-4 text-lg font-bold">{cat.title}</h3>
-                <p className="mt-2 flex-1 text-sm leading-relaxed text-gray-600">{cat.blurb}</p>
-                {min !== null && <p className="mt-4 text-sm"><span className="text-gray-500">from</span> <span className="text-xl font-extrabold">{inr(min)}</span></p>}
-              </div>
-            );
-          })}
-        </div>
+        {tabs.length > 0 && <ServiceTabs tabs={tabs} />}
         {events.length > 0 && (
           <div className="mt-10">
             <h3 className="font-bold">Coming up</h3>
             <div className="mt-3 grid gap-4 md:grid-cols-2">
               {events.map((e) => (
-                <div key={e.id} className="card flex items-center justify-between gap-4 p-5">
+                <div key={e.id} className="card lift flex items-center justify-between gap-4 p-5">
                   <div><p className="font-bold">{e.title}</p><p className="text-sm text-gray-600">{e.city} · {fmtDateTime(e.event_starts_at)}</p></div>
                   <p className="whitespace-nowrap text-lg font-extrabold text-brand">{inr(e.base_price_inr)}</p>
                 </div>
@@ -221,6 +215,10 @@ export function Services({ c, services }: { c: C; services: Row[] }) {
       </div>
     </section>
   );
+}
+
+export function MatcherSection({ c, providers, waHref }: { c: C; providers: Row[]; waHref: string }) {
+  return <Matcher providers={providers as unknown as MatchProvider[]} cities={[...CITIES]} waHref={waHref} eyebrow={s(c, 'eyebrow')} title={s(c, 'title')} subtitle={s(c, 'subtitle')} />;
 }
 
 export function How({ c }: { c: C }) {
@@ -260,7 +258,7 @@ export function Rescues({ c, rescues }: { c: C; rescues: Row[] }) {
         </div>
         <div className="mt-10 grid gap-5 md:grid-cols-3">
           {rescues.map((r) => (
-            <Link key={r.id} href={`/aasra-ghar/${r.id}`} className="rounded-[var(--r-card)] border border-white/15 bg-white/5 p-6 transition hover:border-brand">
+            <Link key={r.id} href={`/aasra-ghar/${r.id}`} className="rounded-[var(--r-card)] border border-white/15 bg-white/5 p-6 transition duration-200 hover:-translate-y-1 hover:border-brand hover:bg-white/10">
               <div className="flex items-start justify-between">
                 <div>
                   <p className="text-xl font-bold">{r.animal_name}</p>
@@ -279,46 +277,29 @@ export function Rescues({ c, rescues }: { c: C; rescues: Row[] }) {
 }
 
 export function Testimonials({ c }: { c: C }) {
-  const list = items(c).filter((i) => i.quote);
+  const list = items(c).filter((i) => i.quote).map((i) => ({ quote: i.quote, name: i.name, role: i.role }));
   if (!list.length) return null;
   return (
     <section className="border-y border-line bg-gray-50 py-16 md:py-20">
       <div className="container-page">
         <Eyebrow>{s(c, 'eyebrow')}</Eyebrow>
         <h2 className="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl">{s(c, 'title')}</h2>
-        <div className="mt-8 grid gap-5 md:grid-cols-3">
-          {list.map((t, i) => (
-            <figure key={i} className="card flex flex-col p-6">
-              <Quote className="h-6 w-6 text-brand" aria-hidden />
-              <blockquote className="mt-3 flex-1 text-sm leading-relaxed text-gray-700">{t.quote}</blockquote>
-              <figcaption className="mt-4 text-sm"><span className="font-bold">{t.name}</span>{t.role && <span className="text-gray-500"> · {t.role}</span>}</figcaption>
-            </figure>
-          ))}
-        </div>
+        <TestimonialCarousel items={list} />
       </div>
     </section>
   );
 }
 
 export function Faq({ c }: { c: C }) {
-  const list = items(c).filter((i) => i.q);
+  const list = items(c).filter((i) => i.q).map((i) => ({ q: i.q, a: i.a ?? '' }));
   if (!list.length) return null;
   return (
     <section id="faq" className="container-page scroll-mt-20 py-16 md:py-20">
+      <JsonLd data={{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: list.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }} />
       <div className="mx-auto max-w-3xl">
         <Eyebrow>{s(c, 'eyebrow')}</Eyebrow>
         <h2 className="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl">{s(c, 'title')}</h2>
-        <div className="mt-8 divide-y divide-line rounded-[var(--r-card)] border border-line">
-          {list.map((f, i) => (
-            <details key={i} className="group p-5">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold">
-                {f.q}
-                <ChevronDown className="h-4 w-4 shrink-0 text-brand transition group-open:rotate-180" />
-              </summary>
-              <p className="mt-3 text-sm leading-relaxed text-gray-600">{f.a}</p>
-            </details>
-          ))}
-        </div>
+        <FaqAccordion items={list} />
       </div>
     </section>
   );

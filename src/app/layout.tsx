@@ -3,19 +3,23 @@ import './globals.css';
 import Nav from '@/components/Nav';
 import Footer from '@/components/Footer';
 import Announcement from '@/components/Announcement';
-import { getSiteSettings, themeCss, SITE_URL } from '@/lib/theme';
+import WhatsAppButton from '@/components/WhatsAppButton';
+import { getSiteSettings, themeCss, SITE_URL, whatsappLink, DEFAULT_SEO_TITLE } from '@/lib/theme';
+import { defaultDescription } from '@/lib/seo';
 
 export async function generateMetadata(): Promise<Metadata> {
   const { theme, general } = await getSiteSettings();
   const og = theme.og_image_url || '/og-default.png';
-  const desc = 'Book dog walking, boarding, grooming and pet events in Bengaluru, Bhilai and Raipur. Every visit is done by a vetted, company-trained Petixa handler, with photo check-ins.';
+  const desc = await defaultDescription();
+  const title = general.seo_title.trim() || DEFAULT_SEO_TITLE;
   return {
     metadataBase: new URL(SITE_URL),
-    title: { default: `${general.site_name} | Trained handlers for walks, stays and grooming`, template: `%s | ${general.site_name}` },
+    title: { default: title, template: `%s | ${general.site_name}` },
     description: desc,
+    applicationName: general.site_name,
     icons: { icon: [{ url: theme.favicon_url || '/icon-512.png' }], apple: '/apple-touch-icon.png' },
-    openGraph: { title: general.site_name, description: 'Trained handlers. Photo check-ins. Care you can trust.', type: 'website', siteName: general.site_name, images: [{ url: og }] },
-    twitter: { card: 'summary_large_image', title: general.site_name, description: 'Trained handlers. Photo check-ins. Care you can trust.', images: [og] },
+    openGraph: { title, description: desc, type: 'website', siteName: general.site_name, locale: 'en_IN', images: [{ url: og, alt: general.site_name }] },
+    twitter: { card: 'summary_large_image', title, description: desc, images: [og] },
   };
 }
 
@@ -25,7 +29,8 @@ export async function generateViewport(): Promise<Viewport> {
 }
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
-  const { theme } = await getSiteSettings();
+  const { theme, general } = await getSiteSettings();
+  const wa = whatsappLink(general.whatsapp);
   return (
     <html lang="en">
       <head>
@@ -36,6 +41,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <Nav />
         <main className="flex-1">{children}</main>
         <Footer />
+        {general.whatsapp_button_on && wa && <WhatsAppButton href={`${wa}?text=${encodeURIComponent('Hi Petixa, I have a question.')}`} />}
       </body>
     </html>
   );

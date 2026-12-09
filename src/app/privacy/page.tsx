@@ -1,4 +1,5 @@
-export const metadata = { title: 'Privacy policy' };
+import { pageMeta } from '@/lib/seo';
+export const generateMetadata = () => pageMeta({ title: 'Privacy policy', description: 'How Petixa collects, uses and protects your personal information.', path: '/privacy' });
 
 const S = ({ t, children }: { t: string; children: React.ReactNode }) => (
   <section className="mt-8">

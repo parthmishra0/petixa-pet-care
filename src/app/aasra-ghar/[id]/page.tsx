@@ -6,6 +6,16 @@ import { createClient } from '@/lib/supabase/server';
 import { applyToFoster } from '@/app/actions/aasra';
 import { Flash, SelectField, StatusBadge, TextArea } from '@/components/ui';
 import { label } from '@/lib/utils';
+import { pageMeta } from '@/lib/seo';
+
+export async function generateMetadata({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
+  if (!/^[0-9a-f-]{36}$/i.test(id)) return { title: 'Animal not found' };
+  const supabase = await createClient();
+  const { data: r } = await supabase.from('aasra_ghar_rescues').select('animal_name, species, city, story, photo_url').eq('id', id).maybeSingle();
+  if (!r) return { title: 'Animal not found' };
+  return pageMeta({ title: `${r.animal_name}, a rescued ${String(r.species).replace(/_/g, ' ')} in ${r.city}`, description: String(r.story ?? '').replace(/\s+/g, ' ').slice(0, 155) || `Meet ${r.animal_name} at Aasra Ghar.`, path: `/aasra-ghar/${id}`, image: r.photo_url });
+}
 
 export default async function Rescue({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ error?: string; message?: string }> }) {
   const { id } = await params;

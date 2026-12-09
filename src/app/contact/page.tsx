@@ -1,18 +1,27 @@
 import Link from 'next/link';
-import { Mail, MessageCircle, MapPin, Clock } from 'lucide-react';
+import { Mail, MessageCircle, MapPin, Clock, Phone } from 'lucide-react';
 import { getPage } from '@/lib/content';
-import { getSiteSettings, whatsappLink } from '@/lib/theme';
+import { getSiteSettings, whatsappLink, phoneDisplay } from '@/lib/theme';
 import { CITIES } from '@/lib/utils';
+import { sendContact } from '@/app/actions/contact';
+import { CONTACT_TOPICS } from '@/lib/contact-topics';
+import { pageMeta, businessLd } from '@/lib/seo';
 import { Eyebrow } from '@/components/sections';
+import { Field, Flash, TextArea } from '@/components/ui';
+import JsonLd from '@/components/JsonLd';
 
-export const metadata = { title: 'Contact', description: 'Reach the Petixa team on WhatsApp or email.' };
+export const generateMetadata = () => pageMeta({ title: 'Contact Petixa', description: 'Message the Petixa team about a booking, a provider or Aasra Ghar. Reach us on WhatsApp, by phone, by email or with the contact form.', path: '/contact' });
 
-export default async function Contact() {
-  const [sections, { general }] = await Promise.all([getPage('contact'), getSiteSettings()]);
+export default async function Contact({ searchParams }: { searchParams: Promise<{ error?: string; message?: string; topic?: string; msg?: string }> }) {
+  const sp = await searchParams;
+  const [sections, { general }, ld] = await Promise.all([getPage('contact'), getSiteSettings(), businessLd()]);
+  const topic = CONTACT_TOPICS.some((t) => t.value === sp.topic) ? sp.topic! : 'general';
   const on = sections.filter((s) => s.enabled);
   const wa = whatsappLink(general.whatsapp);
+  const tel = general.whatsapp.replace(/[^\d+]/g, '');
   return (
     <>
+      <JsonLd data={{ ...ld, '@type': 'LocalBusiness' }} />
       {on.map((s) => {
         const c = s.content;
         const str = (k: string) => String(c[k] ?? '');
@@ -24,9 +33,38 @@ export default async function Contact() {
                 <h1 className="mt-2 max-w-3xl text-4xl font-extrabold tracking-tight sm:text-5xl">{str('headline')}</h1>
                 <p className="mt-4 max-w-2xl text-lg leading-relaxed text-gray-600">{str('subheadline')}</p>
                 <div className="mt-8 flex flex-wrap gap-3">
-                  {wa && <a href={wa} className="btn-primary btn-lg" rel="noopener"><MessageCircle className="h-5 w-5" />Message us on WhatsApp</a>}
+                  {wa && <a href={wa} className="btn-primary btn-lg" target="_blank" rel="noopener noreferrer"><MessageCircle className="h-5 w-5" />WhatsApp {phoneDisplay(general.whatsapp)}</a>}
+                  {tel && <a href={`tel:${tel}`} className="btn-outline btn-lg"><Phone className="h-5 w-5" />Call us</a>}
                   {general.email && <a href={`mailto:${general.email}`} className="btn-outline btn-lg"><Mail className="h-5 w-5" />{general.email}</a>}
                 </div>
+              </div>
+            </section>
+          );
+        }
+        if (s.key === 'form') {
+          return (
+            <section key={s.key} id="message-form" className="container-page scroll-mt-24 pt-14">
+              <div className="card mx-auto max-w-2xl p-6 md:p-8">
+                <h2 className="text-2xl font-extrabold tracking-tight">{str('title')}</h2>
+                <p className="mt-2 text-gray-600">{str('text')}</p>
+                <div className="mt-4"><Flash error={sp.error} message={sp.message} /></div>
+                <form action={sendContact} className="mt-2 space-y-4">
+                  <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden className="hidden" />
+                  <div className="grid gap-4 sm:grid-cols-2">
+                    <Field name="name" label="Your name" required autoComplete="name" />
+                    <Field name="phone" label="Mobile number" type="tel" required autoComplete="tel" placeholder="99826 19231" />
+                  </div>
+                  <div className="grid gap-4 sm:grid-cols-2">
+                    <Field name="email" label="Email (optional)" type="email" autoComplete="email" />
+                    <div>
+                      <label htmlFor="topic" className="label">What is this about?</label>
+                      <select id="topic" name="topic" defaultValue={topic} className="input">{CONTACT_TOPICS.map((t) => <option key={t.value} value={t.value}>{t.label}</option>)}</select>
+                    </div>
+                  </div>
+                  <TextArea name="message" label="Your message" rows={5} required defaultValue={sp.msg?.slice(0, 500)} placeholder="How can we help?" />
+                  <button className="btn-primary btn-lg w-full sm:w-auto">Send message</button>
+                  <p className="text-xs text-gray-500">We only use your details to reply to this message.</p>
+                </form>
               </div>
             </section>
           );

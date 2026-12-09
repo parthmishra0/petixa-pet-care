@@ -42,3 +42,21 @@ h1, h2, h3, h4 { font-family: var(--font-head); }
   header, footer, .no-print { display: none !important; }
   body { background: #fff; }
 }
+
+/* Motion: all of it is switched off for visitors who ask for reduced motion. */
+@layer utilities {
+  .lift { @apply transition duration-200 hover:-translate-y-1 hover:border-brand/60 hover:shadow-lg; }
+  .press { @apply transition active:scale-[0.98]; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .reveal-armed { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
+  .reveal-armed.reveal-in { opacity: 1; transform: none; }
+  @keyframes panel-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  .panel-in { animation: panel-in .3s ease both; }
+  @keyframes drawer-in { from { transform: translateX(100%); } to { transform: none; } }
+  .drawer-in { animation: drawer-in .28s cubic-bezier(.2,.8,.2,1) both; }
+  @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+  .fade-in { animation: fade-in .2s ease both; }
+}
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }

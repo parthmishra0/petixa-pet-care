@@ -63,6 +63,9 @@ export async function saveGeneral(formData: FormData) {
     site_name: name, email, whatsapp: wa,
     announcement_text: str(formData, 'announcement_text').slice(0, 200),
     announcement_on: formData.get('announcement_on') === 'on',
+    whatsapp_button_on: formData.get('whatsapp_button_on') === 'on',
+    seo_title: str(formData, 'seo_title').slice(0, 70),
+    seo_description: str(formData, 'seo_description').slice(0, 200),
   };
   for (const k of ['instagram', 'facebook', 'youtube', 'x', 'linkedin']) {
     const u = str(formData, k);

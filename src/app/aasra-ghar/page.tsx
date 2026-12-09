@@ -1,3 +1,4 @@
+import { pageMeta } from '@/lib/seo';
 import Link from 'next/link';
 import Photo from '@/components/Photo';
 import { MapPin, PawPrint, Syringe } from 'lucide-react';
@@ -5,7 +6,7 @@ import { createClient } from '@/lib/supabase/server';
 import { CITIES, label, type Row } from '@/lib/utils';
 import { PageHeader, StatusBadge } from '@/components/ui';
 
-export const metadata = { title: 'Aasra Ghar rescue hub', description: 'Meet the rescued animals waiting for a foster home or a family.' };
+export const generateMetadata = () => pageMeta({ title: 'Aasra Ghar rescue hub', description: 'Meet the rescued animals at Aasra Ghar, Petixa’s rescue foster wing, waiting for a foster home or a family in Bengaluru, Bhilai and Raipur.', path: '/aasra-ghar' });
 
 export default async function AasraGhar({ searchParams }: { searchParams: Promise<{ city?: string; status?: string }> }) {
   const sp = await searchParams;

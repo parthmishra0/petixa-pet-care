@@ -3,8 +3,9 @@ import Photo from '@/components/Photo';
 import { listPosts } from '@/lib/blog';
 import { fmtDate } from '@/lib/utils';
 import { Eyebrow } from '@/components/sections';
+import { pageMeta } from '@/lib/seo';
 
-export const metadata = { title: 'Blog', description: 'Pet care advice, stories and updates from the Petixa team.' };
+export const generateMetadata = () => pageMeta({ title: 'Pet care advice and stories', description: 'Practical pet care advice, stories and updates from the Petixa team in Bengaluru, Bhilai and Raipur.', path: '/blog' });
 
 export default async function Blog({ searchParams }: { searchParams: Promise<{ category?: string }> }) {
   const sp = await searchParams;

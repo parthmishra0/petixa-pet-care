@@ -2,13 +2,17 @@ import Link from 'next/link';
 import { getPage } from '@/lib/content';
 import Photo from '@/components/Photo';
 import { Cta, Eyebrow } from '@/components/sections';
+import { pageMeta, businessLd } from '@/lib/seo';
+import JsonLd from '@/components/JsonLd';
 
-export const metadata = { title: 'About', description: 'Who we are and how Petixa looks after pets in Bengaluru, Bhilai and Raipur.' };
+export const generateMetadata = () => pageMeta({ title: 'About Petixa Pet Care', description: 'Petixa trains its own handlers, shows you every visit with photo check-ins and runs the Aasra Ghar rescue foster wing in Bengaluru, Bhilai and Raipur.', path: '/about' });
 
 export default async function About() {
-  const sections = (await getPage('about')).filter((s) => s.enabled);
+  const [all, ld] = await Promise.all([getPage('about'), businessLd()]);
+  const sections = all.filter((s) => s.enabled);
   return (
     <>
+      <JsonLd data={ld} />
       {sections.map((s) => {
         const c = s.content;
         const str = (k: string) => String(c[k] ?? '');
@@ -22,7 +26,7 @@ export default async function About() {
                   <h1 className="mt-2 text-4xl font-extrabold tracking-tight sm:text-5xl">{str('headline')}</h1>
                   <p className="mt-4 max-w-xl text-lg leading-relaxed text-gray-600">{str('subheadline')}</p>
                 </div>
-                {str('image_url') && <div className="relative aspect-[4/3] overflow-hidden rounded-[var(--r-card)] border border-line"><Photo src={str('image_url')} alt="" sizes="(min-width: 768px) 50vw, 100vw" priority /></div>}
+                {str('image_url') && <div className="relative aspect-[4/3] overflow-hidden rounded-[var(--r-card)] border border-line"><Photo src={str('image_url')} alt={str('headline')} sizes="(min-width: 768px) 50vw, 100vw" priority /></div>}
               </div>
             </section>
           );

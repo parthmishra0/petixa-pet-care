@@ -1,104 +1,126 @@
 import Link from 'next/link';
-import { Search, Footprints, Scissors, Home as HomeIcon } from 'lucide-react';
+import { Search, Footprints, Scissors, Home as HomeIcon, X, RotateCcw } from 'lucide-react';
 import { listProviders, TYPE_META, DAY_LABEL, type ProviderType } from '@/lib/providers';
 import { CITIES } from '@/lib/utils';
-import ProviderCard from '@/components/ProviderCard';
+import { pageMeta } from '@/lib/seo';
+import ProviderGrid, { type GridProvider } from '@/components/ProviderGrid';
 
-export const metadata = {
-  title: 'Find a pet sitter, dog walker or groomer',
-  description: 'Browse approved pet sitters, dog walkers and groomers in Bengaluru, Bhilai and Raipur. Compare rates and availability, then send an inquiry.',
-};
+export async function generateMetadata({ searchParams }: { searchParams: Promise<Record<string, string | undefined>> }) {
+  const sp = await searchParams;
+  const filtered = Object.keys(sp).length > 0;
+  const type = sp.type && sp.type in TYPE_META ? TYPE_META[sp.type as ProviderType].plural : 'Pet sitters, dog walkers and groomers';
+  const city = sp.city && (CITIES as readonly string[]).includes(sp.city) ? ` in ${sp.city}` : ' in Bengaluru, Bhilai and Raipur';
+  return pageMeta({
+    title: `${type}${city}`,
+    description: `Browse approved ${type.toLowerCase()}${city}. Every profile is reviewed by the Petixa team. Compare rates and availability, then send an inquiry.`,
+    path: '/providers',
+    noindex: filtered && !!(sp.area || sp.max || sp.day),
+  });
+}
 
 const ICON: Record<ProviderType, typeof Footprints> = { pet_sitter: HomeIcon, dog_walker: Footprints, groomer: Scissors };
+type Filters = { type?: string; city?: string; area?: string; max?: number; day?: string };
+
+const href = (f: Filters) => {
+  const q = new URLSearchParams();
+  if (f.type) q.set('type', f.type);
+  if (f.city) q.set('city', f.city);
+  if (f.day) q.set('day', f.day);
+  if (f.area) q.set('area', f.area);
+  if (f.max) q.set('max', String(f.max));
+  return q.size ? `/providers?${q}` : '/providers';
+};
+const chip = (on: boolean) => `press inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-semibold transition ${on ? 'border-brand bg-brand text-white' : 'border-line bg-white hover:border-ink'}`;
 
 export default async function Providers({ searchParams }: { searchParams: Promise<{ type?: string; city?: string; area?: string; max?: string; day?: string }> }) {
   const sp = await searchParams;
   const max = Number(sp.max);
-  const filters = {
+  const f: Filters = {
     type: sp.type && sp.type in TYPE_META ? sp.type : undefined,
     city: sp.city && (CITIES as readonly string[]).includes(sp.city) ? sp.city : undefined,
     area: sp.area?.trim().slice(0, 40) || undefined,
     max: Number.isFinite(max) && max > 0 ? Math.min(max, 100000) : undefined,
     day: sp.day && sp.day in DAY_LABEL ? sp.day : undefined,
   };
-  const list = await listProviders(filters);
-  const active = Object.values(filters).some(Boolean);
-  const q = (type?: string) => (type ? `/providers?type=${type}` : '/providers');
+  const list = (await listProviders(f)) as unknown as GridProvider[];
+  const activeChips: Array<[string, Filters]> = [];
+  if (f.type) activeChips.push([TYPE_META[f.type as ProviderType].plural, { ...f, type: undefined }]);
+  if (f.city) activeChips.push([f.city, { ...f, city: undefined }]);
+  if (f.day) activeChips.push([`Available ${DAY_LABEL[f.day]}`, { ...f, day: undefined }]);
+  if (f.area) activeChips.push([`Area: ${f.area}`, { ...f, area: undefined }]);
+  if (f.max) activeChips.push([`Up to ₹${f.max}`, { ...f, max: undefined }]);
+  const count = activeChips.length;
+  const toggle = (k: 'type' | 'city' | 'day', v: string): Filters => ({ ...f, [k]: f[k] === v ? undefined : v });
 
   return (
     <div>
-      <section className="border-b border-line bg-gradient-to-b from-brand-soft to-white">
+      <section className="border-b border-line bg-gradient-to-b from-brand-soft to-page">
         <div className="container-page py-12 md:py-16">
           <p className="text-sm font-bold uppercase tracking-wide text-brand">Provider directory</p>
           <h1 className="mt-2 max-w-3xl text-4xl font-extrabold tracking-tight sm:text-5xl">Find someone your pet will love</h1>
           <p className="mt-3 max-w-2xl text-lg text-gray-600">Every profile here has been reviewed by the Petixa team before it appears. Compare rates, check availability and send an inquiry.</p>
-          <div className="mt-6 flex flex-wrap gap-2">
-            {[undefined, ...(Object.keys(TYPE_META) as ProviderType[])].map((t) => {
-              const on = (filters.type ?? undefined) === t;
-              const I = t ? ICON[t] : Search;
-              return (
-                <Link key={t ?? 'all'} href={q(t)} className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-semibold transition ${on ? 'border-brand bg-brand text-white' : 'border-line bg-white hover:border-ink'}`}>
-                  <I className="h-4 w-4" />{t ? TYPE_META[t].plural : 'All providers'}
-                </Link>
-              );
-            })}
+          <div className="mt-6 flex flex-wrap gap-2" role="group" aria-label="Service type">
+            <Link href={href({ ...f, type: undefined })} className={chip(!f.type)} aria-pressed={!f.type}><Search className="h-4 w-4" aria-hidden />All providers</Link>
+            {(Object.keys(TYPE_META) as ProviderType[]).map((t) => { const I = ICON[t]; return <Link key={t} href={href(toggle('type', t))} className={chip(f.type === t)} aria-pressed={f.type === t}><I className="h-4 w-4" aria-hidden />{TYPE_META[t].plural}</Link>; })}
           </div>
         </div>
       </section>
 
       <div className="container-page grid gap-8 py-10 lg:grid-cols-4">
-        <form method="get" className="card h-fit space-y-4 p-5 lg:sticky lg:top-24">
-          <h2 className="font-bold">Filter</h2>
-          <div>
-            <label htmlFor="type" className="label">Service type</label>
-            <select id="type" name="type" defaultValue={filters.type ?? ''} className="input">
-              <option value="">Any</option>
-              {(Object.keys(TYPE_META) as ProviderType[]).map((t) => <option key={t} value={t}>{TYPE_META[t].label}</option>)}
-            </select>
+        <aside className="card h-fit space-y-5 p-5 lg:sticky lg:top-24" aria-label="Filters">
+          <div className="flex items-center justify-between">
+            <h2 className="font-bold">Filters {count > 0 && <span className="badge ml-1 bg-brand text-white">{count}</span>}</h2>
+            {count > 0 && <Link href="/providers" className="inline-flex items-center gap-1 text-sm font-semibold text-brand hover:underline"><RotateCcw className="h-3.5 w-3.5" aria-hidden />Reset</Link>}
           </div>
           <div>
-            <label htmlFor="city" className="label">City</label>
-            <select id="city" name="city" defaultValue={filters.city ?? ''} className="input">
-              <option value="">All cities</option>
-              {CITIES.map((c) => <option key={c}>{c}</option>)}
-            </select>
+            <p className="label">City</p>
+            <div className="flex flex-wrap gap-2">{CITIES.map((c) => <Link key={c} href={href(toggle('city', c))} className={chip(f.city === c)} aria-pressed={f.city === c}>{c}</Link>)}</div>
           </div>
           <div>
-            <label htmlFor="area" className="label">Area</label>
-            <input id="area" name="area" defaultValue={filters.area ?? ''} placeholder="Indiranagar, Civic Center…" className="input" />
+            <p className="label">Available on</p>
+            <div className="flex flex-wrap gap-1.5">{Object.entries(DAY_LABEL).map(([k, v]) => <Link key={k} href={href(toggle('day', k))} className={`${chip(f.day === k)} !px-3 !py-1.5`} aria-pressed={f.day === k}>{v}</Link>)}</div>
           </div>
-          <div>
-            <label htmlFor="max" className="label">Maximum starting rate (₹)</label>
-            <input id="max" name="max" type="number" min={50} step={50} defaultValue={filters.max ?? ''} placeholder="e.g. 500" className="input" />
-          </div>
-          <div>
-            <label htmlFor="day" className="label">Available on</label>
-            <select id="day" name="day" defaultValue={filters.day ?? ''} className="input">
-              <option value="">Any day</option>
-              {Object.entries(DAY_LABEL).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
-            </select>
-          </div>
-          <button className="btn-primary w-full">Show providers</button>
-          {active && <Link href="/providers" className="block text-center text-sm font-medium text-gray-600 underline">Clear filters</Link>}
-        </form>
+          <form method="get" className="space-y-4 border-t border-line pt-4">
+            {f.type && <input type="hidden" name="type" value={f.type} />}
+            {f.city && <input type="hidden" name="city" value={f.city} />}
+            {f.day && <input type="hidden" name="day" value={f.day} />}
+            <div>
+              <label htmlFor="area" className="label">Area</label>
+              <input id="area" name="area" defaultValue={f.area ?? ''} placeholder="Indiranagar, Civic Center…" className="input" />
+            </div>
+            <div>
+              <label htmlFor="max" className="label">Maximum starting rate (₹)</label>
+              <input id="max" name="max" type="number" min={50} step={50} defaultValue={f.max ?? ''} placeholder="e.g. 500" className="input" />
+            </div>
+            <button className="btn-primary w-full">Apply</button>
+          </form>
+        </aside>
 
         <div className="lg:col-span-3">
-          <p className="mb-4 text-sm text-gray-600">{list.length} provider{list.length === 1 ? '' : 's'}{active ? ' match your filters' : ''}</p>
+          {count > 0 && (
+            <div className="mb-4 flex flex-wrap items-center gap-2" aria-label="Active filters">
+              <span className="text-sm font-semibold">{count} filter{count === 1 ? '' : 's'} active:</span>
+              {activeChips.map(([l, next]) => (
+                <Link key={l} href={href(next)} className="inline-flex items-center gap-1.5 rounded-full bg-brand-soft px-3 py-1 text-sm font-semibold text-brand transition hover:bg-brand hover:text-white" aria-label={`Remove filter ${l}`}>{l}<X className="h-3.5 w-3.5" aria-hidden /></Link>
+              ))}
+              <Link href="/providers" className="text-sm font-medium text-gray-600 underline">Clear all</Link>
+            </div>
+          )}
+          <p className="mb-4 text-sm text-gray-600" aria-live="polite">{list.length} provider{list.length === 1 ? '' : 's'}{count ? ' match your filters' : ''}</p>
           {list.length === 0 ? (
             <div className="card flex flex-col items-center gap-3 px-6 py-14 text-center">
-              <p className="text-lg font-bold">{active ? 'No providers match those filters yet' : 'Our first providers are being approved'}</p>
-              <p className="max-w-md text-sm text-gray-600">{active ? 'Try a different area, a higher rate or another day.' : 'Profiles appear here as soon as the Petixa team approves them. Are you a sitter, walker or groomer?'}</p>
+              <p className="text-lg font-bold">{count ? 'No providers match those filters yet' : 'Our first providers are being approved'}</p>
+              <p className="max-w-md text-sm text-gray-600">{count ? 'Try fewer filters, or tell us what you need and the Petixa team will help you find someone.' : 'Profiles appear here as soon as the Petixa team approves them. Are you a sitter, walker or groomer?'}</p>
               <div className="flex flex-wrap justify-center gap-3">
-                {active && <Link href="/providers" className="btn-outline">Clear filters</Link>}
-                <Link href="/providers/apply" className="btn-primary">List your profile</Link>
+                {count > 0 && <Link href="/providers" className="btn-outline">Clear filters</Link>}
+                <Link href="/contact?topic=provider" className="btn-primary">Send a custom request</Link>
+                <Link href="/providers/apply" className="btn-outline">List your profile</Link>
               </div>
             </div>
-          ) : (
-            <div className="grid gap-5 sm:grid-cols-2">{list.map((p) => <ProviderCard key={p.id} p={p} />)}</div>
-          )}
-          <div className="mt-10 flex flex-wrap items-center justify-between gap-4 rounded-2xl bg-ink p-6 text-white">
+          ) : <ProviderGrid providers={list} />}
+          <div className="mt-10 flex flex-wrap items-center justify-between gap-4 rounded-2xl bg-accent p-6 text-white">
             <div>
-              <p className="text-lg font-bold">Offer pet care in your city?</p>
+              <h2 className="text-lg font-bold">Offer pet care in your city?</h2>
               <p className="text-sm text-gray-300">Apply to be listed. Approved profiles go live after a quick review.</p>
             </div>
             <Link href="/providers/apply" className="btn bg-white text-ink hover:bg-gray-100">Apply as a provider</Link>

@@ -7,17 +7,26 @@ import { sendInquiry } from '@/app/actions/providers';
 import { TYPE_META, DAY_LABEL, type ProviderType } from '@/lib/providers';
 import { Field, Flash, TextArea } from '@/components/ui';
 import { inr } from '@/lib/utils';
+import { pageMeta, abs } from '@/lib/seo';
+import JsonLd from '@/components/JsonLd';
 
 const getProvider = cache(async (slug: string) => {
   const supabase = await createClient();
-  const { data } = await supabase.from('providers').select('*, provider_services(id, title, price_inr, unit)').eq('slug', slug).maybeSingle();
+  const { data } = await supabase.from('providers').select('id, slug, full_name, provider_type, city, area, headline, bio, experience_years, starting_rate_inr, available_days, status, provider_services(id, title, price_inr, unit)').eq('slug', slug).maybeSingle();
   return data;
 });
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
-  const p = await getProvider((await params).slug);
-  if (!p) return { title: 'Provider not found' };
-  return { title: `${p.full_name}, ${TYPE_META[p.provider_type as ProviderType]?.label} in ${p.area}, ${p.city}`, description: p.headline ?? p.bio.slice(0, 150) };
+  const { slug } = await params;
+  const p = await getProvider(slug);
+  if (!p) return { title: 'Provider not found', robots: { index: false } };
+  const label = TYPE_META[p.provider_type as ProviderType]?.label ?? 'Pet care provider';
+  const summary = (p.headline ? `${p.headline}. ` : '') + p.bio.replace(/\s+/g, ' ');
+  return pageMeta({
+    title: `${p.full_name}, ${label.toLowerCase()} in ${p.area}, ${p.city}`,
+    description: `${label} in ${p.area}, ${p.city}, from ${inr(p.starting_rate_inr)}. ${summary}`.slice(0, 158),
+    path: `/providers/${p.slug}`, noindex: p.status !== 'approved',
+  });
 }
 
 export default async function ProviderProfile({ params, searchParams }: { params: Promise<{ slug: string }>; searchParams: Promise<{ error?: string; message?: string }> }) {
@@ -32,6 +41,15 @@ export default async function ProviderProfile({ params, searchParams }: { params
 
   return (
     <div className="container-page max-w-5xl py-10">
+      {approved && (
+        <JsonLd data={{
+          '@context': 'https://schema.org', '@type': 'Service', name: `${p.full_name}, ${meta?.label ?? 'pet care'}`, serviceType: meta?.label,
+          description: p.headline ?? p.bio.slice(0, 200), url: abs(`/providers/${p.slug}`),
+          provider: { '@type': 'Person', name: p.full_name },
+          areaServed: { '@type': 'Place', name: `${p.area}, ${p.city}` },
+          offers: services.length ? services.map((x: { title: string; price_inr: number }) => ({ '@type': 'Offer', name: x.title, price: x.price_inr, priceCurrency: 'INR' })) : { '@type': 'Offer', price: p.starting_rate_inr, priceCurrency: 'INR' },
+        }} />
+      )}
       <Link href="/providers" className="text-sm font-medium text-brand hover:underline">← All providers</Link>
       {!approved && (
         <p className="mt-4 flex items-center gap-2 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800"><Clock className="h-4 w-4" />This profile is {p.status} and is only visible to you and the Petixa team.</p>

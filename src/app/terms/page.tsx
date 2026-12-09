@@ -1,4 +1,5 @@
-export const metadata = { title: 'Terms of service' };
+import { pageMeta } from '@/lib/seo';
+export const generateMetadata = () => pageMeta({ title: 'Terms of service', description: 'The terms for using Petixa Pet Care to book walks, stays, grooming and events.', path: '/terms' });
 
 const S = ({ t, children }: { t: string; children: React.ReactNode }) => (
   <section className="mt-8">

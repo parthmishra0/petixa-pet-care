@@ -5,18 +5,21 @@ import remarkGfm from 'remark-gfm';
 import Photo from '@/components/Photo';
 import { getPost, readingMinutes } from '@/lib/blog';
 import { fmtDate } from '@/lib/utils';
-import { SITE_URL } from '@/lib/theme';
+import { SITE_URL, getSiteSettings } from '@/lib/theme';
+import { pageMeta, abs } from '@/lib/seo';
+import JsonLd from '@/components/JsonLd';
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const p = await getPost((await params).slug);
-  if (!p) return { title: 'Post not found' };
-  const desc = p.meta_description || p.excerpt || undefined;
-  return { title: p.title, description: desc, alternates: { canonical: `/blog/${p.slug}` }, openGraph: { title: p.title, description: desc, type: 'article', ...(p.cover_url ? { images: [{ url: p.cover_url }] } : {}) } };
+  if (!p) return { title: 'Post not found', robots: { index: false } };
+  const desc = p.meta_description || p.excerpt || p.content.replace(/[#*_>`\[\]()!-]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 155);
+  return pageMeta({ title: p.title, description: desc, path: `/blog/${p.slug}`, image: p.cover_url, type: 'article', publishedTime: p.published_at, modifiedTime: p.updated_at });
 }
 
 export default async function Post({ params }: { params: Promise<{ slug: string }> }) {
   const post = await getPost((await params).slug);
   if (!post) notFound();
+  const { theme, general } = await getSiteSettings();
   const url = `${SITE_URL}/blog/${post.slug}`;
   const u = encodeURIComponent(url), t = encodeURIComponent(post.title);
   const shares: Array<[string, string]> = [
@@ -25,11 +28,18 @@ export default async function Post({ params }: { params: Promise<{ slug: string 
   ];
   return (
     <article className="container-page max-w-3xl py-10">
+      <JsonLd data={{
+        '@context': 'https://schema.org', '@type': 'BlogPosting', headline: post.title, description: post.meta_description || post.excerpt || undefined,
+        image: abs(post.cover_url || theme.og_image_url || '/og-default.png'), datePublished: post.published_at, dateModified: post.updated_at,
+        mainEntityOfPage: { '@type': 'WebPage', '@id': url }, articleSection: post.category, url,
+        author: { '@type': 'Organization', name: general.site_name, url: SITE_URL },
+        publisher: { '@type': 'Organization', name: general.site_name, logo: { '@type': 'ImageObject', url: abs(theme.logo_url) } },
+      }} />
       <Link href="/blog" className="text-sm font-medium text-brand hover:underline">← All posts</Link>
       <span className="badge ml-3 bg-brand-soft text-brand">{post.category}</span>
       <h1 className="mt-4 text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl">{post.title}</h1>
       <p className="mt-3 text-sm text-gray-500">{fmtDate(post.published_at)} · {readingMinutes(post.content)} min read</p>
-      {post.cover_url && <div className="relative mt-6 aspect-[16/9] overflow-hidden rounded-[var(--r-card)] border border-line"><Photo src={post.cover_url} alt="" sizes="(min-width: 768px) 768px, 100vw" priority /></div>}
+      {post.cover_url && <div className="relative mt-6 aspect-[16/9] overflow-hidden rounded-[var(--r-card)] border border-line"><Photo src={post.cover_url} alt={post.title} sizes="(min-width: 768px) 768px, 100vw" priority /></div>}
       <div className="prose prose-lg prose-gray mt-8 max-w-none prose-a:text-brand prose-headings:tracking-tight">
         <ReactMarkdown remarkPlugins={[remarkGfm]}>{post.content}</ReactMarkdown>
       </div>

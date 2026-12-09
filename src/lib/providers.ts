@@ -16,7 +16,7 @@ export const listProviders = unstable_cache(
   async (f: ProviderFilters) => {
     let q = publicClient()
       .from('providers')
-      .select('id, slug, full_name, provider_type, city, area, headline, experience_years, starting_rate_inr, available_days, is_featured')
+      .select('id, slug, full_name, provider_type, city, area, headline, bio, experience_years, starting_rate_inr, available_days, is_featured, provider_services(title, price_inr, unit)')
       .eq('status', 'approved')
       .order('is_featured', { ascending: false })
       .order('experience_years', { ascending: false })

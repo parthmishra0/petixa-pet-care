@@ -23,14 +23,18 @@ export const label = (s: string | null | undefined) =>
 
 export const cx = (...a: Array<string | false | null | undefined>) => a.filter(Boolean).join(' ');
 
+function withFlash(path: string, key: 'error' | 'message', text: string) {
+  const [base, hash] = path.split('#');
+  const sep = base.includes('?') ? '&' : '?';
+  return `${base}${sep}${key}=${encodeURIComponent(text)}${hash ? `#${hash}` : ''}`;
+}
+
 export function fail(path: string, message: string): never {
-  const sep = path.includes('?') ? '&' : '?';
-  redirect(`${path}${sep}error=${encodeURIComponent(message)}`);
+  redirect(withFlash(path, 'error', message));
 }
 
 export function done(path: string, message: string): never {
-  const sep = path.includes('?') ? '&' : '?';
-  redirect(`${path}${sep}message=${encodeURIComponent(message)}`);
+  redirect(withFlash(path, 'message', message));
 }
 
 export async function siteUrl() {

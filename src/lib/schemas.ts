@@ -2,7 +2,7 @@ import { z } from 'zod';
 
 export const CITY_LIST = ['Bengaluru', 'Bhilai', 'Raipur'] as const;
 
-const phone = z
+export const phone = z
   .string()
   .trim()
   .regex(/^(\+91)?[\s-]?[6-9]\d{9}$/, 'Enter a valid 10-digit Indian mobile number');

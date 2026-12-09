@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { Logo } from '@/components/ui';
-import { getSiteSettings, whatsappLink } from '@/lib/theme';
+import { getSiteSettings, whatsappLink, phoneDisplay } from '@/lib/theme';
 import { getSection } from '@/lib/content';
 
 export default async function Footer() {
@@ -16,7 +16,8 @@ export default async function Footer() {
           <p className="mt-4 max-w-sm text-sm leading-relaxed">{String(c.text ?? '')}</p>
           {(wa || general.email || socials.length > 0) && (
             <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm">
-              {wa && <li><a href={wa} className="hover:text-white" rel="noopener">WhatsApp</a></li>}
+              {wa && <li><a href={wa} className="hover:text-white" target="_blank" rel="noopener noreferrer">WhatsApp {phoneDisplay(general.whatsapp)}</a></li>}
+              {general.whatsapp && <li><a href={`tel:${general.whatsapp.replace(/[^\d+]/g, '')}`} className="hover:text-white">Call us</a></li>}
               {general.email && <li><a href={`mailto:${general.email}`} className="hover:text-white">{general.email}</a></li>}
               {socials.map(([n, u]) => <li key={n}><a href={u} className="hover:text-white" rel="noopener noreferrer" target="_blank">{n}</a></li>)}
             </ul>

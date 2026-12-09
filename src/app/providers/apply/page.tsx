@@ -1,3 +1,4 @@
+import { pageMeta } from '@/lib/seo';
 import Link from 'next/link';
 import { applyProvider } from '@/app/actions/providers';
 import { Field, Flash, SelectField, TextArea } from '@/components/ui';
@@ -5,7 +6,7 @@ import { CITIES } from '@/lib/utils';
 import { TYPE_META, DAY_LABEL, type ProviderType } from '@/lib/providers';
 import { CheckCircle2 } from 'lucide-react';
 
-export const metadata = { title: 'List your profile', description: 'Pet sitters, dog walkers and groomers: apply to be listed on Petixa. Profiles go live after a review by our team.' };
+export const generateMetadata = () => pageMeta({ title: 'List your pet care profile', description: 'Pet sitters, dog walkers and groomers: apply to be listed on Petixa. Profiles go live after a review by our team.', path: '/providers/apply' });
 
 export default async function Apply({ searchParams }: { searchParams: Promise<{ error?: string; message?: string }> }) {
   const sp = await searchParams;
