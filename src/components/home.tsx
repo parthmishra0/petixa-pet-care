@@ -4,6 +4,7 @@ import {
   PawPrint, MapPin, CheckCircle2,
 } from 'lucide-react';
 import Photo from '@/components/Photo';
+import { PawTrail, Paw, LeashIcon, VetPawIcon, PhotoPawIcon, HomeHeartIcon, TrailLayer, DogSilhouette } from '@/components/art';
 import Calculator from '@/components/Calculator';
 import CountUp from '@/components/CountUp';
 import type { Row } from '@/lib/utils';
@@ -70,8 +71,9 @@ export function HeroVisual({ image, alt, sample, stats }: { image: string; alt: 
 /* ---------- NGO strip ---------- */
 export function NgoStrip() {
   return (
-    <section className="border-y border-gray-100 bg-surface" aria-label="Rescue partners">
-      <div className="container-page flex flex-col gap-5 py-7 md:flex-row md:items-center md:justify-between">
+    <section className="relative overflow-x-clip border-y border-gray-100 bg-blush" aria-label="Rescue partners">
+      <TrailLayer className="-right-6 -top-2 hidden w-[22rem] md:block" n={7} amp={10} height={60} width={360} size={16} tone="text-brand/20" />
+      <div className="container-page relative flex flex-col gap-5 py-7 md:flex-row md:items-center md:justify-between">
         <p className="max-w-xl text-sm leading-relaxed text-slate-700 md:text-base">Working with local rescuers and NGOs across neighbourhoods to give rescued dogs and cats a safe place to stay.</p>
         <Link href="/contact?topic=rescue" className="inline-flex items-center gap-1 text-sm font-medium text-ink underline-offset-4 hover:underline">Rescuer or NGO? Partner with us <ArrowRight className="h-4 w-4" /></Link>
       </div>
@@ -80,28 +82,42 @@ export function NgoStrip() {
 }
 
 /* ---------- Vetting roadmap ---------- */
-const ROAD = [
-  { icon: FileText, title: 'Detailed screening application', text: 'Scenario questions on leash safety and emergencies, plus written safety commitments.' },
-  { icon: IdCard, title: 'Manual team review', text: 'The Petixa team reads every form and verifies government ID before anyone moves forward.' },
-  { icon: MessagesSquare, title: '1-on-1 screening interview', text: 'Every shortlisted handler is interviewed by a Petixa coordinator.' },
-  { icon: GraduationCap, title: 'Mandatory Petixa handler training', text: 'Safe handling, leash control, pet behaviour and emergency response, before the profile goes live.' },
-];
-export function VettingRoadmap() {
+const ROAD_ICONS = [FileText, IdCard, MessagesSquare, GraduationCap];
+/** Dashed walk route with a stop above each vetting step and paw prints between them. */
+function WalkRoute() {
+  const stops = [125, 375, 625, 875];
+  const y = (x: number) => 34 + 14 * Math.sin((x / 1000) * Math.PI * 3);
+  const d = Array.from({ length: 41 }, (_, i) => { const x = i * 25; return `${i ? 'L' : 'M'}${x} ${y(x).toFixed(1)}`; }).join(' ');
+  return (
+    <svg aria-hidden focusable="false" viewBox="0 0 1000 60" className="art mt-10 hidden h-12 w-full text-sage md:block">
+      <path d={d} fill="none" stroke="currentColor" strokeOpacity=".4" strokeWidth="2.4" strokeDasharray="2 9" strokeLinecap="round" />
+      {stops.map((x) => <circle key={x} cx={x} cy={y(x)} r="6" fill="rgb(var(--brand))" />)}
+      <g fill="currentColor" fillOpacity=".55">{[250, 500, 750].map((x, k) => <Paw key={x} kind={k % 2 ? 'cat' : 'dog'} x={x} y={y(x) - 2} size={22} rot={90} i={k} />)}</g>
+    </svg>
+  );
+}
+
+export function VettingRoadmap({ c }: { c: Record<string, unknown> }) {
+  const items = ((c.items as Array<Record<string, string>> | undefined) ?? []).filter((i) => i.title).slice(0, 4);
+  if (!items.length) return null;
   return (
     <section className="container-page section">
-      <SectionHead eyebrow="How we vet" title="Four steps before a handler meets your pet" text="Petixa is not an open marketplace. Every handler is reviewed, interviewed and trained by us before a profile goes live." />
-      <ol className="relative mt-12 grid gap-5 md:grid-cols-4">
-        <div aria-hidden className="absolute left-0 right-0 top-[1.65rem] hidden h-px bg-gray-200 md:block" />
-        {ROAD.map((s, i) => (
-          <li key={s.title} className="card lift relative p-5">
-            <div className="flex items-center gap-3">
-              <span className="relative z-10 grid h-9 w-9 place-items-center rounded-full bg-brand text-sm font-semibold tabular-nums text-white">{String(i + 1).padStart(2, '0')}</span>
-              <s.icon className="h-5 w-5 text-slate-500" aria-hidden />
-            </div>
-            <h3 className="mt-4 text-base font-semibold tracking-tight">{s.title}</h3>
-            <p className="mt-1.5 text-sm leading-relaxed text-slate-600">{s.text}</p>
-          </li>
-        ))}
+      <SectionHead eyebrow={String(c.eyebrow ?? '')} title={String(c.title ?? '')} text={String(c.text ?? '')} />
+      <WalkRoute />
+      <ol className="relative mt-3 grid gap-5 md:mt-3 md:grid-cols-4">
+        {items.map((s, i) => {
+          const Icon = ROAD_ICONS[i % 4];
+          return (
+            <li key={i} className="card lift relative p-5">
+              <div className="flex items-center gap-3">
+                <span className="relative z-10 grid h-9 w-9 place-items-center rounded-full bg-brand text-sm font-semibold tabular-nums text-white">{String(i + 1).padStart(2, '0')}</span>
+                <Icon className="h-5 w-5 text-slate-500" aria-hidden />
+              </div>
+              <h3 className="mt-4 text-base font-semibold tracking-tight">{s.title}</h3>
+              <p className="mt-1.5 text-sm leading-relaxed text-slate-600">{s.text}</p>
+            </li>
+          );
+        })}
       </ol>
     </section>
   );
@@ -109,10 +125,10 @@ export function VettingRoadmap() {
 
 /* ---------- Commitments ---------- */
 const GUAR = [
-  { icon: Footprints, title: 'Leash-safe walks', text: 'Every walker commits in writing to never walk dogs off-leash in public.' },
-  { icon: Stethoscope, title: 'Emergency vet plan', text: 'Handlers must name the nearest emergency vet and a backup if they are unavailable.' },
-  { icon: Camera, title: 'Photo and video updates', text: 'Regular WhatsApp updates during the visit, not just a message at the end.' },
-  { icon: DoorOpen, title: 'No-cage stays', text: 'Boarding happens in a home, with your pet out and around people.' },
+  { icon: LeashIcon, title: 'Leash-safe walks', text: 'Every walker commits in writing to never walk dogs off-leash in public.' },
+  { icon: VetPawIcon, title: 'Emergency vet plan', text: 'Handlers must name the nearest emergency vet and a backup if they are unavailable.' },
+  { icon: PhotoPawIcon, title: 'Photo and video updates', text: 'Regular WhatsApp updates during the visit, not just a message at the end.' },
+  { icon: HomeHeartIcon, title: 'No-cage stays', text: 'Boarding happens in a home, with your pet out and around people.' },
 ];
 export function Guarantees() {
   return (
@@ -122,7 +138,7 @@ export function Guarantees() {
         <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {GUAR.map((g) => (
             <div key={g.title} className="card lift p-6">
-              <span className="grid h-11 w-11 place-items-center rounded-[var(--r-input)] border border-gray-200 bg-surface"><g.icon className="h-5 w-5 text-brand" aria-hidden /></span>
+              <span className="grid h-11 w-11 place-items-center rounded-[var(--r-input)] border border-gray-200 bg-surface"><g.icon className="h-5 w-5 text-brand" /></span>
               <h3 className="mt-5 text-base font-semibold tracking-tight">{g.title}</h3>
               <p className="mt-1.5 text-sm leading-relaxed text-slate-600">{g.text}</p>
             </div>

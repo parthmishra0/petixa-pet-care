@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { PawDivider, PeekingCat } from '@/components/art';
 import Photo from '@/components/Photo';
 import { listPosts } from '@/lib/blog';
 import { fmtDate } from '@/lib/utils';
@@ -29,12 +30,15 @@ export default async function Blog({ searchParams }: { searchParams: Promise<{ c
         </div>
       </section>
       <div className="container-page py-10">
+        <PawDivider className="mb-10" />
         {posts.length === 0 ? (
           <div className="card px-6 py-14 text-center"><p className="text-lg font-semibold">No posts yet</p><p className="mt-1 text-sm text-gray-600">Check back soon, or browse our providers in the meantime.</p><Link href="/providers" className="btn-primary mt-5">Find a provider</Link></div>
         ) : (
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {posts.map((p, i) => (
-              <Link key={p.id} href={`/blog/${p.slug}`} className="card group flex flex-col overflow-hidden transition">
+              <div key={p.id} className="relative mt-6">
+              <PeekingCat small className="right-5" tone={i % 2 ? 'text-brand/80' : 'text-sage'} />
+              <Link href={`/blog/${p.slug}`} className="card group flex h-full flex-col overflow-hidden transition">
                 <div className="relative aspect-[16/9] bg-brand-soft">{p.cover_url && <Photo src={p.cover_url} alt="" priority={i < 3} />}</div>
                 <div className="flex flex-1 flex-col p-5">
                   <span className="badge self-start bg-surface text-ink">{p.category}</span>
@@ -43,6 +47,7 @@ export default async function Blog({ searchParams }: { searchParams: Promise<{ c
                   <p className="mt-4 text-xs text-gray-500">{fmtDate(p.published_at)} · {p.minutes} min read</p>
                 </div>
               </Link>
+              </div>
             ))}
           </div>
         )}

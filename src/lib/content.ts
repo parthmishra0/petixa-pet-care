@@ -53,6 +53,21 @@ export const SECTIONS: SectionDef[] = [
     defaults: { eyebrow: 'Pet care providers', title: 'Find care providers near your home', subtitle: 'Every profile is reviewed by the Petixa team before it appears. Register your pet to see handlers in your neighbourhood, nearest first.', cta_text: 'Find care providers near your home', cta_href: '/providers' },
   },
   {
+    page: 'home', key: 'vetting', title: 'Handler vetting steps', description: 'The four steps shown under “How we vet”. Edit the wording of each step.',
+    fields: [t('eyebrow', 'Small label'), t('title', 'Title'), ta('text', 'Text under the title')],
+    list: { label: 'Vetting step', max: 4, fields: [t('title', 'Step title'), ta('text', 'Step description')] },
+    defaults: {
+      eyebrow: 'How we vet', title: 'Four steps before a handler meets your pet',
+      text: 'Petixa is not an open marketplace. Every handler is reviewed, interviewed and trained by us before a profile goes live.',
+      items: [
+        { title: 'Detailed screening application', text: 'Scenario questions on leash safety and emergencies, plus written safety commitments.' },
+        { title: 'Manual team review', text: 'The Petixa team reads every form and verifies government ID before anyone moves forward.' },
+        { title: '1-on-1 screening interview', text: 'Every shortlisted handler is interviewed by a Petixa coordinator.' },
+        { title: 'Mandatory Petixa handler training', text: 'Safe handling, leash control, pet behaviour and emergency response, before the profile goes live.' },
+      ],
+    },
+  },
+  {
     page: 'home', key: 'trust', title: 'Trust and safety highlights',
     fields: [t('eyebrow', 'Small label'), t('title', 'Title'), ta('subtitle', 'Text')],
     list: { label: 'Highlight', max: 6, fields: [t('title', 'Title'), ta('text', 'Text')] },

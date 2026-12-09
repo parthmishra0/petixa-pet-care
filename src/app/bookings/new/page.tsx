@@ -20,7 +20,7 @@ export default async function NewBooking({ searchParams }: { searchParams: Promi
       <BookingWizard
         services={services ?? []}
         pets={pets ?? []}
-        defaultCity={profile.city ?? ''}
+        defaultArea={{ pincode: (profile as { pincode?: string }).pincode ?? '', locality: (profile as { locality?: string }).locality ?? '', city: profile.city ?? '' }}
         defaultAddress={last?.[0]?.address ?? ''}
         error={sp.error}
       />

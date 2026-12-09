@@ -10,6 +10,7 @@ import ServiceTabs, { type Tab } from '@/components/ServiceTabs';
 import FaqAccordion from '@/components/FaqAccordion';
 import TestimonialCarousel from '@/components/TestimonialCarousel';
 import { StatusBadge } from '@/components/ui';
+import { TrailLayer, DogSilhouette } from '@/components/art';
 import { HeroVisual } from '@/components/home';
 import type { PublicStats } from '@/lib/stats';
 import { TYPE_META, type ProviderType } from '@/lib/providers';
@@ -110,18 +111,21 @@ export function Hero({ c, layout, stats }: { c: C; layout: HeroKey; stats: Publi
     );
   }
   return (
-    <section className="relative overflow-hidden border-b border-gray-100 bg-white">
-      <div aria-hidden className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-surface to-white" />
+    <section className="relative overflow-x-clip border-b border-gray-100 bg-white">
+      <div aria-hidden className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-blush/70 to-white" />
+      <div aria-hidden className="pointer-events-none absolute -left-24 top-10 h-64 w-64 rounded-full bg-blush" />
+      <div aria-hidden className="pointer-events-none absolute -right-20 bottom-0 h-72 w-72 rounded-full bg-sage-soft" />
+      <TrailLayer className="left-0 right-0 bottom-3 hidden lg:block" n={16} amp={14} height={70} width={1280} size={16} tone="text-sage/25" />
       <div className="container-page relative grid items-center gap-12 py-12 md:py-20 lg:grid-cols-[1.05fr_1fr] lg:gap-20">
         <div>
-          {s(c, 'eyebrow') && <p className="inline-flex items-center gap-2 rounded-full border border-gray-200 bg-white px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-600"><span className="h-1.5 w-1.5 rounded-full bg-brand" />{s(c, 'eyebrow')}</p>}
+          {s(c, 'eyebrow') && <p className="inline-flex items-center gap-2 rounded-full border border-sage/20 bg-sage-soft px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-sage"><DogSilhouette className="-my-1 h-5 w-auto" />{s(c, 'eyebrow')}</p>}
           <h1 className={`mt-5 text-[2.5rem] sm:text-5xl lg:text-[3.6rem] ${h1}`}>{title}</h1>
           <p className="mt-5 max-w-xl text-lg leading-relaxed text-slate-600">{s(c, 'subheadline')}</p>
           <Buttons c={c} />
           <ul className="mt-9 flex flex-wrap gap-x-6 gap-y-3 border-t border-gray-100 pt-6 text-sm font-medium text-slate-700">
             {[[ShieldCheck, 'Manually screened'], [UserCheck, 'Interviewed 1-on-1'], [HeartHandshake, 'NGO partnered']].map(([I, t]) => {
               const Icon = I as typeof ShieldCheck;
-              return <li key={t as string} className="flex items-center gap-2"><Icon className="h-4 w-4 text-brand" aria-hidden />{t as string}</li>;
+              return <li key={t as string} className="flex items-center gap-2"><Icon className="h-4 w-4 text-sage" aria-hidden />{t as string}</li>;
             })}
           </ul>
         </div>

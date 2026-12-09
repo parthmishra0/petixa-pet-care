@@ -1,10 +1,12 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { Footprints, Home, Scissors, PartyPopper, Check, ArrowLeft, ArrowRight } from 'lucide-react';
 import { createBooking } from '@/app/actions/bookings';
 import { bookingSchema } from '@/lib/schemas';
+import { usePinLookup } from '@/components/LocationFields';
+import { PIN_RE } from '@/lib/places';
 const cx = (...a: Array<string | false | null | undefined>) => a.filter(Boolean).join(' ');
 
 type Svc = { id: string; title: string; category: string; description: string; base_price_inr: number; duration_mins: number; city: string; event_starts_at: string | null };
@@ -24,19 +26,27 @@ const duration = (m: number) => (m >= 1440 ? 'per night' : m >= 60 ? `${m / 60 =
 export default function BookingWizard({
   services,
   pets,
-  defaultCity,
+  defaultArea,
   defaultAddress,
   error,
 }: {
   services: Svc[];
   pets: Pet[];
-  defaultCity: string;
+  defaultArea: { pincode: string; locality: string; city: string };
   defaultAddress: string;
   error?: string;
 }) {
   const [step, setStep] = useState(1);
-  const areas = useMemo(() => Array.from(new Set(services.map((s) => s.city))).sort(), [services]);
-  const [city, setCity] = useState(areas.includes(defaultCity) ? defaultCity : '');
+  const [pin, setPin] = useState(defaultArea.pincode);
+  const [locality, setLocality] = useState(defaultArea.locality);
+  const [city, setCity] = useState(defaultArea.city);
+  const touched = useRef({ city: !!defaultArea.city, locality: !!defaultArea.locality });
+  const lookup = usePinLookup(pin);
+  useEffect(() => {
+    if (lookup.status !== 'ok' || !lookup.data) return;
+    if (!touched.current.city && lookup.data.city) setCity(lookup.data.city);
+    if (!touched.current.locality && lookup.data.localities?.length === 1) setLocality(lookup.data.localities[0]);
+  }, [lookup.status, lookup.data]);
   const [cat, setCat] = useState('all');
   const [serviceId, setServiceId] = useState('');
   const [petId, setPetId] = useState(pets[0]?.id ?? '');
@@ -48,7 +58,7 @@ export default function BookingWizard({
 
   const service = services.find((s) => s.id === serviceId);
   const isEvent = service?.category === 'event';
-  const visible = useMemo(() => services.filter((s) => (!city || s.city === city) && (cat === 'all' || s.category === cat)), [services, city, cat]);
+  const visible = useMemo(() => services.filter((s) => cat === 'all' || s.category === cat), [services, cat]);
   const minLocal = useMemo(() => {
     const d = new Date(Date.now() + 60 * 60 * 1000);
     d.setMinutes(d.getMinutes() - d.getTimezoneOffset());
@@ -66,6 +76,9 @@ export default function BookingWizard({
       if (!petId) return setProblem('Add a pet first, then come back to book');
       if (!isEvent && !local) return setProblem('Choose a date and time');
       if (!isEvent && new Date(local).getTime() < Date.now() + 30 * 60 * 1000) return setProblem('Choose a time at least 30 minutes from now');
+      if (!PIN_RE.test(pin)) return setProblem('Enter the 6-digit PIN code of the visit address');
+      if (locality.trim().length < 2) return setProblem('Enter your neighbourhood or locality');
+      if (city.trim().length < 2) return setProblem('Enter your city or town');
       const r = bookingSchema.pick({ pet_id: true, address: true }).safeParse({ pet_id: petId, address });
       if (!r.success) return setProblem(r.error.issues[0].message);
       return setStep(3);
@@ -93,11 +106,6 @@ export default function BookingWizard({
       {step === 1 && (
         <div className="space-y-5">
           <div className="flex flex-wrap items-center gap-3">
-            <label className="text-sm font-medium" htmlFor="city">Service area</label>
-            <select id="city" value={city} onChange={(e) => { setCity(e.target.value); setServiceId(''); }} className="input w-auto">
-              <option value="">All areas</option>
-              {areas.map((c) => <option key={c}>{c}</option>)}
-            </select>
             <div className="flex flex-wrap gap-2">
               {['all', 'walking', 'boarding', 'grooming', 'event'].map((c) => (
                 <button key={c} type="button" onClick={() => setCat(c)} className={cx('rounded-full border px-3 py-1.5 text-xs font-semibold', cat === c ? 'border-brand bg-brand text-white' : 'border-line hover:border-ink')}>
@@ -107,7 +115,7 @@ export default function BookingWizard({
             </div>
           </div>
           {visible.length === 0 ? (
-            <p className="card p-6 text-sm text-gray-600">No services in this category{city ? ` for ${city}` : ''} yet.</p>
+            <p className="card p-6 text-sm text-gray-600">No services in this category yet.</p>
           ) : (
             <div className="grid gap-4 sm:grid-cols-2">
               {visible.map((s) => {
@@ -124,7 +132,7 @@ export default function BookingWizard({
                     </div>
                     <p className="mt-3 font-semibold">{s.title}</p>
                     <p className="mt-1 line-clamp-3 text-sm text-gray-600">{s.description}</p>
-                    {s.event_starts_at && <p className="mt-2 text-xs font-semibold text-brand">{when(s.event_starts_at)}</p>}
+                    {s.event_starts_at && <p className="mt-2 text-xs font-semibold text-brand">{when(s.event_starts_at)} · Venue: {s.city}</p>}
                   </button>
                 );
               })}
@@ -153,6 +161,25 @@ export default function BookingWizard({
               <input id="when" type="datetime-local" min={minLocal} value={local} onChange={(e) => setLocal(e.target.value)} className="input" />
             </div>
           )}
+          <fieldset className="rounded-lg border border-line p-4">
+            <legend className="px-1 text-sm font-medium">Your neighbourhood</legend>
+            <div className="grid gap-4 sm:grid-cols-2">
+              <div>
+                <label htmlFor="b-pin" className="label">PIN code</label>
+                <input id="b-pin" inputMode="numeric" autoComplete="postal-code" maxLength={6} value={pin} onChange={(e) => setPin(e.target.value.replace(/\D/g, '').slice(0, 6))} placeholder="560001" className="input tabular-nums" />
+              </div>
+              <div>
+                <label htmlFor="b-city" className="label">City or town</label>
+                <input id="b-city" value={city} onChange={(e) => { touched.current.city = true; setCity(e.target.value); }} autoComplete="address-level2" className="input" />
+              </div>
+              <div className="sm:col-span-2">
+                <label htmlFor="b-loc" className="label">Neighbourhood or locality</label>
+                <input id="b-loc" list="b-loc-list" value={locality} onChange={(e) => { touched.current.locality = true; setLocality(e.target.value); }} placeholder="Indiranagar, Civic Center" className="input" />
+                <datalist id="b-loc-list">{(lookup.data?.localities ?? []).map((l) => <option key={l} value={l} />)}</datalist>
+              </div>
+            </div>
+            <p className="mt-2 text-xs text-slate-500">{defaultArea.pincode ? 'Filled in from your saved location. You can change it for this booking.' : 'We match a trained handler near this PIN code.'}</p>
+          </fieldset>
           <div>
             <label htmlFor="addr" className="label">{isEvent ? 'Your address (for records)' : 'Address for the visit'}</label>
             <textarea id="addr" rows={3} value={address} onChange={(e) => setAddress(e.target.value)} className="input" placeholder="Flat, building, area, landmark, pincode" />
@@ -171,12 +198,16 @@ export default function BookingWizard({
           <input type="hidden" name="scheduled_at" value={iso} />
           <input type="hidden" name="address" value={address} />
           <input type="hidden" name="special_instructions" value={notes} />
+          <input type="hidden" name="area_pin" value={pin} />
+          <input type="hidden" name="area_locality" value={locality} />
+          <input type="hidden" name="area_city" value={city} />
           <input type="hidden" name="method" value={method} />
           <div className="card divide-y divide-line">
             {[
               ['Service', service.title],
               ['Pet', pets.find((p) => p.id === petId)?.name ?? ''],
               ['When', iso ? when(iso) : ''],
+              ['Neighbourhood', `${locality}, ${city} ${pin}`],
               ['Address', address],
               ...(notes ? [['Notes', notes]] : []),
             ].map(([k, v]) => (

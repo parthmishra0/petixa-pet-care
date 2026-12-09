@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { ArrowDown, ArrowUp, Eye, EyeOff } from 'lucide-react';
 import { requireAdmin } from '@/lib/admin';
-import { saveSection, toggleSection, moveSection, resetPage } from '@/app/actions/cms';
+import { saveSection, toggleSection, moveSection, resetPage, resetSection } from '@/app/actions/cms';
 import { PAGES, resolveSections, type PageKey, type FieldDef, type Item } from '@/lib/content';
 import { Flash, PageHeader } from '@/components/ui';
 import { ImageField } from '@/components/admin/Fields';
@@ -74,6 +74,13 @@ export default async function PagesAdmin({ searchParams }: { searchParams: Promi
                   )}
                   <button className="btn-primary">Save {s.def.title.toLowerCase()}</button>
                 </form>
+                {s.customised && (
+                  <form action={resetSection} className="mt-4 flex flex-wrap items-center gap-3 border-t border-line pt-4 text-sm">
+                    <input type="hidden" name="page" value={page} /><input type="hidden" name="key" value={s.key} />
+                    <label className="flex items-center gap-2"><input type="checkbox" name="confirm" value="yes" className="accent-brand" />Reset this section to its original text</label>
+                    <button className="btn-outline btn-sm">Reset to defaults</button>
+                  </form>
+                )}
               </div>
             </details>
           );

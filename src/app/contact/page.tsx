@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { DogWithLetter } from '@/components/art';
 import { Mail, MessageCircle, MapPin, Clock, Phone } from 'lucide-react';
 import { getPage } from '@/lib/content';
 import { getSiteSettings, whatsappLink, phoneDisplay } from '@/lib/theme';
@@ -43,7 +44,8 @@ export default async function Contact({ searchParams }: { searchParams: Promise<
         if (s.key === 'form') {
           return (
             <section key={s.key} id="message-form" className="container-page scroll-mt-24 pt-14">
-              <div className="card mx-auto max-w-2xl p-6 md:p-8">
+              <div className="mx-auto grid max-w-5xl items-center gap-8 lg:grid-cols-[1fr_17rem]">
+              <div className="card p-6 md:p-8">
                 <h2 className="text-2xl font-semibold tracking-tight">{str('title')}</h2>
                 <p className="mt-2 text-gray-600">{str('text')}</p>
                 <div className="mt-4"><Flash error={sp.error} message={sp.message} /></div>
@@ -64,6 +66,8 @@ export default async function Contact({ searchParams }: { searchParams: Promise<
                   <button className="btn-primary btn-lg w-full sm:w-auto">Send message</button>
                   <p className="text-xs text-gray-500">We only use your details to reply to this message.</p>
                 </form>
+              </div>
+              <DogWithLetter className="mx-auto w-full max-w-[17rem] order-first lg:order-none" />
               </div>
             </section>
           );

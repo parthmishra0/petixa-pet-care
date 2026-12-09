@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { LeashTrail, PeekingCat, PetPair } from '@/components/art';
 import { Search, Footprints, Scissors, Home as HomeIcon, X, RotateCcw, MapPin, PawPrint, Unlock, UserPlus, ArrowRight, Dog, Cat } from 'lucide-react';
 import { TYPE_META, type ProviderType } from '@/lib/providers';
 import { createClient } from '@/lib/supabase/server';
@@ -34,10 +35,11 @@ const chip = (on: boolean) => `press inline-flex items-center gap-2 rounded-[var
 
 function Header({ title, text }: { title: string; text: string }) {
   return (
-    <section className="border-b border-line bg-white">
-      <div className="container-page py-12 md:py-16">
+    <section className="relative overflow-x-clip border-b border-line bg-white">
+      <LeashTrail className="absolute right-0 top-1/2 hidden w-[24rem] -translate-y-1/2 lg:block" />
+      <div className="container-page relative py-12 md:py-16">
         <p className="eyebrow">Pet care service in your neighbourhood</p>
-        <h1 className="mt-2 max-w-3xl text-4xl font-semibold tracking-tight sm:text-5xl">{title}</h1>
+        <h1 className="mt-2 max-w-2xl text-4xl font-semibold tracking-tight sm:text-5xl">{title}</h1>
         <p className="mt-3 max-w-2xl text-lg text-gray-600">{text}</p>
       </div>
     </section>
@@ -81,7 +83,9 @@ export default async function Providers({ searchParams }: { searchParams: Promis
       <div>
         <Header title={txt('title', 'Find care providers near your home')} text={txt('text', 'Petixa shows vetted sitters, walkers and groomers in your own neighbourhood, to registered pet parents. It takes about two minutes.')} />
         <div className="container-page max-w-4xl py-10">
-          <section className="card p-6 sm:p-8" aria-labelledby="unlock-h">
+          <section className="card relative mt-14 p-6 sm:p-8" aria-labelledby="unlock-h">
+            <PeekingCat className="left-6 sm:left-10" />
+            <PetPair className="absolute bottom-full right-6 hidden sm:flex" />
             <h2 id="unlock-h" className="text-2xl font-semibold tracking-tight">Unlock providers near you</h2>
             <div className="mt-6"><StepRail done={0} steps={steps} /></div>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
@@ -212,6 +216,7 @@ export default async function Providers({ searchParams }: { searchParams: Promis
             <p className="text-sm text-gray-600" aria-live="polite">{list.length} provider{list.length === 1 ? '' : 's'} near you</p>
             {list.length === 0 ? (
               <div className="card flex flex-col items-center gap-3 px-6 py-12 text-center">
+                <PetPair className="scale-90" />
                 <p className="text-lg font-semibold">No approved providers near your home yet</p>
                 <p className="max-w-md text-sm text-gray-600">We add handlers neighbourhood by neighbourhood. Request a Petixa-appointed provider and our team will find, vet and appoint one for you.</p>
                 <a href="#appoint" className="btn-primary">Request a Petixa-Appointed Provider near your home</a>

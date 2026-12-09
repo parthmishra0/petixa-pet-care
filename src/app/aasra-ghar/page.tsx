@@ -1,4 +1,5 @@
 import { pageMeta } from '@/lib/seo';
+import { HomeShelter, PawTrail } from '@/components/art';
 import Link from 'next/link';
 import Photo from '@/components/Photo';
 import { MapPin, PawPrint, Home as HomeIcon, Building2, HeartHandshake, ArrowRight } from 'lucide-react';
@@ -25,7 +26,7 @@ export default async function AasraGhar({ searchParams }: { searchParams: Promis
 
   return (
     <div>
-      <section className="border-b border-line bg-white">
+      <section className="relative overflow-x-clip border-b border-line bg-white">
         <div className="container-page grid gap-12 py-16 md:grid-cols-[1.2fr_1fr] md:items-end md:py-24">
           <div>
             <p className="eyebrow">Aasra Ghar</p>
@@ -36,13 +37,17 @@ export default async function AasraGhar({ searchParams }: { searchParams: Promis
               <Link href="/contact?topic=rescue" className="btn-outline btn-lg">I represent an NGO or rescuer</Link>
             </div>
           </div>
+          <div>
+          <HomeShelter className="mx-auto mb-8 w-full max-w-[21rem]" />
           <dl className="grid grid-cols-3 divide-x divide-line border-y border-line text-sm">
             {[['Any small space', 'A room, a balcony with a grille, a quiet corner'], ['A few days', 'Short stays, not open-ended commitments'], ['Adopt if you wish', 'Entirely your choice']].map(([t, d]) => (
               <div key={t} className="px-4 py-5 first:pl-0"><dt className="font-semibold">{t}</dt><dd className="mt-1 text-slate-600">{d}</dd></div>
             ))}
           </dl>
+          </div>
         </div>
       </section>
+      <div className="relative -mb-6 overflow-x-clip"><PawTrail n={10} kinds="mixed" tone="text-sage/35" amp={20} height={70} /></div>
 
       <section className="container-page section">
         <p className="eyebrow">How it works</p>
@@ -67,6 +72,7 @@ export default async function AasraGhar({ searchParams }: { searchParams: Promis
               {['You do not need a big home. A safe room, a closed balcony or a spare corner is enough.', 'You choose dogs, cats or both, and how long you can host.', 'Everyone you live with needs to agree.', 'You apply once with details and at least 3 photos of your space. Only our team sees them.', 'We review every application before anyone is placed with you.'].map((x) => <li key={x} className="flex gap-3"><span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-ink" />{x}</li>)}
             </ul>
             <Link href="/aasra-ghar/apply" className="btn-primary mt-7">Apply as a foster home</Link>
+            <div className="mt-6 max-w-[16rem]"><PawTrail n={5} amp={10} height={50} width={320} size={16} /></div>
           </div>
           <div>
             <Building2 className="h-5 w-5 text-brand" />

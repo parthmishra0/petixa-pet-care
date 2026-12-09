@@ -20,6 +20,8 @@ export async function createBooking(formData: FormData) {
   });
   if (!parsed.success) fail('/bookings/new', firstError(parsed.error));
   const v = parsed.data!;
+  const aPin = str(formData, 'area_pin'), aLoc = str(formData, 'area_locality').trim().slice(0, 80), aCity = str(formData, 'area_city').trim().slice(0, 60);
+  if (!/^[1-9][0-9]{5}$/.test(aPin) || aLoc.length < 2 || aCity.length < 2) fail('/bookings/new', 'Enter your PIN code, neighbourhood and city');
 
   const { data: service } = await supabase.from('services').select('*').eq('id', v.service_id).eq('is_active', true).maybeSingle();
   if (!service) fail('/bookings/new', 'That service is no longer available');
@@ -36,9 +38,9 @@ export async function createBooking(formData: FormData) {
       parent_id: user.id,
       pet_id: v.pet_id,
       service_id: v.service_id,
-      city: service!.city,
+      city: service!.category === 'event' ? service!.city : aCity,
       scheduled_at: when.toISOString(),
-      address: v.address,
+      address: `${v.address}\nArea: ${aLoc}, ${aCity} - ${aPin}`,
       special_instructions: v.special_instructions || null,
       total_amount_inr: 0,
     })

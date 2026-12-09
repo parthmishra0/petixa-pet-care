@@ -12,5 +12,7 @@ export const PHOTO_BUCKET = 'aasra-applications';
 export const PHOTO_MIN = 3;
 export const PHOTO_MAX = 6;
 export const PHOTO_MAX_BYTES = 5 * 1024 * 1024;
-export const PHOTO_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
+export const PHOTO_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'image/heic', 'image/heif'];
+/** Phone photos are shrunk in the browser before upload, so the raw file may be large. */
+export const PHOTO_RAW_MAX_BYTES = 30 * 1024 * 1024;
 export const PHOTO_EXT: Record<string, string> = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp' };

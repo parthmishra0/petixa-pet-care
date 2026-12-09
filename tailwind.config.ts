@@ -11,7 +11,10 @@ const config: Config = {
         page: 'rgb(var(--bg) / <alpha-value>)',
         ink: 'rgb(var(--ink) / <alpha-value>)',
         line: '#E5E7EB',
-        surface: '#FAF9F6',
+        surface: 'rgb(var(--cream) / <alpha-value>)',
+        cream: 'rgb(var(--cream) / <alpha-value>)',
+        blush: 'rgb(var(--blush) / <alpha-value>)',
+        sage: { DEFAULT: 'rgb(var(--sage) / <alpha-value>)', soft: 'rgb(var(--sage-soft) / <alpha-value>)' },
       },
       fontFamily: {
         sans: ['var(--font-body)'],

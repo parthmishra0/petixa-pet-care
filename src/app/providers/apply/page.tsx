@@ -1,4 +1,5 @@
 import { pageMeta } from '@/lib/seo';
+import { TrailLayer } from '@/components/art';
 import Link from 'next/link';
 import { applyProvider } from '@/app/actions/providers';
 import { Field, Flash, SelectField, TextArea } from '@/components/ui';
@@ -37,7 +38,10 @@ export default async function Apply({ searchParams }: { searchParams: Promise<{ 
     );
   }
   return (
-    <div className="container-page max-w-3xl py-16 md:py-20">
+    <div className="relative overflow-x-clip">
+    <TrailLayer className="-right-24 top-2 hidden w-[26rem] rotate-90 lg:block" n={7} amp={18} height={80} width={400} />
+    <TrailLayer className="-left-24 top-[44rem] hidden w-[26rem] -rotate-90 lg:block" n={7} amp={18} height={80} width={400} flip />
+    <div className="container-page relative max-w-3xl py-16 md:py-20">
       <p className="eyebrow">Work with Petixa</p>
       <h1 className="mt-2 text-4xl font-semibold tracking-tight">Apply to become a Petixa handler</h1>
       <p className="mt-3 max-w-2xl text-slate-600">Petixa hires and vets trained handlers. This is not an open marketplace: every profile is reviewed and every candidate is interviewed before anyone is approved. Your application is linked to your Petixa account, and we ask for your neighbourhood location so we can match you with pet parents nearby. Your exact location is never shown publicly.</p>
@@ -136,6 +140,7 @@ export default async function Apply({ searchParams }: { searchParams: Promise<{ 
         <button className="btn-primary btn-lg w-full">Submit my application</button>
         <p className="text-center text-xs text-slate-500">By applying you agree to our <Link href="/terms" className="underline">Terms</Link> and <Link href="/privacy" className="underline">Privacy Policy</Link>. Your phone, email and answers are seen only by the Petixa team.</p>
       </form>
+    </div>
     </div>
   );
 }

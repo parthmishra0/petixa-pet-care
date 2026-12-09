@@ -105,7 +105,7 @@ export default function NavClient({ logo, drawerLogo, links, account, role, sign
       <div className={`fixed inset-0 z-[60] lg:hidden ${open ? '' : 'pointer-events-none'}`} aria-hidden={!open} inert={!open ? true : undefined}>
         <div onClick={() => setOpen(false)} className={`absolute inset-0 bg-ink/40 transition-opacity duration-300 ${open ? 'opacity-100' : 'opacity-0'}`} />
         <div id="mobile-menu" ref={sheet} role="dialog" aria-modal="true" aria-label="Menu"
-          className={`absolute inset-y-0 right-0 flex w-full max-w-full flex-col bg-white transition-transform duration-300 ease-[cubic-bezier(.2,.8,.2,1)] motion-reduce:transition-none sm:max-w-sm ${open ? 'translate-x-0' : 'translate-x-full'}`}>
+          className={`absolute right-0 top-0 flex h-[100dvh] max-h-[100dvh] w-full max-w-full flex-col bg-white transition-transform duration-300 ease-[cubic-bezier(.2,.8,.2,1)] motion-reduce:transition-none sm:max-w-sm ${open ? 'translate-x-0' : 'translate-x-full'}`}>
           <div className="flex h-16 shrink-0 items-center justify-between border-b border-gray-100 px-4">
             <Link href="/" className="flex min-h-11 items-center">{drawerLogo}</Link>
             <button type="button" onClick={() => setOpen(false)} aria-label="Close menu" className="grid h-11 w-11 place-items-center rounded-md hover:bg-gray-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand"><X className="h-6 w-6" /></button>

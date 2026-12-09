@@ -119,6 +119,19 @@ export async function saveSection(formData: FormData) {
   done(back, `${def!.title} saved and live.`);
 }
 
+export async function resetSection(formData: FormData) {
+  const page = str(formData, 'page') as PageKey, key = str(formData, 'key');
+  const back = `/admin/pages?page=${page}&open=${encodeURIComponent(key)}`;
+  const { supabase } = await requireAdmin();
+  const def = SECTIONS.find((d) => d.page === page && d.key === key);
+  if (!def) fail('/admin/pages', 'Unknown section.');
+  if (formData.get('confirm') !== 'yes') fail(back, 'Tick the box to confirm the reset.');
+  const { error } = await supabase.from('page_sections').update({ content: {} }).eq('page', page).eq('key', key);
+  if (error) { logErr('resetSection', error); fail(back, 'Could not reset this section.'); }
+  refresh();
+  done(back, `${def!.title} is back on its original text.`);
+}
+
 export async function toggleSection(formData: FormData) {
   const page = str(formData, 'page') as PageKey, key = str(formData, 'key');
   const back = `/admin/pages?page=${page}`;

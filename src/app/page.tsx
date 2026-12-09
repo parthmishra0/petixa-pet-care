@@ -1,4 +1,5 @@
 import { Fragment } from 'react';
+import { PawTrail } from '@/components/art';
 import { getLandingData, getRateHints } from '@/lib/providers';
 import { getPublicStats } from '@/lib/stats';
 import { MeetGreet, NgoStrip, VettingRoadmap, Guarantees, Impact, CalculatorSection } from '@/components/home';
@@ -14,6 +15,7 @@ export async function generateMetadata() {
   return pageMeta({ title: general.seo_title.trim() || DEFAULT_SEO_TITLE, description: await defaultDescription(), path: '/', absoluteTitle: true });
 }
 
+const BRIDGE = new Map([['matcher', 'a'], ['trust', 'f'], ['how', 'a'], ['rescues', 'f']]);
 export default async function Landing() {
   const [sections, data, rateHints, { theme, general }, ld, stats] = await Promise.all([getPage('home'), getLandingData(), getRateHints(), getSiteSettings(), businessLd(), getPublicStats()]);
   const wa = whatsappLink(general.whatsapp);
@@ -28,6 +30,7 @@ export default async function Landing() {
             case 'hero': return <Hero c={c} layout={theme.hero} stats={stats} />;
             case 'matcher': return <MatcherSection c={c} waHref={wa} />;
             case 'providers': return <ProvidersTeaser c={c} />;
+            case 'vetting': return <VettingRoadmap c={c} />;
             case 'trust': return <Trust c={c} />;
             case 'services': return <Services c={c} services={data.services} rateHints={rateHints} />;
             case 'how': return <How c={c} />;
@@ -41,7 +44,6 @@ export default async function Landing() {
         if (!body) return null;
         const extra: Record<string, React.ReactNode> = {
           matcher: <NgoStrip />,
-          providers: <VettingRoadmap />,
           trust: <Guarantees />,
           services: <CalculatorSection rateHints={rateHints} waHref={wa} />,
           how: <MeetGreet />,
@@ -53,6 +55,7 @@ export default async function Landing() {
             {before && <Reveal>{before}</Reveal>}
             {node}
             {extra[s.key] && <Reveal>{extra[s.key]}</Reveal>}
+            {BRIDGE.has(s.key) && <div className="relative -my-4 overflow-x-clip"><PawTrail n={13} amp={22} height={80} width={1100} size={17} flip={BRIDGE.get(s.key) === 'f'} tone="text-sage/30" /></div>}
           </Fragment>
         );
       })}

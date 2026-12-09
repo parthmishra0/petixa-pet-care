@@ -36,7 +36,7 @@ export type General = {
 
 export const DEFAULT_LOGO = '/petixa-logo.png';
 export const DEFAULT_THEME: Theme = {
-  primary: '#EA3829', accent: '#111827', background: '#FFFFFF', text: '#111827',
+  primary: '#EA3829', accent: '#18181B', background: '#FAF8F5', text: '#18181B',
   font: 'modern', roundness: 'soft', hero: 'split',
   logo_url: DEFAULT_LOGO, logo_height: 40, favicon_url: '', og_image_url: '',
 };

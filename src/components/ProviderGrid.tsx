@@ -54,7 +54,7 @@ export default function ProviderGrid({ providers }: { providers: GridProvider[] 
                 </h3>
                 <p className="text-sm text-gray-600">{TYPE_LABEL[p.provider_type]} · {PET_LABEL[p.pet_types ?? 'both'] ?? PET_LABEL.both}</p>
                 {p.is_featured && <span className="badge mt-1 mr-1 bg-surface text-ink"><Star className="mr-1 h-3 w-3" aria-hidden />Featured</span>}
-                {p.pet_match && <span className="badge mt-1 border border-brand/30 bg-white text-brand"><Check className="mr-1 h-3 w-3" aria-hidden />Fits your pet</span>}
+                {p.pet_match && <span className="badge mt-1 border border-sage/30 bg-sage-soft text-sage"><Check className="mr-1 h-3 w-3" aria-hidden />Fits your pet</span>}
               </div>
             </div>
             {p.headline && <p className="mt-3 line-clamp-2 text-sm text-gray-700">{p.headline}</p>}
