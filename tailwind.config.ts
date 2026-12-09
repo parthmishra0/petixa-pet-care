@@ -11,7 +11,7 @@ const config: Config = {
         page: 'rgb(var(--bg) / <alpha-value>)',
         ink: 'rgb(var(--ink) / <alpha-value>)',
         line: '#E5E7EB',
-        surface: '#F8F8F7',
+        surface: '#FAF9F6',
       },
       fontFamily: {
         sans: ['var(--font-body)'],

@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import {
   ShieldCheck, GraduationCap, Camera, HeartHandshake, Footprints, Home as HomeIcon, Scissors,
-  MapPin, ArrowRight, PawPrint, CheckCircle2, Search, Heart,
+  MapPin, ArrowRight, PawPrint, CheckCircle2, Search, Heart, UserCheck,
 } from 'lucide-react';
 import Photo from '@/components/Photo';
 import JsonLd from '@/components/JsonLd';
@@ -11,6 +11,8 @@ import FaqAccordion from '@/components/FaqAccordion';
 import TestimonialCarousel from '@/components/TestimonialCarousel';
 import ProviderCard from '@/components/ProviderCard';
 import { StatusBadge } from '@/components/ui';
+import { HeroVisual } from '@/components/home';
+import type { PublicStats } from '@/lib/stats';
 import { TYPE_META, type ProviderType } from '@/lib/providers';
 import { inr, fmtDateTime, label, CITIES, type Row } from '@/lib/utils';
 import type { SectionContent, Item } from '@/lib/content';
@@ -73,7 +75,7 @@ function SampleCard() {
   );
 }
 
-export function Hero({ c, layout }: { c: C; layout: HeroKey }) {
+export function Hero({ c, layout, stats, featured }: { c: C; layout: HeroKey; stats: PublicStats; featured: Row | null }) {
   const img = s(c, 'image_url');
   const title = (
     <>
@@ -109,22 +111,22 @@ export function Hero({ c, layout }: { c: C; layout: HeroKey }) {
     );
   }
   return (
-    <section className="border-b border-line bg-white">
-      <div className="container-page grid items-center gap-14 py-16 md:grid-cols-[1.1fr_1fr] md:py-24">
+    <section className="relative overflow-hidden border-b border-gray-100 bg-white">
+      <div aria-hidden className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-surface to-white" />
+      <div className="container-page relative grid items-center gap-12 py-12 md:py-20 lg:grid-cols-[1.05fr_1fr] lg:gap-20">
         <div>
-          {s(c, 'eyebrow') && <p className="eyebrow">{s(c, 'eyebrow')}</p>}
-          <h1 className={`mt-4 text-4xl sm:text-5xl lg:text-[3.5rem] ${h1}`}>{title}</h1>
+          {s(c, 'eyebrow') && <p className="inline-flex items-center gap-2 rounded-full border border-gray-200 bg-white px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-600"><span className="h-1.5 w-1.5 rounded-full bg-brand" />{s(c, 'eyebrow')}</p>}
+          <h1 className={`mt-5 text-[2.5rem] sm:text-5xl lg:text-[3.6rem] ${h1}`}>{title}</h1>
           <p className="mt-5 max-w-xl text-lg leading-relaxed text-slate-600">{s(c, 'subheadline')}</p>
           <Buttons c={c} />
-          <ul className="mt-10 grid gap-3 border-t border-line pt-6 text-sm text-slate-700 sm:grid-cols-3">
-            {['Identity-verified handlers', 'Photo check-in and check-out', 'Pay by UPI, card or cash'].map((t) => (
-              <li key={t} className="flex items-start gap-2"><CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-brand" />{t}</li>
-            ))}
+          <ul className="mt-9 flex flex-wrap gap-x-6 gap-y-3 border-t border-gray-100 pt-6 text-sm font-medium text-slate-700">
+            {[[ShieldCheck, 'Manually screened'], [UserCheck, 'Interviewed 1-on-1'], [HeartHandshake, 'NGO partnered']].map(([I, t]) => {
+              const Icon = I as typeof ShieldCheck;
+              return <li key={t as string} className="flex items-center gap-2"><Icon className="h-4 w-4 text-brand" aria-hidden />{t as string}</li>;
+            })}
           </ul>
         </div>
-        {img ? (
-          <div className="relative aspect-[4/3] overflow-hidden rounded-[var(--r-card)] border border-line"><Photo src={img} alt={s(c, 'headline')} sizes="(min-width: 768px) 50vw, 100vw" priority /></div>
-        ) : <SampleCard />}
+        <HeroVisual image={img} alt={s(c, 'headline')} sample={<SampleCard />} featured={featured} stats={stats} />
       </div>
     </section>
   );
@@ -305,13 +307,23 @@ export function Rescues({ c, rescues }: { c: C; rescues: Row[] }) {
 
 export function Testimonials({ c }: { c: C }) {
   const list = items(c).filter((i) => i.quote).map((i) => ({ quote: i.quote, name: i.name, role: i.role }));
-  if (!list.length) return null;
   return (
-    <section className="border-y border-line bg-surface">
+    <section className="border-y border-gray-100 bg-surface">
       <div className="container-page section">
         <Eyebrow>{s(c, 'eyebrow')}</Eyebrow>
         <h2 className={H2}>{s(c, 'title')}</h2>
-        <TestimonialCarousel items={list} />
+        {list.length ? (
+          <TestimonialCarousel items={list} />
+        ) : (
+          <div className="card mt-8 grid items-center gap-6 p-8 md:grid-cols-[auto_1fr_auto]">
+            <span className="grid h-12 w-12 place-items-center rounded-[var(--r-input)] border border-gray-200 bg-surface"><Heart className="h-5 w-5 text-brand" aria-hidden /></span>
+            <div>
+              <p className="text-lg font-semibold tracking-tight">Stories from the first families will appear here</p>
+              <p className="mt-1 text-sm text-slate-600">We only publish words from real pet parents and rescuers, after a completed visit or placement.</p>
+            </div>
+            <Link href="/providers" className="btn-primary">Find a handler <ArrowRight className="h-4 w-4" /></Link>
+          </div>
+        )}
       </div>
     </section>
   );

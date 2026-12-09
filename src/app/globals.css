@@ -32,7 +32,7 @@ svg.lucide { stroke-width: 1.75; }
   .input { @apply w-full rounded-[var(--r-input)] border border-line bg-white px-3 py-2.5 text-sm text-ink transition-colors duration-150 placeholder:text-gray-400 hover:border-gray-300 focus:border-ink focus:outline-none focus:ring-2 focus:ring-brand/25; }
   .label { @apply mb-1.5 block text-sm font-medium text-ink; }
   .eyebrow { @apply text-xs font-medium uppercase tracking-[0.14em] text-slate-500; }
-  .card { @apply rounded-[var(--r-card)] border border-line bg-white; }
+  .card { @apply rounded-[var(--r-card)] border border-gray-100 bg-white shadow-[0_8px_30px_rgb(0,0,0,0.03)]; }
   .badge { @apply inline-flex items-center rounded-md px-2 py-0.5 text-xs font-medium; }
   .th { @apply px-3 py-2 text-left text-xs font-medium uppercase tracking-wide text-gray-500; }
   .td { @apply px-3 py-3 text-sm align-top; }
@@ -47,7 +47,7 @@ svg.lucide { stroke-width: 1.75; }
 
 /* Motion: all of it is switched off for visitors who ask for reduced motion. */
 @layer utilities {
-  .lift { @apply transition-colors duration-150 hover:border-ink; }
+  .lift { @apply transition-all duration-300 hover:border-gray-200 hover:shadow-md motion-safe:hover:-translate-y-1; }
   .press { @apply transition-colors duration-150; }
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -57,6 +57,8 @@ svg.lucide { stroke-width: 1.75; }
   .panel-in { animation: panel-in .3s ease both; }
   @keyframes drawer-in { from { transform: translateX(100%); } to { transform: none; } }
   .drawer-in { animation: drawer-in .28s cubic-bezier(.2,.8,.2,1) both; }
+  @keyframes float-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+  .float-in { animation: float-in .6s cubic-bezier(.2,.8,.2,1) both; }
   @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
   .fade-in { animation: fade-in .2s ease both; }
 }

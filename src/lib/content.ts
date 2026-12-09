@@ -36,10 +36,10 @@ export const SECTIONS: SectionDef[] = [
       t('cta_secondary_text', 'Second button text'), ln('cta_secondary_href', 'Second button link'),
       t('cta_tertiary_text', 'Third button text'), ln('cta_tertiary_href', 'Third button link')],
     defaults: {
-      eyebrow: 'Bengaluru · Bhilai · Raipur', headline: 'Your pet deserves a handler we have', highlight: 'trained ourselves.',
-      subheadline: 'Dog walking, boarding, grooming and pet events, done only by vetted Petixa handlers. You get a check-in note and a photo for every visit, so you are never left wondering.',
-      image_url: '', cta_primary_text: 'Book a handler', cta_primary_href: '/signup', cta_secondary_text: 'Find a provider', cta_secondary_href: '/providers',
-      cta_tertiary_text: 'Become a provider', cta_tertiary_href: '/providers/apply',
+      eyebrow: 'Vetted pet care · India', headline: 'Reliable pet care by people we', highlight: 'actually interview.',
+      subheadline: 'Dog walking, sitting and grooming in Bengaluru, Bhilai and Raipur, by handlers who pass a written application, ID verification and a 1-on-1 interview. You get photo updates on every visit.',
+      image_url: '', cta_primary_text: 'Find care', cta_primary_href: '/providers', cta_secondary_text: 'Apply as handler', cta_secondary_href: '/providers/apply',
+      cta_tertiary_text: '', cta_tertiary_href: '',
     },
   },
   {
