@@ -42,7 +42,7 @@ export default async function People({ searchParams }: { searchParams: Promise<{
                     <select name="role" defaultValue={p.role} className="input w-auto py-1.5" aria-label={`Role for ${p.full_name}`}>
                       {ROLES.map((r) => <option key={r} value={r}>{label(r)}</option>)}
                     </select>
-                    <label className="flex items-center gap-2 text-sm"><input type="checkbox" name="is_verified" defaultChecked={p.is_verified} className="h-4 w-4 accent-red-600" />Verified</label>
+                    <label className="flex items-center gap-2 text-sm"><input type="checkbox" name="is_verified" defaultChecked={p.is_verified} className="h-4 w-4 accent-brand" />Verified</label>
                     <button className="btn-primary btn-sm">Save</button>
                     {p.id === user.id && <span className="text-xs text-gray-500">(you)</span>}
                   </form>

@@ -8,35 +8,33 @@ export default async function Nav() {
   const supabase = await createClient();
   const { data: claims } = await supabase.auth.getClaims();
   const uid = (claims?.claims?.sub as string | undefined) ?? null;
-  const user = uid ? { id: uid } : null;
   let role: string | null = null;
   let name = '';
   let unread = 0;
-  if (user) {
+  if (uid) {
     const [{ data: p }, { count }] = await Promise.all([
-      supabase.from('profiles').select('role, full_name').eq('id', user.id).maybeSingle(),
-      supabase.from('notifications').select('id', { count: 'exact', head: true }).eq('user_id', user.id).eq('is_read', false),
+      supabase.from('profiles').select('role, full_name').eq('id', uid).maybeSingle(),
+      supabase.from('notifications').select('id', { count: 'exact', head: true }).eq('user_id', uid).eq('is_read', false),
     ]);
     role = p?.role ?? 'pet_parent';
     name = p?.full_name ?? '';
     unread = count ?? 0;
   }
 
-  const links: Array<[string, string]> = [['Find a provider', '/providers'], ['Aasra Ghar', '/aasra-ghar']];
+  const links: Array<[string, string]> = [['Find a provider', '/providers'], ['Aasra Ghar', '/aasra-ghar'], ['Blog', '/blog'], ['About', '/about']];
   if (role === 'pet_parent') links.unshift(['Dashboard', '/dashboard'], ['My pets', '/pets'], ['Bookings', '/bookings']);
   if (role === 'handler' || role === 'city_host') links.unshift(['Workspace', '/handler']);
   if (role === 'admin') links.unshift(['Admin', '/admin'], ['Bookings', '/bookings']);
-  if (!role) links.unshift(['Services', '/#services'], ['How it works', '/#how']);
-
-  if (!user || role === 'pet_parent') links.push(['Become a provider', '/providers/apply']);
+  if (!role) links.splice(1, 0, ['Services', '/#services']);
+  if (!role || role === 'pet_parent') links.push(['Become a provider', '/providers/apply']);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-white/95 backdrop-blur">
+    <header className="sticky top-0 z-40 border-b border-line bg-page/95 backdrop-blur">
       <div className="container-page flex h-16 items-center justify-between gap-4">
-        <Link href="/" aria-label="Petixa home">
+        <Link href="/" aria-label="Home">
           <Logo />
         </Link>
-        <nav className="hidden items-center gap-6 text-sm font-medium md:flex" aria-label="Main">
+        <nav className="hidden items-center gap-6 text-sm font-medium lg:flex" aria-label="Main">
           {links.map(([t, h]) => (
             <Link key={h} href={h} className="text-gray-700 hover:text-brand">
               {t}
@@ -44,7 +42,7 @@ export default async function Nav() {
           ))}
         </nav>
         <div className="flex items-center gap-2">
-          {user ? (
+          {uid ? (
             <>
               <Link href="/notifications" className="btn-ghost btn-sm relative" aria-label={`Notifications${unread ? `, ${unread} unread` : ''}`}>
                 <Bell className="h-4 w-4" />
@@ -54,7 +52,7 @@ export default async function Nav() {
                   </span>
                 )}
               </Link>
-              <span className="hidden text-sm text-gray-600 lg:inline">{name.split(' ')[0]}</span>
+              <span className="hidden text-sm text-gray-600 xl:inline">{name.split(' ')[0]}</span>
               <form action={signOut}>
                 <button className="btn-outline btn-sm">Sign out</button>
               </form>
@@ -71,7 +69,7 @@ export default async function Nav() {
           )}
         </div>
       </div>
-      <nav className="container-page flex gap-4 overflow-x-auto pb-2 text-sm font-medium md:hidden" aria-label="Mobile">
+      <nav className="container-page flex gap-5 overflow-x-auto pb-2.5 text-sm font-medium lg:hidden" aria-label="Mobile">
         {links.map(([t, h]) => (
           <Link key={h} href={h} className="whitespace-nowrap text-gray-700">
             {t}

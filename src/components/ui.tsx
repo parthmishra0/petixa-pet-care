@@ -1,14 +1,24 @@
 import Link from 'next/link';
+import Image from 'next/image';
 import { PawPrint, AlertCircle, CheckCircle2 } from 'lucide-react';
+import { getSiteSettings } from '@/lib/theme';
+import { optimisable } from '@/components/Photo';
 import { cx, label, STATUS_STYLE } from '@/lib/utils';
 
-export function Logo({ light = false }: { light?: boolean }) {
+export async function Logo({ light = false, height, showName = true }: { light?: boolean; height?: number; showName?: boolean }) {
+  const { theme, general } = await getSiteSettings();
+  const h = height ?? theme.logo_height;
+  const mark = optimisable(theme.logo_url) ? (
+    <Image src={theme.logo_url} alt="" width={0} height={0} sizes="160px" priority style={{ height: h, width: 'auto' }} />
+  ) : (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img src={theme.logo_url} alt="" style={{ height: h, width: 'auto' }} />
+  );
   return (
-    <span className="inline-flex items-center gap-2 font-extrabold tracking-tight">
-      <span className="grid h-8 w-8 place-items-center rounded-lg bg-brand text-white">
-        <PawPrint className="h-5 w-5" aria-hidden />
-      </span>
-      <span className={cx('text-lg', light ? 'text-white' : 'text-ink')}>Petixa</span>
+    <span className="inline-flex items-center gap-2.5 font-extrabold tracking-tight">
+      <span className={light ? 'rounded-xl bg-white p-1.5' : ''}>{mark}</span>
+      {showName && <span className={cx('hidden text-lg sm:inline', light ? 'text-white' : 'text-ink')}>{general.site_name}</span>}
+      <span className="sr-only sm:hidden">{general.site_name}</span>
     </span>
   );
 }

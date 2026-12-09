@@ -70,10 +70,10 @@ export async function setProviderStatus(formData: FormData) {
 }
 
 export async function setInquiryStatus(formData: FormData) {
-  const back = str(formData, 'back') || '/admin/providers';
+  const back = str(formData, 'back') || '/admin/inquiries';
   const { supabase } = await requireRole(['admin'], back);
   const status = str(formData, 'status');
-  if (!['new', 'contacted', 'closed'].includes(status)) fail(back, 'Unknown status');
+  if (!['new', 'contacted', 'confirmed', 'closed'].includes(status)) fail(back, 'Unknown status');
   const { error } = await supabase.from('provider_inquiries').update({ status }).eq('id', str(formData, 'id'));
   if (error) fail(back, 'Could not update the inquiry.');
   done(back, 'Inquiry updated.');

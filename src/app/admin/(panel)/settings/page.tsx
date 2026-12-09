@@ -29,7 +29,7 @@ export default async function Settings({ searchParams }: { searchParams: Promise
           <Field name="upi_id" label="UPI ID shown on the payment QR" defaultValue={String(get('upi_id') ?? '')} required placeholder="petixa@upi" />
           <Field name="support_whatsapp" label="Support WhatsApp number" defaultValue={String(get('support_whatsapp') ?? '')} placeholder="+919000000000" />
           <label className="flex items-start gap-3 text-sm">
-            <input type="checkbox" name="payment_simulation" defaultChecked={get('payment_simulation') === true} className="mt-1 h-4 w-4 accent-red-600" />
+            <input type="checkbox" name="payment_simulation" defaultChecked={get('payment_simulation') === true} className="mt-1 h-4 w-4 accent-brand" />
             <span><strong>Allow sandbox card payments</strong><br /><span className="text-gray-600">Only used while Razorpay keys are not set. Turn this off before you take real bookings.</span></span>
           </label>
           <button className="btn-primary">Save settings</button>

@@ -56,9 +56,14 @@ export async function requireUser(next = '/dashboard') {
 }
 
 export async function requireRole(roles: string[], next: string) {
-  const s = await requireUser(next);
-  if (!roles.includes(s.profile.role)) redirect('/');
-  return s;
+  const adminOnly = roles.length === 1 && roles[0] === 'admin';
+  const s = adminOnly ? await getSessionProfile() : await requireUser(next);
+  if (adminOnly) {
+    if (!s.user || s.profile?.role !== 'admin') redirect('/admin/login');
+    return { supabase: s.supabase, user: s.user!, profile: s.profile! };
+  }
+  if (!roles.includes(s.profile!.role)) redirect('/');
+  return s as Awaited<ReturnType<typeof requireUser>>;
 }
 
 export function homeFor(role: string) {

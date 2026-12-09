@@ -63,7 +63,7 @@ export default async function Apply({ searchParams }: { searchParams: Promise<{ 
           <div className="mt-3 flex flex-wrap gap-3">
             {Object.entries(DAY_LABEL).map(([k, v]) => (
               <label key={k} className="flex cursor-pointer items-center gap-2 rounded-lg border border-line px-3 py-2 text-sm font-semibold has-[:checked]:border-brand has-[:checked]:bg-brand-soft has-[:checked]:text-brand">
-                <input type="checkbox" name={`day_${k}`} className="h-4 w-4 accent-red-600" />{v}
+                <input type="checkbox" name={`day_${k}`} className="h-4 w-4 accent-brand" />{v}
               </label>
             ))}
           </div>

@@ -38,6 +38,22 @@ export async function middleware(request: NextRequest) {
     return r;
   };
 
+  // Admin area: only a verified account whose profile role is 'admin' gets in. Everyone else is sent to the admin login.
+  const isAdminPath = path === '/admin' || path.startsWith('/admin/');
+  if (isAdminPath) {
+    const onLogin = path === '/admin/login';
+    let isAdmin = false;
+    if (user) {
+      const { data: p } = await supabase.from('profiles').select('role').eq('id', user.id).maybeSingle();
+      isAdmin = p?.role === 'admin';
+    }
+    if (isAdmin) return onLogin ? redirect('/admin') : response;
+    if (onLogin) return response;
+    const r = redirect('/admin/login');
+    r.headers.set('Cache-Control', 'no-store');
+    return r;
+  }
+
   if (!user) {
     if (isPrivate) return redirect('/login', path);
     return response;

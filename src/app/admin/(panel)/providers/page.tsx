@@ -1,5 +1,5 @@
 import { requireRole, fmtDateTime, inr, label, type Row } from '@/lib/utils';
-import { setProviderStatus, setInquiryStatus } from '@/app/actions/providers';
+import { setProviderStatus } from '@/app/actions/providers';
 import { TYPE_META, DAY_LABEL, type ProviderType } from '@/lib/providers';
 import { Flash, PageHeader, StatusBadge } from '@/components/ui';
 import Link from 'next/link';
@@ -10,9 +10,8 @@ export default async function AdminProviders({ searchParams }: { searchParams: P
   const sp = await searchParams;
   const { supabase } = await requireRole(['admin'], '/admin/providers');
   const status = ['pending', 'approved', 'rejected'].includes(sp.status ?? '') ? sp.status! : 'pending';
-  const [{ data: providers }, { data: inquiries }, { data: counts }] = await Promise.all([
+  const [{ data: providers }, { data: counts }] = await Promise.all([
     supabase.from('providers').select('*, provider_services(title, price_inr, unit)').eq('status', status).order('created_at', { ascending: false }).limit(100),
-    supabase.from('provider_inquiries').select('*, providers(full_name, slug)').order('created_at', { ascending: false }).limit(30),
     supabase.from('providers').select('status'),
   ]);
   const n = (s: string) => (counts ?? []).filter((c: Row) => c.status === s).length;
@@ -49,7 +48,7 @@ export default async function AdminProviders({ searchParams }: { searchParams: P
               <input type="hidden" name="provider_id" value={p.id} />
               <input type="hidden" name="back" value={back} />
               <input name="admin_note" defaultValue={p.admin_note ?? ''} placeholder="Internal note (optional)" className="input max-w-xs py-2" aria-label="Internal note" />
-              <label className="flex items-center gap-2 text-sm"><input type="checkbox" name="is_featured" defaultChecked={p.is_featured} className="h-4 w-4 accent-red-600" />Featured</label>
+              <label className="flex items-center gap-2 text-sm"><input type="checkbox" name="is_featured" defaultChecked={p.is_featured} className="h-4 w-4 accent-brand" />Featured</label>
               <button name="status" value="approved" className="btn-primary btn-sm">Approve</button>
               <button name="status" value="rejected" className="btn-outline btn-sm">Reject</button>
               {p.status !== 'pending' && <button name="status" value="pending" className="btn-ghost btn-sm">Back to pending</button>}
@@ -59,32 +58,7 @@ export default async function AdminProviders({ searchParams }: { searchParams: P
         ))}
       </div>
 
-      <h2 className="mb-3 mt-12 text-lg font-bold">Recent inquiries</h2>
-      <div className="card overflow-x-auto">
-        <table className="w-full min-w-[760px]">
-          <thead className="border-b border-line bg-gray-50"><tr><th className="th">Provider</th><th className="th">From</th><th className="th">Message</th><th className="th">Received</th><th className="th">Status</th></tr></thead>
-          <tbody className="divide-y divide-line">
-            {!inquiries?.length && <tr><td colSpan={5} className="td text-center text-gray-500">No inquiries yet.</td></tr>}
-            {(inquiries ?? []).map((i: Row) => (
-              <tr key={i.id}>
-                <td className="td font-semibold">{i.providers?.full_name}</td>
-                <td className="td">{i.name}<p className="text-xs text-gray-500">{i.phone}{i.email ? ` · ${i.email}` : ''}</p></td>
-                <td className="td max-w-sm text-sm text-gray-700">{i.message}{i.pet_details && <p className="text-xs text-gray-500">Pet: {i.pet_details}</p>}{i.preferred_date && <p className="text-xs text-gray-500">Preferred: {i.preferred_date}</p>}</td>
-                <td className="td whitespace-nowrap">{fmtDateTime(i.created_at)}</td>
-                <td className="td">
-                  <form action={setInquiryStatus} className="flex gap-2">
-                    <input type="hidden" name="id" value={i.id} /><input type="hidden" name="back" value={back} />
-                    <select name="status" defaultValue={i.status} className="input w-auto py-1.5" aria-label="Inquiry status">
-                      {['new', 'contacted', 'closed'].map((s) => <option key={s} value={s}>{label(s)}</option>)}
-                    </select>
-                    <button className="btn-outline btn-sm">Save</button>
-                  </form>
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+      <p className="mt-10 text-sm text-gray-600">Looking for messages from pet parents? See <Link href="/admin/inquiries" className="font-semibold text-brand underline">Inquiries</Link>.</p>
     </div>
   );
 }

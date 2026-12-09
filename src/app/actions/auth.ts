@@ -133,3 +133,23 @@ export async function completeOnboarding(formData: FormData) {
   revalidatePath('/', 'layout');
   redirect(wantsHandler && profile?.role === 'pet_parent' ? '/dashboard?message=Thanks. Our team will contact you about handler training.' : '/dashboard');
 }
+
+export async function adminLogin(formData: FormData) {
+  const parsed = loginSchema.safeParse({ email: str(formData, 'email'), password: str(formData, 'password') });
+  if (!parsed.success) fail('/admin/login', firstError(parsed.error));
+  const supabase = await createClient();
+  const { data, error } = await supabase.auth.signInWithPassword(parsed.data!);
+  if (error || !data.user) fail('/admin/login', 'Incorrect email or password');
+  const { data: profile } = await supabase.from('profiles').select('role').eq('id', data!.user!.id).maybeSingle();
+  if (profile?.role !== 'admin') {
+    await supabase.auth.signOut();
+    fail('/admin/login', 'This account does not have admin access.');
+  }
+  redirect('/admin');
+}
+
+export async function adminSignOut() {
+  const supabase = await createClient();
+  await supabase.auth.signOut();
+  redirect('/admin/login');
+}

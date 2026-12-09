@@ -20,7 +20,7 @@ export default async function OnboardingPage({ searchParams }: { searchParams: P
             <Field name="phone" label="Mobile number" type="tel" required defaultValue={profile.phone} placeholder="98450 12345" />
             <SelectField name="city" label="City" options={[...CITIES]} defaultValue={profile.city} required />
             <label className="flex items-start gap-3 text-sm">
-              <input type="checkbox" name="wants_handler" className="mt-1 h-4 w-4 accent-red-600" />
+              <input type="checkbox" name="wants_handler" className="mt-1 h-4 w-4 accent-brand" />
               <span>I would also like to apply to become a Petixa handler. Our team will contact you about training.</span>
             </label>
           </section>

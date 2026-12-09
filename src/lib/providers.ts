@@ -39,7 +39,7 @@ export const getLandingData = unstable_cache(
     const [{ data: services }, { data: rescues }, { data: providers }] = await Promise.all([
       db.from('services').select('*').eq('is_active', true).order('base_price_inr'),
       db.from('aasra_ghar_rescues').select('*').eq('foster_status', 'needs_foster').order('created_at', { ascending: false }).limit(3),
-      db.from('providers').select('id, slug, full_name, provider_type, city, area, experience_years, starting_rate_inr').eq('status', 'approved').order('is_featured', { ascending: false }).limit(3),
+      db.from('providers').select('id, slug, full_name, provider_type, city, area, headline, experience_years, starting_rate_inr, available_days, is_featured').eq('status', 'approved').order('is_featured', { ascending: false }).limit(3),
     ]);
     return { services: services ?? [], rescues: rescues ?? [], providers: providers ?? [] };
   },

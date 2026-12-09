@@ -1,0 +1,197 @@
+import { unstable_cache } from 'next/cache';
+import { publicClient } from '@/lib/supabase/public';
+import type { Row } from '@/lib/utils';
+
+export type PageKey = 'home' | 'about' | 'contact' | 'global';
+export const PAGES: Record<PageKey, { label: string; href: string }> = {
+  home: { label: 'Home', href: '/' },
+  about: { label: 'About', href: '/about' },
+  contact: { label: 'Contact', href: '/contact' },
+  global: { label: 'Footer', href: '/' },
+};
+
+export type FieldDef = { name: string; label: string; type: 'text' | 'textarea' | 'image' | 'link'; hint?: string };
+export type Content = Record<string, string> & { items?: never };
+export type Item = Record<string, string>;
+export type SectionContent = { [k: string]: string | Item[] | undefined; items?: Item[] };
+export type SectionDef = {
+  page: PageKey; key: string; title: string; description?: string;
+  fields: FieldDef[];
+  list?: { label: string; max: number; fields: FieldDef[] };
+  defaults: SectionContent;
+};
+
+const t = (name: string, label: string, hint?: string): FieldDef => ({ name, label, type: 'text', hint });
+const ta = (name: string, label: string, hint?: string): FieldDef => ({ name, label, type: 'textarea', hint });
+const ln = (name: string, label: string, hint?: string): FieldDef => ({ name, label, type: 'link', hint: hint ?? 'A page like /providers, or a full https:// address' });
+const im = (name: string, label: string, hint?: string): FieldDef => ({ name, label, type: 'image', hint });
+
+export const SECTIONS: SectionDef[] = [
+  // HOME
+  {
+    page: 'home', key: 'hero', title: 'Hero', description: 'The first thing visitors see.',
+    fields: [t('eyebrow', 'Small label above the headline'), t('headline', 'Headline'), t('highlight', 'Highlighted end of the headline', 'Shown in the brand colour'), ta('subheadline', 'Sub-headline'),
+      im('image_url', 'Hero image', 'Optional. Replaces the sample booking card.'),
+      t('cta_primary_text', 'Main button text'), ln('cta_primary_href', 'Main button link'),
+      t('cta_secondary_text', 'Second button text'), ln('cta_secondary_href', 'Second button link'),
+      t('cta_tertiary_text', 'Third button text'), ln('cta_tertiary_href', 'Third button link')],
+    defaults: {
+      eyebrow: 'Bengaluru · Bhilai · Raipur', headline: 'Your pet deserves a handler we have', highlight: 'trained ourselves.',
+      subheadline: 'Dog walking, boarding, grooming and pet events, done only by vetted Petixa handlers. You get a check-in note and a photo for every visit, so you are never left wondering.',
+      image_url: '', cta_primary_text: 'Book a handler', cta_primary_href: '/signup', cta_secondary_text: 'Find a provider', cta_secondary_href: '/providers',
+      cta_tertiary_text: 'Become a provider', cta_tertiary_href: '/providers/apply',
+    },
+  },
+  {
+    page: 'home', key: 'providers', title: 'Provider directory teaser', description: 'Links to the sitter, walker and groomer directory. Featured providers appear here once approved.',
+    fields: [t('eyebrow', 'Small label'), t('title', 'Title'), ta('subtitle', 'Text'), t('cta_text', 'Button text'), ln('cta_href', 'Button link')],
+    defaults: { eyebrow: 'Pet care providers', title: 'Find a sitter, walker or groomer near you', subtitle: 'Every profile is reviewed by the Petixa team before it appears. Compare rates and availability, then send an inquiry.', cta_text: 'Browse all providers', cta_href: '/providers' },
+  },
+  {
+    page: 'home', key: 'trust', title: 'Trust and safety highlights',
+    fields: [t('eyebrow', 'Small label'), t('title', 'Title'), ta('subtitle', 'Text')],
+    list: { label: 'Highlight', max: 6, fields: [t('title', 'Title'), ta('text', 'Text')] },
+    defaults: {
+      eyebrow: 'Why trained handlers matter', title: 'Handing over your pet is a big ask. We treat it that way.',
+      subtitle: 'Most pet care apps list whoever signs up. We do the opposite: fewer people, trained properly, answerable to one team.',
+      items: [
+        { title: 'Vetted before the first visit', text: 'Identity and address checks, references, and an in-person interview with our city team.' },
+        { title: 'Trained by Petixa', text: 'Leash handling, dog body language, basic first aid and how to handle a nervous or reactive dog.' },
+        { title: 'Proof on every visit', text: 'Timestamped check-in and check-out with photos, so you can see your pet is fine.' },
+        { title: 'One team is accountable', text: 'If something goes wrong, you talk to Petixa, not to a stranger you found online.' },
+      ],
+    },
+  },
+  {
+    page: 'home', key: 'services', title: 'Services and events', description: 'Prices and upcoming events come from the booking system.',
+    fields: [t('eyebrow', 'Small label'), t('title', 'Title')],
+    defaults: { eyebrow: 'Services and events', title: 'Everyday care, and days out for you and your pet' },
+  },
+  {
+    page: 'home', key: 'how', title: 'How it works',
+    fields: [t('eyebrow', 'Small label'), t('title', 'Title')],
+    list: { label: 'Step', max: 5, fields: [t('title', 'Step title'), ta('text', 'Step text')] },
+    defaults: {
+      eyebrow: 'How it works', title: 'From booking to photo update in four steps',
+      items: [
+        { title: 'Add your pet', text: 'Breed, age, vaccinations, temperament and any dietary or medical notes.' },
+        { title: 'Choose a service', text: 'Pick a walk, stay, grooming or event and a time that suits you.' },
+        { title: 'We assign a handler', text: 'A trained handler from your city is assigned and you are notified.' },
+        { title: 'Follow along', text: 'Check-in notes and photos appear live on your booking. Download your receipt after.' },
+      ],
+    },
+  },
+  {
+    page: 'home', key: 'rescues', title: 'Aasra Ghar rescue band', description: 'Animals shown here come from the Aasra Ghar admin tab.',
+    fields: [t('eyebrow', 'Small label'), t('title', 'Title'), ta('subtitle', 'Text'), t('cta_text', 'Button text')],
+    defaults: { eyebrow: 'Aasra Ghar', title: 'Every rescue needs a home to heal in', subtitle: 'Aasra Ghar is Petixa’s rescue foster wing. We treat and vaccinate rescued animals, then place them with foster families until they are adopted.', cta_text: 'Meet all the animals' },
+  },
+  {
+    page: 'home', key: 'testimonials', title: 'Testimonials', description: 'Add real quotes from pet parents. The section stays hidden until you add one.',
+    fields: [t('eyebrow', 'Small label'), t('title', 'Title')],
+    list: { label: 'Testimonial', max: 6, fields: [ta('quote', 'Quote'), t('name', 'Name'), t('role', 'Pet or city (optional)')] },
+    defaults: { eyebrow: 'Kind words', title: 'What pet parents say', items: [] },
+  },
+  {
+    page: 'home', key: 'faq', title: 'FAQs',
+    fields: [t('eyebrow', 'Small label'), t('title', 'Title')],
+    list: { label: 'Question', max: 12, fields: [t('q', 'Question'), ta('a', 'Answer')] },
+    defaults: {
+      eyebrow: 'Questions', title: 'Things people ask before they book',
+      items: [
+        { q: 'Who actually looks after my pet?', a: 'Only handlers who work with Petixa. Each one is interviewed, verified and trained by our team before taking a first booking. We do not list freelancers.' },
+        { q: 'How will I know my pet is okay during a visit?', a: 'Your handler checks in when they arrive, posts a note and a photo during the visit, and checks out when they finish. You see all of it on your booking page as it happens.' },
+        { q: 'How do I pay?', a: 'Pay by UPI QR, by card or UPI through Razorpay, or in cash. Your booking is confirmed once we see the payment. You get a printable receipt for every booking.' },
+        { q: 'Which cities do you serve?', a: 'Bengaluru, Bhilai and Raipur. We open a new city only after we have trained a local team of handlers and a city host.' },
+        { q: 'What if my pet has a medical condition or special diet?', a: 'Add it to your pet profile once. Your handler sees the temperament, diet and medical notes before every visit.' },
+        { q: 'Can I cancel a booking?', a: 'Yes. You can cancel any booking that has not started from its page. If you have already paid, our team will contact you about the refund.' },
+        { q: 'What is Aasra Ghar?', a: 'Aasra Ghar is our rescue foster wing. We rescue street and surrendered animals, treat and vaccinate them, and place them with foster families until they are adopted.' },
+      ],
+    },
+  },
+  {
+    page: 'home', key: 'cta', title: 'Closing call to action',
+    fields: [t('title', 'Title'), ta('text', 'Text'), t('button_text', 'Button text'), ln('button_href', 'Button link')],
+    defaults: { title: 'Book your first visit today', text: 'Set up your pet’s profile in a minute and see which handler is assigned to you.', button_text: 'Create your account', button_href: '/signup' },
+  },
+  // ABOUT
+  {
+    page: 'about', key: 'hero', title: 'Page header',
+    fields: [t('eyebrow', 'Small label'), t('headline', 'Headline'), ta('subheadline', 'Sub-headline'), im('image_url', 'Image', 'Optional')],
+    defaults: { eyebrow: 'About Petixa', headline: 'Pet care we answer for', subheadline: 'Petixa is a pet care company for Bengaluru, Bhilai and Raipur. We train our own handlers, show you every visit, and run Aasra Ghar, a rescue foster wing.', image_url: '' },
+  },
+  {
+    page: 'about', key: 'story', title: 'Our story', description: 'Leave a blank line between paragraphs.',
+    fields: [t('title', 'Title'), ta('body', 'Story')],
+    defaults: {
+      title: 'Why we built Petixa',
+      body: 'Handing your pet to someone should not feel like a gamble.\n\nWe vet every handler, train them ourselves and keep one team accountable for every visit. You get a check-in note and a photo, so you always know how your pet is doing.\n\nAasra Ghar, our rescue foster wing, treats and vaccinates rescued animals and places them with foster families until they are adopted.',
+    },
+  },
+  {
+    page: 'about', key: 'values', title: 'What we stand for',
+    fields: [t('title', 'Title')],
+    list: { label: 'Value', max: 6, fields: [t('title', 'Title'), ta('text', 'Text')] },
+    defaults: {
+      title: 'What we stand for',
+      items: [
+        { title: 'Trained handlers', text: 'Every handler is verified and trained by our team before a first booking.' },
+        { title: 'Proof you can see', text: 'Check-in and check-out notes with photos on every visit.' },
+        { title: 'Local teams', text: 'Handlers and city hosts who live in the cities they serve.' },
+        { title: 'Rescue at the core', text: 'Aasra Ghar treats, vaccinates and fosters rescued animals until they are adopted.' },
+      ],
+    },
+  },
+  {
+    page: 'about', key: 'cta', title: 'Call to action',
+    fields: [t('title', 'Title'), ta('text', 'Text'), t('button_text', 'Button text'), ln('button_href', 'Button link')],
+    defaults: { title: 'Ready to meet your handler?', text: 'Create your account, add your pet and book a first visit.', button_text: 'Get started', button_href: '/signup' },
+  },
+  // CONTACT
+  {
+    page: 'contact', key: 'hero', title: 'Page header',
+    fields: [t('eyebrow', 'Small label'), t('headline', 'Headline'), ta('subheadline', 'Sub-headline')],
+    defaults: { eyebrow: 'Contact', headline: 'Talk to the Petixa team', subheadline: 'Questions about a booking, a provider profile or Aasra Ghar? Reach us on WhatsApp or email.' },
+  },
+  {
+    page: 'contact', key: 'details', title: 'Details',
+    description: 'WhatsApp number and email come from Design & Theme → Site details.',
+    fields: [t('title', 'Title'), ta('text', 'Text'), t('hours', 'Support hours (optional)')],
+    defaults: { title: 'Where we work', text: 'We serve pet parents in Bengaluru, Bhilai and Raipur.', hours: '' },
+  },
+  // GLOBAL
+  {
+    page: 'global', key: 'footer', title: 'Footer',
+    fields: [ta('text', 'Footer description'), t('legal_note', 'Extra line under the copyright (optional)')],
+    defaults: { text: 'Walks, stays, grooming and community events for pets in Bengaluru, Bhilai and Raipur. Every visit is done by a handler Petixa has vetted and trained.', legal_note: '' },
+  },
+];
+
+export type Resolved = { key: string; def: SectionDef; enabled: boolean; position: number; content: SectionContent; customised: boolean };
+
+export function defsFor(page: PageKey) { return SECTIONS.filter((s) => s.page === page); }
+
+export function resolveSections(page: PageKey, rows: Row[]): Resolved[] {
+  const out = defsFor(page).map((def, i): Resolved => {
+    const row = rows.find((r) => r.key === def.key);
+    const saved = (row?.content ?? {}) as SectionContent;
+    return { key: def.key, def, enabled: row ? row.enabled !== false : true, position: row ? Number(row.position) : i, content: { ...def.defaults, ...saved }, customised: !!row && Object.keys(saved).length > 0 };
+  });
+  return out.sort((a, b) => a.position - b.position);
+}
+
+export const getPageRows = unstable_cache(
+  async (page: PageKey) => {
+    const { data } = await publicClient().from('page_sections').select('key, content, position, enabled').eq('page', page);
+    return (data ?? []) as Row[];
+  },
+  ['page-rows'],
+  { revalidate: 300, tags: ['site'] },
+);
+
+export async function getPage(page: PageKey) {
+  return resolveSections(page, await getPageRows(page));
+}
+export async function getSection(page: PageKey, key: string) {
+  return (await getPage(page)).find((s) => s.key === key);
+}

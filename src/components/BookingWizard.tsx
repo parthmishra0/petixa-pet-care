@@ -114,7 +114,7 @@ export default function BookingWizard({
                 const I = CAT[s.category].icon;
                 const on = s.id === serviceId;
                 return (
-                  <button key={s.id} type="button" onClick={() => setServiceId(s.id)} aria-pressed={on} className={cx('card p-5 text-left transition', on ? 'border-brand ring-2 ring-red-100' : 'hover:border-ink')}>
+                  <button key={s.id} type="button" onClick={() => setServiceId(s.id)} aria-pressed={on} className={cx('card p-5 text-left transition', on ? 'border-brand ring-2 ring-brand-soft' : 'hover:border-ink')}>
                     <div className="flex items-start justify-between gap-3">
                       <span className="grid h-10 w-10 place-items-center rounded-lg bg-brand-soft text-brand"><I className="h-5 w-5" /></span>
                       <span className="text-right">
