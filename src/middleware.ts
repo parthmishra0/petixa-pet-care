@@ -1,0 +1,65 @@
+import { createServerClient, type CookieOptions } from '@supabase/ssr';
+import { NextResponse, type NextRequest } from 'next/server';
+
+const PRIVATE = ['/dashboard', '/pets', '/bookings', '/handler', '/admin', '/onboarding', '/notifications'];
+const STAFF_HOME: Record<string, string> = { admin: '/admin', handler: '/handler', city_host: '/handler', pet_parent: '/dashboard' };
+
+export async function middleware(request: NextRequest) {
+  let response = NextResponse.next({ request });
+  const supabase = createServerClient(
+    process.env.NEXT_PUBLIC_SUPABASE_URL!,
+    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
+    {
+      cookies: {
+        getAll: () => request.cookies.getAll(),
+        setAll: (list: Array<{ name: string; value: string; options: CookieOptions }>) => {
+          list.forEach(({ name, value }) => request.cookies.set(name, value));
+          response = NextResponse.next({ request });
+          list.forEach(({ name, value, options }) => response.cookies.set(name, value, options));
+        },
+      },
+    },
+  );
+
+  const { data: { user } } = await supabase.auth.getUser();
+  const path = request.nextUrl.pathname;
+  const isPrivate = PRIVATE.some((p) => path === p || path.startsWith(p + '/'));
+  const isAuthPage = ['/login', '/signup', '/forgot-password'].includes(path);
+
+  const redirect = (to: string, next?: string) => {
+    const url = request.nextUrl.clone();
+    url.pathname = to;
+    url.search = next ? `?next=${encodeURIComponent(next)}` : '';
+    const r = NextResponse.redirect(url);
+    response.cookies.getAll().forEach((c) => r.cookies.set(c));
+    return r;
+  };
+
+  if (!user) {
+    if (isPrivate) return redirect('/login', path);
+    return response;
+  }
+
+  if (!isPrivate && !isAuthPage) return response;
+
+  const { data: profile } = await supabase.from('profiles').select('role, onboarded').eq('id', user.id).maybeSingle();
+  const role: string = profile?.role ?? 'pet_parent';
+  const home = STAFF_HOME[role] ?? '/dashboard';
+
+  if (isAuthPage) return redirect(profile?.onboarded === false ? '/onboarding' : home);
+  if (profile && !profile.onboarded && path !== '/onboarding') return redirect('/onboarding');
+
+  if (path === '/admin' || path.startsWith('/admin/')) {
+    if (role !== 'admin') return redirect(home);
+  }
+  if (path === '/handler' || path.startsWith('/handler/')) {
+    if (!['handler', 'city_host', 'admin'].includes(role)) return redirect(home);
+  }
+  if (path === '/dashboard' && role !== 'pet_parent') return redirect(home);
+
+  return response;
+}
+
+export const config = {
+  matcher: ['/((?!_next/static|_next/image|favicon.ico|api/|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico)$).*)'],
+};

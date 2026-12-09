@@ -1,0 +1,100 @@
+import { redirect } from 'next/navigation';
+import { headers } from 'next/headers';
+import { createClient } from '@/lib/supabase/server';
+
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+export type Row = Record<string, any>;
+
+export const CITIES = ['Bengaluru', 'Bhilai', 'Raipur'] as const;
+
+export const inr = (n: number | null | undefined) =>
+  new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 }).format(n ?? 0);
+
+export const fmtDateTime = (d: string | Date | null | undefined) =>
+  d
+    ? new Intl.DateTimeFormat('en-IN', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Asia/Kolkata' }).format(new Date(d))
+    : '';
+
+export const fmtDate = (d: string | Date | null | undefined) =>
+  d ? new Intl.DateTimeFormat('en-IN', { dateStyle: 'medium', timeZone: 'Asia/Kolkata' }).format(new Date(d)) : '';
+
+export const label = (s: string | null | undefined) =>
+  (s ?? '').replace(/_/g, ' ').replace(/^\w/, (c) => c.toUpperCase());
+
+export const cx = (...a: Array<string | false | null | undefined>) => a.filter(Boolean).join(' ');
+
+export function fail(path: string, message: string): never {
+  const sep = path.includes('?') ? '&' : '?';
+  redirect(`${path}${sep}error=${encodeURIComponent(message)}`);
+}
+
+export function done(path: string, message: string): never {
+  const sep = path.includes('?') ? '&' : '?';
+  redirect(`${path}${sep}message=${encodeURIComponent(message)}`);
+}
+
+export async function siteUrl() {
+  if (process.env.NEXT_PUBLIC_SITE_URL) return process.env.NEXT_PUBLIC_SITE_URL.replace(/\/$/, '');
+  const h = await headers();
+  const host = h.get('x-forwarded-host') ?? h.get('host') ?? 'localhost:3000';
+  const proto = h.get('x-forwarded-proto') ?? (host.startsWith('localhost') ? 'http' : 'https');
+  return `${proto}://${host}`;
+}
+
+export async function getSessionProfile() {
+  const supabase = await createClient();
+  const { data: { user } } = await supabase.auth.getUser();
+  if (!user) return { supabase, user: null, profile: null as Row | null };
+  const { data: profile } = await supabase.from('profiles').select('*').eq('id', user.id).maybeSingle();
+  return { supabase, user, profile: profile as Row | null };
+}
+
+export async function requireUser(next = '/dashboard') {
+  const s = await getSessionProfile();
+  if (!s.user || !s.profile) redirect(`/login?next=${encodeURIComponent(next)}`);
+  return { supabase: s.supabase, user: s.user!, profile: s.profile! };
+}
+
+export async function requireRole(roles: string[], next: string) {
+  const s = await requireUser(next);
+  if (!roles.includes(s.profile.role)) redirect('/');
+  return s;
+}
+
+export function homeFor(role: string) {
+  return role === 'admin' ? '/admin' : role === 'handler' || role === 'city_host' ? '/handler' : '/dashboard';
+}
+
+export function safeNext(next: string | null | undefined, fallback: string) {
+  return next && next.startsWith('/') && !next.startsWith('//') ? next : fallback;
+}
+
+export function toCsv(rows: Row[]) {
+  if (!rows.length) return '';
+  const cols = Object.keys(rows[0]);
+  const esc = (v: unknown) => {
+    if (v === null || v === undefined) return '';
+    const s = typeof v === 'object' ? JSON.stringify(v) : String(v);
+    return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+  };
+  return [cols.join(','), ...rows.map((r) => cols.map((c) => esc(r[c])).join(','))].join('\n');
+}
+
+export const STATUS_STYLE: Record<string, string> = {
+  pending: 'bg-gray-100 text-gray-700',
+  confirmed: 'bg-red-50 text-red-700',
+  handler_assigned: 'bg-red-50 text-red-700',
+  in_progress: 'bg-red-600 text-white',
+  completed: 'bg-green-100 text-green-800',
+  cancelled: 'bg-gray-200 text-gray-600',
+  paid: 'bg-green-100 text-green-800',
+  refunded: 'bg-gray-200 text-gray-600',
+  needs_foster: 'bg-red-600 text-white',
+  in_foster: 'bg-red-50 text-red-700',
+  adopted: 'bg-green-100 text-green-800',
+  submitted: 'bg-gray-100 text-gray-700',
+  approved: 'bg-green-100 text-green-800',
+  rejected: 'bg-gray-200 text-gray-600',
+  lead: 'bg-gray-100 text-gray-700',
+  active: 'bg-red-50 text-red-700',
+};
