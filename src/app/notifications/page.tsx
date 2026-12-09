@@ -25,7 +25,7 @@ export default async function Notifications() {
         action={unread > 0 ? <form action={markAllRead}><button className="btn-outline btn-sm">Mark all as read</button></form> : undefined}
       />
       {!data?.length ? (
-        <Empty title="You are all caught up" hint="Booking updates and handler check-ins show up here." />
+        <Empty title="You are all caught up" hint="Booking updates and partner check-ins show up here." />
       ) : (
         <ul className="space-y-3">
           {data.map((n: Row) => (

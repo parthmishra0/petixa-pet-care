@@ -37,7 +37,7 @@ export default async function Inquiries({ searchParams }: { searchParams: Promis
   const back = `/admin/inquiries${filter ? `?status=${filter}` : ''}`;
   return (
     <div className="container-page py-10">
-      <PageHeader title="Inquiries" subtitle="Messages sent to providers, and requests for a Petixa-appointed handler. Contact the pet parent, assign or confirm a handler, then update the status." />
+      <PageHeader title="Inquiries" subtitle="Messages sent to partners, and requests for a Petixa-appointed partner. Contact the pet parent, assign or confirm a partner, then update the status." />
       <Tabs tab="providers" pNew={pCount ?? 0} cNew={cCount ?? 0} />
       <Flash error={sp.error} message={sp.message} />
       <div className="mb-5 flex flex-wrap gap-2">
@@ -50,7 +50,7 @@ export default async function Inquiries({ searchParams }: { searchParams: Promis
           <article key={i.id} className="card p-5">
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div>
-                <p className="font-semibold">{i.name} {i.kind === 'appoint' ? <span className="ml-1 rounded-full border border-brand px-2 py-0.5 text-xs font-medium text-brand">Appoint a handler</span> : <span className="font-normal text-gray-500">→ {i.providers?.full_name}</span>}</p>
+                <p className="font-semibold">{i.name} {i.kind === 'appoint' ? <span className="ml-1 rounded-full border border-brand px-2 py-0.5 text-xs font-medium text-brand">Appoint a partner</span> : <span className="font-normal text-gray-500">→ {i.providers?.full_name}</span>}</p>
                 <p className="text-sm text-gray-600">
                   <a href={`tel:${i.phone}`} className="underline">{i.phone}</a>
                   {i.email && <> · <a href={`mailto:${i.email}`} className="underline">{i.email}</a></>} · {fmtDateTime(i.created_at)}
@@ -82,7 +82,7 @@ export default async function Inquiries({ searchParams }: { searchParams: Promis
                 {STATUSES.map((s) => <option key={s} value={s}>{label(s)}</option>)}
               </select>
               <button className="btn-primary btn-sm">Update</button>
-              {i.providers?.slug && <Link href={`/providers/${i.providers.slug}`} className="ml-auto text-sm font-semibold text-brand underline">View provider</Link>}
+              {i.providers?.slug && <Link href={`/providers/${i.providers.slug}`} className="ml-auto text-sm font-semibold text-brand underline">View partner</Link>}
             </form>
           </article>
         ))}
@@ -95,7 +95,7 @@ function Tabs({ tab, pNew, cNew }: { tab: 'providers' | 'contact'; pNew: number;
   const t = (on: boolean) => `btn-sm ${on ? 'btn-primary' : 'btn-outline'}`;
   return (
     <div className="mb-5 flex flex-wrap gap-2 border-b border-line pb-4">
-      <Link href="/admin/inquiries" className={t(tab === 'providers')}>Provider inquiries{pNew > 0 ? ` (${pNew} new)` : ''}</Link>
+      <Link href="/admin/inquiries" className={t(tab === 'providers')}>Partner inquiries{pNew > 0 ? ` (${pNew} new)` : ''}</Link>
       <Link href="/admin/inquiries?tab=contact" className={t(tab === 'contact')}>Contact messages{cNew > 0 ? ` (${cNew} new)` : ''}</Link>
     </div>
   );

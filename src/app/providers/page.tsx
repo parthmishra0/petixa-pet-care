@@ -13,7 +13,7 @@ import { MeetGreet } from '@/components/home';
 import { getSection } from '@/lib/content';
 
 export const generateMetadata = () => pageMeta({
-  title: 'Find care providers near your home',
+  title: 'Find care partners near your home',
   description: 'Sign up, share your neighbourhood and add your pet to see vetted pet sitters, dog walkers and groomers near your home.',
   path: '/providers',
 });
@@ -74,33 +74,33 @@ export default async function Providers({ searchParams }: { searchParams: Promis
   const { data: { user } } = await supabase.auth.getUser();
   const uc = ((await getSection('global', 'unlock'))?.content ?? {}) as Record<string, string>;
   const txt = (k: string, d: string) => (uc[k] && String(uc[k]).trim() ? String(uc[k]) : d);
-  const steps = [txt('step_1', 'Sign up & share your neighbourhood location'), txt('step_2', 'Add your pet’s details'), txt('step_3', 'Unlock vetted providers near you')];
+  const steps = [txt('step_1', 'Sign up & share your neighbourhood location'), txt('step_2', 'Add your pet’s details'), txt('step_3', 'Unlock vetted partners near you')];
 
   /* ---------- State A: logged out. No provider data is fetched. ---------- */
   if (!user) {
     const next = encodeURIComponent(href({ type: sp.type, pet: sp.pet }));
     return (
       <div>
-        <Header title={txt('title', 'Find care providers near your home')} text={txt('text', 'Petixa shows vetted sitters, walkers and groomers in your own neighbourhood, to registered pet parents. It takes about two minutes.')} />
+        <Header title={txt('title', 'Find care partners near your home')} text={txt('text', 'Petixa shows vetted sitters, walkers and groomers in your own neighbourhood, to registered pet parents. It takes about two minutes.')} />
         <div className="container-page max-w-4xl py-10">
           <section className="card relative mt-14 p-6 sm:p-8" aria-labelledby="unlock-h">
             <PeekingCat className="left-6 sm:left-10" />
             <PetPair className="absolute bottom-full right-6 hidden sm:flex" />
-            <h2 id="unlock-h" className="text-2xl font-semibold tracking-tight">Unlock providers near you</h2>
+            <h2 id="unlock-h" className="text-2xl font-semibold tracking-tight">Unlock partners near you</h2>
             <div className="mt-6"><StepRail done={0} steps={steps} /></div>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <Link href={`/signup?next=${next}`} className="btn-primary btn-lg"><UserPlus className="h-4 w-4" aria-hidden />{txt('cta_text', 'Sign up to find care')} <ArrowRight className="h-4 w-4" aria-hidden /></Link>
               <Link href={`/login?next=${next}`} className="btn-outline btn-lg">{txt('login_text', 'I already have an account')}</Link>
             </div>
-            <p className="mt-4 text-xs text-slate-500">Your exact location is never shown to other users. Providers see only what you choose to send in an inquiry.</p>
+            <p className="mt-4 text-xs text-slate-500">Your exact location is never shown to other users. Partners see only what you choose to send in an inquiry.</p>
           </section>
           <div className="mt-6"><MeetGreet variant="compact" /></div>
           <div className="mt-10 flex flex-wrap items-center justify-between gap-4 rounded-[var(--r-card)] bg-accent p-6 text-white">
             <div>
               <h2 className="text-lg font-semibold">Offer pet care in your neighbourhood?</h2>
-              <p className="text-sm text-gray-300">Apply to be listed. Every handler is reviewed, interviewed and trained by Petixa.</p>
+              <p className="text-sm text-gray-300">Apply to be listed. Every partner is reviewed, interviewed and trained by Petixa.</p>
             </div>
-            <Link href="/providers/apply" className="btn bg-white text-ink hover:bg-gray-100">Apply as a provider</Link>
+            <Link href="/providers/apply" className="btn bg-white text-ink hover:bg-gray-100">Apply as a partner</Link>
           </div>
         </div>
       </div>
@@ -119,13 +119,13 @@ export default async function Providers({ searchParams }: { searchParams: Promis
   if (!isAdmin && petList.length === 0) {
     return (
       <div>
-        <Header title="Find care providers near your home" text="One quick step left. Tell us about your pet and we will show vetted providers near you." />
+        <Header title="Find care partners near your home" text="One quick step left. Tell us about your pet and we will show vetted partners near you." />
         <div className="container-page max-w-4xl space-y-6 py-10">
           <Flash error={sp.error} message={sp.message} />
           <StepRail done={hasLocation ? 1 : 0} steps={steps} />
           {!hasLocation && <LocationSync signedIn hasLocation={false} variant="card" />}
           <section className="card p-6 sm:p-8" aria-labelledby="pet-h">
-            <h2 id="pet-h" className="text-2xl font-semibold tracking-tight">{txt('pet_title', 'One quick step: list your pet to unlock nearby care providers')}</h2>
+            <h2 id="pet-h" className="text-2xl font-semibold tracking-tight">{txt('pet_title', 'One quick step: list your pet to unlock nearby care partners')}</h2>
             <p className="mt-2 text-sm text-slate-600">{txt('pet_text', 'Providers are matched to your pet, and you can add more pets any time.')}</p>
             <div className="mt-6"><PetQuickForm back={href({ type: sp.type, pet: sp.pet })} /></div>
           </section>
@@ -160,7 +160,7 @@ export default async function Providers({ searchParams }: { searchParams: Promis
 
   return (
     <div>
-      <Header title="Care providers near your home" text={needsLocation ? 'Share your neighbourhood location to see who is nearby.' : `Vetted by Petixa and shown nearest first${gps ? `, within ${radius} km of your location` : ' in your area'}.`} />
+      <Header title="Care partners near your home" text={needsLocation ? 'Share your neighbourhood location to see who is nearby.' : `Vetted by Petixa and shown nearest first${gps ? `, within ${radius} km of your location` : ' in your area'}.`} />
       <div className="container-page space-y-6 py-10">
         <Flash error={sp.error} message={sp.message} />
         {isAdmin && <p className="rounded-[var(--r-input)] border border-gray-200 bg-surface px-4 py-3 text-sm text-slate-700">Admin preview. You can always open this page; customers must sign up and list a pet first.</p>}
@@ -217,9 +217,9 @@ export default async function Providers({ searchParams }: { searchParams: Promis
             {list.length === 0 ? (
               <div className="card flex flex-col items-center gap-3 px-6 py-12 text-center">
                 <PetPair className="scale-90" />
-                <p className="text-lg font-semibold">No approved providers near your home yet</p>
-                <p className="max-w-md text-sm text-gray-600">We add handlers neighbourhood by neighbourhood. Request a Petixa-appointed provider and our team will find, vet and appoint one for you.</p>
-                <a href="#appoint" className="btn-primary">Request a Petixa-Appointed Provider near your home</a>
+                <p className="text-lg font-semibold">No approved partners near your home yet</p>
+                <p className="max-w-md text-sm text-gray-600">We add partners neighbourhood by neighbourhood. Request a Petixa-appointed partner and our team will find, vet and appoint one for you.</p>
+                <a href="#appoint" className="btn-primary">Request a Petixa-Appointed Partner near your home</a>
               </div>
             ) : <ProviderGrid providers={list} />}
             <AppointForm

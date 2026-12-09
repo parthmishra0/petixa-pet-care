@@ -59,7 +59,7 @@ function SampleCard() {
       <ol className="divide-y divide-line">
         {[
           ['4:02 pm', 'Checked in', 'Picked Bruno up at the gate. Photo sent.'],
-          ['4:30 pm', 'Update from your handler', 'Water break at the park. Keeping it slow for his hip.'],
+          ['4:30 pm', 'Update from your partner', 'Water break at the park. Keeping it slow for his hip.'],
           ['5:03 pm', 'Checked out', 'Home safe, fresh water in his bowl.'],
         ].map(([t, h, b]) => (
           <li key={t} className="grid grid-cols-[4.5rem_1fr] gap-3 px-5 py-4">
@@ -158,7 +158,7 @@ export function ProvidersTeaser({ c }: { c: C }) {
           })}
         </div>
       </div>
-      <p className="mt-8 flex items-center gap-2 text-sm text-slate-600"><Search className="h-4 w-4" />Sign up and add your pet to see vetted handlers near your home. Profiles are shown to registered pet parents only.</p>
+      <p className="mt-8 flex items-center gap-2 text-sm text-slate-600"><Search className="h-4 w-4" />Sign up and add your pet to see vetted partners near your home. Profiles are shown to registered pet parents only.</p>
     </section>
   );
 }
@@ -323,7 +323,7 @@ export function Testimonials({ c }: { c: C }) {
               <p className="text-lg font-semibold tracking-tight">Stories from the first families will appear here</p>
               <p className="mt-1 text-sm text-slate-600">We only publish words from real pet parents and rescuers, after a completed visit or placement.</p>
             </div>
-            <Link href="/providers" className="btn-primary">Find a handler <ArrowRight className="h-4 w-4" /></Link>
+            <Link href="/providers" className="btn-primary">Find a partner <ArrowRight className="h-4 w-4" /></Link>
           </div>
         )}
       </div>

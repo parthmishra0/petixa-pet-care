@@ -26,7 +26,7 @@ export default function PetForm({ action, pet, submitLabel }: { action: (f: Form
       </div>
       <TextArea name="temperament" label="Temperament" defaultValue={pet?.temperament} placeholder="Friendly, nervous around bikes, pulls on the leash…" />
       <TextArea name="dietary_notes" label="Dietary notes" defaultValue={pet?.dietary_notes} placeholder="Food, portions, allergies…" />
-      <TextArea name="medical_notes" label="Medical notes" defaultValue={pet?.medical_notes} placeholder="Conditions, medication, things your handler must know…" />
+      <TextArea name="medical_notes" label="Medical notes" defaultValue={pet?.medical_notes} placeholder="Conditions, medication, things your partner must know…" />
       <div>
         <label htmlFor="photo" className="label">Photo</label>
         <input id="photo" name="photo" type="file" accept="image/jpeg,image/png,image/webp" className="block w-full text-sm file:mr-4 file:rounded-lg file:border-0 file:bg-brand-soft file:px-4 file:py-2 file:text-sm file:font-semibold file:text-brand" />

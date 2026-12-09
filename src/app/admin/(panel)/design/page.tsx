@@ -91,7 +91,7 @@ export default async function Design({ searchParams }: { searchParams: Promise<{
           </div>
           <div className="rounded-lg border border-line p-4">
             <label className="flex items-center gap-2 text-sm font-semibold"><input type="checkbox" name="announcement_on" defaultChecked={g.announcement_on} className="accent-brand" />Show the announcement bar at the top of every page</label>
-            <input name="announcement_text" defaultValue={g.announcement_text} maxLength={200} placeholder="e.g. New handlers joining every week" className="input mt-3" aria-label="Announcement text" />
+            <input name="announcement_text" defaultValue={g.announcement_text} maxLength={200} placeholder="e.g. New partners joining every week" className="input mt-3" aria-label="Announcement text" />
           </div>
           <div className="space-y-3 rounded-lg border border-line p-4">
             <h3 className="text-sm font-semibold">Search engine defaults (SEO)</h3>

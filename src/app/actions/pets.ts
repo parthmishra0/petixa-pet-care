@@ -57,6 +57,7 @@ export async function createPet(formData: FormData) {
   });
   if (error) fail('/pets/new', 'Could not save your pet. Please try again.');
   revalidatePath('/pets');
+  revalidatePath('/', 'layout');
   done('/pets', `${v.name} has been added.`);
 }
 
@@ -90,10 +91,11 @@ export async function deletePet(formData: FormData) {
   const { error } = await supabase.from('pets').delete().eq('id', id);
   if (error) fail(`/pets/${id}`, 'Could not delete this pet.');
   revalidatePath('/pets');
+  revalidatePath('/', 'layout');
   done('/pets', 'Pet profile deleted.');
 }
 
-/** Quick "list your pet" step on /providers. Unlocks the nearby provider list as soon as it saves. */
+/** Quick "list your pet" step on /providers. Unlocks the nearby partner list as soon as it saves. */
 export async function addFirstPet(formData: FormData) {
   const back = str(formData, 'back').startsWith('/') && !str(formData, 'back').startsWith('//') ? str(formData, 'back') : '/providers';
   const { supabase, user } = await requireUser(back);
@@ -114,5 +116,5 @@ export async function addFirstPet(formData: FormData) {
   });
   if (error) fail(back, 'Could not save your pet. Please try again.');
   revalidatePath('/', 'layout');
-  done(back, `${name} is listed. Here are care providers near your home.`);
+  done(back, `${name} is listed. Here are care partners near your home.`);
 }

@@ -13,11 +13,14 @@ export default async function Nav() {
   let name = '';
   let unread = 0;
   let hasLocation = false;
+  let hasPet = false;
   if (uid) {
-    const [{ data: p }, { count }] = await Promise.all([
+    const [{ data: p }, { count }, { count: petCount }] = await Promise.all([
       supabase.from('profiles').select('role, full_name, location_updated_at').eq('id', uid).maybeSingle(),
       supabase.from('notifications').select('id', { count: 'exact', head: true }).eq('user_id', uid).eq('is_read', false),
+      supabase.from('pets').select('id', { count: 'exact', head: true }).eq('owner_id', uid),
     ]);
+    hasPet = (petCount ?? 0) > 0;
     role = p?.role ?? 'pet_parent';
     name = p?.full_name ?? '';
     unread = count ?? 0;
@@ -26,14 +29,14 @@ export default async function Nav() {
 
   const links: NavLink[] = [
     { label: 'Home', href: '/' },
-    { label: 'Find care near you', href: '/providers' },
+    { label: 'Find Partners', href: '/providers' },
     { label: 'Aasra Ghar', href: '/aasra-ghar' },
     { label: 'Blog', href: '/blog' },
     { label: 'Contact', href: '/contact' },
   ];
   const account: NavLink[] = [];
   if (role === 'pet_parent') account.push({ label: 'My dashboard', href: '/dashboard' }, { label: 'My pets', href: '/pets' }, { label: 'Bookings', href: '/bookings' });
-  if (role === 'handler' || role === 'city_host') account.push({ label: 'Handler workspace', href: '/handler' });
+  if (role === 'handler' || role === 'city_host') account.push({ label: 'Partner workspace', href: '/partner' });
   if (role === 'admin') account.push({ label: 'Bookings', href: '/bookings' });
   account.push({ label: 'About Petixa', href: '/about' });
 
@@ -45,7 +48,7 @@ export default async function Nav() {
     <>
     <NavClient
       logo={<Logo />} drawerLogo={<span className="flex items-center gap-2.5"><Logo showName={false} height={32} /><span className="text-base font-semibold tracking-tight">{general.site_name}</span></span>}
-      links={links} account={account} role={role} signedIn={!!uid} name={name} unread={unread}
+      links={links} account={account} role={role} hasPet={hasPet} signedIn={!!uid} name={name} unread={unread}
       wa={wa} tel={tel} signOutAction={signOut}
     />
     {uid && role !== 'admin' && <LocationSync signedIn hasLocation={hasLocation} />}

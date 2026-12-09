@@ -42,7 +42,7 @@ export default function ServiceTabs({ tabs }: { tabs: Tab[] }) {
             <p className="flex items-center gap-2 text-sm font-semibold text-ink"><ShieldCheck className="h-4 w-4 text-brand" aria-hidden />How we vet them</p>
             <ul className="mt-3 space-y-2 text-sm text-gray-800">{t.vetting.map((x) => <li key={x} className="flex items-start gap-2"><span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand" />{x}</li>)}</ul>
             <div className="mt-5 border-t border-line pt-4">
-              {t.rate ? <p className="text-sm"><span className="text-gray-600">Starting from</span> <span className="text-2xl font-semibold">{t.rate}</span></p> : <p className="text-sm text-gray-600">Rates appear here as providers are approved.</p>}
+              {t.rate ? <p className="text-sm"><span className="text-gray-600">Starting from</span> <span className="text-2xl font-semibold">{t.rate}</span></p> : <p className="text-sm text-gray-600">Rates appear here as partners are approved.</p>}
               <Link href={`/providers?type=${t.type}`} className="btn-primary mt-3 w-full">See {t.title.toLowerCase()} <ArrowRight className="h-4 w-4" /></Link>
             </div>
           </div>

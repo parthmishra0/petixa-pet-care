@@ -9,7 +9,7 @@ const SVC = [
   { key: 'pet_sitter', label: 'Pet sitting', unit: 'visit', icon: HomeIcon },
   { key: 'groomer', label: 'Grooming', unit: 'session', icon: Scissors },
 ] as const;
-const STEPS = ['Pick a handler and send an inquiry', 'The handler confirms on WhatsApp', 'Petixa verifies the booking details', 'Photo and WhatsApp updates every visit'];
+const STEPS = ['Pick a partner and send an inquiry', 'The partner confirms on WhatsApp', 'Petixa verifies the booking details', 'Photo and WhatsApp updates every visit'];
 
 export default function Calculator({ rateHints, waHref }: { rateHints: Record<string, number>; waHref: string }) {
   const [svc, setSvc] = useState<(typeof SVC)[number]['key']>('dog_walker');
@@ -48,13 +48,13 @@ export default function Calculator({ rateHints, waHref }: { rateHints: Record<st
         {lo > 0 ? (
           <>
             <p className="mt-3 text-4xl font-semibold tracking-[-0.03em]">From {inr(lo * days)}</p>
-            <p className="mt-2 text-sm text-slate-600">For {days} {cur.unit}{days > 1 ? 's' : ''}, based on the lowest starting rate among approved handlers. Rates vary by neighbourhood and handler; the handler confirms the final price before you book.</p>
-            <Link href={`/providers?${qs}`} className="btn-primary btn-lg mt-5">Find care providers near your home <ArrowRight className="h-4 w-4" /></Link>
+            <p className="mt-2 text-sm text-slate-600">For {days} {cur.unit}{days > 1 ? 's' : ''}, based on the lowest starting rate among approved partners. Rates vary by neighbourhood and partner; the partner confirms the final price before you book.</p>
+            <Link href={`/providers?${qs}`} className="btn-primary btn-lg mt-5">Find care partners near your home <ArrowRight className="h-4 w-4" /></Link>
           </>
         ) : (
           <div className="mt-3">
             <p className="text-lg font-semibold tracking-tight">No {cur.label.toLowerCase()} rates to show yet</p>
-            <p className="mt-2 text-sm text-slate-600">We only list handlers after an interview, so the first profiles are still being approved. Message us and we will tell you when someone is ready near your home.</p>
+            <p className="mt-2 text-sm text-slate-600">We only list partners after an interview, so the first profiles are still being approved. Message us and we will tell you when someone is ready near your home.</p>
             {waHref && <a href={`${waHref}?text=${msg}`} target="_blank" rel="noopener noreferrer" className="btn-primary btn-lg mt-5"><MessageCircle className="h-4 w-4" />Ask for a quote</a>}
           </div>
         )}

@@ -20,7 +20,7 @@ export const fmtDate = (d: string | Date | null | undefined) =>
   d ? new Intl.DateTimeFormat('en-IN', { dateStyle: 'medium', timeZone: 'Asia/Kolkata' }).format(new Date(d)) : '';
 
 export const label = (s: string | null | undefined) =>
-  (s ?? '').replace(/_/g, ' ').replace(/^\w/, (c) => c.toUpperCase());
+  (s ?? '').replace(/_/g, ' ').replace(/handler/gi, 'partner').replace(/^\w/, (c) => c.toUpperCase());
 
 export const cx = (...a: Array<string | false | null | undefined>) => a.filter(Boolean).join(' ');
 
@@ -72,7 +72,7 @@ export async function requireRole(roles: string[], next: string) {
 }
 
 export function homeFor(role: string) {
-  return role === 'admin' ? '/admin' : role === 'handler' || role === 'city_host' ? '/handler' : '/dashboard';
+  return role === 'admin' ? '/admin' : role === 'handler' || role === 'city_host' ? '/partner' : '/dashboard';
 }
 
 export function safeNext(next: string | null | undefined, fallback: string) {
@@ -111,4 +111,8 @@ export const STATUS_STYLE: Record<string, string> = {
   interview: 'bg-slate-100 text-slate-800',
   verified: 'bg-sage-soft text-sage',
   paused: 'bg-gray-200 text-gray-600',
+  new: 'bg-red-50 text-red-700',
+  in_review: 'bg-slate-100 text-slate-800',
+  foster_matched: 'bg-sage-soft text-sage',
+  closed: 'bg-gray-200 text-gray-600',
 };

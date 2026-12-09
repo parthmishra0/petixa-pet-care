@@ -24,7 +24,7 @@ export default async function People({ searchParams }: { searchParams: Promise<{
   const back = `/admin/people${sp.role ? `?role=${sp.role}` : ''}`;
   return (
     <div className="container-page py-10">
-      <PageHeader title="People" subtitle="Verify and onboard handlers, appoint city hosts, and manage roles." />
+      <PageHeader title="People" subtitle="Verify and onboard partners, appoint city hosts, and manage roles." />
       <Flash error={sp.error} message={sp.message} />
       <div className="mb-5 flex flex-wrap gap-2">
         <Link href="/admin/people" className={`btn-sm ${!sp.role ? 'btn-primary' : 'btn-outline'}`}>Everyone</Link>
@@ -39,7 +39,7 @@ export default async function People({ searchParams }: { searchParams: Promise<{
                 <td className="td">
                   <p className="font-semibold">{p.full_name || '—'}</p>
                   <p className="text-xs text-gray-500">{p.email}{p.phone ? ` · ${p.phone}` : ''}</p>
-                  {p.wants_handler && p.role === 'pet_parent' && <span className="badge mt-1 bg-red-50 text-red-700">Wants to be a handler</span>}
+                  {p.wants_handler && p.role === 'pet_parent' && <span className="badge mt-1 bg-red-50 text-red-700">Wants to be a partner</span>}
                 </td>
                 <td className="td text-sm">
                   <p>{[p.locality, p.city, p.state].filter(Boolean).join(', ') || '—'}{p.pincode ? ` · ${p.pincode}` : ''}</p>

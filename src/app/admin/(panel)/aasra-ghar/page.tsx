@@ -2,8 +2,8 @@ import Link from 'next/link';
 import { CityField } from '@/components/LocationFields';
 import { requireRole, fmtDateTime, label, type Row } from '@/lib/utils';
 import { createRescue, decideFoster, setRescueStatus } from '@/app/actions/admin';
-import { setAasraApplication } from '@/app/actions/aasra';
-import { APP_STATUS, HOME_TYPES, FOSTER_ANIMALS, FOSTER_DURATIONS, PHOTO_BUCKET } from '@/lib/aasra';
+import { setAasraApplication, setRescuerRequest } from '@/app/actions/aasra';
+import { APP_STATUS, RESCUER_STATUS, ORG_TYPES, URGENCY, HOME_TYPES, FOSTER_ANIMALS, FOSTER_DURATIONS, PHOTO_BUCKET } from '@/lib/aasra';
 import { MessageCircle } from 'lucide-react';
 import { Field, Flash, PageHeader, SelectField, StatusBadge, TextArea } from '@/components/ui';
 
@@ -28,6 +28,7 @@ export default async function AdminAasra({ searchParams }: { searchParams: Promi
     (urls ?? []).forEach((u) => { if (u.path && u.signedUrl) signed[u.path] = u.signedUrl; });
   }
   const wa = (phone: string, name: string) => `https://wa.me/${String(phone).replace(/\D/g, '').replace(/^(\d{10})$/, '91$1')}?text=${encodeURIComponent(`Hi ${name.split(' ')[0]}, this is the Aasra Ghar team at Petixa about your foster application.`)}`;
+  const { data: requests } = await supabase.from('rescuer_requests').select('*').order('created_at', { ascending: false }).limit(100);
   const [{ data: apps }, { data: rescues }] = await Promise.all([
     supabase
       .from('foster_applications')
@@ -39,6 +40,37 @@ export default async function AdminAasra({ searchParams }: { searchParams: Promi
     <div className="container-page py-10">
       <PageHeader title="Aasra Ghar" subtitle="Approve foster and adoption applications and manage rescued animals." />
       <Flash error={sp.error} message={sp.message} />
+
+      <section aria-labelledby="req-h" className="mb-14">
+        <h2 id="req-h" className="text-lg font-semibold">NGO and rescuer foster requests <span className="font-normal text-gray-500">({(requests ?? []).length})</span></h2>
+        <p className="mt-1 text-sm text-gray-600">NGOs and independent rescuers asking for temporary foster help. Contact details are visible to admins only.</p>
+        <div className="mt-5 space-y-4">
+          {!(requests ?? []).length && <div className="card p-8 text-center text-gray-600">No requests yet.</div>}
+          {((requests ?? []) as Row[]).map((r) => (
+            <article key={r.id} className="card p-5">
+              <div className="flex flex-wrap items-start justify-between gap-3">
+                <div>
+                  <p className="text-lg font-semibold">{r.org_name} <span className="text-base font-normal text-gray-500">· {ORG_TYPES[r.org_type as keyof typeof ORG_TYPES]}</span></p>
+                  <p className="text-sm text-gray-600">{r.contact_name} · {r.phone} · {r.email}</p>
+                  <p className="text-sm text-gray-600">{[r.area, r.city, r.state].filter(Boolean).join(', ')} · PIN {r.pincode} · {fmtDateTime(r.created_at)}</p>
+                </div>
+                <StatusBadge status={r.status} />
+              </div>
+              <p className="mt-3 text-sm"><strong>{r.animal_count} {label(r.animals)}</strong> · {r.days_needed} · {URGENCY[r.urgency as keyof typeof URGENCY]}</p>
+              <p className="mt-2 text-sm text-slate-700">{r.details}</p>
+              <div className="mt-3 flex flex-wrap items-center gap-3">
+                <a href={wa(r.phone, r.contact_name)} target="_blank" rel="noopener noreferrer" className="btn-outline btn-sm"><MessageCircle className="h-3.5 w-3.5" />WhatsApp</a>
+              </div>
+              <form action={setRescuerRequest} className="mt-4 grid gap-3 border-t border-line pt-4 sm:grid-cols-[12rem_1fr_auto]">
+                <input type="hidden" name="id" value={r.id} />
+                <select name="status" defaultValue={r.status} className="input" aria-label="Status">{Object.entries(RESCUER_STATUS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select>
+                <input name="admin_note" defaultValue={r.admin_note ?? ''} placeholder="Admin note (private)" className="input" aria-label="Admin note" />
+                <button className="btn-primary btn-sm">Save</button>
+              </form>
+            </article>
+          ))}
+        </div>
+      </section>
 
       <section aria-labelledby="net-h" className="mb-14">
         <h2 id="net-h" className="text-lg font-semibold">Foster network applications <span className="font-normal text-gray-500">({(network ?? []).length})</span></h2>

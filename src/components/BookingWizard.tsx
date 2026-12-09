@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { Footprints, Home, Scissors, PartyPopper, Check, ArrowLeft, ArrowRight } from 'lucide-react';
 import { createBooking } from '@/app/actions/bookings';
 import { bookingSchema } from '@/lib/schemas';
-import { usePinLookup } from '@/components/LocationFields';
+import { usePinLookup, getPosition, reverseGeocode, placeLabel } from '@/components/LocationFields';
 import { PIN_RE } from '@/lib/places';
 const cx = (...a: Array<string | false | null | undefined>) => a.filter(Boolean).join(' ');
 
@@ -42,6 +42,19 @@ export default function BookingWizard({
   const [city, setCity] = useState(defaultArea.city);
   const touched = useRef({ city: !!defaultArea.city, locality: !!defaultArea.locality });
   const lookup = usePinLookup(pin);
+  const [gps, setGps] = useState<'idle' | 'asking' | 'ok' | 'fail'>('idle');
+  const [detected, setDetected] = useState('');
+  async function useMyLocation() {
+    setGps('asking');
+    const f = await getPosition();
+    const g = f ? await reverseGeocode(f) : null;
+    if (!g || !(g.pincode || g.city)) { setGps('fail'); return; }
+    touched.current = { city: true, locality: true };
+    if (g.pincode) setPin(g.pincode);
+    if (g.city) setCity(g.city);
+    if (g.locality) setLocality(g.locality);
+    setDetected(placeLabel(g)); setGps('ok');
+  }
   useEffect(() => {
     if (lookup.status !== 'ok' || !lookup.data) return;
     if (!touched.current.city && lookup.data.city) setCity(lookup.data.city);
@@ -163,6 +176,9 @@ export default function BookingWizard({
           )}
           <fieldset className="rounded-lg border border-line p-4">
             <legend className="px-1 text-sm font-medium">Your neighbourhood</legend>
+            <button type="button" onClick={useMyLocation} disabled={gps === 'asking'} className="btn-outline btn-sm mb-3">{gps === 'asking' ? 'Finding your address…' : 'Use my current location'}</button>
+            {gps === 'ok' && <p role="status" className="mb-3 inline-flex items-start gap-1.5 rounded-full border border-sage/25 bg-sage-soft px-3 py-1.5 text-xs font-medium text-sage"><Check className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden />Location detected: {detected}</p>}
+            {gps === 'fail' && <p role="alert" className="mb-3 text-xs text-slate-700">We could not detect your address. Please enter your PIN code below.</p>}
             <div className="grid gap-4 sm:grid-cols-2">
               <div>
                 <label htmlFor="b-pin" className="label">PIN code</label>
@@ -178,14 +194,14 @@ export default function BookingWizard({
                 <datalist id="b-loc-list">{(lookup.data?.localities ?? []).map((l) => <option key={l} value={l} />)}</datalist>
               </div>
             </div>
-            <p className="mt-2 text-xs text-slate-500">{defaultArea.pincode ? 'Filled in from your saved location. You can change it for this booking.' : 'We match a trained handler near this PIN code.'}</p>
+            <p className="mt-2 text-xs text-slate-500">{defaultArea.pincode ? 'Filled in from your saved location. You can change it for this booking.' : 'We match a trained partner near this PIN code.'}</p>
           </fieldset>
           <div>
             <label htmlFor="addr" className="label">{isEvent ? 'Your address (for records)' : 'Address for the visit'}</label>
             <textarea id="addr" rows={3} value={address} onChange={(e) => setAddress(e.target.value)} className="input" placeholder="Flat, building, area, landmark, pincode" />
           </div>
           <div>
-            <label htmlFor="notes" className="label">Anything your handler should know? <span className="font-normal text-gray-500">(optional)</span></label>
+            <label htmlFor="notes" className="label">Anything your partner should know? <span className="font-normal text-gray-500">(optional)</span></label>
             <textarea id="notes" rows={2} value={notes} onChange={(e) => setNotes(e.target.value)} className="input" placeholder="Gate code, leash location, feeding instructions…" />
           </div>
         </div>
@@ -224,7 +240,7 @@ export default function BookingWizard({
           <fieldset>
             <legend className="label">How would you like to pay?</legend>
             <div className="grid gap-3 sm:grid-cols-3">
-              {([['upi_qr', 'UPI QR', 'Scan and pay'], ['razorpay', 'Card or UPI', 'Through Razorpay'], ['cash', 'Cash', 'Pay your handler']] as const).map(([m, t, d]) => (
+              {([['upi_qr', 'UPI QR', 'Scan and pay'], ['razorpay', 'Card or UPI', 'Through Razorpay'], ['cash', 'Cash', 'Pay your partner']] as const).map(([m, t, d]) => (
                 <button key={m} type="button" onClick={() => setMethod(m)} aria-pressed={method === m} className={cx('card p-4 text-left', method === m ? 'border-brand bg-brand-soft' : 'hover:border-ink')}>
                   <span className="block font-semibold">{t}</span>
                   <span className="text-xs text-gray-600">{d}</span>

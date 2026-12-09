@@ -13,11 +13,11 @@ export default async function AdminBookings({ searchParams }: { searchParams: Pr
   const { supabase } = await requireRole(['admin'], '/admin/bookings');
   let q = supabase
     .from('bookings')
-    .select('*, services(title), pets(name), parent:profiles!bookings_parent_id_fkey(full_name, phone), handler:profiles!bookings_handler_id_fkey(full_name), payments(id, method, status, transaction_ref, amount_inr)')
+    .select('*, services(title), pets(name), parent:profiles!bookings_parent_id_fkey(full_name, phone), partner:profiles!bookings_handler_id_fkey(full_name), payments(id, method, status, transaction_ref, amount_inr)')
     .order('scheduled_at', { ascending: false })
     .limit(150);
   if (sp.status && STATUSES.includes(sp.status)) q = q.eq('status', sp.status);
-  const [{ data: bookings }, { data: handlers }] = await Promise.all([
+  const [{ data: bookings }, { data: partners }] = await Promise.all([
     q,
     supabase.from('profiles').select('id, full_name, city').eq('role', 'handler').eq('is_verified', true).order('full_name'),
   ]);
@@ -25,7 +25,7 @@ export default async function AdminBookings({ searchParams }: { searchParams: Pr
 
   return (
     <div className="container-page py-10">
-      <PageHeader title="Bookings and payments" subtitle="Assign handlers, move bookings along, and confirm UPI and cash payments." />
+      <PageHeader title="Bookings and payments" subtitle="Assign partners, move bookings along, and confirm UPI and cash payments." />
       <Flash error={sp.error} message={sp.message} />
       <div className="mb-5 flex flex-wrap gap-2">
         <Link href="/admin/bookings" className={`btn-sm ${!sp.status ? 'btn-primary' : 'btn-outline'}`}>All</Link>
@@ -54,11 +54,11 @@ export default async function AdminBookings({ searchParams }: { searchParams: Pr
                 <form action={assignHandler} className="space-y-2">
                   <input type="hidden" name="booking_id" value={b.id} />
                   <input type="hidden" name="back" value={back} />
-                  <label className="label" htmlFor={`h-${b.id}`}>Handler {b.handler?.full_name && <span className="font-normal text-gray-500">(now: {b.handler.full_name})</span>}</label>
+                  <label className="label" htmlFor={`h-${b.id}`}>Partner {b.partner?.full_name && <span className="font-normal text-gray-500">(now: {b.partner.full_name})</span>}</label>
                   <div className="flex gap-2">
                     <select id={`h-${b.id}`} name="handler_id" defaultValue={b.handler_id ?? ''} required className="input py-2">
                       <option value="" disabled>Choose…</option>
-                      {(handlers ?? []).filter((h: Row) => h.city === b.city).map((h: Row) => <option key={h.id} value={h.id}>{h.full_name}</option>)}
+                      {(partners ?? []).filter((h: Row) => h.city === b.city).map((h: Row) => <option key={h.id} value={h.id}>{h.full_name}</option>)}
                     </select>
                     <button className="btn-primary btn-sm">Assign</button>
                   </div>

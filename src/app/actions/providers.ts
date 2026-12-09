@@ -47,7 +47,7 @@ export async function applyProvider(formData: FormData) {
   const { error } = await supabase.rpc('submit_provider', { p: { ...parsed.data!, website: str(formData, 'website') } });
   if (error) fail('/providers/apply', 'We could not save your profile. Please check the details and try again.');
   await saveLocationFromForm(supabase, formData);
-  done('/providers/apply', 'Your application has been submitted for manual review. Shortlisted candidates will be contacted by the Petixa team to schedule a manual interview before approval. Approved handlers must also complete Petixa’s mandatory handler training before their profile goes live.');
+  done('/providers/apply', 'Your application has been submitted for manual review. Shortlisted candidates will be contacted by the Petixa team to schedule a manual interview before approval. Approved partners must also complete Petixa’s mandatory partner training before their profile goes live.');
 }
 
 export async function sendInquiry(formData: FormData) {
@@ -140,5 +140,5 @@ export async function requestAppointed(formData: FormData) {
   const supabase = await createClient();
   const { error } = await supabase.rpc('submit_appoint_request', { p: { ...parsed.data!, website: str(formData, 'website') } });
   if (error) { console.error('submit_appoint_request failed', error.code, error.message); fail(`${back}#appoint`, 'We could not send your request. Please try again or message us on WhatsApp.'); }
-  done(`${back}#appoint`, 'Request received. The Petixa team will find a vetted handler near your PIN code and contact you to arrange a meet-and-greet.');
+  done(`${back}#appoint`, 'Request received. The Petixa team will find a vetted partner near your PIN code and contact you to arrange a meet-and-greet.');
 }

@@ -14,7 +14,7 @@ export default async function PetsPage({ searchParams }: { searchParams: Promise
     <div className="container-page py-10">
       <PageHeader
         title="My pets"
-        subtitle="Your handler sees these details before every visit."
+        subtitle="Your partner sees these details before every visit."
         action={<Link href="/pets/new" className="btn-primary"><Plus className="h-4 w-4" />Add a pet</Link>}
       />
       <Flash error={sp.error} message={sp.message} />

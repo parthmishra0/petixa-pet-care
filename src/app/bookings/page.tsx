@@ -18,12 +18,12 @@ export default async function Bookings({ searchParams }: { searchParams: Promise
       <LiveRefresh userId={user.id} />
       <PageHeader
         title={isAdmin ? 'All bookings' : 'My bookings'}
-        subtitle={isAdmin ? 'Assign handlers and confirm payments from the admin console.' : 'Track every visit, check-in and receipt.'}
+        subtitle={isAdmin ? 'Assign partners and confirm payments from the admin console.' : 'Track every visit, check-in and receipt.'}
         action={!isAdmin && <Link href="/bookings/new" className="btn-primary"><Plus className="h-4 w-4" />Book a service</Link>}
       />
       <Flash error={sp.error} message={sp.message} />
       {!bookings?.length ? (
-        <Empty title="No bookings yet" hint="Book a walk, a stay, grooming or an event. Your handler is assigned after you book." href="/bookings/new" cta="Book a service" />
+        <Empty title="No bookings yet" hint="Book a walk, a stay, grooming or an event. Your partner is assigned after you book." href="/bookings/new" cta="Book a service" />
       ) : (
         <div className="card overflow-x-auto">
           <table className="w-full min-w-[640px]">

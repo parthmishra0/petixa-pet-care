@@ -7,7 +7,7 @@ import { MessageCircle } from 'lucide-react';
 import { mapsLink } from '@/lib/admin';
 import Link from 'next/link';
 
-export const metadata = { title: 'Provider directory admin' };
+export const metadata = { title: 'Partner applications' };
 
 const STAGES = [
   ['pending', 'Pending review'],
@@ -25,7 +25,7 @@ const toLocalInput = (iso?: string | null) => {
   const d = new Date(new Date(iso).getTime() + 5.5 * 3600_000);
   return d.toISOString().slice(0, 16);
 };
-const waLink = (phone: string, name: string) => `https://wa.me/${String(phone).replace(/\D/g, '').replace(/^(\d{10})$/, '91$1')}?text=${encodeURIComponent(`Hi ${name.split(' ')[0]}, this is the Petixa team about your handler application.`)}`;
+const waLink = (phone: string, name: string) => `https://wa.me/${String(phone).replace(/\D/g, '').replace(/^(\d{10})$/, '91$1')}?text=${encodeURIComponent(`Hi ${name.split(' ')[0]}, this is the Petixa team about your partner application.`)}`;
 
 export default async function AdminProviders({ searchParams }: { searchParams: Promise<{ error?: string; message?: string; status?: string }> }) {
   const sp = await searchParams;
@@ -42,7 +42,7 @@ export default async function AdminProviders({ searchParams }: { searchParams: P
 
   return (
     <div className="container-page py-10">
-      <PageHeader title="Provider directory" subtitle="Vetting pipeline: review each application, shortlist, interview, complete mandatory training, then approve. Only approved profiles appear publicly." />
+      <PageHeader title="Partner applications" subtitle="Vetting pipeline: review each application, shortlist, interview, complete mandatory training, then approve. Only approved profiles appear publicly." />
       <Flash error={sp.error} message={sp.message} />
       <div className="mb-6 flex flex-wrap gap-2">
         {STAGES.map(([s, l]) => (
@@ -96,7 +96,7 @@ export default async function AdminProviders({ searchParams }: { searchParams: P
                 <div><label className="label" htmlFor={`an-${p.id}`}>Internal note</label><input id={`an-${p.id}`} name="admin_note" defaultValue={p.admin_note ?? ''} placeholder="Short note (optional)" className="input" /></div>
               </div>
               <div><label className="label" htmlFor={`sn-${p.id}`}>Admin screening notes (admin only)</label><textarea id={`sn-${p.id}`} name="screening_notes" rows={3} defaultValue={p.screening_notes ?? ''} placeholder="Interview impressions, reference calls, ID check result" className="input" /></div>
-              <div><label className="label" htmlFor={`tn-${p.id}`}>Training status and notes (admin only)</label><textarea id={`tn-${p.id}`} name="training_notes" rows={3} defaultValue={p.training_notes ?? ''} placeholder="Sessions completed, topics covered, assessment result" className="input" /></div>
+              <div><label className="label" htmlFor={`tn-${p.id}`}>Partner training notes (admin only)</label><textarea id={`tn-${p.id}`} name="training_notes" rows={3} defaultValue={p.training_notes ?? ''} placeholder="Sessions completed, topics covered, assessment result" className="input" /></div>
               <div className="flex flex-wrap items-center gap-2">
                 <label className="mr-2 flex items-center gap-2 text-sm"><input type="checkbox" name="is_featured" defaultChecked={p.is_featured} className="h-4 w-4 accent-brand" />Featured</label>
                 {p.status !== 'shortlisted' && <button name="status" value="shortlisted" className="btn-outline btn-sm">Shortlist</button>}

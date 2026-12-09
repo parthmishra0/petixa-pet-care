@@ -47,7 +47,7 @@ export function HeroVisual({ image, alt, sample, stats }: { image: string; alt: 
           <div className="flex items-center gap-3">
             <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-gray-200 bg-surface"><MapPin className="h-4 w-4 text-brand" /></span>
             <div className="min-w-0">
-              <p className="truncate text-sm font-semibold">Care providers near your home</p>
+              <p className="truncate text-sm font-semibold">Care partners near your home</p>
               <p className="flex items-center gap-1 text-xs text-slate-600"><CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-brand" />Vetted, interviewed, trained</p>
             </div>
           </div>
@@ -61,7 +61,7 @@ export function HeroVisual({ image, alt, sample, stats }: { image: string; alt: 
 
         <FloatCard delay={450} className="flex items-center gap-2.5 !rounded-full !py-2.5 sm:col-span-2 lg:absolute lg:bottom-2 lg:left-10 lg:w-auto lg:!p-0 lg:!px-4 lg:!py-2.5">
           <span className="relative flex h-2.5 w-2.5"><span className="absolute inline-flex h-full w-full rounded-full bg-brand opacity-60 motion-safe:animate-ping" /><span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-brand" /></span>
-          <span className="text-sm font-medium">{stats.handlers > 0 ? `${stats.handlers} approved ${stats.handlers > 1 ? 'handlers' : 'handler'}` : 'Handler interviews open'}</span>
+          <span className="text-sm font-medium">{stats.handlers > 0 ? `${stats.handlers} approved ${stats.handlers > 1 ? 'partners' : 'partner'}` : 'Partner interviews open'}</span>
         </FloatCard>
       </div>
     </div>
@@ -126,7 +126,7 @@ export function VettingRoadmap({ c }: { c: Record<string, unknown> }) {
 /* ---------- Commitments ---------- */
 const GUAR = [
   { icon: LeashIcon, title: 'Leash-safe walks', text: 'Every walker commits in writing to never walk dogs off-leash in public.' },
-  { icon: VetPawIcon, title: 'Emergency vet plan', text: 'Handlers must name the nearest emergency vet and a backup if they are unavailable.' },
+  { icon: VetPawIcon, title: 'Emergency vet plan', text: 'Partners must name the nearest emergency vet and a backup if they are unavailable.' },
   { icon: PhotoPawIcon, title: 'Photo and video updates', text: 'Regular WhatsApp updates during the visit, not just a message at the end.' },
   { icon: HomeHeartIcon, title: 'No-cage stays', text: 'Boarding happens in a home, with your pet out and around people.' },
 ];
@@ -134,7 +134,7 @@ export function Guarantees() {
   return (
     <section className="border-y border-gray-100 bg-surface">
       <div className="container-page section">
-        <SectionHead eyebrow="What every handler commits to" title="Standards we hold every handler to" center />
+        <SectionHead eyebrow="What every partner commits to" title="Standards we hold every partner to" center />
         <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {GUAR.map((g) => (
             <div key={g.title} className="card lift p-6">
@@ -152,7 +152,7 @@ export function Guarantees() {
 /* ---------- Impact ---------- */
 export function Impact({ stats }: { stats: PublicStats }) {
   const tiles = [
-    { v: stats.handlers, l: 'Approved handlers', icon: ShieldCheck },
+    { v: stats.handlers, l: 'Approved partners', icon: ShieldCheck },
     { v: stats.fosters, l: 'Verified foster homes', icon: HeartHandshake },
     { v: stats.visits, l: 'Visits completed', icon: PawPrint },
   ].filter((t) => t.v > 0);
@@ -181,7 +181,7 @@ export function CalculatorSection({ rateHints, waHref }: { rateHints: Record<str
         <div>
           <p className="eyebrow">Plan your budget</p>
           <h2 className={H2}>See what care costs before you ask</h2>
-          <p className="mt-4 text-slate-600">Rates come from handlers who have passed our interview. Pick a service and the number of visits.</p>
+          <p className="mt-4 text-slate-600">Rates come from partners who have passed our interview. Pick a service and the number of visits.</p>
           <p className="mt-6 inline-flex items-center gap-2 text-sm text-slate-600"><UserCheck className="h-4 w-4" />Price confirmed with you before any booking.</p>
         </div>
         <Calculator rateHints={rateHints} waHref={waHref} />
@@ -220,7 +220,7 @@ export async function MeetGreet({ variant = 'full' }: { variant?: 'full' | 'comp
             <p className="eyebrow">{String(c.eyebrow ?? '')}</p>
             <h2 className={H2}>{String(c.title ?? '')}</h2>
             {c.subtitle && <p className="mt-4 text-slate-600">{String(c.subtitle)}</p>}
-            <Link href="/providers" className="btn-primary mt-6">Find a handler near you <ArrowRight className="h-4 w-4" /></Link>
+            <Link href="/providers" className="btn-primary mt-6">Find a partner near you <ArrowRight className="h-4 w-4" /></Link>
           </div>
           <ol className="grid gap-4 sm:grid-cols-2">
             {list.map((it, i) => (

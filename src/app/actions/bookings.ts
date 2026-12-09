@@ -104,5 +104,5 @@ export async function chooseCash(formData: FormData) {
   });
   if (error) fail(`/bookings/${id}`, 'Could not record your choice. Please try again.');
   revalidatePath(`/bookings/${id}`);
-  done(`/bookings/${id}`, 'Cash payment noted. Pay your handler at the visit and our team will confirm it.');
+  done(`/bookings/${id}`, 'Cash payment noted. Pay your partner at the visit and our team will confirm it.');
 }

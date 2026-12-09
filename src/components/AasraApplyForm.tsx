@@ -42,7 +42,8 @@ async function shrink(file: File): Promise<File> {
   throw new Error('size');
 }
 
-export default function AasraApplyForm({ initialError }: { initialError?: string }) {
+export type AasraPrefill = { full_name?: string; phone?: string; email?: string; pincode?: string; city?: string; state?: string; area?: string };
+export default function AasraApplyForm({ initialError, prefill = {} }: { initialError?: string; prefill?: AasraPrefill }) {
   const [error, setError] = useState(initialError ?? '');
   const [files, setFiles] = useState<File[]>([]);
   const [pets, setPets] = useState(false);
@@ -118,10 +119,10 @@ export default function AasraApplyForm({ initialError }: { initialError?: string
       <section className={sect}>
         <h2 className="text-base font-semibold tracking-tight">About you</h2>
         <div className="grid gap-4 sm:grid-cols-2">
-          <div><label htmlFor="full_name" className="label">Full name</label><input id="full_name" name="full_name" required autoComplete="name" className="input" /></div>
-          <div><label htmlFor="phone" className="label">Phone (WhatsApp)</label><input id="phone" name="phone" type="tel" required autoComplete="tel" placeholder="98450 12345" className="input" /></div>
-          <div><label htmlFor="email" className="label">Email</label><input id="email" name="email" type="email" required autoComplete="email" className="input" /></div>
-          <div className="sm:col-span-2"><LocationFields /></div>
+          <div><label htmlFor="full_name" className="label">Full name</label><input id="full_name" name="full_name" required autoComplete="name" defaultValue={prefill.full_name ?? ""} className="input" /></div>
+          <div><label htmlFor="phone" className="label">Phone (WhatsApp)</label><input id="phone" name="phone" type="tel" required autoComplete="tel" defaultValue={prefill.phone ?? ""} placeholder="98450 12345" className="input" /></div>
+          <div><label htmlFor="email" className="label">Email</label><input id="email" name="email" type="email" required autoComplete="email" defaultValue={prefill.email ?? ""} className="input" /></div>
+          <div className="sm:col-span-2"><LocationFields gps postCoords={false} defaults={{ pincode: prefill.pincode, city: prefill.city, state: prefill.state, area: prefill.area }} /></div>
         </div>
       </section>
 

@@ -76,7 +76,7 @@ export default function Matcher({ eyebrow, title, subtitle }: Props) {
             {service && (
               <div className="panel-in mt-6">
                 <p className="font-semibold">3. See who is near your home</p>
-                <Link href={directory} className="btn-primary btn-lg mt-3 w-full sm:w-auto"><MapPin className="h-4 w-4" />Find care providers near your home <ArrowRight className="h-4 w-4" /></Link>
+                <Link href={directory} className="btn-primary btn-lg mt-3 w-full sm:w-auto"><MapPin className="h-4 w-4" />Find care partners near your home <ArrowRight className="h-4 w-4" /></Link>
               </div>
             )}
 
@@ -84,16 +84,16 @@ export default function Matcher({ eyebrow, title, subtitle }: Props) {
           </div>
 
           <div className="border-t border-line bg-surface p-6 md:col-span-2 md:border-l md:border-t-0 md:p-8">
-            <p className="text-xs font-semibold uppercase tracking-wide text-gray-500">How you unlock providers</p>
+            <p className="text-xs font-semibold uppercase tracking-wide text-gray-500">How you unlock partners</p>
             <ol className="mt-4 space-y-4">
-              {([[UserPlus, 'Sign up and share your neighbourhood location'], [PawPrint, 'Add your pet’s details'], [Unlock, 'See vetted providers near your home']] as const).map(([I, t], i) => (
+              {([[UserPlus, 'Sign up and share your neighbourhood location'], [PawPrint, 'Add your pet’s details'], [Unlock, 'See vetted partners near your home']] as const).map(([I, t], i) => (
                 <li key={t} className="flex items-start gap-3 text-sm">
                   <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full border border-gray-200 bg-white"><I className="h-3.5 w-3.5 text-brand" aria-hidden /></span>
                   <span className="pt-0.5"><span className="font-medium tabular-nums text-slate-400">{String(i + 1).padStart(2, '0')} </span>{t}</span>
                 </li>
               ))}
             </ol>
-            <p className="mt-5 text-xs text-slate-500">Provider profiles are shown only to registered pet parents, nearest first.</p>
+            <p className="mt-5 text-xs text-slate-500">Partner profiles are shown only to registered pet parents, nearest first.</p>
           </div>
         </div>
       </div>

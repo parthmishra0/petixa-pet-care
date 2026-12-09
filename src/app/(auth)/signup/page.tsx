@@ -11,7 +11,7 @@ export default async function SignupPage({ searchParams }: { searchParams: Promi
     <div className="container-page grid min-h-[70vh] place-items-center py-12">
       <div className="w-full max-w-md">
         <h1 className="text-3xl font-semibold tracking-tight">Create your account</h1>
-        <p className="mt-1 text-sm text-gray-600">Share your neighbourhood and we will show vetted care providers near your home.</p>
+        <p className="mt-1 text-sm text-gray-600">Share your neighbourhood and we will show vetted care partners near your home.</p>
         <div className="card mt-6 p-6">
           <Flash error={sp.error} />
           <form action={signup} className="space-y-4">

@@ -135,7 +135,7 @@ export const inquirySchema = z.object({
   locality: z.string().trim().max(80).optional(),
   pet_details: z.string().trim().max(300).optional(),
   preferred_date: z.string().optional(),
-  message: z.string().trim().min(5, 'Write a short message for the provider').max(1000),
+  message: z.string().trim().min(5, 'Write a short message for the partner').max(1000),
 });
 
 export const appointSchema = z.object({
@@ -187,3 +187,20 @@ export const EXPERIENCE_WITH = {
   young: 'Puppies and kittens',
   senior: 'Senior pets',
 } as const;
+
+export const rescuerRequestSchema = z.object({
+  org_type: z.enum(['ngo', 'independent_rescuer'], { errorMap: () => ({ message: 'Choose whether you are an NGO or an independent rescuer' }) }),
+  org_name: z.string().trim().min(2, 'Enter your NGO or rescuer name').max(120),
+  contact_name: z.string().trim().min(2, 'Enter the contact person’s name').max(100),
+  phone,
+  email: z.string().trim().email('Enter a valid email').max(160),
+  pincode,
+  state: stateName,
+  city: cityName,
+  area: z.string().trim().max(80).optional(),
+  animals: z.enum(['dogs', 'cats', 'both'], { errorMap: () => ({ message: 'Choose which animals need a foster' }) }),
+  animal_count: z.coerce.number().int().min(1, 'How many animals need a foster?').max(50),
+  days_needed: z.string().trim().min(1, 'How many days do you need?').max(60),
+  urgency: z.enum(['urgent', 'this_week', 'flexible']),
+  details: z.string().trim().min(10, 'Tell us a little about the animal and its needs (at least 10 characters)').max(1200),
+});

@@ -6,7 +6,7 @@ import { requireUser, fail, done } from '@/lib/utils';
 type Action = 'check_in' | 'update' | 'check_out';
 
 export async function handlerProgress(input: { bookingId: string; action: Action; note: string; photoPath: string | null }): Promise<{ ok: boolean; error?: string }> {
-  const { supabase, user, profile } = await requireUser(`/handler/${input.bookingId}`);
+  const { supabase, user, profile } = await requireUser(`/partner/${input.bookingId}`);
   const { bookingId, action } = input;
   const note = input.note.trim().slice(0, 500);
 
@@ -53,24 +53,24 @@ export async function handlerProgress(input: { bookingId: string; action: Action
     if (error) return { ok: false, error: 'Your note was saved but the status could not change. Please try again.' };
   }
 
-  revalidatePath(`/handler/${bookingId}`);
-  revalidatePath('/handler');
+  revalidatePath(`/partner/${bookingId}`);
+  revalidatePath('/partner');
   return { ok: true };
 }
 
 export async function assignHandler(formData: FormData) {
   const bookingId = String(formData.get('booking_id') ?? '');
   const handlerId = String(formData.get('handler_id') ?? '');
-  const back = String(formData.get('back') ?? '/handler');
+  const back = String(formData.get('back') ?? '/partner');
   const { supabase } = await requireUser(back);
-  if (!bookingId || !handlerId) fail(back, 'Choose a handler');
+  if (!bookingId || !handlerId) fail(back, 'Choose a partner');
 
   const { data: h } = await supabase.from('profiles').select('id, role, is_verified').eq('id', handlerId).maybeSingle();
-  if (!h || h.role !== 'handler' || !h.is_verified) fail(back, 'Only verified handlers can be assigned');
+  if (!h || h.role !== 'handler' || !h.is_verified) fail(back, 'Only verified partners can be assigned');
 
   const { error } = await supabase.from('bookings').update({ handler_id: handlerId, status: 'handler_assigned' }).eq('id', bookingId).in('status', ['pending', 'confirmed', 'handler_assigned']);
-  if (error) fail(back, 'Could not assign this handler.');
-  revalidatePath('/handler');
+  if (error) fail(back, 'Could not assign this partner.');
+  revalidatePath('/partner');
   revalidatePath('/admin/bookings');
-  done(back, 'Handler assigned and notified.');
+  done(back, 'Partner assigned and notified.');
 }

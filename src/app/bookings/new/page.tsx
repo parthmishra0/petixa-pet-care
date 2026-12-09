@@ -16,7 +16,7 @@ export default async function NewBooking({ searchParams }: { searchParams: Promi
   return (
     <div className="container-page max-w-3xl py-10">
       <Link href="/bookings" className="text-sm font-medium text-brand hover:underline">← Back to bookings</Link>
-      <div className="mt-3"><PageHeader title="Book a service" subtitle="Choose what you need and we will assign a trained handler near your home." /></div>
+      <div className="mt-3"><PageHeader title="Book a service" subtitle="Choose what you need and we will assign a trained partner near your home." /></div>
       <BookingWizard
         services={services ?? []}
         pets={pets ?? []}

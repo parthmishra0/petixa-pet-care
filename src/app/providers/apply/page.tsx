@@ -43,8 +43,8 @@ export default async function Apply({ searchParams }: { searchParams: Promise<{ 
     <TrailLayer className="-left-24 top-[44rem] hidden w-[26rem] -rotate-90 lg:block" n={7} amp={18} height={80} width={400} flip />
     <div className="container-page relative max-w-3xl py-16 md:py-20">
       <p className="eyebrow">Work with Petixa</p>
-      <h1 className="mt-2 text-4xl font-semibold tracking-tight">Apply to become a Petixa handler</h1>
-      <p className="mt-3 max-w-2xl text-slate-600">Petixa hires and vets trained handlers. This is not an open marketplace: every profile is reviewed and every candidate is interviewed before anyone is approved. Your application is linked to your Petixa account, and we ask for your neighbourhood location so we can match you with pet parents nearby. Your exact location is never shown publicly.</p>
+      <h1 className="mt-2 text-4xl font-semibold tracking-tight">Apply to become a Petixa partner</h1>
+      <p className="mt-3 max-w-2xl text-slate-600">Petixa hires and vets trained partners. This is not an open marketplace: every profile is reviewed and every candidate is interviewed before anyone is approved. Your application is linked to your Petixa account, and we ask for your neighbourhood location so we can match you with pet parents nearby. Your exact location is never shown publicly.</p>
 
       <ol className="mt-8 grid border-y border-line sm:grid-cols-4" aria-label="Vetting process">
         {STEPS.map(([t, d], i) => (
@@ -107,7 +107,7 @@ export default async function Apply({ searchParams }: { searchParams: Promise<{ 
             <label className={check}><input type="checkbox" name="agrees_id_check" required className="mt-0.5 h-4 w-4 accent-brand" />I will submit government ID for verification before I am approved.</label>
             <label className={check}><input type="checkbox" name="agrees_no_offleash" required className="mt-0.5 h-4 w-4 accent-brand" />I will never walk a dog off-leash in public.</label>
             <label className={check}><input type="checkbox" name="agrees_updates" required className="mt-0.5 h-4 w-4 accent-brand" />I will send regular photo or video updates during every visit.</label>
-            <label className={check}><input type="checkbox" name="agrees_training" required className="mt-0.5 h-4 w-4 accent-brand" />I understand that after my form is reviewed, I must complete Petixa&apos;s manual interview and mandatory handler training before being approved to accept bookings.</label>
+            <label className={check}><input type="checkbox" name="agrees_training" required className="mt-0.5 h-4 w-4 accent-brand" />I understand that after my form is reviewed, I must complete Petixa&apos;s manual interview and mandatory partner training before being approved to accept bookings.</label>
           </div>
           <TextArea name="reference_note" label="References or proof of past work (optional)" rows={3} placeholder="Names and phone numbers of people we can speak to, or links to past work" />
         </section>

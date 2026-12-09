@@ -164,7 +164,7 @@ export default function PayPanel({
       {method === 'cash' && (
         <form action={chooseCash} className="mt-5 space-y-3">
           <input type="hidden" name="booking_id" value={bookingId} />
-          <p className="text-sm text-gray-700">Pay {amountLabel} in cash to your handler at the visit. Our team will confirm it once collected.</p>
+          <p className="text-sm text-gray-700">Pay {amountLabel} in cash to your partner at the visit. Our team will confirm it once collected.</p>
           <button className="btn-outline w-full">Pay by cash</button>
         </form>
       )}

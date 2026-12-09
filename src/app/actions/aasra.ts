@@ -1,10 +1,10 @@
 'use server';
 
 import { revalidatePath } from 'next/cache';
-import { fosterSchema, aasraApplicationSchema, firstError } from '@/lib/schemas';
+import { fosterSchema, aasraApplicationSchema, rescuerRequestSchema, firstError } from '@/lib/schemas';
 import { fail, done, getSessionProfile, requireRole } from '@/lib/utils';
 import { createClient } from '@/lib/supabase/server';
-import { APP_STATUS } from '@/lib/aasra';
+import { APP_STATUS, RESCUER_STATUS } from '@/lib/aasra';
 import { redirect } from 'next/navigation';
 
 const str = (f: FormData, k: string) => String(f.get(k) ?? '');
@@ -93,4 +93,42 @@ export async function setAasraApplication(formData: FormData) {
   if (error) console.error('setAasraApplication failed', error.code, error.message);
   if (error || !data?.length) fail(back, 'Could not update this application.');
   done(back, 'Application updated.');
+}
+
+/** NGO or independent rescuer asks for temporary foster help. Needs a signed-in account so the request shows on their dashboard. */
+export async function submitRescuerRequest(formData: FormData) {
+  const back = '/aasra-ghar/request';
+  const { supabase, user } = await getSessionProfile();
+  if (!user) redirect(`/login?next=${encodeURIComponent(back)}`);
+  const parsed = rescuerRequestSchema.safeParse({
+    org_type: str(formData, 'org_type'), org_name: str(formData, 'org_name'), contact_name: str(formData, 'contact_name'),
+    phone: str(formData, 'phone'), email: str(formData, 'email'), pincode: str(formData, 'pincode'), state: str(formData, 'state'),
+    city: str(formData, 'city'), area: str(formData, 'area'), animals: str(formData, 'animals'), animal_count: str(formData, 'animal_count'),
+    days_needed: str(formData, 'days_needed'), urgency: str(formData, 'urgency') || 'this_week', details: str(formData, 'details'),
+  });
+  if (!parsed.success) fail(back, firstError(parsed.error));
+  const { error } = await supabase.rpc('submit_rescuer_request', { p: { ...parsed.data!, website: str(formData, 'website') } });
+  if (error) {
+    console.error('submit_rescuer_request failed', error.code, error.message);
+    fail(back, 'We could not save your request. Please check the details and try again.');
+  }
+  revalidatePath('/dashboard');
+  revalidatePath('/admin/aasra-ghar');
+  done('/dashboard', 'Request received. The Aasra Ghar team will contact you to arrange a foster home. You can follow it here.');
+}
+
+export async function setRescuerRequest(formData: FormData) {
+  const back = str(formData, 'back') || '/admin/aasra-ghar';
+  const { supabase } = await requireRole(['admin'], back);
+  const status = str(formData, 'status');
+  if (!(status in RESCUER_STATUS)) fail(back, 'Unknown status');
+  const { data, error } = await supabase
+    .from('rescuer_requests')
+    .update({ status, admin_note: str(formData, 'admin_note').slice(0, 600) || null, updated_at: new Date().toISOString() })
+    .eq('id', str(formData, 'id'))
+    .select('id');
+  if (error) console.error('setRescuerRequest failed', error.code, error.message);
+  if (error || !data?.length) fail(back, 'Could not update this request.');
+  revalidatePath('/dashboard');
+  done(back, 'Request updated.');
 }

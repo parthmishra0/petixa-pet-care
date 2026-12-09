@@ -53,7 +53,7 @@ export default async function Post({ params }: { params: Promise<{ slug: string 
         <PeekingCat className="right-8" tone="text-brand" />
         <h2 className="text-2xl font-semibold tracking-tight">Need someone you can trust with your pet?</h2>
         <p className="mx-auto mt-2 max-w-lg text-white/90">Browse sitters, walkers and groomers reviewed by the Petixa team.</p>
-        <Link href="/providers" className="btn mt-5 bg-white text-brand hover:bg-gray-100">Find a provider</Link>
+        <Link href="/providers" className="btn mt-5 bg-white text-brand hover:bg-gray-100">Find a partner</Link>
       </div>
     </article>
   );

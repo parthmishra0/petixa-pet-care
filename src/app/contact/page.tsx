@@ -10,7 +10,7 @@ import { Eyebrow } from '@/components/sections';
 import { Field, Flash, TextArea } from '@/components/ui';
 import JsonLd from '@/components/JsonLd';
 
-export const generateMetadata = () => pageMeta({ title: 'Contact Petixa', description: 'Message the Petixa team about a booking, a provider or Aasra Ghar. Reach us on WhatsApp, by phone, by email or with the contact form.', path: '/contact' });
+export const generateMetadata = () => pageMeta({ title: 'Contact Petixa', description: 'Message the Petixa team about a booking, a partner or Aasra Ghar. Reach us on WhatsApp, by phone, by email or with the contact form.', path: '/contact' });
 
 export default async function Contact({ searchParams }: { searchParams: Promise<{ error?: string; message?: string; topic?: string; msg?: string }> }) {
   const sp = await searchParams;
@@ -84,7 +84,7 @@ export default async function Contact({ searchParams }: { searchParams: Promise<
                 <div className="card p-6">
                   <h2 className="text-xl font-semibold">Other ways to reach us</h2>
                   <ul className="mt-3 space-y-2 text-sm">
-                    <li><Link href="/providers" className="font-semibold text-brand underline">Find a provider</Link> and send an inquiry from their profile.</li>
+                    <li><Link href="/providers" className="font-semibold text-brand underline">Find a partner</Link> and send an inquiry from their profile.</li>
                     <li><Link href="/providers/apply" className="font-semibold text-brand underline">Apply to be listed</Link> as a sitter, walker or groomer.</li>
                     <li><Link href="/login" className="font-semibold text-brand underline">Sign in</Link> to see your bookings and updates.</li>
                   </ul>

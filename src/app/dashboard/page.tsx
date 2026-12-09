@@ -1,5 +1,6 @@
 import Link from 'next/link';
-import { CalendarDays, PawPrint, Plus, MessageCircle, HeartHandshake } from 'lucide-react';
+import { CalendarDays, PawPrint, Plus, MessageCircle, HeartHandshake, MapPin, ShieldCheck } from 'lucide-react';
+import { RESCUER_STATUS, APP_STATUS, ORG_TYPES } from '@/lib/aasra';
 import { requireUser, inr, fmtDateTime, label, type Row } from '@/lib/utils';
 import { Empty, Flash, PageHeader, Stat, StatusBadge } from '@/components/ui';
 import LiveRefresh from '@/components/LiveRefresh';
@@ -10,14 +11,23 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
   const sp = await searchParams;
   const { supabase, user, profile } = await requireUser('/dashboard');
   const now = new Date().toISOString();
-  const [{ data: upcoming }, { data: recent }, { data: pets }, { data: notes }, { data: apps }, { data: support }] = await Promise.all([
+  const [{ data: upcoming }, { data: recent }, { data: pets }, { data: notes }, { data: apps }, { data: support }, { data: fosterHomes }, { data: rescuerReqs }, { data: inquiries }, { data: partnerApp }] = await Promise.all([
     supabase.from('bookings').select('*, services(title), pets(name)').eq('parent_id', user.id).gte('scheduled_at', now).neq('status', 'cancelled').order('scheduled_at').limit(5),
     supabase.from('bookings').select('*, services(title), pets(name)').eq('parent_id', user.id).lt('scheduled_at', now).order('scheduled_at', { ascending: false }).limit(3),
     supabase.from('pets').select('id, name, species, breed, photo_url').eq('owner_id', user.id),
     supabase.from('notifications').select('*').eq('user_id', user.id).order('created_at', { ascending: false }).limit(5),
     supabase.from('foster_applications').select('*, aasra_ghar_rescues(animal_name, city)').eq('applicant_id', user.id).order('created_at', { ascending: false }),
     supabase.from('app_settings').select('value').eq('key', 'support_whatsapp').maybeSingle(),
+    supabase.rpc('my_aasra_applications'),
+    supabase.from('rescuer_requests').select('id, org_type, org_name, animals, animal_count, days_needed, status, city, created_at').eq('user_id', user.id).order('created_at', { ascending: false }),
+    supabase.from('provider_inquiries').select('id, kind, status, created_at, service_needed').eq('parent_id', user.id).order('created_at', { ascending: false }).limit(5),
+    supabase.from('providers').select('id, status, provider_type, location_updated_at, training_notes').eq('user_id', user.id).maybeSingle(),
   ]);
+  // Aasra Ghar activity is shown only to people who actually take part in it.
+  const fosters = (fosterHomes ?? []) as Row[];
+  const requests = (rescuerReqs ?? []) as Row[];
+  const aasraCount = fosters.length + requests.length + (apps?.length ?? 0);
+  const showAasra = aasraCount > 0;
   const wa = String(support?.value ?? '').replace(/\D/g, '');
   const live = (upcoming ?? []).find((b: Row) => b.status === 'in_progress');
 
@@ -44,7 +54,7 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
       <div className="grid gap-4 sm:grid-cols-3">
         <Stat title="Upcoming bookings" value={upcoming?.length ?? 0} />
         <Stat title="My pets" value={pets?.length ?? 0} />
-        <Stat title="Foster applications" value={apps?.length ?? 0} />
+        {showAasra ? <Stat title="Aasra Ghar activity" value={aasraCount} hint="Foster applications and requests" /> : <Stat title="Care inquiries" value={inquiries?.length ?? 0} />}
       </div>
 
       <div className="mt-8 grid gap-6 lg:grid-cols-3">
@@ -83,21 +93,85 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
             </>
           )}
 
-          <h2 className="mb-3 mt-8 flex items-center gap-2 text-lg font-semibold"><HeartHandshake className="h-5 w-5 text-brand" />My foster and adoption applications</h2>
-          {!apps?.length ? (
-            <div className="card p-5 text-sm text-gray-600">You have not applied yet. <Link href="/aasra-ghar" className="font-semibold text-brand underline">Meet the animals at Aasra Ghar</Link>.</div>
-          ) : (
-            <div className="card divide-y divide-line">
-              {apps.map((a: Row) => (
-                <div key={a.id} className="flex items-center justify-between gap-4 p-4">
-                  <div>
-                    <p className="font-semibold">{a.aasra_ghar_rescues?.animal_name}</p>
-                    <p className="text-sm text-gray-600">{label(a.home_type)} · applied {fmtDateTime(a.created_at)}</p>
-                  </div>
-                  <StatusBadge status={a.status} />
+          {!showAasra && (
+            <>
+              <h2 className="mb-3 mt-8 flex items-center gap-2 text-lg font-semibold"><MapPin className="h-5 w-5 text-brand" />Care Partners near you</h2>
+              <div className="card flex flex-wrap items-center justify-between gap-3 p-5 text-sm">
+                <p className="max-w-md text-gray-600">Find vetted Care Partners near your home and send an inquiry. Your pet’s profile is already unlocked.</p>
+                <Link href="/providers" className="btn-primary btn-sm">Find Partners</Link>
+              </div>
+              <h2 className="mb-3 mt-8 text-lg font-semibold">My care inquiries</h2>
+              {!inquiries?.length ? (
+                <div className="card p-5 text-sm text-gray-600">No inquiries yet. <Link href="/providers" className="font-semibold text-brand underline">Find a Care Partner</Link>.</div>
+              ) : (
+                <div className="card divide-y divide-line">
+                  {(inquiries as Row[]).map((i) => (
+                    <div key={i.id} className="flex items-center justify-between gap-4 p-4">
+                      <div>
+                        <p className="font-semibold">{i.kind === 'appoint' ? 'Request for a Petixa-appointed Partner' : 'Inquiry to a Care Partner'}</p>
+                        <p className="text-sm text-gray-600">{i.service_needed ? `${label(i.service_needed)} · ` : ''}{fmtDateTime(i.created_at)}</p>
+                      </div>
+                      <StatusBadge status={i.status} />
+                    </div>
+                  ))}
                 </div>
-              ))}
-            </div>
+              )}
+            </>
+          )}
+
+          {partnerApp && (
+            <>
+              <h2 className="mb-3 mt-8 flex items-center gap-2 text-lg font-semibold"><ShieldCheck className="h-5 w-5 text-brand" />My Partner application</h2>
+              <div className="card flex flex-wrap items-center justify-between gap-3 p-5">
+                <div>
+                  <p className="font-semibold">{label(partnerApp.provider_type)}</p>
+                  <p className="text-sm text-gray-600">{partnerApp.location_updated_at ? `Location updated ${fmtDateTime(partnerApp.location_updated_at)}` : 'Location not set yet. Use the location bar at the top of the page.'}</p>
+                  {partnerApp.training_notes && <p className="mt-1 text-sm text-gray-600">Training: {partnerApp.training_notes}</p>}
+                </div>
+                <StatusBadge status={partnerApp.status} />
+              </div>
+            </>
+          )}
+
+          {showAasra && (
+            <>
+              <h2 className="mb-3 mt-8 flex items-center gap-2 text-lg font-semibold"><HeartHandshake className="h-5 w-5 text-brand" />Aasra Ghar</h2>
+              <div className="space-y-4">
+                {fosters.length > 0 && (
+                  <div className="card divide-y divide-line">
+                    <p className="p-4 pb-3 text-sm font-semibold">My foster home application</p>
+                    {fosters.map((f) => (
+                      <div key={f.id} className="flex items-center justify-between gap-4 p-4">
+                        <div><p className="font-semibold">{[f.area, f.city].filter(Boolean).join(', ')}</p><p className="text-sm text-gray-600">Applied {fmtDateTime(f.created_at)}</p></div>
+                        <span className="badge bg-gray-100 text-gray-700">{APP_STATUS[f.status as keyof typeof APP_STATUS] ?? label(f.status)}</span>
+                      </div>
+                    ))}
+                  </div>
+                )}
+                {requests.length > 0 && (
+                  <div className="card divide-y divide-line">
+                    <p className="p-4 pb-3 text-sm font-semibold">My foster help requests</p>
+                    {requests.map((r) => (
+                      <div key={r.id} className="flex items-center justify-between gap-4 p-4">
+                        <div><p className="font-semibold">{r.org_name}</p><p className="text-sm text-gray-600">{ORG_TYPES[r.org_type as keyof typeof ORG_TYPES]} · {r.animal_count} {label(r.animals)} · {r.days_needed} · {r.city}</p></div>
+                        <span className="badge bg-gray-100 text-gray-700">{RESCUER_STATUS[r.status as keyof typeof RESCUER_STATUS] ?? label(r.status)}</span>
+                      </div>
+                    ))}
+                  </div>
+                )}
+                {!!apps?.length && (
+                  <div className="card divide-y divide-line">
+                    <p className="p-4 pb-3 text-sm font-semibold">My foster and adoption applications</p>
+                    {apps.map((a: Row) => (
+                      <div key={a.id} className="flex items-center justify-between gap-4 p-4">
+                        <div><p className="font-semibold">{a.aasra_ghar_rescues?.animal_name}</p><p className="text-sm text-gray-600">{label(a.home_type)} · applied {fmtDateTime(a.created_at)}</p></div>
+                        <StatusBadge status={a.status} />
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </>
           )}
         </section>
 
@@ -130,7 +204,7 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
               <Link href="/notifications" className="text-sm font-semibold text-brand">All</Link>
             </div>
             <div className="card divide-y divide-line">
-              {!notes?.length && <p className="p-4 text-sm text-gray-600">Updates from your handler show up here.</p>}
+              {!notes?.length && <p className="p-4 text-sm text-gray-600">Updates from your partner show up here.</p>}
               {(notes ?? []).map((n: Row) => (
                 <Link key={n.id} href={n.link ?? '/notifications'} className="block p-3 hover:bg-surface">
                   <p className={`text-sm ${n.is_read ? '' : 'font-semibold'}`}>{n.title}</p>

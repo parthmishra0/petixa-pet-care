@@ -16,6 +16,18 @@ export function getPosition(timeoutMs = 10000): Promise<GpsFix | null> {
   });
 }
 
+export type GeoPlace = { pincode: string; locality: string; city: string; state: string; localities: string[] };
+/** GPS fix -> PIN, locality, city and state through our server route. Resolves null when it cannot tell. */
+export async function reverseGeocode(fix: GpsFix): Promise<GeoPlace | null> {
+  try {
+    const r = await fetch(`/api/reverse-geocode?lat=${fix.latitude.toFixed(5)}&lng=${fix.longitude.toFixed(5)}`, { cache: 'no-store' });
+    const j = (await r.json()) as { ok?: boolean } & Partial<GeoPlace>;
+    if (!j.ok) return null;
+    return { pincode: j.pincode ?? '', locality: j.locality ?? '', city: j.city ?? '', state: j.state ?? '', localities: j.localities ?? [] };
+  } catch { return null; }
+}
+export const placeLabel = (g: GeoPlace) => [g.locality, g.city].filter(Boolean).join(', ') + (g.pincode ? ` — ${g.pincode}` : '');
+
 type Lookup = { ok: boolean; city?: string; state?: string; localities?: string[] };
 type Status = 'idle' | 'loading' | 'ok' | 'notfound' | 'unavailable';
 
@@ -49,18 +61,34 @@ type Props = {
   localityName?: string; localityLabel?: string; showLocality?: boolean; required?: boolean;
   /** Show a "use my current location" button. Coordinates are posted as latitude and longitude. */
   gps?: boolean;
+  /** Post the exact coordinates with the form. Leave off where the form does not store a location. */
+  postCoords?: boolean;
   /** With gps, the PIN code becomes optional once a location is captured. */
   pinOptionalWithGps?: boolean;
 };
 
 /** PIN code first, then state, city and locality. Auto-fills from the PIN; every field stays editable. */
-export default function LocationFields({ defaults, localityName = 'area', localityLabel = 'Locality or area', showLocality = true, required = true, gps = false, pinOptionalWithGps = false }: Props) {
+export default function LocationFields({ defaults, localityName = 'area', localityLabel = 'Locality or area', showLocality = true, required = true, gps = false, postCoords = true, pinOptionalWithGps = false }: Props) {
   const [fix, setFix] = useState<GpsFix | null>(null);
   const [gpsState, setGpsState] = useState<'idle' | 'asking' | 'ok' | 'denied'>('idle');
+  const [place, setPlace] = useState<GeoPlace | null>(null);
+  const [geoFailed, setGeoFailed] = useState(false);
   const askGps = async () => {
-    setGpsState('asking');
+    setGpsState('asking'); setGeoFailed(false);
     const f = await getPosition();
-    if (f) { setFix(f); setGpsState('ok'); } else setGpsState('denied');
+    if (!f) { setGpsState('denied'); return; }
+    setFix(f);
+    const g = await reverseGeocode(f);
+    if (g && (g.pincode || g.city)) {
+      // the detected place wins over anything typed earlier; every field stays editable afterwards
+      touched.current = { state: true, city: true, area: true };
+      if (g.pincode) setPin(g.pincode);
+      if (g.state) setState(g.state);
+      if (g.city) setCity(g.city);
+      if (showLocality && g.locality) setArea(g.locality);
+      setPlace(g);
+    } else setGeoFailed(true);
+    setGpsState('ok');
   };
   const id = useId();
   const [pin, setPin] = useState(defaults?.pincode ?? '');
@@ -89,14 +117,21 @@ export default function LocationFields({ defaults, localityName = 'area', locali
         <div className="sm:col-span-2">
           <button type="button" onClick={askGps} disabled={gpsState === 'asking'} className="btn-outline w-full sm:w-auto">
             {gpsState === 'ok' ? <Check className="h-4 w-4 text-brand" aria-hidden /> : <Crosshair className="h-4 w-4" aria-hidden />}
-            {gpsState === 'asking' ? 'Finding your location…' : gpsState === 'ok' ? 'Location captured' : 'Use my current location'}
+            {gpsState === 'asking' ? 'Finding your address…' : gpsState === 'ok' ? 'Location detected' : 'Use my current location'}
           </button>
-          {fix && <><input type="hidden" name="latitude" value={fix.latitude} /><input type="hidden" name="longitude" value={fix.longitude} /></>}
-          <p className="mt-1.5 text-xs text-slate-500" aria-live="polite">
-            {gpsState === 'ok' ? 'Saved privately. Other users never see your exact location.'
-              : gpsState === 'denied' ? 'Location is blocked or unavailable. No problem, enter your PIN code below instead.'
-              : 'Optional. Your exact location stays private; it is only used to find care near you.'}
-          </p>
+          {fix && postCoords && <><input type="hidden" name="latitude" value={fix.latitude} /><input type="hidden" name="longitude" value={fix.longitude} /></>}
+          {place ? (
+            <p role="status" aria-live="polite" className="mt-2 inline-flex max-w-full items-start gap-1.5 rounded-full border border-sage/25 bg-sage-soft px-3 py-1.5 text-xs font-medium text-sage">
+              <Check className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden /><span className="min-w-0">Location detected: {placeLabel(place)}. Check the details below and edit if needed.</span>
+            </p>
+          ) : (
+            <p className="mt-1.5 text-xs text-slate-500" aria-live="polite">
+              {gpsState === 'asking' ? 'Finding your address…'
+                : gpsState === 'ok' && geoFailed ? 'We found you but could not work out the address. Please enter your PIN code below.'
+                : gpsState === 'denied' ? 'Location is blocked or unavailable. No problem, enter your PIN code below instead.'
+                : 'Optional. We fill in the address for you. Your exact location stays private.'}
+            </p>
+          )}
         </div>
       )}
       <div className="sm:col-span-2">
@@ -119,7 +154,7 @@ export default function LocationFields({ defaults, localityName = 'area', locali
         <div className="sm:col-span-2">
           <label htmlFor={`${id}-area`} className="label">{localityLabel}</label>
           <input id={`${id}-area`} name={localityName} list={`${id}-loc`} value={area} onChange={(e) => { touched.current.area = true; setArea(e.target.value); }} required={required} placeholder="Indiranagar, Civic Center" className="input" />
-          <datalist id={`${id}-loc`}>{(data?.localities ?? []).map((l) => <option key={l} value={l} />)}</datalist>
+          <datalist id={`${id}-loc`}>{Array.from(new Set([...(place?.localities ?? []), ...(data?.localities ?? [])])).map((l) => <option key={l} value={l} />)}</datalist>
         </div>
       )}
     </div>

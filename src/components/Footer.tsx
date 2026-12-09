@@ -28,8 +28,8 @@ export default async function Footer() {
         <div>
           <p className="mb-3 text-sm font-semibold text-white">Explore</p>
           <ul className="space-y-2 text-sm">
-            <li><Link href="/providers" className="hover:text-white">Find a provider</Link></li>
-            <li><Link href="/providers/apply" className="hover:text-white">Become a provider</Link></li>
+            <li><Link href="/providers" className="hover:text-white">Find Partners</Link></li>
+            <li><Link href="/providers/apply" className="hover:text-white">Become a Partner</Link></li>
             <li><Link href="/#services" className="hover:text-white">Services and events</Link></li>
             <li><Link href="/aasra-ghar" className="hover:text-white">Aasra Ghar</Link></li>
             <li><Link href="/aasra-ghar/apply" className="hover:text-white">Join as a foster home</Link></li>

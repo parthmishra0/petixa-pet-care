@@ -56,7 +56,7 @@ export default async function AdminHome() {
   const byStatus = [...statusMap].map(([name, value]) => ({ name: name.replace(/_/g, ' '), value }));
 
   const pendingPayments = P.filter((p) => p.status === 'pending').length;
-  const handlers = (people ?? []).filter((p: Row) => p.role === 'handler' && p.is_verified).length;
+  const partners = (people ?? []).filter((p: Row) => p.role === 'handler' && p.is_verified).length;
   const applicants = (people ?? []).filter((p: Row) => p.role === 'pet_parent' && p.wants_handler).length;
   const pipeline = (b2b ?? []).filter((c: Row) => c.status !== 'completed').reduce((s: number, c: Row) => s + (c.budget_inr ?? 0), 0);
 
@@ -66,7 +66,7 @@ export default async function AdminHome() {
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <Stat title="Revenue collected" value={inr(revenue)} hint={`${paid.length} paid payments`} />
         <Stat title="Total bookings" value={B.length} hint={`${B.filter((b) => ['confirmed', 'handler_assigned', 'in_progress'].includes(b.status)).length} active`} />
-        <Stat title="Verified handlers" value={handlers} hint={applicants ? `${applicants} applicant${applicants > 1 ? 's' : ''} waiting` : 'No applicants waiting'} />
+        <Stat title="Verified partners" value={partners} hint={applicants ? `${applicants} applicant${applicants > 1 ? 's' : ''} waiting` : 'No applicants waiting'} />
         <Stat title="Payments to confirm" value={pendingPayments} hint="UPI and cash" />
         <Stat title="Foster applications open" value={(apps ?? []).filter((a: Row) => a.status === 'submitted').length} />
         <Stat title="Animals needing foster" value={(rescues ?? []).filter((r: Row) => r.foster_status === 'needs_foster').length} />

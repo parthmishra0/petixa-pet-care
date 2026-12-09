@@ -14,7 +14,7 @@ export default async function OnboardingPage({ searchParams }: { searchParams: P
       <div className="mx-auto max-w-xl">
         <p className="text-sm font-semibold text-brand">Step 1 of 1</p>
         <h1 className="mt-1 text-3xl font-semibold tracking-tight">Let us get to know you and your pet</h1>
-        <p className="mt-2 text-sm text-gray-600">This helps your handler arrive prepared. You can edit everything later.</p>
+        <p className="mt-2 text-sm text-gray-600">This helps your partner arrive prepared. You can edit everything later.</p>
         <form action={completeOnboarding} className="mt-6 space-y-6">
           <input type="hidden" name="next" value={sp.next ?? ''} />
           <Flash error={sp.error} />
@@ -24,7 +24,7 @@ export default async function OnboardingPage({ searchParams }: { searchParams: P
             <LocationFields gps defaults={{ pincode: profile.pincode ?? meta.pincode ?? '', city: profile.city ?? '', state: profile.state ?? meta.state ?? '', area: profile.locality ?? meta.locality ?? '' }} />
             <label className="flex items-start gap-3 text-sm">
               <input type="checkbox" name="wants_handler" className="mt-1 h-4 w-4 accent-brand" />
-              <span>I would also like to apply to become a Petixa handler. Our team will contact you about training.</span>
+              <span>I would also like to apply to become a Petixa partner. Our team will contact you about training.</span>
             </label>
           </section>
           <section className="card space-y-4 p-6">

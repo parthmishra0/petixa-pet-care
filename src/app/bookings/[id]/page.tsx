@@ -12,9 +12,9 @@ import PayPanel from '@/components/PayPanel';
 export const metadata = { title: 'Booking' };
 
 const EVENT_TITLE: Record<string, string> = {
-  check_in: 'Handler checked in',
-  check_out: 'Handler checked out',
-  update: 'Update from your handler',
+  check_in: 'Partner checked in',
+  check_out: 'Partner checked out',
+  update: 'Update from your partner',
   note: 'Note',
   status_change: 'Status update',
 };
@@ -33,7 +33,7 @@ export default async function BookingDetail({
   const { data: b } = await supabase.from('bookings').select('*, services(title, category, duration_mins), pets(name, breed, species)').eq('id', id).maybeSingle();
   if (!b) notFound();
 
-  const [{ data: logs }, { data: payments }, { data: handler }, { data: settings }] = await Promise.all([
+  const [{ data: logs }, { data: payments }, { data: partner }, { data: settings }] = await Promise.all([
     supabase.from('booking_logs').select('*').eq('booking_id', id).order('logged_at'),
     supabase.from('payments').select('*').eq('booking_id', id).order('created_at'),
     b.handler_id ? supabase.from('profiles').select('full_name, phone, is_verified').eq('id', b.handler_id).maybeSingle() : Promise.resolve({ data: null }),
@@ -60,7 +60,7 @@ export default async function BookingDetail({
     qr = await QRCode.toDataURL(`upi://pay?pa=${upiId}&pn=Petixa%20Pet%20Care&am=${b.total_amount_inr}&tn=${b.booking_code}&cu=INR`, { margin: 1, width: 240, color: { dark: '#111827', light: '#FFFFFF' } });
   }
 
-  const summary = `Petixa booking ${b.booking_code}\n${b.services?.title} for ${b.pets?.name ?? 'my pet'}\n${fmtDateTime(b.scheduled_at)}, ${b.city}\nTotal ${inr(b.total_amount_inr)}${handler ? `\nHandler: ${handler.full_name}` : ''}`;
+  const summary = `Petixa booking ${b.booking_code}\n${b.services?.title} for ${b.pets?.name ?? 'my pet'}\n${fmtDateTime(b.scheduled_at)}, ${b.city}\nTotal ${inr(b.total_amount_inr)}${partner ? `\nPartner: ${partner.full_name}` : ''}`;
 
   const timeline: Array<{ at: string; title: string; note?: string | null; photo?: string }> = [
     { at: b.created_at, title: 'Booking placed', note: `Booking ${b.booking_code} was created.` },
@@ -113,7 +113,7 @@ export default async function BookingDetail({
 
           <section className="card p-6">
             <h2 className="text-lg font-semibold">Live updates</h2>
-            <p className="text-sm text-gray-600">Your handler’s check-ins and photos appear here as they happen.</p>
+            <p className="text-sm text-gray-600">Your partner’s check-ins and photos appear here as they happen.</p>
             <ol className="mt-5 space-y-6 border-l-2 border-line pl-6">
               {timeline.map((t, i) => (
                 <li key={i} className="relative">
@@ -123,7 +123,7 @@ export default async function BookingDetail({
                   {t.photo && (
                     <a href={t.photo} target="_blank" rel="noreferrer">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={t.photo} alt="Photo from your handler" className="mt-3 h-40 w-40 rounded-lg border border-line object-cover" />
+                      <img src={t.photo} alt="Photo from your partner" className="mt-3 h-40 w-40 rounded-lg border border-line object-cover" />
                     </a>
                   )}
                 </li>
@@ -134,14 +134,14 @@ export default async function BookingDetail({
 
         <aside className="space-y-6">
           <section className="card p-5">
-            <h2 className="font-semibold">Your handler</h2>
-            {handler ? (
+            <h2 className="font-semibold">Your partner</h2>
+            {partner ? (
               <div className="mt-3 space-y-2 text-sm">
-                <p className="flex items-center gap-2 font-semibold"><UserCheck className="h-4 w-4 text-brand" />{handler.full_name}{handler.is_verified && <span className="badge bg-green-100 text-green-800">Verified</span>}</p>
-                {handler.phone && <p className="flex items-center gap-2 text-gray-600"><Phone className="h-4 w-4" />{handler.phone}</p>}
+                <p className="flex items-center gap-2 font-semibold"><UserCheck className="h-4 w-4 text-brand" />{partner.full_name}{partner.is_verified && <span className="badge bg-green-100 text-green-800">Verified</span>}</p>
+                {partner.phone && <p className="flex items-center gap-2 text-gray-600"><Phone className="h-4 w-4" />{partner.phone}</p>}
               </div>
             ) : (
-              <p className="mt-2 text-sm text-gray-600">A trained handler from {b.city} will be assigned soon. You will get a notification.</p>
+              <p className="mt-2 text-sm text-gray-600">A trained partner from {b.city} will be assigned soon. You will get a notification.</p>
             )}
           </section>
 

@@ -52,7 +52,7 @@ export default async function Receipt({ params }: { params: Promise<{ id: string
             <p><span className="font-semibold">Payment pending.</span> This receipt becomes final once payment is confirmed.</p>
           )}
         </div>
-        <p className="mt-8 text-center text-xs text-gray-500">Thank you for choosing Petixa Pet Care. Your pet was looked after by a trained Petixa handler.</p>
+        <p className="mt-8 text-center text-xs text-gray-500">Thank you for choosing Petixa Pet Care. Your pet was looked after by a trained Petixa partner.</p>
       </article>
     </div>
   );

@@ -1,8 +1,8 @@
 import { createServerClient, type CookieOptions } from '@supabase/ssr';
 import { NextResponse, type NextRequest } from 'next/server';
 
-const PRIVATE = ['/dashboard', '/pets', '/bookings', '/handler', '/admin', '/onboarding', '/notifications'];
-const STAFF_HOME: Record<string, string> = { admin: '/admin', handler: '/handler', city_host: '/handler', pet_parent: '/dashboard' };
+const PRIVATE = ['/dashboard', '/pets', '/bookings', '/partner', '/admin', '/onboarding', '/notifications'];
+const STAFF_HOME: Record<string, string> = { admin: '/admin', handler: '/partner', city_host: '/partner', pet_parent: '/dashboard' };
 
 export async function middleware(request: NextRequest) {
   const p0 = request.nextUrl.pathname;
@@ -71,7 +71,7 @@ export async function middleware(request: NextRequest) {
   if (path === '/admin' || path.startsWith('/admin/')) {
     if (role !== 'admin') return redirect(home);
   }
-  if (path === '/handler' || path.startsWith('/handler/')) {
+  if (path === '/partner' || path.startsWith('/partner/')) {
     if (!['handler', 'city_host', 'admin'].includes(role)) return redirect(home);
   }
   if (path === '/dashboard' && role !== 'pet_parent') return redirect(home);

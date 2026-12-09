@@ -7,11 +7,11 @@ import { Menu, X, Bell, MessageCircle, Phone, ArrowRight, ShieldCheck } from 'lu
 export type NavLink = { label: string; href: string };
 type Props = {
   logo: React.ReactNode; drawerLogo: React.ReactNode;
-  links: NavLink[]; account: NavLink[]; role: string | null; signedIn: boolean; name: string; unread: number;
+  links: NavLink[]; account: NavLink[]; role: string | null; hasPet: boolean; signedIn: boolean; name: string; unread: number;
   wa: string; tel: string; signOutAction: () => void | Promise<void>;
 };
 
-export default function NavClient({ logo, drawerLogo, links, account, role, signedIn, name, unread, wa, tel, signOutAction }: Props) {
+export default function NavClient({ logo, drawerLogo, links, account, role, hasPet, signedIn, name, unread, wa, tel, signOutAction }: Props) {
   const path = usePathname();
   const [open, setOpen] = useState(false);
   const btn = useRef<HTMLButtonElement>(null);
@@ -50,7 +50,9 @@ export default function NavClient({ logo, drawerLogo, links, account, role, sign
 
   const active = (h: string) => (h === '/' ? path === '/' : !h.includes('#') && path.startsWith(h));
   const isAdmin = role === 'admin';
-  const provider = !signedIn || role === 'pet_parent';
+  // Pet parents with a pet listed keep a header focused on finding care; the apply path stays in the footer.
+  const joinable = !signedIn || role === 'pet_parent';
+  const provider = joinable && !hasPet;
 
   return (
     <>
@@ -76,8 +78,8 @@ export default function NavClient({ logo, drawerLogo, links, account, role, sign
               </Link>
             )}
             {isAdmin && <Link href="/admin" className="btn-outline btn-sm"><ShieldCheck className="h-4 w-4" />Admin</Link>}
-            {provider && <Link href="/providers/apply" className="btn-outline btn-sm">Apply as handler</Link>}
-            <Link href="/providers" className="btn-primary btn-sm">Find care near you</Link>
+            {provider && <Link href="/providers/apply" className="btn-outline btn-sm">Apply as Partner</Link>}
+            <Link href="/providers" className="btn-primary btn-sm">Find Partners</Link>
             {signedIn ? (
               <form action={signOutAction}><button className="btn-ghost btn-sm">Sign out</button></form>
             ) : (
@@ -133,10 +135,10 @@ export default function NavClient({ logo, drawerLogo, links, account, role, sign
           </nav>
 
           <div className="shrink-0 space-y-3 border-t border-gray-100 bg-[#FAF9F6] px-4 pb-[max(1rem,env(safe-area-inset-bottom))] pt-4">
-            {provider && (
-              <div className="grid grid-cols-2 gap-2">
-                <Link href="/providers/apply" className="btn-primary btn-lg w-full !px-3 text-center">Become a provider</Link>
-                <Link href="/aasra-ghar/apply" className="btn-outline btn-lg w-full !px-3 text-center">Foster a pet</Link>
+            {joinable && (
+              <div className={`grid gap-2 ${provider ? 'grid-cols-2' : 'grid-cols-1'}`}>
+                {provider && <Link href="/providers/apply" className="btn-primary btn-lg w-full !px-3 text-center">Become a Partner</Link>}
+                <Link href="/aasra-ghar" className="btn-outline btn-lg w-full !px-3 text-center">Aasra Ghar</Link>
               </div>
             )}
             {(wa || tel) && (

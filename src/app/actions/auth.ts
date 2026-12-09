@@ -140,12 +140,12 @@ export async function completeOnboarding(formData: FormData) {
     await sendEmail(
       profile.email,
       'Welcome to Petixa',
-      `<p>Hi ${profile.full_name || 'there'},</p><p>Your Petixa account is ready. Every walk, stay and grooming session is done by a trained Petixa handler, and you get a check-in note with a photo each time.</p>`,
+      `<p>Hi ${profile.full_name || 'there'},</p><p>Your Petixa account is ready. Every walk, stay and grooming session is done by a trained Petixa partner, and you get a check-in note with a photo each time.</p>`,
     );
   }
   revalidatePath('/', 'layout');
   if (next) redirect(next);
-  redirect(wantsHandler && profile?.role === 'pet_parent' ? '/dashboard?message=Thanks. Our team will contact you about handler training.' : '/dashboard');
+  redirect(wantsHandler && profile?.role === 'pet_parent' ? '/dashboard?message=Thanks. Our team will contact you about partner training.' : '/dashboard');
 }
 
 export async function adminLogin(formData: FormData) {

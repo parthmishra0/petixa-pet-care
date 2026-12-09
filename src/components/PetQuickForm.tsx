@@ -2,7 +2,7 @@ import { addFirstPet } from '@/app/actions/pets';
 import { Field, TextArea } from '@/components/ui';
 import { Dog, Cat } from 'lucide-react';
 
-/** Step 2 of the unlock flow: one short form, right on the providers page. */
+/** Step 2 of the unlock flow: one short form, right on the partners page. */
 export default function PetQuickForm({ back = '/providers' }: { back?: string }) {
   return (
     <form action={addFirstPet} className="space-y-4">
@@ -24,7 +24,7 @@ export default function PetQuickForm({ back = '/providers' }: { back?: string })
         <div><label htmlFor="age_years" className="label">Age in years</label><input id="age_years" name="age_years" type="number" inputMode="decimal" step="0.5" min="0" max="25" placeholder="3" className="input" /></div>
       </div>
       <TextArea name="temperament" label="Temperament or special needs" rows={3} placeholder="Friendly with people, pulls on the leash, needs medicine at 8 pm…" />
-      <button className="btn-primary btn-lg w-full sm:w-auto">Add pet and unlock nearby providers</button>
+      <button className="btn-primary btn-lg w-full sm:w-auto">Add pet and unlock nearby partners</button>
     </form>
   );
 }

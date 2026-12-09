@@ -33,8 +33,8 @@ export default async function AasraGhar({ searchParams }: { searchParams: Promis
             <h1 className="mt-4 text-4xl font-semibold leading-[1.06] tracking-[-0.03em] sm:text-5xl">A safe place for a few days can change what happens next.</h1>
             <p className="mt-5 max-w-xl text-lg leading-relaxed text-slate-600">Aasra Ghar is Petixa’s temporary foster home network. If you have even a small, safe space at home, you can give a rescued dog or cat somewhere to rest while the rescue team plans the next step.</p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <Link href="/aasra-ghar/apply" className="btn-primary btn-lg">Join Aasra Ghar <ArrowRight className="h-4 w-4" /></Link>
-              <Link href="/contact?topic=rescue" className="btn-outline btn-lg">I represent an NGO or rescuer</Link>
+              <Link href="/aasra-ghar/apply" className="btn-primary btn-lg">Join as a Foster Home <ArrowRight className="h-4 w-4" /></Link>
+              <Link href="/aasra-ghar/request" className="btn-outline btn-lg">NGO / Rescuer: Request Foster Help</Link>
             </div>
           </div>
           <div>
@@ -71,7 +71,7 @@ export default async function AasraGhar({ searchParams }: { searchParams: Promis
             <ul className="mt-5 space-y-3 text-sm text-slate-700">
               {['You do not need a big home. A safe room, a closed balcony or a spare corner is enough.', 'You choose dogs, cats or both, and how long you can host.', 'Everyone you live with needs to agree.', 'You apply once with details and at least 3 photos of your space. Only our team sees them.', 'We review every application before anyone is placed with you.'].map((x) => <li key={x} className="flex gap-3"><span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-ink" />{x}</li>)}
             </ul>
-            <Link href="/aasra-ghar/apply" className="btn-primary mt-7">Apply as a foster home</Link>
+            <Link href="/aasra-ghar/apply" className="btn-primary mt-7">Join as a Foster Home</Link>
             <div className="mt-6 max-w-[16rem]"><PawTrail n={5} amp={10} height={50} width={320} size={16} /></div>
           </div>
           <div>
@@ -80,7 +80,7 @@ export default async function AasraGhar({ searchParams }: { searchParams: Promis
             <ul className="mt-5 space-y-3 text-sm text-slate-700">
               {['Tell us about the animal and how many days you need. We find a verified foster near you.', 'You stay in charge of the animal’s care plan and take the animal back when you are ready.', 'We handle introductions and follow-up so you are not chasing people on WhatsApp.', 'Fosters who want to adopt are guided through it with you.'].map((x) => <li key={x} className="flex gap-3"><span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-ink" />{x}</li>)}
             </ul>
-            <Link href="/contact?topic=rescue" className="btn-outline mt-7">Contact Petixa about an animal</Link>
+            <Link href="/aasra-ghar/request" className="btn-primary mt-7">NGO / Rescuer: Request Foster Help</Link>
           </div>
         </div>
       </section>

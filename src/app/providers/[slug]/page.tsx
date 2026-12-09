@@ -29,7 +29,7 @@ const getProvider = cache(async (slug: string): Promise<Prov | null> => {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const p = await getProvider(slug);
-  return { title: p ? `${p.full_name}, ${TYPE_META[p.provider_type as ProviderType]?.label ?? 'pet care provider'}` : 'Care providers near your home', robots: { index: false, follow: false } };
+  return { title: p ? `${p.full_name}, ${TYPE_META[p.provider_type as ProviderType]?.label ?? 'pet care partner'}` : 'Care partners near your home', robots: { index: false, follow: false } };
 }
 
 export default async function ProviderProfile({ params, searchParams }: { params: Promise<{ slug: string }>; searchParams: Promise<{ error?: string; message?: string }> }) {
@@ -109,7 +109,7 @@ export default async function ProviderProfile({ params, searchParams }: { params
                 <Field name="name" label="Your name" required autoComplete="name" />
                 <Field name="phone" label="Mobile number" type="tel" required autoComplete="tel" placeholder="98450 12345" />
                 <Field name="email" label="Email (optional)" type="email" autoComplete="email" />
-                <LocationFields localityLabel="Your area (optional)" />
+                <LocationFields gps postCoords={false} localityLabel="Your area (optional)" />
                 <Field name="pet_details" label="Your pet" placeholder="Bruno, Labrador, 4 years" />
                 <div>
                   <label htmlFor="preferred_date" className="label">Preferred date</label>
@@ -126,7 +126,7 @@ export default async function ProviderProfile({ params, searchParams }: { params
           <div className="mt-4 space-y-3">
             <MeetGreet variant="compact" />
             <Link href={`/providers?type=${p.provider_type}&city=${encodeURIComponent(p.city)}#appoint`} className="block rounded-[var(--r-card)] border border-gray-100 p-4 text-sm transition-colors duration-150 hover:border-ink">
-              <span className="font-semibold">Not sure this is the right fit?</span> <span className="text-slate-600">Ask Petixa to appoint a handler for you instead.</span>
+              <span className="font-semibold">Not sure this is the right fit?</span> <span className="text-slate-600">Ask Petixa to appoint a partner for you instead.</span>
             </Link>
           </div>
         </aside>

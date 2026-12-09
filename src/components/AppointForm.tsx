@@ -5,7 +5,7 @@ import { UserCheck } from 'lucide-react';
 
 type Props = { back: string; pin?: string; city?: string; service?: string; open?: boolean; error?: string; message?: string; defaults?: { name?: string; phone?: string; email?: string; pet?: string; state?: string; area?: string } };
 
-/** "Request a Petixa-appointed handler": goes to Admin > Inquiries so the team can assign someone. */
+/** "Request a Petixa-appointed partner": goes to Admin > Inquiries so the team can assign someone. */
 export default function AppointForm({ back, pin = '', city = '', service = '', open = false, error, message, defaults }: Props) {
   const place = pin || city || 'you';
   const noun = service === 'dog_walker' ? 'Walker' : service === 'pet_sitter' ? 'Sitter' : service === 'groomer' ? 'Groomer' : 'Sitter/Walker';
@@ -16,7 +16,7 @@ export default function AppointForm({ back, pin = '', city = '', service = '', o
           <span className="grid h-11 w-11 shrink-0 place-items-center rounded-[var(--r-input)] border border-gray-200 bg-surface"><UserCheck className="h-5 w-5 text-brand" aria-hidden /></span>
           <span className="min-w-0 flex-1">
             <span className="block text-lg font-semibold tracking-tight">Request a Petixa-Appointed {noun} Near Your Home{place !== 'you' ? ` (${place})` : ''}</span>
-            <span className="mt-1 block text-sm text-slate-600">Tell us what you need. Our team finds, vets and appoints a handler for you, then arranges a meet-and-greet before any booking.</span>
+            <span className="mt-1 block text-sm text-slate-600">Tell us what you need. Our team finds, vets and appoints a partner for you, then arranges a meet-and-greet before any booking.</span>
           </span>
           <span className="btn-outline btn-sm shrink-0 group-open:hidden">Request</span>
         </summary>
@@ -26,7 +26,7 @@ export default function AppointForm({ back, pin = '', city = '', service = '', o
           <form action={requestAppointed} className="space-y-4">
             <input type="hidden" name="back" value={back} />
             <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden className="hidden" />
-            <LocationFields defaults={{ pincode: pin, city, state: defaults?.state, area: defaults?.area }} localityName="area" localityLabel="Locality or area (optional)" required={false} />
+            <LocationFields gps postCoords={false} defaults={{ pincode: pin, city, state: defaults?.state, area: defaults?.area }} localityName="area" localityLabel="Locality or area (optional)" required={false} />
             <div className="grid gap-4 sm:grid-cols-2">
               <div>
                 <label htmlFor="ap-service" className="label">Service needed</label>
@@ -64,7 +64,7 @@ export default function AppointForm({ back, pin = '', city = '', service = '', o
                 <textarea id="ap-msg" name="message" rows={3} placeholder="Timings, temperament, medical needs" className="input" />
               </div>
             </div>
-            <button className="btn-primary btn-lg w-full sm:w-auto">Request an appointed handler</button>
+            <button className="btn-primary btn-lg w-full sm:w-auto">Request an appointed partner</button>
             <p className="text-xs text-slate-500">Your phone number is seen only by the Petixa team.</p>
           </form>
         </div>

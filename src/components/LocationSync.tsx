@@ -3,7 +3,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { Crosshair, MapPin, X, Check } from 'lucide-react';
 import { createClient } from '@/lib/supabase/client';
-import { getPosition, usePinLookup } from '@/components/LocationFields';
+import { getPosition, reverseGeocode, placeLabel, usePinLookup } from '@/components/LocationFields';
 import { PIN_RE } from '@/lib/places';
 
 const FLAG = 'petixa_loc_sync';
@@ -31,6 +31,7 @@ export default function LocationSync({ signedIn, hasLocation, variant = 'bar' }:
   const [busy, setBusy] = useState(false);
   const [blocked, setBlocked] = useState(false);
   const [done, setDone] = useState(false);
+  const [detected, setDetected] = useState('');
   const [pin, setPin] = useState('');
   const [err, setErr] = useState('');
   const { status, data } = usePinLookup(pin);
@@ -38,8 +39,10 @@ export default function LocationSync({ signedIn, hasLocation, variant = 'bar' }:
   const saveGps = useCallback(async (silent: boolean) => {
     const fix = await getPosition();
     if (!fix) { if (!silent) { setBlocked(true); setShow(true); } return false; }
-    const { error } = await createClient().rpc('set_my_location', { p_lat: fix.latitude, p_lng: fix.longitude, p_source: 'gps', p_pincode: null, p_locality: null, p_city: null, p_state: null });
+    const g = await reverseGeocode(fix);
+    const { error } = await createClient().rpc('set_my_location', { p_lat: fix.latitude, p_lng: fix.longitude, p_source: 'gps', p_pincode: g?.pincode || null, p_locality: g?.locality || null, p_city: g?.city || null, p_state: g?.state || null });
     if (error) { if (!silent) setErr('Could not save your location. Please try again.'); return false; }
+    setDetected(g ? placeLabel(g) : '');
     clearFlag(); setDone(true); setShow(variant === 'card'); router.refresh();
     return true;
   }, [router, variant]);
@@ -78,7 +81,7 @@ export default function LocationSync({ signedIn, hasLocation, variant = 'bar' }:
       <div className={card ? '' : 'container-page flex flex-col gap-3 py-2.5 sm:flex-row sm:items-center sm:justify-between'}>
         <p className={`flex items-start gap-2 text-sm ${card ? 'font-semibold' : 'text-slate-700'}`}>
           {done ? <Check className="mt-0.5 h-4 w-4 shrink-0 text-brand" aria-hidden /> : <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-brand" aria-hidden />}
-          <span>{done ? 'Location saved. Only you and Petixa admins can see it.' : card ? 'Share your neighbourhood location to see care providers near your home.' : 'Update your neighbourhood location so we can show care near your home.'}</span>
+          <span>{done ? (detected ? `Location detected: ${detected}. Saved privately; only you and Petixa admins can see it.` : 'Location saved. Only you and Petixa admins can see it.') : card ? 'Share your neighbourhood location to see care partners near your home.' : 'Update your neighbourhood location so we can show care near your home.'}</span>
         </p>
         {!done && (
           <div className="flex flex-wrap items-center gap-2">

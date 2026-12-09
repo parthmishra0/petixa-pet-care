@@ -10,7 +10,7 @@ export const metadata = { title: 'Session' };
 
 export default async function HandlerSession({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  const { supabase, user } = await requireRole(['handler', 'city_host', 'admin'], `/handler/${id}`);
+  const { supabase, user } = await requireRole(['handler', 'city_host', 'admin'], `/partner/${id}`);
   const { data: b } = await supabase.from('bookings').select('*, services(title, category, duration_mins)').eq('id', id).maybeSingle();
   if (!b) notFound();
 
@@ -32,7 +32,7 @@ export default async function HandlerSession({ params }: { params: Promise<{ id:
   return (
     <div className="container-page max-w-5xl py-10">
       <LiveRefresh bookingId={id} userId={user.id} />
-      <Link href="/handler" className="text-sm font-medium text-brand hover:underline">← Back to workspace</Link>
+      <Link href="/partner" className="text-sm font-medium text-brand hover:underline">← Back to workspace</Link>
       <div className="mb-6 mt-3 flex flex-wrap items-start justify-between gap-3">
         <div>
           <p className="font-mono text-sm text-gray-500">{b.booking_code}</p>
@@ -47,7 +47,7 @@ export default async function HandlerSession({ params }: { params: Promise<{ id:
           {mine || b.handler_id === null ? (
             <HandlerActions bookingId={id} status={b.status} />
           ) : (
-            <div className="card p-5 text-sm text-gray-600">This session is assigned to another handler.</div>
+            <div className="card p-5 text-sm text-gray-600">This session is assigned to another partner.</div>
           )}
 
           <section className="card p-6">

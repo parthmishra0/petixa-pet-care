@@ -16,7 +16,7 @@ export default async function EditPet({ params, searchParams }: { params: Promis
   return (
     <div className="container-page max-w-2xl py-10">
       <Link href="/pets" className="text-sm font-medium text-brand hover:underline">← Back to my pets</Link>
-      <div className="mt-3"><PageHeader title={pet.name} subtitle="Update the details your handler sees." /></div>
+      <div className="mt-3"><PageHeader title={pet.name} subtitle="Update the details your partner sees." /></div>
       <Flash error={sp.error} message={sp.message} />
       {pet.photo_url && (
         // eslint-disable-next-line @next/next/no-img-element

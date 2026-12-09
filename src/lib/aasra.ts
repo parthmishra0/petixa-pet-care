@@ -7,6 +7,9 @@ export const FOSTER_DURATIONS = {
 } as const;
 export const FOSTER_ANIMALS = { dogs: 'Dogs', cats: 'Cats', both: 'Dogs and cats' } as const;
 export const APP_STATUS = { pending: 'Pending', verified: 'Verified foster', active: 'Active', paused: 'Paused', rejected: 'Rejected' } as const;
+export const ORG_TYPES = { ngo: 'NGO or rescue organisation', independent_rescuer: 'Independent rescuer' } as const;
+export const RESCUER_STATUS = { new: 'Received', in_review: 'In review', foster_matched: 'Foster matched', closed: 'Closed' } as const;
+export const URGENCY = { urgent: 'Urgent: within 24 hours', this_week: 'This week', flexible: 'Flexible' } as const;
 export type AppStatus = keyof typeof APP_STATUS;
 export const PHOTO_BUCKET = 'aasra-applications';
 export const PHOTO_MIN = 3;
