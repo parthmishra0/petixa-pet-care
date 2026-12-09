@@ -2,7 +2,7 @@ import { pageMeta } from '@/lib/seo';
 import Link from 'next/link';
 import { applyProvider } from '@/app/actions/providers';
 import { Field, Flash, SelectField, TextArea } from '@/components/ui';
-import { CITIES } from '@/lib/utils';
+import LocationFields from '@/components/LocationFields';
 import { TYPE_META, DAY_LABEL, PET_LABEL, type ProviderType } from '@/lib/providers';
 import { EXPERIENCE_WITH } from '@/lib/schemas';
 import { CheckCircle2 } from 'lucide-react';
@@ -13,6 +13,7 @@ const STEPS = [
   ['Detailed application', 'Experience, safety questions and commitments.'],
   ['Manual review', 'The Petixa team reads every application.'],
   ['Scheduled 1-on-1 interview', 'Shortlisted candidates only, before any approval.'],
+  ['Mandatory Petixa training', 'Safe handling, leash control, pet behaviour and emergency response. Your profile goes live only after this.'],
 ];
 
 const sect = 'rounded-[var(--r-card)] border border-line bg-white p-6 space-y-5';
@@ -39,7 +40,7 @@ export default async function Apply({ searchParams }: { searchParams: Promise<{ 
       <h1 className="mt-2 text-4xl font-semibold tracking-tight">Apply to become a Petixa handler</h1>
       <p className="mt-3 max-w-2xl text-slate-600">Petixa hires and vets trained handlers. This is not an open marketplace: every profile is reviewed and every candidate is interviewed before anyone is approved.</p>
 
-      <ol className="mt-8 grid border-y border-line sm:grid-cols-3" aria-label="Vetting process">
+      <ol className="mt-8 grid border-y border-line sm:grid-cols-4" aria-label="Vetting process">
         {STEPS.map(([t, d], i) => (
           <li key={t} className="border-b border-line py-4 last:border-b-0 sm:border-b-0 sm:border-r sm:px-5 sm:first:pl-0 sm:last:border-r-0 sm:last:pr-0">
             <span className="text-sm font-medium tabular-nums text-brand">{i + 1}.</span>
@@ -59,8 +60,7 @@ export default async function Apply({ searchParams }: { searchParams: Promise<{ 
             <Field name="full_name" label="Full name" required autoComplete="name" />
             <SelectField name="provider_type" label="Service focus" options={(Object.keys(TYPE_META) as ProviderType[]).map((t) => ({ value: t, label: TYPE_META[t].label }))} required />
             <SelectField name="pet_types" label="Pets you look after" options={Object.entries(PET_LABEL).map(([value, label]) => ({ value, label }))} required />
-            <SelectField name="city" label="City" options={[...CITIES]} required />
-            <Field name="area" label="Area or neighbourhood" required placeholder="Indiranagar" />
+            <div className="sm:col-span-2"><LocationFields localityLabel="Area or neighbourhood" /></div>
             <Field name="phone" label="Mobile number" type="tel" required autoComplete="tel" placeholder="98450 12345" />
             <Field name="email" label="Email" type="email" required autoComplete="email" />
             <Field name="experience_years" label="Years of experience" type="number" required defaultValue={0} />
@@ -101,6 +101,7 @@ export default async function Apply({ searchParams }: { searchParams: Promise<{ 
             <label className={check}><input type="checkbox" name="agrees_id_check" required className="mt-0.5 h-4 w-4 accent-brand" />I will submit government ID for verification before I am approved.</label>
             <label className={check}><input type="checkbox" name="agrees_no_offleash" required className="mt-0.5 h-4 w-4 accent-brand" />I will never walk a dog off-leash in public.</label>
             <label className={check}><input type="checkbox" name="agrees_updates" required className="mt-0.5 h-4 w-4 accent-brand" />I will send regular photo or video updates during every visit.</label>
+            <label className={check}><input type="checkbox" name="agrees_training" required className="mt-0.5 h-4 w-4 accent-brand" />I understand that after my form is reviewed, I must complete Petixa&apos;s manual interview and mandatory handler training before being approved to accept bookings.</label>
           </div>
           <TextArea name="reference_note" label="References or proof of past work (optional)" rows={3} placeholder="Names and phone numbers of people we can speak to, or links to past work" />
         </section>

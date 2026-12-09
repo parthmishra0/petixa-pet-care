@@ -53,6 +53,8 @@ export async function submitAasraApplication(formData: FormData) {
     full_name: str(formData, 'full_name'),
     phone: str(formData, 'phone'),
     email: str(formData, 'email'),
+    pincode: str(formData, 'pincode'),
+    state: str(formData, 'state'),
     city: str(formData, 'city'),
     area: str(formData, 'area'),
     home_type: str(formData, 'home_type'),

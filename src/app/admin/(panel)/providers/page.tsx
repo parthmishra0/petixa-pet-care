@@ -12,6 +12,7 @@ const STAGES = [
   ['pending', 'Pending review'],
   ['shortlisted', 'Shortlisted'],
   ['interview', 'Interview scheduled'],
+  ['training', 'In training'],
   ['approved', 'Approved'],
   ['rejected', 'Rejected'],
 ] as const;
@@ -40,7 +41,7 @@ export default async function AdminProviders({ searchParams }: { searchParams: P
 
   return (
     <div className="container-page py-10">
-      <PageHeader title="Provider directory" subtitle="Vetting pipeline: review each application, shortlist, interview, then approve. Only approved profiles appear publicly." />
+      <PageHeader title="Provider directory" subtitle="Vetting pipeline: review each application, shortlist, interview, complete mandatory training, then approve. Only approved profiles appear publicly." />
       <Flash error={sp.error} message={sp.message} />
       <div className="mb-6 flex flex-wrap gap-2">
         {STAGES.map(([s, l]) => (
@@ -55,7 +56,7 @@ export default async function AdminProviders({ searchParams }: { searchParams: P
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div>
                 <p className="text-lg font-semibold">{p.full_name} <span className="text-base font-normal text-gray-500">· {TYPE_META[p.provider_type as ProviderType]?.label}</span></p>
-                <p className="text-sm text-gray-600">{p.area}, {p.city} · {p.experience_years} yrs · {PET_LABEL[(p.pet_types ?? 'both') as PetTypes]} · from {inr(p.starting_rate_inr)}</p>
+                <p className="text-sm text-gray-600">{p.area}, {p.city}{p.state ? `, ${p.state}` : ''}{p.pincode ? ` ${p.pincode}` : ''} · {p.experience_years} yrs · {PET_LABEL[(p.pet_types ?? 'both') as PetTypes]} · from {inr(p.starting_rate_inr)}</p>
                 <p className="text-sm text-gray-600">{p.phone} · {p.email} · applied {fmtDateTime(p.created_at)}</p>
                 <p className="mt-1 text-sm text-gray-600">Available: {(p.available_days ?? []).map((d: string) => DAY_LABEL[d]).join(', ') || '-'}</p>
                 {p.interview_at && <p className="mt-1 text-sm font-medium">Interview: {fmtDateTime(p.interview_at)}</p>}
@@ -78,7 +79,7 @@ export default async function AdminProviders({ searchParams }: { searchParams: P
                   <div><dt className="font-medium">Sick, injured or refuses food</dt><dd className="whitespace-pre-line text-gray-700">{p.scenario_sick}</dd></div>
                   <div><dt className="font-medium">Nearest emergency vet</dt><dd className="text-gray-700">{p.emergency_vet}</dd></div>
                   <div><dt className="font-medium">Backup plan</dt><dd className="text-gray-700">{p.backup_plan}</dd></div>
-                  <div><dt className="font-medium">Commitments</dt><dd className="text-gray-700">ID verification, no off-leash walking, regular photo or video updates: agreed</dd></div>
+                  <div><dt className="font-medium">Commitments</dt><dd className="text-gray-700">ID verification, no off-leash walking, regular photo or video updates{p.agrees_training ? ', interview and mandatory training' : ''}: agreed</dd></div>
                   {p.reference_note && <div><dt className="font-medium">References or work proof</dt><dd className="whitespace-pre-line text-gray-700">{p.reference_note}</dd></div>}
                 </dl>
               </details>
@@ -93,10 +94,12 @@ export default async function AdminProviders({ searchParams }: { searchParams: P
                 <div><label className="label" htmlFor={`an-${p.id}`}>Internal note</label><input id={`an-${p.id}`} name="admin_note" defaultValue={p.admin_note ?? ''} placeholder="Short note (optional)" className="input" /></div>
               </div>
               <div><label className="label" htmlFor={`sn-${p.id}`}>Admin screening notes (admin only)</label><textarea id={`sn-${p.id}`} name="screening_notes" rows={3} defaultValue={p.screening_notes ?? ''} placeholder="Interview impressions, reference calls, ID check result" className="input" /></div>
+              <div><label className="label" htmlFor={`tn-${p.id}`}>Training status and notes (admin only)</label><textarea id={`tn-${p.id}`} name="training_notes" rows={3} defaultValue={p.training_notes ?? ''} placeholder="Sessions completed, topics covered, assessment result" className="input" /></div>
               <div className="flex flex-wrap items-center gap-2">
                 <label className="mr-2 flex items-center gap-2 text-sm"><input type="checkbox" name="is_featured" defaultChecked={p.is_featured} className="h-4 w-4 accent-brand" />Featured</label>
                 {p.status !== 'shortlisted' && <button name="status" value="shortlisted" className="btn-outline btn-sm">Shortlist</button>}
                 <button name="status" value="interview" className="btn-outline btn-sm">{p.status === 'interview' ? 'Update interview' : 'Schedule interview'}</button>
+                {p.status !== 'training' && <button name="status" value="training" className="btn-outline btn-sm">{p.status === 'training' ? 'Update training' : 'Move to training'}</button>}
                 <button name="status" value="approved" className="btn-primary btn-sm">Approve</button>
                 <button name="status" value="rejected" className="btn-outline btn-sm">Reject</button>
                 {p.status !== 'pending' && <button name="status" value="pending" className="btn-ghost btn-sm">Back to pending</button>}

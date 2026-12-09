@@ -26,7 +26,7 @@ export default async function Inquiries({ searchParams }: { searchParams: Promis
   const back = `/admin/inquiries${filter ? `?status=${filter}` : ''}`;
   return (
     <div className="container-page py-10">
-      <PageHeader title="Inquiries" subtitle="Messages sent to providers from their public profiles. Contact the pet parent, then update the status." />
+      <PageHeader title="Inquiries" subtitle="Messages sent to providers, and requests for a Petixa-appointed handler. Contact the pet parent, assign or confirm a handler, then update the status." />
       <Tabs tab="providers" pNew={pCount ?? 0} cNew={cCount ?? 0} />
       <Flash error={sp.error} message={sp.message} />
       <div className="mb-5 flex flex-wrap gap-2">
@@ -39,7 +39,7 @@ export default async function Inquiries({ searchParams }: { searchParams: Promis
           <article key={i.id} className="card p-5">
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div>
-                <p className="font-semibold">{i.name} <span className="font-normal text-gray-500">→ {i.providers?.full_name}</span></p>
+                <p className="font-semibold">{i.name} {i.kind === 'appoint' ? <span className="ml-1 rounded-full border border-brand px-2 py-0.5 text-xs font-medium text-brand">Appoint a handler</span> : <span className="font-normal text-gray-500">→ {i.providers?.full_name}</span>}</p>
                 <p className="text-sm text-gray-600">
                   <a href={`tel:${i.phone}`} className="underline">{i.phone}</a>
                   {i.email && <> · <a href={`mailto:${i.email}`} className="underline">{i.email}</a></>} · {fmtDateTime(i.created_at)}
@@ -47,8 +47,9 @@ export default async function Inquiries({ searchParams }: { searchParams: Promis
               </div>
               <StatusBadge status={i.status} />
             </div>
+            {(i.pincode || i.city) && <p className="mt-2 text-sm font-medium text-gray-800">{[i.locality, i.city, i.state].filter(Boolean).join(', ')}{i.pincode ? ` · PIN ${i.pincode}` : ''}{i.service_needed ? ` · needs ${label(i.service_needed)}` : ''}</p>}
             <p className="mt-3 whitespace-pre-line text-sm text-gray-800">{i.message}</p>
-            <p className="mt-1 text-xs text-gray-500">{i.pet_details && `Pet: ${i.pet_details}`}{i.pet_details && i.preferred_date ? ' · ' : ''}{i.preferred_date && `Preferred date: ${i.preferred_date}`}</p>
+            <p className="mt-1 text-xs text-gray-500">{i.pet_details && `Pet: ${i.pet_details}`}{i.pet_details && i.preferred_date ? ' · ' : ''}{i.preferred_date && `${i.kind === 'appoint' ? 'From' : 'Preferred date'}: ${i.preferred_date}`}{i.end_date && ` · until ${i.end_date}`}</p>
             <form action={setInquiryStatus} className="mt-4 flex flex-wrap items-center gap-2 border-t border-line pt-4">
               <input type="hidden" name="id" value={i.id} /><input type="hidden" name="back" value={back} />
               <label className="text-sm font-medium" htmlFor={`s-${i.id}`}>Status</label>

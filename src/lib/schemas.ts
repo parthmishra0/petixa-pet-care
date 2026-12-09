@@ -2,6 +2,10 @@ import { z } from 'zod';
 
 export const CITY_LIST = ['Bengaluru', 'Bhilai', 'Raipur'] as const;
 
+export const pincode = z.string().trim().regex(/^[1-9][0-9]{5}$/, 'Enter a valid 6-digit PIN code');
+const cityName = z.string().trim().min(2, 'Enter your city or town').max(60);
+const stateName = z.string().trim().max(60).optional().or(z.literal(''));
+
 export const phone = z
   .string()
   .trim()
@@ -17,7 +21,7 @@ export const signupSchema = z.object({
   email: z.string().trim().email('Enter a valid email'),
   password: z.string().min(8, 'Password must be at least 8 characters').max(72),
   phone,
-  city: z.enum(CITY_LIST, { errorMap: () => ({ message: 'Choose your city' }) }),
+  city: cityName,
 });
 
 export const emailSchema = z.object({ email: z.string().trim().email('Enter a valid email') });
@@ -28,7 +32,7 @@ export const resetSchema = z
 
 export const onboardingSchema = z.object({
   phone,
-  city: z.enum(CITY_LIST, { errorMap: () => ({ message: 'Choose your city' }) }),
+  city: cityName,
 });
 
 export const petSchema = z.object({
@@ -88,7 +92,9 @@ export const DAYS = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'] as const;
 export const providerSchema = z.object({
   full_name: z.string().trim().min(2, 'Enter your full name').max(80),
   provider_type: z.enum(PROVIDER_TYPES, { errorMap: () => ({ message: 'Choose what you offer' }) }),
-  city: z.enum(CITY_LIST, { errorMap: () => ({ message: 'Choose your city' }) }),
+  pincode,
+  state: stateName,
+  city: cityName,
   area: z.string().trim().min(2, 'Enter your area or neighbourhood').max(80),
   headline: z.string().trim().max(120, 'Keep the headline under 120 characters').optional(),
   bio: z.string().trim().min(20, 'Tell us a little more about yourself (at least 20 characters)').max(1500),
@@ -105,6 +111,7 @@ export const providerSchema = z.object({
   backup_plan: z.string().trim().min(10, 'Tell us your backup plan if you are unavailable').max(500),
   agrees_no_offleash: z.literal(true, { errorMap: () => ({ message: 'You must agree to never walk dogs off-leash in public' }) }),
   agrees_updates: z.literal(true, { errorMap: () => ({ message: 'You must agree to send regular photo or video updates' }) }),
+  agrees_training: z.literal(true, { errorMap: () => ({ message: 'You must confirm you understand the interview and mandatory training steps' }) }),
   reference_note: z.string().trim().max(600).optional(),
   available_days: z.array(z.enum(DAYS)).min(1, 'Choose at least one day you are available'),
   services: z
@@ -123,9 +130,28 @@ export const inquirySchema = z.object({
   name: z.string().trim().min(2, 'Enter your name').max(80),
   phone,
   email: z.string().trim().email('Enter a valid email').optional().or(z.literal('')),
+  pincode,
+  state: stateName,
+  city: cityName,
+  locality: z.string().trim().max(80).optional(),
   pet_details: z.string().trim().max(300).optional(),
   preferred_date: z.string().optional(),
   message: z.string().trim().min(5, 'Write a short message for the provider').max(1000),
+});
+
+export const appointSchema = z.object({
+  name: z.string().trim().min(2, 'Enter your name').max(80),
+  phone,
+  email: z.string().trim().email('Enter a valid email').optional().or(z.literal('')),
+  pincode,
+  state: stateName,
+  city: cityName,
+  locality: z.string().trim().max(80).optional(),
+  service_needed: z.enum(PROVIDER_TYPES, { errorMap: () => ({ message: 'Choose the service you need' }) }),
+  pet_details: z.string().trim().min(2, 'Tell us about your pet').max(300),
+  preferred_date: z.string().optional(),
+  end_date: z.string().optional(),
+  message: z.string().trim().max(1000).optional(),
 });
 
 export const aasraApplicationSchema = z
@@ -134,7 +160,9 @@ export const aasraApplicationSchema = z
     full_name: z.string().trim().min(2, 'Enter your full name').max(80),
     phone,
     email: z.string().trim().email('Enter a valid email').max(120),
-    city: z.enum(CITY_LIST, { errorMap: () => ({ message: 'Choose your city' }) }),
+    pincode,
+    state: stateName,
+    city: cityName,
     area: z.string().trim().min(2, 'Enter your locality or area').max(80),
     home_type: z.enum(['apartment', 'independent_house'], { errorMap: () => ({ message: 'Choose your home type' }) }),
     indoor_space: z.string().trim().min(10, 'Describe the indoor space you could offer (at least 10 characters)').max(800),

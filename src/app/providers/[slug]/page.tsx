@@ -9,6 +9,8 @@ import { Field, Flash, TextArea } from '@/components/ui';
 import { inr } from '@/lib/utils';
 import { pageMeta, abs } from '@/lib/seo';
 import JsonLd from '@/components/JsonLd';
+import LocationFields from '@/components/LocationFields';
+import { MeetGreet } from '@/components/home';
 
 const getProvider = cache(async (slug: string) => {
   const supabase = await createClient();
@@ -115,6 +117,7 @@ export default async function ProviderProfile({ params, searchParams }: { params
                 <Field name="name" label="Your name" required autoComplete="name" />
                 <Field name="phone" label="Mobile number" type="tel" required autoComplete="tel" placeholder="98450 12345" />
                 <Field name="email" label="Email (optional)" type="email" autoComplete="email" />
+                <LocationFields localityLabel="Your area (optional)" />
                 <Field name="pet_details" label="Your pet" placeholder="Bruno, Labrador, 4 years" />
                 <div>
                   <label htmlFor="preferred_date" className="label">Preferred date</label>
@@ -122,11 +125,17 @@ export default async function ProviderProfile({ params, searchParams }: { params
                 </div>
                 <TextArea name="message" label="Message" rows={4} required placeholder="What do you need, and when?" />
                 <button className="btn-primary w-full">Send inquiry</button>
-                <p className="text-xs text-gray-500">The Petixa team receives your message and connects you with the provider.</p>
+                <p className="text-xs text-gray-500">The Petixa team receives your message and connects you with the provider. A meet-and-greet comes before any paid booking.</p>
               </form>
             ) : (
               <p className="text-sm text-gray-600">Inquiries open once this profile is approved.</p>
             )}
+          </div>
+          <div className="mt-4 space-y-3">
+            <MeetGreet variant="compact" />
+            <Link href={`/providers?type=${p.provider_type}&city=${encodeURIComponent(p.city)}#appoint`} className="block rounded-[var(--r-card)] border border-gray-100 p-4 text-sm transition-colors duration-150 hover:border-ink">
+              <span className="font-semibold">Not sure this is the right fit?</span> <span className="text-slate-600">Ask Petixa to appoint a handler for you instead.</span>
+            </Link>
           </div>
         </aside>
       </div>

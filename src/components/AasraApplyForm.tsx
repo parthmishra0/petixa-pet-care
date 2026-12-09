@@ -1,4 +1,5 @@
 'use client';
+import LocationFields from '@/components/LocationFields';
 import { useRef, useState, useTransition } from 'react';
 import { ImagePlus, X, AlertCircle } from 'lucide-react';
 import { createClient } from '@/lib/supabase/client';
@@ -86,8 +87,7 @@ export default function AasraApplyForm({ cities, initialError }: { cities: strin
           <div><label htmlFor="full_name" className="label">Full name</label><input id="full_name" name="full_name" required autoComplete="name" className="input" /></div>
           <div><label htmlFor="phone" className="label">Phone (WhatsApp)</label><input id="phone" name="phone" type="tel" required autoComplete="tel" placeholder="98450 12345" className="input" /></div>
           <div><label htmlFor="email" className="label">Email</label><input id="email" name="email" type="email" required autoComplete="email" className="input" /></div>
-          <div><label htmlFor="city" className="label">City</label><select id="city" name="city" required defaultValue="" className="input"><option value="" disabled>Select</option>{cities.map((c) => <option key={c}>{c}</option>)}</select></div>
-          <div className="sm:col-span-2"><label htmlFor="area" className="label">Locality or area</label><input id="area" name="area" required placeholder="Indiranagar, Civic Center" className="input" /></div>
+          <div className="sm:col-span-2"><LocationFields /></div>
         </div>
       </section>
 

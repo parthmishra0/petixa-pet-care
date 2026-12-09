@@ -1,7 +1,7 @@
 import { Fragment } from 'react';
 import { getLandingData, listProviders } from '@/lib/providers';
 import { getPublicStats } from '@/lib/stats';
-import { NgoStrip, VettingRoadmap, Guarantees, Impact, CalculatorSection } from '@/components/home';
+import { MeetGreet, NgoStrip, VettingRoadmap, Guarantees, Impact, CalculatorSection } from '@/components/home';
 import { getPage } from '@/lib/content';
 import { getSiteSettings, whatsappLink, DEFAULT_SEO_TITLE } from '@/lib/theme';
 import { pageMeta, defaultDescription, businessLd } from '@/lib/seo';
@@ -44,7 +44,7 @@ export default async function Landing() {
           providers: <VettingRoadmap />,
           trust: <Guarantees />,
           services: <CalculatorSection providers={all} waHref={wa} />,
-          how: null,
+          how: <MeetGreet />,
         };
         const before = s.key === 'how' ? <Impact stats={stats} /> : null;
         const node = s.key === 'hero' || s.key === 'matcher' ? <div>{body}</div> : <Reveal>{body}</Reveal>;

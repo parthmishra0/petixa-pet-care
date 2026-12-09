@@ -3,8 +3,10 @@ import Link from 'next/link';
 import { useMemo, useState } from 'react';
 import { Dog, Cat, Home as HomeIcon, Footprints, Scissors, ArrowRight, RotateCcw, MapPin, MessageCircle, Check } from 'lucide-react';
 import { inr } from '@/lib/format';
+import { usePinLookup } from '@/components/LocationFields';
+import { PIN_RE } from '@/lib/places';
 
-export type MatchProvider = { slug: string; full_name: string; provider_type: string; city: string; area: string; starting_rate_inr: number; available_days?: string[] | null; pet_types?: string | null };
+export type MatchProvider = { slug: string; full_name: string; provider_type: string; city: string; area: string; starting_rate_inr: number; available_days?: string[] | null; pet_types?: string | null; pin_prefix?: string | null };
 type Props = { providers: MatchProvider[]; cities: string[]; waHref: string; eyebrow: string; title: string; subtitle: string };
 
 const SERVICES = [
@@ -22,20 +24,25 @@ export default function Matcher({ providers, cities, waHref, eyebrow, title, sub
   const [service, setService] = useState('');
   const [city, setCity] = useState('');
   const [day, setDay] = useState('');
+  const [pin, setPin] = useState('');
+  const { status: pinStatus, data: pinData } = usePinLookup(pin);
+  const pinOk = PIN_RE.test(pin);
+  const placeCity = (city || (pinStatus === 'ok' ? pinData?.city ?? '' : '')).trim().toLowerCase();
   const step = !pet ? 1 : !service ? 2 : 3;
 
   const matches = useMemo(
-    () => providers.filter((p) => (!service || p.provider_type === service) && (!pet || (p.pet_types ?? 'both') === 'both' || p.pet_types === (pet === 'dog' ? 'dogs' : 'cats')) && (!city || p.city === city) && (!day || (p.available_days ?? []).includes(day))),
-    [providers, pet, service, city, day],
+    () => providers.filter((p) => (!service || p.provider_type === service) && (!pet || (p.pet_types ?? 'both') === 'both' || p.pet_types === (pet === 'dog' ? 'dogs' : 'cats')) && (!day || (p.available_days ?? []).includes(day)) && (!(pinOk || placeCity) || (pinOk && !!p.pin_prefix && p.pin_prefix === pin.slice(0, 3)) || (!!placeCity && p.city.toLowerCase() === placeCity))),
+    [providers, pet, service, placeCity, day, pin, pinOk],
   );
   const svc = SERVICES.find((s) => s.key === service);
-  const reset = () => { setPet(''); setService(''); setCity(''); setDay(''); };
+  const reset = () => { setPet(''); setService(''); setCity(''); setDay(''); setPin(''); };
   const pickPet = (p: 'dog' | 'cat') => { setPet(p); if (p === 'cat' && service === 'dog_walker') setService(''); };
 
   const qs = new URLSearchParams();
   if (pet) qs.set('pet', pet);
   if (service) qs.set('type', service);
-  if (city) qs.set('city', city);
+  if (pinOk) qs.set('pin', pin);
+  if (city || (pinOk && pinData?.city)) qs.set('city', city || pinData?.city || '');
   if (day) qs.set('day', day);
   const directory = `/providers${qs.size ? `?${qs}` : ''}`;
 
@@ -97,6 +104,11 @@ export default function Matcher({ providers, cities, waHref, eyebrow, title, sub
               <fieldset className="panel-in mt-6 space-y-4">
                 <legend className="font-semibold">3. Where and when?</legend>
                 <div>
+                  <label htmlFor="mt-pin" className="mb-2 block text-sm font-medium">PIN code <span className="font-normal text-gray-500">(finds handlers near you)</span></label>
+                  <input id="mt-pin" inputMode="numeric" maxLength={6} value={pin} onChange={(e) => setPin(e.target.value.replace(/\D/g, '').slice(0, 6))} placeholder="560001" className="input max-w-[11rem] tabular-nums" aria-describedby="mt-pin-note" />
+                  <p id="mt-pin-note" className="mt-1.5 text-xs text-slate-500" aria-live="polite">{pinStatus === 'loading' ? 'Looking up your PIN code…' : pinStatus === 'ok' ? `${pinData?.city}, ${pinData?.state}` : pinStatus === 'notfound' ? 'PIN not found. You can pick a city instead.' : pinStatus === 'unavailable' ? 'Lookup unavailable. Pick a city instead.' : ''}</p>
+                </div>
+                <div>
                   <p className="mb-2 text-sm font-medium">City</p>
                   <div className="flex flex-wrap gap-2">
                     <button type="button" className={chip(!city)} onClick={() => setCity('')} aria-pressed={!city}>Anywhere</button>
@@ -137,9 +149,9 @@ export default function Matcher({ providers, cities, waHref, eyebrow, title, sub
               </div>
             ) : (
               <div className="panel-in">
-                <p className="mt-2 text-xl font-semibold">No one is listed for that yet</p>
-                <p className="mt-2 text-sm text-gray-600">We are adding providers city by city. Tell us what you need and the Petixa team will find someone for you.</p>
-                <Link href={contactHref} className="btn-primary btn-lg mt-5 w-full">Send a custom request <ArrowRight className="h-4 w-4" /></Link>
+                <p className="mt-2 text-xl font-semibold">No one is listed near {pinOk ? pin : city || 'you'} yet</p>
+                <p className="mt-2 text-sm text-gray-600">We add handlers area by area. Request a Petixa-appointed handler and our team will find, vet and appoint one for you.</p>
+                <Link href={`/providers?${new URLSearchParams({ ...(service ? { type: service } : {}), ...(pinOk ? { pin } : {}), ...(city ? { city } : {}) })}#appoint`} className="btn-primary btn-lg mt-5 w-full">Request a Petixa-appointed {svc?.key === 'dog_walker' ? 'walker' : svc?.key === 'groomer' ? 'groomer' : 'sitter'} <ArrowRight className="h-4 w-4" /></Link>
                 {waText && <a href={waText} target="_blank" rel="noopener noreferrer" className="btn-outline mt-3 w-full"><MessageCircle className="h-4 w-4" />Ask on WhatsApp</a>}
                 <Link href={`/providers${service ? `?type=${service}` : ''}`} className="mt-3 block text-center text-sm font-medium text-gray-600 underline">Browse all {svc?.plural}</Link>
               </div>

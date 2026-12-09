@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { signup } from '@/app/actions/auth';
 import { Field, Flash, SelectField } from '@/components/ui';
-import { CITIES } from '@/lib/utils';
+import { CityField } from '@/components/LocationFields';
 
 export const metadata = { title: 'Create your account' };
 
@@ -18,7 +18,7 @@ export default async function SignupPage({ searchParams }: { searchParams: Promi
             <Field name="full_name" label="Full name" required autoComplete="name" />
             <Field name="email" label="Email" type="email" required autoComplete="email" />
             <Field name="phone" label="Mobile number" type="tel" required placeholder="98450 12345" autoComplete="tel" hint="We use this for booking updates only." />
-            <SelectField name="city" label="City" options={[...CITIES]} required />
+            <CityField />
             <Field name="password" label="Password" type="password" required autoComplete="new-password" hint="At least 8 characters." />
             <button className="btn-primary w-full">Create account</button>
           </form>

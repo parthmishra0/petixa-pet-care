@@ -7,7 +7,7 @@ export const PAGES: Record<PageKey, { label: string; href: string }> = {
   home: { label: 'Home', href: '/' },
   about: { label: 'About', href: '/about' },
   contact: { label: 'Contact', href: '/contact' },
-  global: { label: 'Footer', href: '/' },
+  global: { label: 'Footer and meet-and-greet', href: '/' },
 };
 
 export type FieldDef = { name: string; label: string; type: 'text' | 'textarea' | 'image' | 'link'; hint?: string };
@@ -88,12 +88,12 @@ export const SECTIONS: SectionDef[] = [
     fields: [t('eyebrow', 'Small label'), t('title', 'Title')],
     list: { label: 'Step', max: 5, fields: [t('title', 'Step title'), ta('text', 'Step text')] },
     defaults: {
-      eyebrow: 'How it works', title: 'From booking to photo update in four steps',
+      eyebrow: 'How it works', title: 'Meet first. Book only if your pet is comfortable.',
       items: [
-        { title: 'Add your pet', text: 'Breed, age, vaccinations, temperament and any dietary or medical notes.' },
-        { title: 'Choose a service', text: 'Pick a walk, stay, grooming or event and a time that suits you.' },
-        { title: 'We assign a handler', text: 'A trained handler from your city is assigned and you are notified.' },
-        { title: 'Follow along', text: 'Check-in notes and photos appear live on your booking. Download your receipt after.' },
+        { title: 'Choose a handler, or let us appoint one', text: 'Pick an approved handler near your PIN code, or ask the Petixa team to match one for you.' },
+        { title: 'Meet-and-greet first', text: 'Before any paid booking, the handler visits your home or you bring your pet to theirs.' },
+        { title: 'Book if you both click', text: 'You go ahead only when you and your pet feel comfortable with the handler.' },
+        { title: 'Follow along', text: 'Photo and WhatsApp updates on every visit, so you are never left wondering.' },
       ],
     },
   },
@@ -181,6 +181,22 @@ export const SECTIONS: SectionDef[] = [
     defaults: { title: 'Where we work', text: 'We serve pet parents in Bengaluru, Bhilai and Raipur.', hours: '' },
   },
   // GLOBAL
+  {
+    page: 'global', key: 'meetgreet', title: 'Meet-and-greet and compatibility process',
+    description: 'Shown on the homepage, the provider directory and every provider page.',
+    fields: [t('eyebrow', 'Small label'), t('title', 'Title'), ta('subtitle', 'Text under the title')],
+    list: { label: 'Step', max: 5, fields: [t('title', 'Step title'), ta('text', 'Step text')] },
+    defaults: {
+      eyebrow: 'Compatibility guarantee', title: 'Your pet meets the handler before anything is booked',
+      subtitle: 'A good match matters more than a fast booking. This is how every Petixa booking starts.',
+      items: [
+        { title: 'Choose a provider, or let Petixa appoint one', text: 'Pick an approved sitter or walker near your PIN code, or ask our team to match one for you.' },
+        { title: 'Compatibility meet-and-greet first', text: 'Before any paid booking begins, the provider visits your home, or you bring your pet to the provider’s place, so your pet can meet them in a relaxed setting.' },
+        { title: 'Proceed only if they click', text: 'You move ahead only when you and your pet feel genuinely comfortable and compatible with the handler.' },
+        { title: 'Free reassignment if it is not a match', text: 'If your pet is not comfortable with the first match, Petixa appoints a different vetted provider right away. Your pet’s comfort comes first.' },
+      ],
+    },
+  },
   {
     page: 'global', key: 'footer', title: 'Footer',
     fields: [ta('text', 'Footer description'), t('legal_note', 'Extra line under the copyright (optional)')],

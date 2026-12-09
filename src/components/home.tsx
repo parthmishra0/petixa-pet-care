@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import {
-  ShieldCheck, UserCheck, HeartHandshake, ArrowRight, FileText, IdCard, MessagesSquare, Camera, Footprints, Stethoscope, DoorOpen,
+  ShieldCheck, UserCheck, HeartHandshake, ArrowRight, FileText, IdCard, MessagesSquare, Camera, GraduationCap, Handshake, Footprints, Stethoscope, DoorOpen,
   PawPrint, MapPin, CheckCircle2,
 } from 'lucide-react';
 import Photo from '@/components/Photo';
@@ -8,6 +8,7 @@ import Calculator from '@/components/Calculator';
 import CountUp from '@/components/CountUp';
 import { TYPE_META, type ProviderType } from '@/lib/providers';
 import { CITIES, type Row } from '@/lib/utils';
+import { getSection } from '@/lib/content';
 import type { PublicStats } from '@/lib/stats';
 
 const H2 = 'mt-3 text-3xl font-semibold tracking-tight sm:text-4xl';
@@ -87,15 +88,15 @@ export function NgoStrip() {
 
 /* ---------- Vetting roadmap ---------- */
 const ROAD = [
-  { icon: FileText, title: 'Strict application', text: 'Scenario questions on leash safety and emergencies, plus written safety commitments.' },
-  { icon: IdCard, title: 'ID and address check', text: 'Government ID verification is mandatory before anyone is approved.' },
-  { icon: MessagesSquare, title: '1-on-1 interview', text: 'Every shortlisted handler is interviewed by a Petixa coordinator.' },
-  { icon: Camera, title: 'Supervised first booking', text: 'Photo and WhatsApp updates are required from the very first visit.' },
+  { icon: FileText, title: 'Detailed screening application', text: 'Scenario questions on leash safety and emergencies, plus written safety commitments.' },
+  { icon: IdCard, title: 'Manual team review', text: 'The Petixa team reads every form and verifies government ID before anyone moves forward.' },
+  { icon: MessagesSquare, title: '1-on-1 screening interview', text: 'Every shortlisted handler is interviewed by a Petixa coordinator.' },
+  { icon: GraduationCap, title: 'Mandatory Petixa handler training', text: 'Safe handling, leash control, pet behaviour and emergency response, before the profile goes live.' },
 ];
 export function VettingRoadmap() {
   return (
     <section className="container-page section">
-      <SectionHead eyebrow="How we vet" title="Four checks before a handler meets your pet" text="Petixa is not an open marketplace. People apply, we review, and most do not make it through." />
+      <SectionHead eyebrow="How we vet" title="Four steps before a handler meets your pet" text="Petixa is not an open marketplace. Every handler is reviewed, interviewed and trained by us before a profile goes live." />
       <ol className="relative mt-12 grid gap-5 md:grid-cols-4">
         <div aria-hidden className="absolute left-0 right-0 top-[1.65rem] hidden h-px bg-gray-200 md:block" />
         {ROAD.map((s, i) => (
@@ -176,6 +177,53 @@ export function CalculatorSection({ providers, waHref }: { providers: Row[]; waH
           <p className="mt-6 inline-flex items-center gap-2 text-sm text-slate-600"><UserCheck className="h-4 w-4" />Price confirmed with you before any booking.</p>
         </div>
         <Calculator providers={providers as never} cities={[...CITIES]} waHref={waHref} />
+      </div>
+    </section>
+  );
+}
+
+/* ---------- Meet-and-greet (editable in Admin > Pages > Footer and meet-and-greet) ---------- */
+export async function MeetGreet({ variant = 'full' }: { variant?: 'full' | 'compact' }) {
+  const sec = await getSection('global', 'meetgreet');
+  if (!sec || !sec.enabled) return null;
+  const c = sec.content;
+  const list = ((c.items ?? []) as Array<Record<string, string>>).filter((i) => i.title);
+  if (!list.length) return null;
+  if (variant === 'compact') {
+    return (
+      <section className="rounded-[var(--r-card)] border border-gray-100 bg-surface p-5" aria-label="How booking works">
+        <p className="flex items-center gap-2 text-sm font-semibold"><Handshake className="h-4 w-4 text-brand" aria-hidden />{String(c.eyebrow ?? 'Compatibility guarantee')}</p>
+        <ol className="mt-3 space-y-3">
+          {list.map((it, i) => (
+            <li key={i} className="flex gap-3 text-sm">
+              <span className="mt-px grid h-5 w-5 shrink-0 place-items-center rounded-full border border-gray-300 bg-white text-[11px] font-semibold tabular-nums">{i + 1}</span>
+              <span><span className="font-semibold">{it.title}.</span> <span className="text-slate-600">{it.text}</span></span>
+            </li>
+          ))}
+        </ol>
+      </section>
+    );
+  }
+  return (
+    <section className="border-y border-gray-100 bg-surface">
+      <div className="container-page section">
+        <div className="grid gap-10 lg:grid-cols-[1fr_1.6fr] lg:gap-16">
+          <div>
+            <p className="eyebrow">{String(c.eyebrow ?? '')}</p>
+            <h2 className={H2}>{String(c.title ?? '')}</h2>
+            {c.subtitle && <p className="mt-4 text-slate-600">{String(c.subtitle)}</p>}
+            <Link href="/providers" className="btn-primary mt-6">Find a handler near you <ArrowRight className="h-4 w-4" /></Link>
+          </div>
+          <ol className="grid gap-4 sm:grid-cols-2">
+            {list.map((it, i) => (
+              <li key={i} className="card lift p-5">
+                <span className="grid h-8 w-8 place-items-center rounded-full bg-brand text-xs font-semibold tabular-nums text-white">{String(i + 1).padStart(2, '0')}</span>
+                <h3 className="mt-4 text-base font-semibold tracking-tight">{it.title}</h3>
+                <p className="mt-1.5 text-sm leading-relaxed text-slate-600">{it.text}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
       </div>
     </section>
   );

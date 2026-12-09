@@ -1,6 +1,7 @@
 import { completeOnboarding } from '@/app/actions/auth';
 import { Field, Flash, SelectField } from '@/components/ui';
-import { CITIES, requireUser } from '@/lib/utils';
+import { requireUser } from '@/lib/utils';
+import { CityField } from '@/components/LocationFields';
 
 export const metadata = { title: 'Welcome to Petixa' };
 
@@ -18,7 +19,7 @@ export default async function OnboardingPage({ searchParams }: { searchParams: P
           <section className="card space-y-4 p-6">
             <h2 className="font-semibold">About you</h2>
             <Field name="phone" label="Mobile number" type="tel" required defaultValue={profile.phone} placeholder="98450 12345" />
-            <SelectField name="city" label="City" options={[...CITIES]} defaultValue={profile.city} required />
+            <CityField defaultValue={profile.city ?? ''} />
             <label className="flex items-start gap-3 text-sm">
               <input type="checkbox" name="wants_handler" className="mt-1 h-4 w-4 accent-brand" />
               <span>I would also like to apply to become a Petixa handler. Our team will contact you about training.</span>
