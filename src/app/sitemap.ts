@@ -6,7 +6,7 @@ export const revalidate = 3600;
 
 const STATIC: Array<[string, MetadataRoute.Sitemap[number]['changeFrequency'], number]> = [
   ['/', 'weekly', 1], ['/providers', 'daily', 0.9], ['/blog', 'weekly', 0.8], ['/about', 'monthly', 0.6], ['/contact', 'monthly', 0.6],
-  ['/aasra-ghar', 'weekly', 0.7], ['/providers/apply', 'monthly', 0.5], ['/privacy', 'yearly', 0.2], ['/terms', 'yearly', 0.2],
+  ['/aasra-ghar', 'weekly', 0.7], ['/providers/apply', 'monthly', 0.5], ['/privacy', 'yearly', 0.2], ['/terms', 'yearly', 0.2], ['/delete-account', 'yearly', 0.2],
 ];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {

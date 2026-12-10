@@ -42,6 +42,7 @@ export default async function Footer() {
           <p className="mb-3 text-sm font-semibold text-white">Legal</p>
           <ul className="space-y-2 text-sm">
             <li><Link href="/privacy" className="hover:text-white">Privacy policy</Link></li>
+            <li><Link href="/delete-account" className="hover:text-white">Delete your account</Link></li>
             <li><Link href="/terms" className="hover:text-white">Terms of service</Link></li>
           </ul>
         </div>
