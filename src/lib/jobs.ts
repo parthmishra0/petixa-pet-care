@@ -1,5 +1,5 @@
 // Shared labels and helpers for partner jobs, requests and chat.
-import type { Row } from '@/lib/utils';
+type Dates = { preferred_date?: string | null; end_date?: string | null; time_slot?: string | null };
 
 export const SERVICE_LABEL: Record<string, string> = { pet_sitter: 'Pet sitting', dog_walker: 'Dog walking', vet: 'On-call vet' };
 export const SLOT_LABEL: Record<string, string> = { morning: 'Morning', afternoon: 'Afternoon', evening: 'Evening', asap: 'Right now' };
@@ -13,15 +13,15 @@ export const SERVICE_TONE: Record<string, { chip: string; soft: string; solid: s
 const day = (iso: string) => new Date(`${iso}T12:00:00`).toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short' });
 
 /** "Sat 13 Dec to Mon 15 Dec · Morning", or one day when the dates match. */
-export function whenText(r: Pick<Row, 'preferred_date' | 'end_date' | 'time_slot'>) {
+export function whenText(r: Dates) {
   const from = r.preferred_date ? day(r.preferred_date) : '';
   const to = r.end_date && r.end_date !== r.preferred_date ? day(r.end_date) : '';
   const range = from && to ? `${from} to ${to}` : from;
-  return [r.time_slot === 'asap' ? '' : range, SLOT_LABEL[r.time_slot] ?? ''].filter(Boolean).join(' · ');
+  return [r.time_slot === 'asap' ? '' : range, SLOT_LABEL[r.time_slot ?? ''] ?? ''].filter(Boolean).join(' · ');
 }
 
 /** Number of days in a from-to range, counting both ends. */
-export function dayCount(r: Pick<Row, 'preferred_date' | 'end_date'>) {
+export function dayCount(r: Dates) {
   if (!r.preferred_date || !r.end_date) return 1;
   const ms = new Date(`${r.end_date}T12:00:00`).getTime() - new Date(`${r.preferred_date}T12:00:00`).getTime();
   return Math.max(1, Math.round(ms / 86400000) + 1);
