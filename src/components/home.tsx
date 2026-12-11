@@ -33,7 +33,7 @@ function FloatCard({ className = '', children, href, delay = 0 }: { className?: 
 export function HeroVisual({ image, alt, sample, stats }: { image: string; alt: string; sample: React.ReactNode; stats: PublicStats }) {
   return (
     <div className="relative">
-      <div aria-hidden className="absolute -inset-3 hidden rounded-[calc(var(--r-card)+0.5rem)] bg-gradient-to-br from-sit-soft via-walk-soft to-aasra-soft lg:block" />
+      <div aria-hidden className="absolute -inset-3 hidden rounded-[calc(var(--r-card)+0.5rem)] bg-gradient-to-br from-sit-soft via-white to-walk-soft lg:block" />
       <div className="relative">
         {image ? (
           <div className="relative aspect-[4/5] overflow-hidden rounded-[var(--r-card)] border border-gray-100 bg-surface shadow-[0_8px_30px_rgb(0,0,0,0.05)]"><Photo src={image} alt={alt} sizes="(min-width: 1024px) 45vw, 100vw" priority /></div>
@@ -53,8 +53,8 @@ export function HeroVisual({ image, alt, sample, stats }: { image: string; alt: 
           </div>
         </FloatCard>
 
-        <FloatCard href="/aasra-ghar" delay={300} className="!border-aasra/15 !bg-aasra-soft lg:absolute lg:-bottom-4 lg:-right-4 lg:w-60">
-          <p className="eyebrow !text-aasra">Aasra Ghar</p>
+        <FloatCard href="/aasra-ghar" delay={300} className="lg:absolute lg:-bottom-4 lg:-right-4 lg:w-60">
+          <p className="eyebrow !text-brand">Aasra Ghar</p>
           <p className="mt-1 text-sm font-semibold">{stats.fosters > 0 ? `${stats.fosters} verified foster ${stats.fosters > 1 ? 'homes' : 'home'}` : 'Foster homes opening soon'}</p>
           <p className="mt-0.5 text-xs text-slate-600">{stats.fosters > 0 ? 'Temporary safe space for rescued dogs and cats.' : 'Join the neighbourhood foster network.'}</p>
         </FloatCard>
@@ -89,7 +89,7 @@ function WalkRoute() {
   const y = (x: number) => 34 + 14 * Math.sin((x / 1000) * Math.PI * 3);
   const d = Array.from({ length: 41 }, (_, i) => { const x = i * 25; return `${i ? 'L' : 'M'}${x} ${y(x).toFixed(1)}`; }).join(' ');
   return (
-    <svg aria-hidden focusable="false" viewBox="0 0 1000 60" className="art mt-10 hidden h-12 w-full text-sage md:block">
+    <svg aria-hidden focusable="false" viewBox="0 0 1000 60" className="art mt-10 hidden h-12 w-full text-gray-300 md:block">
       <path d={d} fill="none" stroke="currentColor" strokeOpacity=".4" strokeWidth="2.4" strokeDasharray="2 9" strokeLinecap="round" />
       {stops.map((x) => <circle key={x} cx={x} cy={y(x)} r="6" fill="rgb(var(--brand))" />)}
       <g fill="currentColor" fillOpacity=".55">{[250, 500, 750].map((x, k) => <Paw key={x} kind={k % 2 ? 'cat' : 'dog'} x={x} y={y(x) - 2} size={22} rot={90} i={k} />)}</g>

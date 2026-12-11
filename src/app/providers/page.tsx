@@ -86,7 +86,6 @@ export default async function Providers({ searchParams }: { searchParams: Promis
         <div className="container-page max-w-4xl py-10">
           <section className="card relative mt-14 p-6 sm:p-8" aria-labelledby="unlock-h">
             <PeekingCat className="left-6 sm:left-10" />
-            <PetPair className="absolute bottom-full right-6 hidden sm:flex" />
             <h2 id="unlock-h" className="text-2xl font-semibold tracking-tight">Unlock partners near you</h2>
             <div className="mt-6"><StepRail done={0} steps={steps} /></div>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">

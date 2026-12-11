@@ -52,7 +52,7 @@ svg.lucide { stroke-width: 1.75; }
   .tone-walk { @apply bg-walk-soft text-walk; }
   .tone-sit { @apply bg-sit-soft text-sit; }
   .tone-groom { @apply bg-groom-soft text-groom; }
-  .tone-aasra { @apply bg-aasra-soft text-aasra; }
+  .tone-aasra { @apply bg-brand-soft text-brand-dark; }
   .tone-brand { @apply bg-brand-soft text-brand-dark; }
   .chip { @apply inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-full border border-line bg-white px-3.5 py-2 text-sm font-semibold text-ink transition-all duration-200 hover:border-gray-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand active:scale-[0.96] aria-[pressed=true]:border-charcoal aria-[pressed=true]:bg-charcoal aria-[pressed=true]:text-white aria-[current=page]:border-charcoal aria-[current=page]:bg-charcoal aria-[current=page]:text-white; }
   .th { @apply px-3 py-2 text-left text-xs font-medium uppercase tracking-wide text-gray-500; }
