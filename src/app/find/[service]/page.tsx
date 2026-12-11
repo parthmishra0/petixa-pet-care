@@ -30,7 +30,7 @@ export default async function FindPage({ params, searchParams }: { params: Promi
 
   // Guided preview with sample profiles. Nothing is sent from it.
   if (sp.demo === '1') {
-    return <SwipeFlow service={service} cards={SAMPLE_CARDS[service.key]} pets={[{ id: 'sample', name: 'Your pet', photo_url: null }]} demo signedIn={!!user} />;
+    return <SwipeFlow service={service} cards={SAMPLE_CARDS[service.key]} pets={[{ id: 'sample', name: 'your pet', photo_url: null }]} demo signedIn={!!user} />;
   }
 
   if (!user || !profile) {
@@ -61,7 +61,7 @@ export default async function FindPage({ params, searchParams }: { params: Promi
     .order('created_at');
   if (petErr) {
     console.error('find: pets query failed', petErr.code, petErr.message);
-    return <SwipeFlow service={service} cards={SAMPLE_CARDS[service.key]} pets={[{ id: 'sample', name: 'Your pet', photo_url: null }]} demo signedIn />;
+    return <SwipeFlow service={service} cards={SAMPLE_CARDS[service.key]} pets={[{ id: 'sample', name: 'your pet', photo_url: null }]} demo signedIn />;
   }
 
   const ready = (pets ?? []).filter((p) => p.photo_url && p.date_of_birth && (p.identifying_marks ?? '').trim());
