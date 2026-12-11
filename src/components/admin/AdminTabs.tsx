@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
 const MAIN: Array<[string, string]> = [
-  ['Overview', '/admin'], ['Partners', '/admin/providers'], ['Aasra Ghar', '/admin/aasra-ghar'], ['Inquiries', '/admin/inquiries'],
+  ['Overview', '/admin'], ['Partners', '/admin/providers'], ['Aasra Ghar', '/admin/aasra-ghar'], ['Shop', '/admin/shop'], ['Inquiries', '/admin/inquiries'],
   ['Blog', '/admin/blog'], ['Pages & Sections', '/admin/pages'], ['Design & Theme', '/admin/design'],
 ];
 const MORE: Array<[string, string]> = [
