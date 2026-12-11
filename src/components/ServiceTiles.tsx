@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { Home as HomeIcon, Footprints, Stethoscope, HeartHandshake, ArrowRight, Sparkles, PawPrint } from 'lucide-react';
+import { Home as HomeIcon, Footprints, Stethoscope, HeartHandshake, ShoppingBag, ArrowRight, Sparkles, PawPrint } from 'lucide-react';
 import { TILES, type TileKey } from '@/lib/swipe';
 import { TrailLayer, WagTail, CatTail, Paw } from '@/components/art';
 
@@ -8,9 +8,10 @@ const ICON: Record<TileKey, typeof HomeIcon> = {
   'dog-walking': Footprints,
   'on-call-vet': Stethoscope,
   'aasra-ghar': HeartHandshake,
+  shop: ShoppingBag,
 };
 
-/** The first thing on the home screen: four big service tiles. */
+/** The first thing on the home screen: four big tiles. */
 export default function ServiceTiles({ name }: { name?: string | null }) {
   return (
     <section className="relative overflow-x-clip bg-gradient-to-b from-brand-soft/70 to-transparent">

@@ -38,6 +38,7 @@ export default async function Nav() {
   ] : [
     { label: 'Home', href: '/' },
     { label: 'Find Partners', href: '/providers' },
+    { label: 'On-call vet', href: '/find/on-call-vet' },
     { label: 'Services and pricing', href: '/how-it-works#services' },
     { label: 'How it works', href: '/how-it-works#how' },
     { label: 'Vetting and standards', href: '/how-it-works#standards' },

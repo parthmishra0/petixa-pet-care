@@ -5,7 +5,7 @@ import { requireUser, type Row } from '@/lib/utils';
 import { Flash } from '@/components/ui';
 import LiveRefresh from '@/components/LiveRefresh';
 import { decideRequest } from '@/app/actions/match';
-import { TILES } from '@/lib/swipe';
+import { SWIPE_SERVICES } from '@/lib/swipe';
 import { getPartner, whenText, SERVICE_LABEL } from '@/lib/jobs';
 
 export const metadata = { title: 'My requests' };
@@ -49,7 +49,7 @@ export default async function RequestsPage({ searchParams }: { searchParams: Pro
             <p className="mt-4 font-semibold">No requests yet</p>
             <p className="mt-1 text-sm text-muted">Pick a service and swipe right on a partner you like.</p>
             <div className="mt-5 grid grid-cols-2 gap-2">
-              {TILES.filter((t) => t.key !== 'aasra-ghar').map((t) => <Link key={t.key} href={t.href} className={`press rounded-2xl px-3 py-3 text-sm font-semibold ${t.tile}`}>{t.title}</Link>)}
+              {Object.values(SWIPE_SERVICES).map((t) => <Link key={t.key} href={`/find/${t.key}`} className={`press rounded-2xl px-3 py-3 text-sm font-semibold ${t.tile}`}>{t.title}</Link>)}
             </div>
           </div>
         ) : (
