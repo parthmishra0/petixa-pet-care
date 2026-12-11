@@ -99,15 +99,19 @@ function mergeGeneral(raw: Raw): General {
   return g;
 }
 
-export const getSiteSettings = unstable_cache(
+/* Only the saved rows are cached, so a new deploy with new defaults shows them at once. */
+const getRawSettings = unstable_cache(
   async () => {
     const { data } = await publicClient().from('site_settings').select('key, value').in('key', ['theme', 'general']);
-    const by = Object.fromEntries((data ?? []).map((r: { key: string; value: Raw }) => [r.key, r.value ?? {}]));
-    return { theme: mergeTheme(by.theme ?? {}), general: mergeGeneral(by.general ?? {}) };
+    return Object.fromEntries((data ?? []).map((r: { key: string; value: Raw }) => [r.key, r.value ?? {}])) as Record<string, Raw>;
   },
-  ['site-settings'],
+  ['site-settings-raw'],
   { revalidate: 300, tags: ['site'] },
 );
+export async function getSiteSettings() {
+  const by = await getRawSettings();
+  return { theme: mergeTheme(by.theme ?? {}), general: mergeGeneral(by.general ?? {}) };
+}
 
 export const whatsappLink = (n: string) => {
   const d = n.replace(/\D/g, '');
