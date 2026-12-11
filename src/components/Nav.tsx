@@ -31,6 +31,7 @@ export default async function Nav() {
     { label: 'Home', href: '/' },
     { label: 'Find Partners', href: '/providers' },
     { label: 'Aasra Ghar', href: '/aasra-ghar' },
+    { label: 'Shop', href: '/shop' },
     { label: 'Blog', href: '/blog' },
     { label: 'Contact', href: '/contact' },
   ];

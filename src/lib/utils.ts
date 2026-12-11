@@ -115,4 +115,8 @@ export const STATUS_STYLE: Record<string, string> = {
   in_review: 'bg-slate-100 text-slate-800',
   foster_matched: 'bg-sage-soft text-sage',
   closed: 'bg-gray-200 text-gray-600',
+  pending_payment: 'bg-gray-100 text-gray-600',
+  packed: 'bg-slate-100 text-slate-800',
+  shipped: 'bg-red-50 text-red-700',
+  delivered: 'bg-sage-soft text-sage',
 };
