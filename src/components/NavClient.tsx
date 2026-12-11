@@ -76,17 +76,23 @@ export default function NavClient({ logo, drawerLogo, links, account, role, hasP
                 {unread > 0 && <span className="absolute right-1.5 top-1.5 grid h-4 min-w-4 place-items-center rounded-full bg-brand px-1 text-[10px] font-semibold text-white">{unread > 9 ? '9+' : unread}</span>}
               </Link>
             )}
-            <button ref={btn} type="button" onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-controls="mobile-menu" aria-label={open ? 'Close menu' : 'Open menu'}
+            {!signedIn && (
+              <>
+                {path !== '/login' && path !== '/' && <Link href="/login" className="btn-ghost btn-sm">Log in</Link>}
+                {path !== '/signup' && <Link href="/signup" className="btn-primary btn-sm">Sign up</Link>}
+              </>
+            )}
+            {signedIn && <button ref={btn} type="button" onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-controls="mobile-menu" aria-label={open ? 'Close menu' : 'Open menu'}
               className="relative grid h-11 w-11 place-items-center rounded-md text-ink transition-colors duration-150 hover:bg-gray-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand">
               <Menu className={`absolute h-6 w-6 transition-all duration-200 ${open ? 'rotate-90 opacity-0' : 'rotate-0 opacity-100'}`} />
               <X className={`absolute h-6 w-6 transition-all duration-200 ${open ? 'rotate-0 opacity-100' : '-rotate-90 opacity-0'}`} />
-            </button>
+            </button>}
           </div>
         </div>
       </header>
 
       {/* Sibling of the header on purpose: backdrop-filter on the header would trap a fixed child inside it. */}
-      <div className={`fixed inset-0 z-[60] ${open ? '' : 'pointer-events-none'}`} aria-hidden={!open} inert={!open ? true : undefined}>
+      {signedIn && <div className={`fixed inset-0 z-[60] ${open ? '' : 'pointer-events-none'}`} aria-hidden={!open} inert={!open ? true : undefined}>
         <div onClick={() => setOpen(false)} className={`absolute inset-0 bg-ink/40 transition-opacity duration-300 ${open ? 'opacity-100' : 'opacity-0'}`} />
         <div id="mobile-menu" ref={sheet} role="dialog" aria-modal="true" aria-label="Menu"
           className={`absolute right-0 top-0 flex h-[100dvh] max-h-[100dvh] w-full max-w-full flex-col bg-white transition-transform duration-300 ease-[cubic-bezier(.2,.8,.2,1)] motion-reduce:transition-none sm:max-w-sm ${open ? 'translate-x-0' : 'translate-x-full'}`}>
@@ -142,7 +148,7 @@ export default function NavClient({ logo, drawerLogo, links, account, role, hasP
             )}
           </div>
         </div>
-      </div>
+      </div>}
       {signedIn && isPartner && (partnerApp || partnerPage) && !path.startsWith('/admin') && (
         <nav id="tabbar" aria-label="Partner app" className="no-print fixed inset-x-0 bottom-0 z-40 border-t border-line bg-white/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md lg:hidden">
           <ul className="mx-auto grid max-w-md grid-cols-4">

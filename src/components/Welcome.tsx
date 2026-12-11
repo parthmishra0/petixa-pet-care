@@ -1,0 +1,61 @@
+import Link from 'next/link';
+import { PawPrint, Home as HomeIcon, Footprints, Stethoscope, HeartHandshake, Briefcase } from 'lucide-react';
+import { login } from '@/app/actions/auth';
+import { Field, Flash } from '@/components/ui';
+import { TrailLayer } from '@/components/art';
+
+const SERVICES = [
+  { label: 'Pet sitting', Icon: HomeIcon, tone: 'bg-sit-soft text-sit' },
+  { label: 'Dog walking', Icon: Footprints, tone: 'bg-walk-soft text-walk' },
+  { label: 'On-call vet', Icon: Stethoscope, tone: 'bg-groom-soft text-groom' },
+  { label: 'Aasra Ghar', Icon: HeartHandshake, tone: 'bg-brand-soft text-brand' },
+] as const;
+
+/** What visitors see before they sign in, like Facebook's front page: who we are, and a sign-in box. */
+export default function Welcome({ error, message }: { error?: string; message?: string }) {
+  return (
+    <section className="relative overflow-x-clip bg-gradient-to-b from-brand-soft/70 to-transparent">
+      <TrailLayer className="-right-16 top-6 w-[22rem] sm:right-4 sm:w-[30rem]" n={7} amp={16} height={70} width={420} tone="text-brand/15" />
+      <div className="container-page relative grid min-h-[calc(100dvh-4rem)] items-center gap-10 py-10 lg:grid-cols-2 lg:gap-16">
+        <div>
+          <p className="flex items-center gap-1.5 text-sm font-semibold text-brand"><PawPrint className="h-4 w-4" aria-hidden />Petixa Pet Care</p>
+          <h1 className="mt-2 max-w-lg font-display text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl">
+            Trusted pet care in your <span className="bg-gradient-to-r from-[#FF6F5E] to-brand bg-clip-text text-transparent">neighbourhood.</span>
+          </h1>
+          <p className="mt-3 max-w-md text-base text-ink/70">Sign in to find vetted sitters, walkers and on-call vets near your home, and to foster a rescued pet.</p>
+          <ul className="mt-6 grid max-w-md grid-cols-2 gap-2">
+            {SERVICES.map(({ label, Icon, tone }) => (
+              <li key={label} className="flex items-center gap-2 rounded-2xl bg-white/80 p-2.5 text-sm font-semibold shadow-sm">
+                <span className={`grid h-9 w-9 place-items-center rounded-xl ${tone}`}><Icon className="h-5 w-5" aria-hidden /></span>{label}
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="w-full max-w-md justify-self-center lg:justify-self-end">
+          <div className="card p-6 shadow-[0_18px_40px_-24px_rgba(29,25,21,.45)]">
+            <h2 className="text-xl font-semibold tracking-tight">Log in to Petixa</h2>
+            <div className="mt-4"><Flash error={error} message={message} /></div>
+            <form action={login} className="space-y-4">
+              <input type="hidden" name="next" value="" />
+              <Field name="email" label="Email" type="email" required autoComplete="email" />
+              <Field name="password" label="Password" type="password" required autoComplete="current-password" />
+              <button className="btn-primary btn-lg w-full">Log in</button>
+            </form>
+            <div className="mt-3 text-center text-sm">
+              <Link href="/forgot-password" className="font-medium text-brand hover:underline">Forgot password?</Link>
+              <span className="mx-2 text-gray-300">·</span>
+              <Link href="/login" className="font-medium text-brand hover:underline">Email me a sign-in link</Link>
+            </div>
+            <div className="my-5 h-px bg-line" />
+            <Link href="/signup" className="btn-outline btn-lg w-full">Create new account</Link>
+          </div>
+          <p className="mt-4 flex items-center justify-center gap-1.5 text-center text-sm text-gray-600">
+            <Briefcase className="h-4 w-4" aria-hidden />Pet care professional?
+            <Link href="/signup?next=%2Fproviders%2Fapply" className="font-semibold text-brand hover:underline">Join as a partner</Link>
+          </p>
+        </div>
+      </div>
+    </section>
+  );
+}

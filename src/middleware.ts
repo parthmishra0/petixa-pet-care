@@ -3,11 +3,23 @@ import { NextResponse, type NextRequest } from 'next/server';
 
 const PRIVATE = ['/dashboard', '/pets', '/bookings', '/partner', '/admin', '/onboarding', '/notifications', '/requests', '/chat', '/chats'];
 const STAFF_HOME: Record<string, string> = { admin: '/admin', handler: '/partner', city_host: '/partner', pet_parent: '/dashboard' };
+const AUTH_PAGES = ['/login', '/signup', '/forgot-password'];
+/** Like Facebook: visitors see only these pages. Everything else opens after they sign in. */
+const PUBLIC = ['/', '/login', '/signup', '/forgot-password', '/reset-password', '/privacy', '/terms', '/delete-account', '/about', '/contact', '/admin/login'];
+const isPublic = (p: string) => PUBLIC.includes(p) || p.startsWith('/auth/');
 
 export async function middleware(request: NextRequest) {
   const p0 = request.nextUrl.pathname;
-  const needsAuth = PRIVATE.some((p) => p0 === p || p0.startsWith(p + '/')) || ['/login', '/signup', '/forgot-password'].includes(p0);
-  if (!needsAuth && !request.cookies.getAll().some((c) => c.name.startsWith('sb-'))) return NextResponse.next();
+  const hasSession = request.cookies.getAll().some((c) => c.name.startsWith('sb-'));
+  const isAdmin0 = p0 === '/admin' || p0.startsWith('/admin/');
+  // No sign-in cookie at all: public pages load as they are, every other page goes to sign in.
+  if (!hasSession && !isAdmin0) {
+    if (isPublic(p0)) return NextResponse.next();
+    const url = request.nextUrl.clone();
+    url.pathname = '/login';
+    url.search = `?next=${encodeURIComponent(p0 + request.nextUrl.search)}`;
+    return NextResponse.redirect(url);
+  }
   let response = NextResponse.next({ request });
   const supabase = createServerClient(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
@@ -27,7 +39,7 @@ export async function middleware(request: NextRequest) {
   const { data: { user } } = await supabase.auth.getUser();
   const path = request.nextUrl.pathname;
   const isPrivate = PRIVATE.some((p) => path === p || path.startsWith(p + '/'));
-  const isAuthPage = ['/login', '/signup', '/forgot-password'].includes(path);
+  const isAuthPage = AUTH_PAGES.includes(path);
 
   const redirect = (to: string, next?: string) => {
     const url = request.nextUrl.clone();
@@ -55,7 +67,7 @@ export async function middleware(request: NextRequest) {
   }
 
   if (!user) {
-    if (isPrivate) return redirect('/login', path);
+    if (!isPublic(path)) return redirect('/login', path + request.nextUrl.search);
     return response;
   }
 
