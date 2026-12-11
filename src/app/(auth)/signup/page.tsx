@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { signup } from '@/app/actions/auth';
 import { Field, Flash, SelectField } from '@/components/ui';
 import LocationFields from '@/components/LocationFields';
+import GoogleButton from '@/components/GoogleButton';
 
 export const metadata = { title: 'Create your account' };
 
@@ -14,6 +15,7 @@ export default async function SignupPage({ searchParams }: { searchParams: Promi
         <p className="mt-1 text-sm text-gray-600">Share your neighbourhood and we will show vetted care partners near your home.</p>
         <div className="card mt-6 p-6">
           <Flash error={sp.error} />
+          <GoogleButton label="Sign up with Google" next={sp.next ?? ''} from={`/signup${sp.next ? `?next=${encodeURIComponent(sp.next)}` : ''}`} />
           <form action={signup} className="space-y-4">
             <input type="hidden" name="next" value={sp.next ?? ''} />
             <Field name="full_name" label="Full name" required autoComplete="name" />

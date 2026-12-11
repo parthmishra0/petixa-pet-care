@@ -9,6 +9,7 @@ import { loginSchema, signupSchema, emailSchema, resetSchema, onboardingSchema, 
 import { fail, done, siteUrl, homeFor, safeNext, getSessionProfile } from '@/lib/utils';
 import { sendEmail } from '@/lib/adapters';
 import { saveLocationFromForm, flagLocationSync } from '@/lib/location';
+import { googleEnabled } from '@/lib/googleAuth';
 
 const str = (f: FormData, k: string) => String(f.get(k) ?? '');
 
@@ -56,6 +57,22 @@ export async function signup(formData: FormData) {
     redirect(`/onboarding${nq}`);
   }
   done('/login', 'Account created. Check your email and tap the confirmation link to continue.');
+}
+
+/** Sign in or sign up with Google. New Google accounts finish their profile on the onboarding page. */
+export async function googleSignIn(formData: FormData) {
+  const next = safeNext(str(formData, 'next'), '');
+  const from = safeNext(str(formData, 'from'), '/login');
+  // Until Google is switched on in Supabase, show a plain message instead of Supabase's error page.
+  if ((await googleEnabled(true)) === false) fail(from, 'Google sign-in is not switched on yet. Please use email for now.');
+  const supabase = await createClient();
+  const origin = await siteUrl();
+  const { data, error } = await supabase.auth.signInWithOAuth({
+    provider: 'google',
+    options: { redirectTo: `${origin}/auth/callback${next ? `?next=${encodeURIComponent(next)}` : ''}`, queryParams: { prompt: 'select_account' } },
+  });
+  if (error || !data?.url) fail(from, 'Google sign-in is not switched on yet. Please use email for now.');
+  redirect(data!.url);
 }
 
 export async function magicLink(formData: FormData) {

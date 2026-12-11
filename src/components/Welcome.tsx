@@ -3,6 +3,7 @@ import { PawPrint, Home as HomeIcon, Footprints, Stethoscope, HeartHandshake, Br
 import { login } from '@/app/actions/auth';
 import { Field, Flash } from '@/components/ui';
 import { TrailLayer } from '@/components/art';
+import GoogleButton from '@/components/GoogleButton';
 
 const SERVICES = [
   { label: 'Pet sitting', Icon: HomeIcon, tone: 'bg-sit-soft text-sit' },
@@ -36,6 +37,7 @@ export default function Welcome({ error, message }: { error?: string; message?: 
           <div className="card p-6 shadow-[0_18px_40px_-24px_rgba(29,25,21,.45)]">
             <h2 className="text-xl font-semibold tracking-tight">Log in to Petixa</h2>
             <div className="mt-4"><Flash error={error} message={message} /></div>
+            <GoogleButton from="/" />
             <form action={login} className="space-y-4">
               <input type="hidden" name="next" value="" />
               <Field name="email" label="Email" type="email" required autoComplete="email" />

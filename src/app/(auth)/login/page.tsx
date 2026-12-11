@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { login, magicLink } from '@/app/actions/auth';
 import { Field, Flash } from '@/components/ui';
+import GoogleButton from '@/components/GoogleButton';
 
 export const metadata = { title: 'Sign in' };
 
@@ -13,6 +14,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
         <p className="mt-1 text-sm text-gray-600">Sign in to manage your pets, bookings and updates.</p>
         <div className="card mt-6 p-6">
           <Flash error={sp.error} message={sp.message} />
+          <GoogleButton next={sp.next ?? ''} from={`/login${sp.next ? `?next=${encodeURIComponent(sp.next)}` : ''}`} />
           <form action={login} className="space-y-4">
             <input type="hidden" name="next" value={sp.next ?? ''} />
             <Field name="email" label="Email" type="email" required autoComplete="email" />

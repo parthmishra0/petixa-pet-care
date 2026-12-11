@@ -6,14 +6,22 @@ export async function GET(request: NextRequest) {
   const { searchParams, origin } = new URL(request.url);
   const code = searchParams.get('code');
   const next = safeNext(searchParams.get('next'), '/dashboard');
+  const oauthError = searchParams.get('error_description');
   if (code) {
     const supabase = await createClient();
-    const { error } = await supabase.auth.exchangeCodeForSession(code);
+    const { data, error } = await supabase.auth.exchangeCodeForSession(code);
     if (!error) {
-      const res = NextResponse.redirect(`${origin}${next}`);
+      // A first sign-in with Google has no phone or address yet, so finish the profile first.
+      let to = next;
+      if (data.user && next !== '/reset-password' && !next.startsWith('/onboarding')) {
+        const { data: profile } = await supabase.from('profiles').select('onboarded').eq('id', data.user.id).maybeSingle();
+        if (profile && !profile.onboarded) to = `/onboarding${next !== '/dashboard' ? `?next=${encodeURIComponent(next)}` : ''}`;
+      }
+      const res = NextResponse.redirect(`${origin}${to}`);
       res.cookies.set('petixa_loc_sync', '1', { path: '/', maxAge: 600, sameSite: 'lax', httpOnly: false });
       return res;
     }
   }
-  return NextResponse.redirect(`${origin}/login?error=${encodeURIComponent('That link has expired or was already used. Please sign in again.')}`);
+  const msg = oauthError ? 'Google sign-in did not finish. Please try again.' : 'That link has expired or was already used. Please sign in again.';
+  return NextResponse.redirect(`${origin}/login?error=${encodeURIComponent(msg)}`);
 }
