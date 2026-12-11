@@ -8,17 +8,31 @@ import { shopPaymentsLive } from '@/lib/shop';
 
 export const metadata = { title: 'Shop' };
 
-export default async function ShopAdmin({ searchParams }: { searchParams: Promise<{ error?: string; message?: string }> }) {
+export default async function ShopAdmin({ searchParams }: { searchParams: Promise<{ error?: string; message?: string; category?: string }> }) {
   const sp = await searchParams;
   const { supabase } = await requireAdmin();
-  const { data } = await supabase.from('shop_products').select('id, slug, name, category, price_inr, stock, is_active, image_url').order('sort_order').order('created_at', { ascending: false }).limit(500);
+  const { data: cats } = await supabase.from('shop_categories').select('id, name').order('sort_order').order('name').limit(1000);
+  const cat = (cats ?? []).find((c) => c.id === sp.category) ?? null;
+  let q = supabase.from('shop_products').select('id, slug, name, category, price_inr, stock, is_active, image_url, cat:shop_categories(name)').order('sort_order').order('created_at', { ascending: false }).limit(2000);
+  if (cat) q = q.eq('category_id', cat.id);
+  const { data } = await q;
   const live = shopPaymentsLive();
   return (
     <div className="container-page py-10">
-      <PageHeader title="Shop" subtitle="Add products, set prices and stock, and see orders." action={<Link href="/admin/shop/new" className="btn-primary">Add product</Link>} />
+      <PageHeader title="Shop" subtitle="Add products, set prices and stock, and see orders." action={<Link href={cat ? `/admin/shop/new?category=${cat.id}` : '/admin/shop/new'} className="btn-primary">Add product</Link>} />
       <Flash error={sp.error} message={sp.message} />
       {!live && <p className="mb-5 rounded-lg border border-line bg-surface px-4 py-3 text-sm text-gray-700">Online payment is off. Customers can browse and fill a cart, but checkout opens only after the Razorpay keys are added in Vercel.</p>}
       <ShopTabs on="products" />
+      {(cats?.length ?? 0) > 0 && (
+        <form className="mb-4 flex flex-wrap items-center gap-2 text-sm">
+          <label htmlFor="category" className="font-medium">Category</label>
+          <select id="category" name="category" defaultValue={cat?.id ?? ''} className="input w-auto py-1.5">
+            <option value="">All categories</option>
+            {(cats ?? []).map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
+          </select>
+          <button className="btn-outline btn-sm">Show</button>
+        </form>
+      )}
       <div className="card overflow-x-auto">
         <table className="w-full min-w-[720px]">
           <thead className="border-b border-line bg-surface"><tr><th className="th">Product</th><th className="th">Category</th><th className="th">Price</th><th className="th">Stock</th><th className="th">In shop</th></tr></thead>
@@ -35,7 +49,7 @@ export default async function ShopAdmin({ searchParams }: { searchParams: Promis
                     <Link href={`/admin/shop/${p.id}`} className="font-semibold text-brand hover:underline">{p.name}</Link>
                   </div>
                 </td>
-                <td className="td">{p.category}</td>
+                <td className="td">{p.cat?.name ?? p.category}</td>
                 <td className="td font-semibold">{inr(p.price_inr)}</td>
                 <td className={`td ${p.stock === 0 ? 'font-semibold text-red-700' : ''}`}>{p.stock === 0 ? 'Out of stock' : p.stock}</td>
                 <td className="td">

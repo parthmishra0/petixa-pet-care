@@ -4,7 +4,10 @@ import { ImageField } from '@/components/admin/Fields';
 import MarkdownEditor from '@/components/admin/MarkdownEditor';
 import type { Product } from '@/lib/shop';
 
-export default function ProductForm({ product, categories = [] }: { product?: Product; categories?: string[] }) {
+type Cat = { id: string; name: string; is_active: boolean };
+
+export default function ProductForm({ product, categories, preset }: { product?: Pick<Product, 'id' | 'name' | 'slug' | 'description' | 'category_id' | 'price_inr' | 'mrp_inr' | 'image_url' | 'stock' | 'is_active' | 'sort_order'>; categories: Cat[]; preset?: string }) {
+  const chosen = product?.category_id ?? (categories.some((c) => c.id === preset) ? preset : '');
   return (
     <>
       <form action={saveProduct} className="space-y-5">
@@ -19,9 +22,12 @@ export default function ProductForm({ product, categories = [] }: { product?: Pr
           </div>
           <div className="grid gap-4 sm:grid-cols-3">
             <div>
-              <label className="label" htmlFor="category">Category</label>
-              <input id="category" name="category" list="shop-categories" defaultValue={product?.category ?? 'General'} className="input" />
-              <datalist id="shop-categories">{categories.map((c) => <option key={c} value={c} />)}</datalist>
+              <label className="label" htmlFor="category_id">Category</label>
+              <select id="category_id" name="category_id" required defaultValue={chosen ?? ''} className="input">
+                <option value="" disabled>Pick a category</option>
+                {categories.map((c) => <option key={c.id} value={c.id}>{c.name}{c.is_active ? '' : ' (hidden)'}</option>)}
+              </select>
+              <p className="mt-1 text-xs text-gray-500"><Link href="/admin/shop/categories" className="font-semibold text-brand underline">Add a category</Link></p>
             </div>
             <div><label className="label" htmlFor="slug">URL slug</label><input id="slug" name="slug" defaultValue={product?.slug} placeholder="built from the name" className="input font-mono" /></div>
             <div><label className="label" htmlFor="sort_order">Display order</label><input id="sort_order" name="sort_order" type="number" step={1} defaultValue={product?.sort_order ?? 0} className="input" /><p className="mt-1 text-xs text-gray-500">Lower numbers show first.</p></div>
