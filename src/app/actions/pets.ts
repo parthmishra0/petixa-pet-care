@@ -4,6 +4,7 @@ import crypto from 'node:crypto';
 import { revalidatePath } from 'next/cache';
 import { petSchema, firstError } from '@/lib/schemas';
 import { fail, done, requireUser } from '@/lib/utils';
+import { checkPetBasics, monthsSince } from '@/lib/petPhoto';
 
 const str = (f: FormData, k: string) => String(f.get(k) ?? '');
 const opt = (f: FormData, k: string) => {
@@ -35,14 +36,21 @@ function parsePet(formData: FormData, back: string) {
     medical_notes: str(formData, 'medical_notes'),
   });
   if (!parsed.success) fail(back, firstError(parsed.error));
-  return parsed.data!;
+  const date_of_birth = str(formData, 'date_of_birth').trim();
+  const identifying_marks = str(formData, 'identifying_marks').trim();
+  const problem = checkPetBasics(date_of_birth, identifying_marks);
+  if (problem) fail(back, problem);
+  return { ...parsed.data!, date_of_birth, identifying_marks, age_months: monthsSince(date_of_birth) };
 }
 
 export async function createPet(formData: FormData) {
   const { supabase, user } = await requireUser('/pets/new');
   const v = parsePet(formData, '/pets/new');
   const photo = await uploadPhoto(supabase, user.id, formData.get('photo'), '/pets/new');
+  if (!photo) fail('/pets/new', 'Add a photo of your pet');
   const { error } = await supabase.from('pets').insert({
+    date_of_birth: v.date_of_birth,
+    identifying_marks: v.identifying_marks,
     owner_id: user.id,
     name: v.name,
     species: v.species,
@@ -68,6 +76,8 @@ export async function updatePet(formData: FormData) {
   const v = parsePet(formData, back);
   const photo = await uploadPhoto(supabase, user.id, formData.get('photo'), back);
   const patch: Record<string, unknown> = {
+    date_of_birth: v.date_of_birth,
+    identifying_marks: v.identifying_marks,
     name: v.name,
     species: v.species,
     breed: v.breed || null,

@@ -2,12 +2,12 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
-import { Menu, X, Bell, MessageCircle, Phone, ArrowRight, ShieldCheck, Home as HomeIcon, Search, CalendarDays, PawPrint, User } from 'lucide-react';
+import { Menu, X, Bell, MessageCircle, Phone, ArrowRight, ShieldCheck, Home as HomeIcon, Inbox, CalendarDays, PawPrint, User } from 'lucide-react';
 
 /* Phone tab bar for pet parents: each tab lights up in its own colour. */
 const TABS = [
   { label: 'Home', href: '/', Icon: HomeIcon, on: 'text-brand', dot: 'bg-brand-soft' },
-  { label: 'Find care', href: '/providers', Icon: Search, on: 'text-walk', dot: 'bg-walk-soft' },
+  { label: 'Requests', href: '/requests', Icon: Inbox, on: 'text-walk', dot: 'bg-walk-soft' },
   { label: 'Bookings', href: '/bookings', Icon: CalendarDays, on: 'text-sit', dot: 'bg-sit-soft' },
   { label: 'Pets', href: '/pets', Icon: PawPrint, on: 'text-groom', dot: 'bg-groom-soft' },
   { label: 'Account', href: '/dashboard', Icon: User, on: 'text-aasra', dot: 'bg-aasra-soft' },

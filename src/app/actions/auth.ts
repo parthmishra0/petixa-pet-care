@@ -1,6 +1,7 @@
 'use server';
 
 import { redirect } from 'next/navigation';
+import { uploadPetPhoto, checkPetBasics, monthsSince } from '@/lib/petPhoto';
 import { revalidatePath } from 'next/cache';
 import { createClient } from '@/lib/supabase/server';
 import { loginSchema, signupSchema, emailSchema, resetSchema, onboardingSchema, petSchema, firstError } from '@/lib/schemas';
@@ -107,24 +108,36 @@ export async function completeOnboarding(formData: FormData) {
   if (!/^[1-9][0-9]{5}$/.test(str(formData, 'pincode').trim())) fail(`/onboarding${nq}`, 'Enter a valid 6-digit PIN code');
   const wantsHandler = formData.get('wants_handler') === 'on';
 
+  // Every pet parent adds their pet at sign-up: name, type, birth date, a mark to identify them and a photo.
   const petName = str(formData, 'pet_name').trim();
-  if (petName) {
-    const pet = petSchema.safeParse({
-      name: petName,
-      species: str(formData, 'pet_species') || 'dog',
-      breed: str(formData, 'pet_breed'),
-      age_months: str(formData, 'pet_age_months') || undefined,
-      weight_kg: undefined,
-      vaccination_status: str(formData, 'pet_vaccination') || 'unknown',
-    });
-    if (!pet.success) fail(`/onboarding${nq}`, firstError(pet.error));
+  if (!petName) fail(`/onboarding${nq}`, 'Enter your pet’s name');
+  const pet = petSchema.safeParse({
+    name: petName,
+    species: str(formData, 'pet_species') || 'dog',
+    breed: str(formData, 'pet_breed'),
+    age_months: undefined,
+    weight_kg: undefined,
+    vaccination_status: 'unknown',
+  });
+  if (!pet.success) fail(`/onboarding${nq}`, firstError(pet.error));
+  const dob = str(formData, 'pet_dob').trim();
+  const marks = str(formData, 'pet_marks').trim();
+  const problem = checkPetBasics(dob, marks);
+  if (problem) fail(`/onboarding${nq}`, problem);
+  const photo = await uploadPetPhoto(supabase, user!.id, formData.get('pet_photo'));
+  if (photo.error) fail(`/onboarding${nq}`, photo.error);
+  if (!photo.url) fail(`/onboarding${nq}`, 'Add a photo of your pet');
+  {
     const { error } = await supabase.from('pets').insert({
       owner_id: user!.id,
       name: pet.data!.name,
       species: pet.data!.species,
       breed: pet.data!.breed || null,
-      age_months: pet.data!.age_months ?? null,
-      vaccination_status: pet.data!.vaccination_status,
+      age_months: monthsSince(dob),
+      vaccination_status: 'unknown',
+      date_of_birth: dob,
+      identifying_marks: marks,
+      photo_url: photo.url,
     });
     if (error) fail(`/onboarding${nq}`, 'Could not save your pet. Please try again.');
   }

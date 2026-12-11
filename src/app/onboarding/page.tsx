@@ -40,18 +40,30 @@ export default async function OnboardingPage({ searchParams }: { searchParams: P
           </section>
           <section className="card space-y-4 p-6">
             <div>
-              <h2 className="font-semibold">Your first pet</h2>
-              <p className="text-xs text-gray-500">Optional. You can skip this and add pets later.</p>
+              <h2 className="font-semibold">Your pet</h2>
+              <p className="text-xs text-gray-500">Partners use these to recognise and care for your pet. All fields are needed.</p>
             </div>
-            <Field name="pet_name" label="Pet name" />
             <div className="grid gap-4 sm:grid-cols-2">
-              <SelectField name="pet_species" label="Species" options={['dog', 'cat', 'other']} defaultValue="dog" />
-              <Field name="pet_breed" label="Breed" placeholder="Labrador, Indie, Shih Tzu…" />
-              <Field name="pet_age_months" label="Age in months" type="number" />
-              <SelectField name="pet_vaccination" label="Vaccinations" options={['up_to_date', 'due_soon', 'overdue', 'unknown']} defaultValue="unknown" />
+              <Field name="pet_name" label="Pet name" required placeholder="Bruno" />
+              <SelectField name="pet_species" label="Pet type" options={[{ value: 'dog', label: 'Dog' }, { value: 'cat', label: 'Cat' }, { value: 'other', label: 'Other' }]} defaultValue="dog" />
+              <div>
+                <label htmlFor="pet_dob" className="label">Date of birth</label>
+                <input id="pet_dob" name="pet_dob" type="date" required max={new Date().toISOString().slice(0, 10)} className="input" />
+                <p className="mt-1 text-xs text-gray-500">If you are not sure, pick your best guess.</p>
+              </div>
+              <Field name="pet_breed" label="Breed (optional)" placeholder="Labrador, Indie, Shih Tzu…" />
+            </div>
+            <div>
+              <label htmlFor="pet_marks" className="label">A mark to identify them</label>
+              <input id="pet_marks" name="pet_marks" required minLength={2} maxLength={300} className="input" placeholder="White patch on the chest, left ear folds down" />
+            </div>
+            <div>
+              <label htmlFor="pet_photo" className="label">Photo of your pet</label>
+              <input id="pet_photo" name="pet_photo" type="file" required accept="image/jpeg,image/png,image/webp" className="block w-full text-sm file:mr-4 file:rounded-full file:border-0 file:bg-brand-soft file:px-4 file:py-2 file:text-sm file:font-semibold file:text-brand" />
+              <p className="mt-1 text-xs text-gray-500">JPG, PNG or WebP, up to 5 MB.</p>
             </div>
           </section>
-          <button className="btn-primary btn-lg w-full">Finish and go to my dashboard</button>
+          <button className="btn-primary btn-lg w-full">Finish sign-up</button>
         </form>
       </div>
     </div>

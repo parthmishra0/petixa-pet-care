@@ -1,0 +1,454 @@
+'use client';
+
+import Link from 'next/link';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import {
+  X, Heart, Send, Info, HelpCircle, ArrowLeft, MapPin, PawPrint, RotateCcw, Inbox, CalendarDays, Hand, Sparkles,
+} from 'lucide-react';
+import { sendMatchRequest } from '@/app/actions/match';
+import { SLOTS, type DeckCard, type SwipeService } from '@/lib/swipe';
+
+type Pet = { id: string; name: string; photo_url: string | null };
+type Props = { service: SwipeService; cards: DeckCard[]; pets: Pet[]; demo: boolean; signedIn: boolean };
+type Dir = 'left' | 'right' | 'up';
+
+const INTRO_KEY = 'px-swipe-intro-v1';
+const skipKey = (k: string) => `px-skip-${k}`;
+const DAY: Record<string, string> = { mon: 'Mon', tue: 'Tue', wed: 'Wed', thu: 'Thu', fri: 'Fri', sat: 'Sat', sun: 'Sun' };
+const PETS: Record<string, string> = { dogs: 'Dogs', cats: 'Cats', both: 'Dogs and cats' };
+const THRESHOLD = 110;
+
+const todayIso = () => {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+};
+const niceDate = (iso: string) => (iso ? new Date(`${iso}T12:00:00`).toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short' }) : '');
+const initials = (n: string) => n.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]!.toUpperCase()).join('');
+
+export default function SwipeFlow({ service, cards, pets, demo, signedIn }: Props) {
+  const isVet = service.type === 'vet';
+  const [step, setStep] = useState<'ask' | 'deck'>('ask');
+  const [petId, setPetId] = useState(pets[0]?.id ?? '');
+  const [date, setDate] = useState('');
+  const [slot, setSlot] = useState<string>(isVet ? 'asap' : 'morning');
+  const [problem, setProblem] = useState('');
+  const [formError, setFormError] = useState('');
+  const [intro, setIntro] = useState(false);
+  const [introStep, setIntroStep] = useState(0);
+  const [skipped, setSkipped] = useState<string[]>([]);
+  const [gone, setGone] = useState<string[]>([]);
+  const [drag, setDrag] = useState({ x: 0, y: 0, active: false });
+  const [leaving, setLeaving] = useState<Dir | null>(null);
+  const [profile, setProfile] = useState<DeckCard | null>(null);
+  const [messageFor, setMessageFor] = useState<DeckCard | null>(null);
+  const [message, setMessage] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [toast, setToast] = useState('');
+  const start = useRef<{ x: number; y: number; id: number } | null>(null);
+  const toastTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    setDate(todayIso());
+    try { setSkipped(JSON.parse(localStorage.getItem(skipKey(service.key)) ?? '[]')); } catch { /* ignore */ }
+  }, [service.key]);
+
+  const queue = useMemo(() => cards.filter((c) => !skipped.includes(c.id) && !gone.includes(c.id)), [cards, skipped, gone]);
+  const top = queue[0];
+  const pet = pets.find((p) => p.id === petId);
+
+  const say = useCallback((t: string) => {
+    setToast(t);
+    if (toastTimer.current) clearTimeout(toastTimer.current);
+    toastTimer.current = setTimeout(() => setToast(''), 4200);
+  }, []);
+
+  const openDeck = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (isVet && problem.trim().length < 3) { setFormError('Tell the vet in a few words what is happening'); return; }
+    if (slot !== 'asap' && !date) { setFormError('Pick a day'); return; }
+    setFormError('');
+    setStep('deck');
+    try { if (!localStorage.getItem(INTRO_KEY)) { setIntroStep(0); setIntro(true); } } catch { setIntro(true); }
+  };
+
+  const closeIntro = () => {
+    setIntro(false);
+    try { localStorage.setItem(INTRO_KEY, '1'); } catch { /* ignore */ }
+  };
+
+  const act = useCallback(async (dir: Dir, card: DeckCard) => {
+    if (dir === 'up') { setMessage(''); setMessageFor(card); return; }
+    if (dir === 'left') {
+      const next = [...skipped, card.id];
+      setSkipped(next);
+      try { localStorage.setItem(skipKey(service.key), JSON.stringify(next)); } catch { /* ignore */ }
+      return;
+    }
+    setGone((g) => [...g, card.id]);
+    if (demo || card.sample) { say(`Sample only: in the app this sends a request to ${card.full_name}. Nothing was sent.`); return; }
+    const res = await sendMatchRequest({
+      providerId: card.id, petId, service: service.key, kind: 'request',
+      date: slot === 'asap' ? todayIso() : date, slot, note: isVet ? problem : undefined,
+    });
+    if (res.ok) say(`Request sent to ${card.full_name}. You can book once they confirm the time and charges.`);
+    else { setGone((g) => g.filter((id) => id !== card.id)); say(res.error ?? 'That did not go through. Please try again.'); }
+  }, [skipped, service.key, demo, say, petId, slot, date, isVet, problem]);
+
+  const fling = useCallback((dir: Dir) => {
+    if (!top || leaving) return;
+    if (dir === 'up') { setDrag({ x: 0, y: 0, active: false }); act('up', top); return; }
+    const reduce = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    setLeaving(dir);
+    const card = top;
+    setTimeout(() => { setLeaving(null); setDrag({ x: 0, y: 0, active: false }); act(dir, card); }, reduce ? 0 : 220);
+  }, [top, leaving, act]);
+
+  // Keyboard: arrows swipe, Enter opens the profile.
+  useEffect(() => {
+    if (step !== 'deck' || intro || profile || messageFor) return;
+    const onKey = (e: KeyboardEvent) => {
+      const t = e.target as HTMLElement;
+      if (t && ['INPUT', 'TEXTAREA', 'SELECT'].includes(t.tagName)) return;
+      if (e.key === 'ArrowRight') { e.preventDefault(); fling('right'); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); fling('left'); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); fling('up'); }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [step, intro, profile, messageFor, fling]);
+
+  const onDown = (e: React.PointerEvent) => {
+    if (leaving) return;
+    (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
+    start.current = { x: e.clientX, y: e.clientY, id: e.pointerId };
+    setDrag({ x: 0, y: 0, active: true });
+  };
+  const onMove = (e: React.PointerEvent) => {
+    if (!start.current || start.current.id !== e.pointerId) return;
+    setDrag({ x: e.clientX - start.current.x, y: e.clientY - start.current.y, active: true });
+  };
+  const onUp = (e: React.PointerEvent) => {
+    if (!start.current || start.current.id !== e.pointerId) return;
+    const { x, y } = { x: e.clientX - start.current.x, y: e.clientY - start.current.y };
+    start.current = null;
+    if (Math.abs(x) < 6 && Math.abs(y) < 6) { setDrag({ x: 0, y: 0, active: false }); if (top) setProfile(top); return; }
+    if (y < -THRESHOLD && Math.abs(y) > Math.abs(x)) return fling('up');
+    if (x > THRESHOLD) return fling('right');
+    if (x < -THRESHOLD) return fling('left');
+    setDrag({ x: 0, y: 0, active: false });
+  };
+
+  const sendMessage = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const card = messageFor;
+    if (!card || message.trim().length < 2) return;
+    if (demo || card.sample) { setMessageFor(null); say('Sample only: in the app your message goes straight to the partner. Nothing was sent.'); return; }
+    setBusy(true);
+    const res = await sendMatchRequest({ providerId: card.id, petId, service: service.key, kind: 'message', date: slot === 'asap' ? todayIso() : date, slot, note: message });
+    setBusy(false);
+    if (res.ok) { setMessageFor(null); say(`Message sent to ${card.full_name}. Their reply shows in My requests.`); }
+    else say(res.error ?? 'That did not go through. Please try again.');
+  };
+
+  const resetSkipped = () => {
+    setSkipped([]);
+    setGone([]);
+    try { localStorage.removeItem(skipKey(service.key)); } catch { /* ignore */ }
+  };
+
+  // Card movement while dragging or leaving.
+  const out = leaving === 'right' ? 'translate(140%, -4%) rotate(18deg)' : leaving === 'left' ? 'translate(-140%, -4%) rotate(-18deg)' : '';
+  const live = `translate(${drag.x}px, ${Math.min(drag.y, 40)}px) rotate(${drag.x / 18}deg)`;
+  const hint = (v: number) => Math.max(0, Math.min(1, v / THRESHOLD));
+  const whenText = slot === 'asap' ? 'Right now' : `${niceDate(date)} · ${SLOTS.find((s) => s.value === slot)?.label ?? ''}`;
+
+  return (
+    <div className={`relative min-h-[calc(100dvh-4rem)] ${service.soft} pb-28 lg:pb-12`}>
+      {/* Top bar */}
+      <div className="container-page flex items-center justify-between gap-3 pt-4">
+        <Link href="/" className="press grid h-10 w-10 place-items-center rounded-full bg-white shadow-sm" aria-label="Back to all services"><ArrowLeft className="h-5 w-5" aria-hidden /></Link>
+        <h1 className={`text-lg font-semibold ${service.ink}`}>{service.title}</h1>
+        <button type="button" onClick={() => { setIntroStep(0); setIntro(true); }} className="press grid h-10 w-10 place-items-center rounded-full bg-white shadow-sm" aria-label="How swiping works"><HelpCircle className="h-5 w-5" aria-hidden /></button>
+      </div>
+
+      {demo && (
+        <div className="container-page mt-3">
+          <p className="mx-auto flex max-w-md items-center gap-2 rounded-full bg-white px-4 py-2 text-xs font-medium text-muted shadow-sm">
+            <Sparkles className="h-3.5 w-3.5 shrink-0 text-brand" aria-hidden />
+            Sample profiles to show how it works. Nothing is sent.
+            {!signedIn && <Link href={`/signup?next=/find/${service.key}`} className="ml-auto shrink-0 font-semibold text-brand">Sign up</Link>}
+          </p>
+        </div>
+      )}
+
+      {step === 'deck' && (
+        <div className="container-page mt-3 flex justify-center">
+          <button type="button" onClick={() => setStep('ask')} className="press inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm shadow-sm">
+            <PawPrint className={`h-4 w-4 ${service.ink}`} aria-hidden />
+            <span className="font-semibold">{pet?.name ?? 'Your pet'}</span>
+            <span className="text-muted">· {whenText}</span>
+            <span className="font-semibold text-brand">Change</span>
+          </button>
+        </div>
+      )}
+
+      {/* Deck */}
+      {step === 'deck' && (
+        <div className="container-page mt-5">
+          <div className="relative mx-auto h-[min(64dvh,34rem)] max-w-sm select-none">
+            {queue.length === 0 ? (
+              <div className="grid h-full place-items-center rounded-[1.75rem] bg-white p-8 text-center shadow-sm">
+                <div>
+                  <span className={`mx-auto grid h-14 w-14 place-items-center rounded-full ${service.tile}`}><Inbox className="h-6 w-6" aria-hidden /></span>
+                  {cards.length === 0 ? (
+                    <>
+                      <h2 className="mt-4 text-xl font-semibold">No {service.title.toLowerCase()} partners near you yet</h2>
+                      <p className="mt-2 text-sm text-muted">Petixa can find and vet someone in your area for you.</p>
+                      <div className="mt-5 flex flex-col gap-2">
+                        <Link href="/providers#appoint" className="btn-primary">Ask Petixa to find someone</Link>
+                        <Link href={`/find/${service.key}?demo=1`} className="btn-outline">See how it works with samples</Link>
+                      </div>
+                    </>
+                  ) : (
+                    <>
+                      <h2 className="mt-4 text-xl font-semibold">You have seen everyone near you</h2>
+                      <p className="mt-2 text-sm text-muted">Partners you selected will confirm the time and charges before anything is booked.</p>
+                      <div className="mt-5 flex flex-col gap-2">
+                        <Link href="/requests" className="btn-primary">See my requests</Link>
+                        <button type="button" onClick={resetSkipped} className="btn-outline"><RotateCcw className="h-4 w-4" aria-hidden />Show skipped partners again</button>
+                      </div>
+                    </>
+                  )}
+                </div>
+              </div>
+            ) : (
+              queue.slice(0, 3).reverse().map((c) => {
+                const i = queue.indexOf(c);
+                const isTop = i === 0;
+                const style: React.CSSProperties = isTop
+                  ? { transform: leaving ? out : live, transition: drag.active ? 'none' : 'transform 220ms cubic-bezier(.2,.8,.2,1)', touchAction: 'none', zIndex: 3 }
+                  : { transform: `translateY(${i * 12}px) scale(${1 - i * 0.04})`, transition: 'transform 220ms ease', zIndex: 3 - i };
+                return (
+                  <article
+                    key={c.id}
+                    style={style}
+                    className={`absolute inset-0 flex flex-col overflow-hidden rounded-[1.75rem] bg-white shadow-[0_12px_32px_-12px_rgba(29,25,21,.35)] ${isTop ? 'cursor-grab active:cursor-grabbing' : 'pointer-events-none'}`}
+                    aria-hidden={!isTop}
+                    aria-label={isTop ? `${c.full_name}, ${c.area}. Swipe right to select, left to skip, up to message.` : undefined}
+                    onPointerDown={isTop ? onDown : undefined}
+                    onPointerMove={isTop ? onMove : undefined}
+                    onPointerUp={isTop ? onUp : undefined}
+                    onPointerCancel={isTop ? () => { start.current = null; setDrag({ x: 0, y: 0, active: false }); } : undefined}
+                  >
+                    <div className={`relative flex-1 ${service.tile}`}>
+                      {c.photo_url ? (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img src={c.photo_url} alt="" className="absolute inset-0 h-full w-full object-cover" draggable={false} />
+                      ) : (
+                        <span className="absolute inset-0 grid place-items-center font-display text-7xl font-semibold opacity-80">{initials(c.full_name)}</span>
+                      )}
+                      {c.sample && <span className="absolute left-4 top-4 rounded-full bg-white/90 px-3 py-1 text-xs font-semibold text-ink">Sample profile</span>}
+                      {isTop && (
+                        <>
+                          <span style={{ opacity: hint(drag.x) }} className="absolute right-4 top-4 rotate-6 rounded-xl border-2 border-aasra bg-white/90 px-3 py-1 text-sm font-bold uppercase tracking-wide text-aasra">Select</span>
+                          <span style={{ opacity: hint(-drag.x) }} className="absolute left-4 top-4 -rotate-6 rounded-xl border-2 border-brand bg-white/90 px-3 py-1 text-sm font-bold uppercase tracking-wide text-brand">Skip</span>
+                          <span style={{ opacity: hint(-drag.y) }} className="absolute inset-x-0 top-6 mx-auto w-max rounded-xl border-2 border-sit bg-white/90 px-3 py-1 text-sm font-bold uppercase tracking-wide text-sit">Message</span>
+                        </>
+                      )}
+                    </div>
+                    <div className="p-5">
+                      <div className="flex items-start justify-between gap-3">
+                        <div className="min-w-0">
+                          <h2 className="truncate text-xl font-semibold">{c.full_name}</h2>
+                          <p className="mt-0.5 flex items-center gap-1 text-sm text-muted"><MapPin className="h-3.5 w-3.5 shrink-0" aria-hidden />{c.area}{c.distance_km != null ? ` · ${c.distance_km} km away` : ''}</p>
+                        </div>
+                        <p className="shrink-0 text-right text-sm"><span className="text-muted">from</span><br /><span className="text-lg font-semibold">₹{c.starting_rate_inr}</span></p>
+                      </div>
+                      {c.headline && <p className="mt-2 line-clamp-2 text-sm">{c.headline}</p>}
+                      <div className="mt-3 flex flex-wrap gap-1.5 text-xs font-medium">
+                        <span className={`rounded-full px-2.5 py-1 ${service.tile}`}>{c.experience_years} {c.experience_years === 1 ? 'year' : 'years'} experience</span>
+                        {c.pet_types && <span className="rounded-full bg-sunken px-2.5 py-1">{PETS[c.pet_types] ?? c.pet_types}</span>}
+                        {isTop && <button type="button" onPointerDown={(e) => e.stopPropagation()} onClick={() => setProfile(c)} className="ml-auto inline-flex items-center gap-1 rounded-full px-2 py-1 text-brand"><Info className="h-3.5 w-3.5" aria-hidden />Profile</button>}
+                      </div>
+                    </div>
+                  </article>
+                );
+              })
+            )}
+          </div>
+
+          {queue.length > 0 && (
+            <div className="mx-auto mt-6 flex max-w-sm items-start justify-center gap-6">
+              <SwipeButton label="Skip" onClick={() => fling('left')} className="h-14 w-14 text-brand"><X className="h-6 w-6" aria-hidden /></SwipeButton>
+              <SwipeButton label="Message" onClick={() => fling('up')} className="h-12 w-12 text-sit"><Send className="h-5 w-5" aria-hidden /></SwipeButton>
+              <SwipeButton label="Select" onClick={() => fling('right')} className="h-14 w-14 text-aasra"><Heart className="h-6 w-6" aria-hidden /></SwipeButton>
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* Step 1: the short form */}
+      {step === 'ask' && (
+        <Sheet label={isVet ? 'Tell the vet what is happening' : `When do you need ${service.short.toLowerCase()}?`} onClose={undefined}>
+          <form onSubmit={openDeck} className="space-y-5">
+            <div>
+              <p className={`text-sm font-semibold ${service.ink}`}>{service.title}</p>
+              <h2 className="mt-1 text-2xl font-semibold tracking-tight">{isVet ? 'What is happening?' : 'When do you need help?'}</h2>
+            </div>
+            {pets.length > 1 && (
+              <fieldset>
+                <legend className="label">For</legend>
+                <div className="flex flex-wrap gap-2">
+                  {pets.map((p) => (
+                    <label key={p.id} className={`press cursor-pointer rounded-full border px-4 py-2 text-sm font-medium ${petId === p.id ? 'border-ink bg-ink text-white' : 'border-line bg-white'}`}>
+                      <input type="radio" name="pet" value={p.id} checked={petId === p.id} onChange={() => setPetId(p.id)} className="sr-only" />{p.name}
+                    </label>
+                  ))}
+                </div>
+              </fieldset>
+            )}
+            {isVet && (
+              <div>
+                <label htmlFor="problem" className="label">In a few words</label>
+                <input id="problem" value={problem} onChange={(e) => setProblem(e.target.value)} maxLength={200} className="input" placeholder="Vomiting since morning, not eating" />
+              </div>
+            )}
+            <fieldset>
+              <legend className="label">{isVet ? 'When' : 'Time of day'}</legend>
+              <div className="flex flex-wrap gap-2">
+                {(isVet ? [{ value: 'asap', label: 'Right now' }, ...SLOTS] : SLOTS).map((s) => (
+                  <label key={s.value} className={`press cursor-pointer rounded-full border px-4 py-2 text-sm font-medium ${slot === s.value ? `border-transparent ${service.solid} text-white` : 'border-line bg-white'}`}>
+                    <input type="radio" name="slot" value={s.value} checked={slot === s.value} onChange={() => setSlot(s.value)} className="sr-only" />{s.label}
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+            {slot !== 'asap' && (
+              <div>
+                <label htmlFor="date" className="label">Day</label>
+                <div className="relative">
+                  <CalendarDays className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" aria-hidden />
+                  <input id="date" type="date" value={date} min={todayIso()} onChange={(e) => setDate(e.target.value)} className="input pl-9" />
+                </div>
+              </div>
+            )}
+            {formError && <p className="text-sm font-medium text-brand" role="alert">{formError}</p>}
+            <button className="btn-primary btn-lg w-full">Show partners near me</button>
+          </form>
+        </Sheet>
+      )}
+
+      {/* First-time guide */}
+      {intro && <Intro step={introStep} setStep={setIntroStep} onDone={closeIntro} service={service} />}
+
+      {/* Full profile */}
+      {profile && (
+        <Sheet label={`${profile.full_name} profile`} onClose={() => setProfile(null)}>
+          <div className="flex items-center gap-4">
+            <span className={`grid h-16 w-16 shrink-0 place-items-center overflow-hidden rounded-2xl font-display text-2xl font-semibold ${service.tile}`}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              {profile.photo_url ? <img src={profile.photo_url} alt="" className="h-full w-full object-cover" /> : initials(profile.full_name)}
+            </span>
+            <div className="min-w-0">
+              <h2 className="text-xl font-semibold">{profile.full_name}</h2>
+              <p className="text-sm text-muted">{profile.area}{profile.distance_km != null ? ` · ${profile.distance_km} km away` : ''}</p>
+            </div>
+          </div>
+          {profile.headline && <p className="mt-4 font-medium">{profile.headline}</p>}
+          {profile.bio && <p className="mt-2 text-sm leading-relaxed text-muted">{profile.bio}</p>}
+          <dl className="mt-4 grid grid-cols-2 gap-3 text-sm">
+            <div className="rounded-xl bg-sunken p-3"><dt className="text-muted">Starts from</dt><dd className="font-semibold">₹{profile.starting_rate_inr}</dd></div>
+            <div className="rounded-xl bg-sunken p-3"><dt className="text-muted">Experience</dt><dd className="font-semibold">{profile.experience_years} {profile.experience_years === 1 ? 'year' : 'years'}</dd></div>
+            {profile.pet_types && <div className="rounded-xl bg-sunken p-3"><dt className="text-muted">Looks after</dt><dd className="font-semibold">{PETS[profile.pet_types] ?? profile.pet_types}</dd></div>}
+            {!!profile.available_days?.length && <div className="rounded-xl bg-sunken p-3"><dt className="text-muted">Available</dt><dd className="font-semibold">{profile.available_days.map((d) => DAY[d] ?? d).join(', ')}</dd></div>}
+          </dl>
+          <p className="mt-4 text-xs text-muted">The final charge is confirmed by the partner before you book.</p>
+          <div className="mt-5 grid grid-cols-3 gap-2">
+            <button type="button" onClick={() => { setProfile(null); fling('left'); }} className="btn-outline">Skip</button>
+            <button type="button" onClick={() => { setProfile(null); fling('up'); }} className="btn-outline">Message</button>
+            <button type="button" onClick={() => { setProfile(null); fling('right'); }} className="btn-primary">Select</button>
+          </div>
+        </Sheet>
+      )}
+
+      {/* Swipe up: message now */}
+      {messageFor && (
+        <Sheet label={`Message ${messageFor.full_name}`} onClose={() => setMessageFor(null)}>
+          <form onSubmit={sendMessage} className="space-y-4">
+            <h2 className="text-xl font-semibold">Message {messageFor.full_name}</h2>
+            <div>
+              <label htmlFor="msg" className="label">Your message</label>
+              <textarea id="msg" value={message} onChange={(e) => setMessage(e.target.value)} maxLength={500} rows={4} className="input" placeholder={`Hi, are you free for ${pet?.name ?? 'my pet'} ${slot === 'asap' ? 'right now' : `on ${niceDate(date)}`}?`} autoFocus />
+            </div>
+            <button disabled={busy || message.trim().length < 2} className="btn-primary w-full disabled:opacity-50"><Send className="h-4 w-4" aria-hidden />{busy ? 'Sending…' : 'Send message'}</button>
+          </form>
+        </Sheet>
+      )}
+
+      <div aria-live="polite" className="pointer-events-none fixed inset-x-0 bottom-24 z-50 flex justify-center px-4 lg:bottom-8">
+        {toast && <p className="pointer-events-auto max-w-sm rounded-2xl bg-ink px-4 py-3 text-sm text-white shadow-lg">{toast}</p>}
+      </div>
+    </div>
+  );
+}
+
+function SwipeButton({ label, onClick, className, children }: { label: string; onClick: () => void; className: string; children: React.ReactNode }) {
+  return (
+    <div className="flex flex-col items-center gap-1.5">
+      <button type="button" onClick={onClick} aria-label={label} className={`press grid place-items-center rounded-full bg-white shadow-[0_6px_18px_-8px_rgba(29,25,21,.45)] ${className}`}>{children}</button>
+      <span className="text-xs font-medium text-muted">{label}</span>
+    </div>
+  );
+}
+
+function Sheet({ label, onClose, children }: { label: string; onClose?: () => void; children: React.ReactNode }) {
+  useEffect(() => {
+    if (!onClose) return;
+    const k = (e: KeyboardEvent) => e.key === 'Escape' && onClose();
+    window.addEventListener('keydown', k);
+    return () => window.removeEventListener('keydown', k);
+  }, [onClose]);
+  return (
+    <div className="fixed inset-0 z-[60] flex items-end justify-center sm:items-center" role="dialog" aria-modal="true" aria-label={label}>
+      <div className="absolute inset-0 bg-ink/40 motion-safe:animate-[fade_.2s_ease]" onClick={onClose} />
+      <div className="relative max-h-[90dvh] w-full max-w-md overflow-y-auto rounded-t-[1.75rem] bg-white p-6 pb-8 shadow-xl motion-safe:animate-[sheet_.25s_cubic-bezier(.2,.8,.2,1)] sm:rounded-[1.75rem]">
+        <span className="mx-auto mb-4 block h-1.5 w-10 rounded-full bg-line sm:hidden" aria-hidden />
+        {onClose && <button type="button" onClick={onClose} className="absolute right-4 top-4 grid h-9 w-9 place-items-center rounded-full bg-sunken" aria-label="Close"><X className="h-4 w-4" aria-hidden /></button>}
+        {children}
+      </div>
+    </div>
+  );
+}
+
+const STEPS: Array<{ title: string; text: string; anim: string; icon: typeof Heart; tone: string }> = [
+  { title: 'Swipe right to select', text: 'This sends your request. Nothing is booked until the partner confirms they are free and tells you the charges.', anim: 'demo-right', icon: Heart, tone: 'text-aasra' },
+  { title: 'Swipe left to skip', text: 'The partner is hidden for now. You can bring skipped partners back at the end.', anim: 'demo-left', icon: X, tone: 'text-brand' },
+  { title: 'Swipe up to message', text: 'Ask a question right away, before you decide.', anim: 'demo-up', icon: Send, tone: 'text-sit' },
+  { title: 'Tap a card to see the full profile', text: 'See their experience, days and starting price. The buttons under the cards do the same as swiping.', anim: 'demo-tap', icon: Hand, tone: 'text-ink' },
+];
+
+function Intro({ step, setStep, onDone, service }: { step: number; setStep: (n: number) => void; onDone: () => void; service: SwipeService }) {
+  const s = STEPS[step]!;
+  const last = step === STEPS.length - 1;
+  return (
+    <div className="fixed inset-0 z-[70] flex items-end justify-center bg-ink/60 sm:items-center" role="dialog" aria-modal="true" aria-label="How swiping works">
+      <div className="w-full max-w-md rounded-t-[1.75rem] bg-white p-6 pb-8 sm:rounded-[1.75rem]">
+        <p className="text-sm font-semibold text-brand">How it works · {step + 1} of {STEPS.length}</p>
+        <div className={`relative mx-auto mt-4 grid h-44 place-items-center overflow-hidden rounded-2xl ${service.soft}`}>
+          <div key={s.anim} className="demo-card grid h-32 w-24 place-items-center rounded-2xl bg-white shadow-md" style={{ animation: `${s.anim} 1.8s ease-in-out infinite` }}>
+            <s.icon className={`h-8 w-8 ${s.tone}`} aria-hidden />
+          </div>
+        </div>
+        <h2 className="mt-5 text-2xl font-semibold tracking-tight">{s.title}</h2>
+        <p className="mt-2 text-muted">{s.text}</p>
+        <div className="mt-5 flex items-center gap-1.5" aria-hidden>
+          {STEPS.map((_, i) => <span key={i} className={`h-1.5 rounded-full transition-all ${i === step ? 'w-6 bg-brand' : 'w-1.5 bg-line'}`} />)}
+        </div>
+        <div className="mt-6 flex gap-2">
+          {!last && <button type="button" onClick={onDone} className="btn-outline flex-1">Skip guide</button>}
+          <button type="button" onClick={() => (last ? onDone() : setStep(step + 1))} className="btn-primary flex-1">{last ? 'Show me partners' : 'Next'}</button>
+        </div>
+      </div>
+    </div>
+  );
+}

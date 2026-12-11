@@ -5,8 +5,10 @@ import { MeetGreet, NgoStrip, VettingRoadmap, Guarantees, Impact, CalculatorSect
 import { getPage } from '@/lib/content';
 import { getSiteSettings, whatsappLink, DEFAULT_SEO_TITLE } from '@/lib/theme';
 import { pageMeta, defaultDescription, businessLd } from '@/lib/seo';
-import { Hero, MatcherSection, ProvidersTeaser, Trust, Services, How, Rescues, Testimonials, Faq, Cta } from '@/components/sections';
+import { MatcherSection, ProvidersTeaser, Trust, Services, How, Rescues, Testimonials, Faq, Cta } from '@/components/sections';
 import HomeTabs from '@/components/HomeTabs';
+import ServiceTiles from '@/components/ServiceTiles';
+import { getSessionProfile } from '@/lib/utils';
 import JsonLd from '@/components/JsonLd';
 
 export async function generateMetadata() {
@@ -25,7 +27,7 @@ const PANELS: { id: string; label: string; hint: string; keys: string[] }[] = [
 ];
 
 export default async function Landing() {
-  const [sections, data, rateHints, { theme, general }, ld, stats] = await Promise.all([getPage('home'), getLandingData(), getRateHints(), getSiteSettings(), businessLd(), getPublicStats()]);
+  const [sections, data, rateHints, { general }, ld, stats, session] = await Promise.all([getPage('home'), getLandingData(), getRateHints(), getSiteSettings(), businessLd(), getPublicStats(), getSessionProfile()]);
   const wa = whatsappLink(general.whatsapp);
   const on = new Map(sections.filter((x) => x.enabled).map((x) => [x.key, x.content]));
   const render = (key: string): React.ReactNode => {
@@ -47,12 +49,12 @@ export default async function Landing() {
   };
   const panels = PANELS.map((p) => ({ id: p.id, label: p.label, hint: p.hint, node: <>{p.keys.map((k) => <Fragment key={k}>{render(k)}</Fragment>)}</>, has: p.keys.some((k) => on.has(k)) }))
     .filter((p) => p.has).map(({ has, ...p }) => p);
-  const hero = on.get('hero');
+  const first = String(session.profile?.full_name ?? '').trim().split(/\s+/)[0] || null;
   return (
     <>
       <JsonLd data={ld} />
       <JsonLd data={{ '@context': 'https://schema.org', '@type': 'WebSite', name: general.site_name, url: ld.url }} />
-      {hero && <div><Hero c={hero} layout={theme.hero} stats={stats} /></div>}
+      <ServiceTiles name={first} />
       <HomeTabs panels={panels} />
     </>
   );
