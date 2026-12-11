@@ -185,7 +185,7 @@ export default function SwipeFlow({ service, cards, pets, demo, signedIn }: Prop
         <div className="container-page mt-3 flex justify-center">
           <button type="button" onClick={() => setStep('ask')} className="press inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm shadow-sm">
             <PawPrint className={`h-4 w-4 ${service.ink}`} aria-hidden />
-            <span className="font-semibold first-letter:uppercase">{pet?.name ?? 'Your pet'}</span>
+            <span className="inline-block font-semibold first-letter:uppercase">{pet?.name ?? 'Your pet'}</span>
             <span className="text-muted">· {whenText}</span>
             <span className="font-semibold text-brand">Change</span>
           </button>
