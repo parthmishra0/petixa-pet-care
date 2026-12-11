@@ -3,6 +3,7 @@ import { publicClient } from '@/lib/supabase/public';
 
 const SANS = 'ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif';
 export const FONTS = {
+  friendly: { label: 'Friendly (Bricolage + Figtree)', body: `var(--font-figtree), ${SANS}`, head: `var(--font-bricolage), ${SANS}` },
   modern: { label: 'Modern sans', body: SANS, head: SANS },
   rounded: { label: 'Warm rounded', body: 'ui-rounded, "SF Pro Rounded", "Hiragino Maru Gothic ProN", "Varela Round", Nunito, Quicksand, system-ui, sans-serif', head: 'ui-rounded, "SF Pro Rounded", "Hiragino Maru Gothic ProN", "Varela Round", Nunito, Quicksand, system-ui, sans-serif' },
   editorial: { label: 'Clean editorial', body: SANS, head: 'Georgia, "Times New Roman", Times, serif' },
@@ -12,6 +13,7 @@ export type FontKey = keyof typeof FONTS;
 export const ROUNDNESS = {
   sharp: { label: 'Sharp', btn: '0.25rem', card: '0.25rem', input: '0.25rem' },
   soft: { label: 'Soft', btn: '0.5rem', card: '0.5rem', input: '0.5rem' },
+  friendly: { label: 'Friendly', btn: '0.875rem', card: '1.375rem', input: '0.75rem' },
   pill: { label: 'Pill', btn: '9999px', card: '1.5rem', input: '1rem' },
 } as const;
 export type RoundKey = keyof typeof ROUNDNESS;
@@ -36,8 +38,8 @@ export type General = {
 
 export const DEFAULT_LOGO = '/petixa-logo.png';
 export const DEFAULT_THEME: Theme = {
-  primary: '#EA3829', accent: '#18181B', background: '#FAF8F5', text: '#18181B',
-  font: 'modern', roundness: 'soft', hero: 'split',
+  primary: '#CF2B1A', accent: '#1D1915', background: '#FDF9F6', text: '#1D1915',
+  font: 'friendly', roundness: 'friendly', hero: 'split',
   logo_url: DEFAULT_LOGO, logo_height: 40, favicon_url: '', og_image_url: '',
 };
 export const DEFAULT_GENERAL: General = {

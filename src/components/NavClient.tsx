@@ -2,7 +2,16 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
-import { Menu, X, Bell, MessageCircle, Phone, ArrowRight, ShieldCheck } from 'lucide-react';
+import { Menu, X, Bell, MessageCircle, Phone, ArrowRight, ShieldCheck, Home as HomeIcon, Search, CalendarDays, PawPrint, User } from 'lucide-react';
+
+/* Phone tab bar for pet parents: each tab lights up in its own colour. */
+const TABS = [
+  { label: 'Home', href: '/', Icon: HomeIcon, on: 'text-brand', dot: 'bg-brand-soft' },
+  { label: 'Find care', href: '/providers', Icon: Search, on: 'text-walk', dot: 'bg-walk-soft' },
+  { label: 'Bookings', href: '/bookings', Icon: CalendarDays, on: 'text-sit', dot: 'bg-sit-soft' },
+  { label: 'Pets', href: '/pets', Icon: PawPrint, on: 'text-groom', dot: 'bg-groom-soft' },
+  { label: 'Account', href: '/dashboard', Icon: User, on: 'text-aasra', dot: 'bg-aasra-soft' },
+] as const;
 
 export type NavLink = { label: string; href: string };
 type Props = {
@@ -56,7 +65,7 @@ export default function NavClient({ logo, drawerLogo, links, account, role, hasP
 
   return (
     <>
-      <header className="sticky top-0 z-50 h-16 border-b border-gray-100 bg-white/95 backdrop-blur-md">
+      <header className="sticky top-0 z-50 h-16 border-b border-line/70 bg-white/90 backdrop-blur-md">
         <div className="container-page flex h-full items-center justify-between gap-4">
           <Link href="/" aria-label="Petixa home" className="-ml-1 flex min-h-11 items-center rounded-md px-1">{logo}</Link>
 
@@ -134,7 +143,7 @@ export default function NavClient({ logo, drawerLogo, links, account, role, hasP
             )}
           </nav>
 
-          <div className="shrink-0 space-y-3 border-t border-gray-100 bg-[#FAF9F6] px-4 pb-[max(1rem,env(safe-area-inset-bottom))] pt-4">
+          <div className="shrink-0 space-y-3 border-t border-gray-100 bg-sunken px-4 pb-[max(1rem,env(safe-area-inset-bottom))] pt-4">
             {joinable && (
               <div className={`grid gap-2 ${provider ? 'grid-cols-2' : 'grid-cols-1'}`}>
                 {provider && <Link href="/providers/apply" className="btn-primary btn-lg w-full !px-3 text-center">Become a Partner</Link>}
@@ -161,6 +170,23 @@ export default function NavClient({ logo, drawerLogo, links, account, role, hasP
           </div>
         </div>
       </div>
+      {signedIn && role === 'pet_parent' && !path.startsWith('/admin') && (
+        <nav id="tabbar" aria-label="App" className="no-print fixed inset-x-0 bottom-0 z-40 border-t border-line bg-white/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md lg:hidden">
+          <ul className="mx-auto grid max-w-md grid-cols-5">
+            {TABS.map((t) => {
+              const on = t.href === '/' ? path === '/' : path.startsWith(t.href);
+              return (
+                <li key={t.href}>
+                  <Link href={t.href} aria-current={on ? 'page' : undefined} className={`flex min-h-16 flex-col items-center justify-center gap-0.5 text-[11px] font-semibold transition-colors duration-150 ${on ? t.on : 'text-muted hover:text-ink'}`}>
+                    <span className={`grid h-7 w-12 place-items-center rounded-full transition-colors duration-150 ${on ? t.dot : ''}`}><t.Icon className="h-5 w-5" aria-hidden /></span>
+                    {t.label}
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </nav>
+      )}
     </>
   );
 }
