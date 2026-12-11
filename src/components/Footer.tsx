@@ -28,7 +28,7 @@ export default async function Footer() {
       </div>
       <div className="border-t border-white/10 py-5 text-center text-xs text-gray-400">
         © {new Date().getFullYear()} {general.site_name}. All rights reserved.
-        <span className="mt-1 block"><Link href="/privacy" className="hover:text-white">Privacy policy</Link> · <Link href="/terms" className="hover:text-white">Terms of service</Link></span>
+        <span className="mt-1 block"><Link href="/privacy" className="hover:text-white">Privacy policy</Link> · <Link href="/terms" className="hover:text-white">Terms of service</Link> · <Link href="/delete-account" className="hover:text-white">Delete your account</Link></span>
         {c.legal_note ? <span className="mt-1 block">{String(c.legal_note)}</span> : null}
       </div>
     </footer>

@@ -6,7 +6,7 @@ export const revalidate = 3600;
 
 // Only the pages visitors can open without signing in: the welcome page, the blog, How Petixa works and the legal pages.
 const STATIC: Array<[string, MetadataRoute.Sitemap[number]['changeFrequency'], number]> = [
-  ['/', 'weekly', 1], ['/how-it-works', 'monthly', 0.8], ['/blog', 'weekly', 0.8], ['/about', 'monthly', 0.6], ['/contact', 'monthly', 0.6], ['/privacy', 'yearly', 0.2], ['/terms', 'yearly', 0.2],
+  ['/', 'weekly', 1], ['/how-it-works', 'monthly', 0.8], ['/blog', 'weekly', 0.8], ['/about', 'monthly', 0.6], ['/contact', 'monthly', 0.6], ['/privacy', 'yearly', 0.2], ['/terms', 'yearly', 0.2], ['/delete-account', 'yearly', 0.2],
 ];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {

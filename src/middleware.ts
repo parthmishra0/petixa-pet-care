@@ -5,7 +5,7 @@ const PRIVATE = ['/dashboard', '/pets', '/bookings', '/partner', '/admin', '/onb
 const STAFF_HOME: Record<string, string> = { admin: '/admin', handler: '/partner', city_host: '/partner', pet_parent: '/dashboard' };
 const AUTH_PAGES = ['/login', '/signup', '/forgot-password'];
 /** Like Facebook: visitors see only these pages. Everything else opens after they sign in. */
-const PUBLIC = ['/', '/login', '/signup', '/forgot-password', '/reset-password', '/privacy', '/terms', '/about', '/contact', '/how-it-works', '/blog', '/admin/login'];
+const PUBLIC = ['/', '/login', '/signup', '/forgot-password', '/reset-password', '/privacy', '/terms', '/delete-account', '/about', '/contact', '/how-it-works', '/blog', '/admin/login'];
 // The blog and How Petixa works stay open so Google can list them.
 const isPublic = (p: string) => PUBLIC.includes(p) || p.startsWith('/auth/') || p.startsWith('/blog/');
 
