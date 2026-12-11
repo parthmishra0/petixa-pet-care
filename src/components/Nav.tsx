@@ -44,7 +44,7 @@ export default async function Nav() {
     { label: 'Contact', href: '/contact' },
   ];
   const account: NavLink[] = [];
-  if (partnerApp) account.push({ label: 'Partner profile', href: '/providers/apply' });
+  if (partnerApp) account.push({ label: 'Partner profile', href: '/jobs/profile' });
   else if (role === 'pet_parent') account.push({ label: 'My dashboard', href: '/dashboard' }, { label: 'My pets', href: '/pets' }, { label: 'Bookings', href: '/bookings' });
   if (role === 'handler' || role === 'city_host') account.push({ label: 'Partner workspace', href: '/partner' });
   if (role === 'admin') account.push({ label: 'Bookings', href: '/bookings' });

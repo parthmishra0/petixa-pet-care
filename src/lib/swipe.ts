@@ -53,6 +53,7 @@ export type DeckCard = {
   available_days: string[] | null;
   pet_types: string | null;
   photo_url: string | null;
+  photos?: string[] | null;
   distance_km: number | null;
   sample?: boolean;
 };

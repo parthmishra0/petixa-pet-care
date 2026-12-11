@@ -5,6 +5,7 @@ import Nav from '@/components/Nav';
 import Footer from '@/components/Footer';
 import Announcement from '@/components/Announcement';
 import WhatsAppButton from '@/components/WhatsAppButton';
+import { PawBackdrop } from '@/components/art';
 import { getSiteSettings, themeCss, SITE_URL, whatsappLink, DEFAULT_SEO_TITLE } from '@/lib/theme';
 import { defaultDescription } from '@/lib/seo';
 
@@ -41,6 +42,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <style dangerouslySetInnerHTML={{ __html: themeCss(theme) }} />
       </head>
       <body className="flex min-h-screen flex-col font-sans">
+        <PawBackdrop />
         <Announcement />
         <Nav />
         <main className="flex-1">{children}</main>

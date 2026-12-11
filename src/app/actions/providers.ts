@@ -8,6 +8,27 @@ import { saveLocationFromForm } from '@/lib/location';
 
 const str = (f: FormData, k: string) => String(f.get(k) ?? '');
 
+function parsePhotos(formData: FormData): string[] {
+  try {
+    const v = JSON.parse(str(formData, 'photos') || '[]');
+    return Array.isArray(v) ? v.filter((u): u is string => typeof u === 'string').slice(0, 8) : [];
+  } catch {
+    return [];
+  }
+}
+
+/** A partner replaces their profile photos (4 to 8). */
+export async function savePartnerPhotos(formData: FormData) {
+  const back = '/jobs/profile';
+  const photos = parsePhotos(formData);
+  if (photos.length < 4) fail(back, 'Add at least 4 photos of yourself');
+  const { supabase } = await requireUser(back);
+  const { error } = await supabase.rpc('set_provider_photos', { p_photos: photos });
+  if (error) fail(back, error.message.length < 120 ? error.message : 'Your photos could not be saved. Please try again.');
+  revalidatePath('/jobs');
+  done(back, 'Your photos are saved.');
+}
+
 export async function applyProvider(formData: FormData) {
   const services: Array<{ title: string; price_inr: string; unit: string }> = [];
   for (let i = 0; i < 3; i++) {
@@ -43,9 +64,13 @@ export async function applyProvider(formData: FormData) {
     services,
   });
   if (!parsed.success) fail('/providers/apply', firstError(parsed.error));
+  const photos = parsePhotos(formData);
+  if (photos.length < 4) fail('/providers/apply', 'Add at least 4 photos of yourself');
   const { supabase } = await requireUser('/providers/apply');
   const { error } = await supabase.rpc('submit_provider', { p: { ...parsed.data!, website: str(formData, 'website') } });
   if (error) fail('/providers/apply', 'We could not save your profile. Please check the details and try again.');
+  const { error: photoErr } = await supabase.rpc('set_provider_photos', { p_photos: photos });
+  if (photoErr) console.error('set_provider_photos failed', photoErr.code, photoErr.message);
   await saveLocationFromForm(supabase, formData);
   done('/providers/apply', 'Your application has been submitted for manual review. Shortlisted candidates will be contacted by the Petixa team to schedule a manual interview before approval. Approved partners must also complete Petixa’s mandatory partner training before their profile goes live.');
 }

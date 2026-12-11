@@ -18,6 +18,7 @@ const PARTNER_TABS = [
   { label: 'Jobs', href: '/jobs', Icon: Briefcase, on: 'text-walk', dot: 'bg-walk-soft' },
   { label: 'Chats', href: '/chats', Icon: MessageCircle, on: 'text-sit', dot: 'bg-sit-soft' },
   { label: 'Alerts', href: '/notifications', Icon: Bell, on: 'text-brand', dot: 'bg-brand-soft' },
+  { label: 'Profile', href: '/jobs/profile', Icon: User, on: 'text-groom', dot: 'bg-groom-soft' },
 ] as const;
 
 export type NavLink = { label: string; href: string };
@@ -181,9 +182,9 @@ export default function NavClient({ logo, drawerLogo, links, account, role, hasP
       </div>
       {signedIn && isPartner && (partnerApp || partnerPage) && !path.startsWith('/admin') && (
         <nav id="tabbar" aria-label="Partner app" className="no-print fixed inset-x-0 bottom-0 z-40 border-t border-line bg-white/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md lg:hidden">
-          <ul className="mx-auto grid max-w-md grid-cols-3">
+          <ul className="mx-auto grid max-w-md grid-cols-4">
             {PARTNER_TABS.map((t) => {
-              const on = path === t.href || path.startsWith(t.href + '/') || (t.href === '/chats' && path.startsWith('/chat/'));
+              const on = t.href === '/jobs' ? path === '/jobs' : path === t.href || path.startsWith(t.href + '/') || (t.href === '/chats' && path.startsWith('/chat/'));
               return (
                 <li key={t.href}>
                   <Link href={t.href} aria-current={on ? 'page' : undefined} className={`relative flex min-h-16 flex-col items-center justify-center gap-0.5 text-[11px] font-semibold transition-colors duration-150 ${on ? t.on : 'text-muted hover:text-ink'}`}>

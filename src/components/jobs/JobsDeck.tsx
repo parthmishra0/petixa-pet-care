@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { X, Check, MessageCircle, CalendarDays, MapPin, PawPrint, Tag, Clock, Briefcase } from 'lucide-react';
 import { acceptJob, passJob } from '@/app/actions/match';
+import { SampleScene, WagTail, PetPair } from '@/components/art';
 import { SERVICE_LABEL, SERVICE_TONE, whenText, dayCount, petAge, type JobCard } from '@/lib/jobs';
 
 type Dir = 'left' | 'right' | 'up';
@@ -139,10 +140,11 @@ export default function JobsDeck({ jobs, demo, rate }: { jobs: JobCard[]; demo: 
   return (
     <div>
       <div className="relative mx-auto h-[min(66dvh,36rem)] max-w-sm select-none">
+        <WagTail className="absolute -left-7 bottom-10 z-0 h-20 w-auto -scale-x-100" />
         {queue.length === 0 ? (
-          <div className="grid h-full place-items-center rounded-[1.75rem] bg-white p-8 text-center shadow-sm">
+          <div className="relative z-10 grid h-full place-items-center rounded-[1.75rem] bg-white p-8 text-center shadow-[0_18px_40px_-20px_rgba(29,25,21,.4)] ring-1 ring-black/5">
             <div>
-              <span className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-walk-soft text-walk"><Briefcase className="h-6 w-6" aria-hidden /></span>
+              <PetPair className="mx-auto" />
               <p className="mt-4 text-lg font-semibold">No new jobs right now</p>
               <p className="mt-1 text-sm text-muted">When a pet parent near you swipes right on you, the job shows up here and you get an alert.</p>
             </div>
@@ -158,38 +160,37 @@ export default function JobsDeck({ jobs, demo, rate }: { jobs: JobCard[]; demo: 
             return (
               <article key={job.id} aria-hidden={!isTop} style={style}
                 onPointerDown={isTop ? onDown : undefined} onPointerMove={isTop ? onMove : undefined} onPointerUp={isTop ? onUp : undefined} onPointerCancel={isTop ? () => { start.current = null; setDrag({ x: 0, y: 0, active: false }); } : undefined}
-                className={`absolute inset-0 flex cursor-grab flex-col overflow-hidden rounded-[1.75rem] bg-white shadow-lg ring-1 ring-black/5 active:cursor-grabbing ${isTop ? '' : 'pointer-events-none'}`}>
-                <div className={`relative h-[44%] shrink-0 ${tone.soft}`}>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  {job.pet_photo ? <img src={job.pet_photo} alt={`Photo of ${job.pet_name ?? 'the pet'}`} draggable={false} className="h-full w-full object-cover" />
-                    : <span className={`grid h-full place-items-center ${tone.ink}`}><PawPrint className="h-16 w-16 opacity-60" aria-hidden /></span>}
-                  <span className={`absolute left-4 top-4 rounded-full px-3 py-1 text-xs font-semibold shadow-sm ${tone.chip}`}>{SERVICE_LABEL[job.service] ?? job.service}</span>
-                  {job.sample && <span className="absolute right-4 top-4 rounded-full bg-white/90 px-3 py-1 text-xs font-semibold text-muted">Sample</span>}
-                  {isTop && (
-                    <>
-                      <span style={{ opacity: hint(drag.x) }} className="absolute right-4 top-14 -rotate-6 rounded-lg border-4 border-aasra bg-white/90 px-3 py-1 text-xl font-bold uppercase text-aasra">Take</span>
-                      <span style={{ opacity: hint(-drag.x) }} className="absolute left-4 top-14 rotate-6 rounded-lg border-4 border-brand bg-white/90 px-3 py-1 text-xl font-bold uppercase text-brand">Pass</span>
-                      <span style={{ opacity: hint(-drag.y) }} className="absolute inset-x-0 bottom-3 mx-auto w-max rounded-lg border-4 border-sit bg-white/90 px-3 py-1 text-lg font-bold uppercase text-sit">Details</span>
-                    </>
-                  )}
-                </div>
-                <div className="flex min-h-0 flex-1 flex-col gap-3 p-5">
+                className={`absolute inset-0 cursor-grab overflow-hidden rounded-[1.75rem] bg-ink shadow-[0_22px_44px_-20px_rgba(29,25,21,.6)] active:cursor-grabbing ${isTop ? '' : 'pointer-events-none'}`}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                {job.pet_photo ? <img src={job.pet_photo} alt={`Photo of ${job.pet_name ?? 'the pet'}`} draggable={false} className="absolute inset-0 h-full w-full object-cover" />
+                  : <SampleScene i={job.pet_species === 'cat' ? 1 : Number(job.id.slice(-1)) === 2 ? 2 : 0} />}
+                <span className={`absolute left-4 top-4 z-10 rounded-full px-3 py-1 text-xs font-semibold shadow-sm ${tone.chip}`}>{SERVICE_LABEL[job.service] ?? job.service}</span>
+                {job.sample && <span className="absolute right-4 top-4 z-10 rounded-full bg-white/90 px-3 py-1 text-xs font-semibold text-muted">Sample</span>}
+                {isTop && (
+                  <>
+                    <span style={{ opacity: hint(drag.x) }} className="absolute left-5 top-16 z-20 inline-flex -rotate-[16deg] items-center gap-1.5 rounded-xl border-[5px] border-[#2BD07B] px-3 py-1 font-display text-3xl font-extrabold uppercase tracking-wider text-[#2BD07B]"><PawPrint className="h-7 w-7" strokeWidth={2.5} aria-hidden />Take</span>
+                    <span style={{ opacity: hint(-drag.x) }} className="absolute right-5 top-16 z-20 rotate-[16deg] rounded-xl border-[5px] border-[#FF4F5E] px-3 py-1 font-display text-3xl font-extrabold uppercase tracking-wider text-[#FF4F5E]">Pass</span>
+                    <span style={{ opacity: hint(-drag.y) }} className="absolute inset-x-0 bottom-52 z-20 mx-auto w-max -rotate-3 rounded-xl border-[5px] border-[#3BA4FF] px-3 py-1 font-display text-3xl font-extrabold uppercase tracking-wider text-[#3BA4FF]">Details</span>
+                  </>
+                )}
+                <div aria-hidden className="absolute inset-x-0 bottom-0 h-[66%] bg-gradient-to-t from-black/90 via-black/50 to-transparent" />
+                <div className="absolute inset-x-0 bottom-0 z-10 space-y-2.5 p-5 text-white">
                   <div>
-                    <h2 className="text-2xl font-semibold tracking-tight first-letter:uppercase">{job.pet_name ?? 'A pet'}</h2>
-                    <p className="text-sm text-muted">{[job.pet_species ? job.pet_species[0]!.toUpperCase() + job.pet_species.slice(1) : '', petAge(job.pet_dob)].filter(Boolean).join(', ')}</p>
+                    <h2 className="font-display text-[1.75rem] font-extrabold leading-tight first-letter:uppercase">{job.pet_name ?? 'A pet'}</h2>
+                    <p className="text-sm text-white/85">{[job.pet_species ? job.pet_species[0]!.toUpperCase() + job.pet_species.slice(1) : '', petAge(job.pet_dob)].filter(Boolean).join(', ')}</p>
                   </div>
-                  <div className={`flex items-start gap-3 rounded-2xl px-4 py-3 ${tone.soft}`}>
-                    <CalendarDays className={`mt-0.5 h-5 w-5 shrink-0 ${tone.ink}`} aria-hidden />
+                  <div className="flex items-start gap-2.5 rounded-2xl bg-white/15 px-3.5 py-2.5 backdrop-blur-sm">
+                    <CalendarDays className="mt-0.5 h-5 w-5 shrink-0" aria-hidden />
                     <div>
                       <p className="font-semibold">{whenText(job) || 'Date to be agreed'}</p>
-                      {job.service !== 'vet' && job.end_date && job.end_date !== job.preferred_date && <p className="text-sm text-muted">{dayCount(job)} days</p>}
+                      {job.service !== 'vet' && job.end_date && job.end_date !== job.preferred_date && <p className="text-sm text-white/80">{dayCount(job)} days</p>}
                     </div>
                   </div>
-                  <ul className="space-y-1.5 text-sm">
-                    <li className="flex items-center gap-2"><MapPin className="h-4 w-4 shrink-0 text-muted" aria-hidden />{job.parent_name}{job.parent_area ? `, ${job.parent_area}` : ''}</li>
-                    {job.pet_marks && <li className="flex items-start gap-2"><Tag className="mt-0.5 h-4 w-4 shrink-0 text-muted" aria-hidden /><span className="line-clamp-1">{job.pet_marks}</span></li>}
+                  <ul className="space-y-1 text-sm text-white/90">
+                    <li className="flex items-center gap-2"><MapPin className="h-4 w-4 shrink-0" aria-hidden />{job.parent_name}{job.parent_area ? `, ${job.parent_area}` : ''}</li>
+                    {job.pet_marks && <li className="flex items-start gap-2"><Tag className="mt-0.5 h-4 w-4 shrink-0" aria-hidden /><span className="line-clamp-1">{job.pet_marks}</span></li>}
                   </ul>
-                  {job.note && <p className="line-clamp-2 rounded-xl bg-sunken px-3 py-2 text-sm">“{job.note}”</p>}
+                  {job.note && <p className="line-clamp-2 text-sm italic text-white/90">“{job.note}”</p>}
                 </div>
               </article>
             );
@@ -198,10 +199,10 @@ export default function JobsDeck({ jobs, demo, rate }: { jobs: JobCard[]; demo: 
       </div>
 
       {top && (
-        <div className="mx-auto mt-5 flex max-w-sm items-center justify-center gap-5">
-          <button type="button" onClick={() => fling('left')} aria-label={`Pass on ${top.pet_name ?? 'this job'}`} className="press grid h-16 w-16 place-items-center rounded-full bg-white text-brand shadow-md"><X className="h-7 w-7" aria-hidden /></button>
-          <button type="button" onClick={() => fling('up')} aria-label="Job details and chat" className="press grid h-12 w-12 place-items-center rounded-full bg-white text-sit shadow-md"><MessageCircle className="h-5 w-5" aria-hidden /></button>
-          <button type="button" onClick={() => fling('right')} aria-label={`Take the job for ${top.pet_name ?? 'this pet'}`} className="press grid h-16 w-16 place-items-center rounded-full bg-aasra text-white shadow-md"><Check className="h-7 w-7" aria-hidden /></button>
+        <div className="mx-auto mt-6 flex max-w-sm items-center justify-center gap-5">
+          <button type="button" onClick={() => fling('left')} aria-label={`Pass on ${top.pet_name ?? 'this job'}`} title="Pass" style={{ transform: `scale(${1 + hint(-drag.x) * 0.18})` }} className="grid h-16 w-16 place-items-center rounded-full bg-white text-[#FF4F5E] shadow-[0_8px_22px_-10px_rgba(29,25,21,.55)] ring-1 ring-black/5 transition-transform duration-150 hover:scale-110 active:scale-95"><X className="h-8 w-8" strokeWidth={3} aria-hidden /></button>
+          <button type="button" onClick={() => fling('up')} aria-label="Job details and chat" title="Details" style={{ transform: `scale(${1 + hint(-drag.y) * 0.18})` }} className="grid h-12 w-12 place-items-center rounded-full bg-white text-[#3BA4FF] shadow-[0_8px_22px_-10px_rgba(29,25,21,.55)] ring-1 ring-black/5 transition-transform duration-150 hover:scale-110 active:scale-95"><MessageCircle className="h-5 w-5" strokeWidth={2.5} aria-hidden /></button>
+          <button type="button" onClick={() => fling('right')} aria-label={`Take the job for ${top.pet_name ?? 'this pet'}`} title="Take" style={{ transform: `scale(${1 + hint(drag.x) * 0.18})` }} className="grid h-16 w-16 place-items-center rounded-full bg-white text-[#2BD07B] shadow-[0_8px_22px_-10px_rgba(29,25,21,.55)] ring-1 ring-black/5 transition-transform duration-150 hover:scale-110 active:scale-95"><Check className="h-8 w-8" strokeWidth={3} aria-hidden /></button>
         </div>
       )}
       {top && <p className="mt-3 text-center text-xs text-muted">Swipe right to take it, left to pass, up for details and chat.</p>}

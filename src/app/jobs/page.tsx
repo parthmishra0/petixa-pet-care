@@ -1,10 +1,11 @@
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
-import { Briefcase, MessageCircle, Phone, CalendarDays, Sparkles, Clock, CheckCircle2 } from 'lucide-react';
+import { Briefcase, MessageCircle, Phone, CalendarDays, Sparkles, Clock, CheckCircle2, Camera } from 'lucide-react';
 import { getSessionProfile } from '@/lib/utils';
 import { Flash } from '@/components/ui';
 import LiveRefresh from '@/components/LiveRefresh';
 import JobsDeck from '@/components/jobs/JobsDeck';
+import { WalkingPaws } from '@/components/art';
 import { getPartner, sampleJobs, whenText, SERVICE_LABEL, SERVICE_TONE, type JobCard } from '@/lib/jobs';
 
 export const metadata = { title: 'Jobs' };
@@ -40,13 +41,15 @@ export default async function JobsPage({ searchParams }: { searchParams: Promise
   const first = (partner?.full_name ?? '').split(' ')[0];
 
   return (
-    <div className="min-h-[calc(100dvh-4rem)] bg-walk-soft/60 pb-28 lg:pb-12">
+    <div className="relative min-h-[calc(100dvh-4rem)] overflow-x-clip bg-page pb-28 lg:pb-12">
       {user && <LiveRefresh userId={user.id} />}
-      <div className="container-page max-w-2xl pt-5">
+      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-72 bg-walk-soft opacity-70 [mask-image:linear-gradient(to_bottom,black,transparent)]" />
+      <WalkingPaws className="pointer-events-none absolute -right-10 top-48 hidden w-80 -rotate-[150deg] sm:block" tone="text-walk/10" />
+      <div className="container-page relative max-w-2xl pt-5">
         <div className="flex items-end justify-between gap-3">
           <div>
             <p className="text-sm font-semibold text-walk">Petixa Partner</p>
-            <h1 className="text-3xl font-semibold tracking-tight">{first ? `Hi ${first}` : 'Jobs near you'}</h1>
+            <h1 className="font-display text-3xl font-extrabold tracking-tight">{first ? `Hi ${first}` : 'Jobs near you'}</h1>
           </div>
           {fresh.length > 0 && <span className="rounded-full bg-white px-3 py-1.5 text-sm font-semibold shadow-sm">{fresh.length} new</span>}
         </div>
@@ -78,7 +81,20 @@ export default async function JobsPage({ searchParams }: { searchParams: Promise
           </div>
         )}
 
-        {(demo || partner) && (
+        {!demo && partner && (partner.photos?.length ?? 0) < 4 && (
+          <div className="mt-4 rounded-[1.75rem] bg-white p-5 shadow-sm">
+            <div className="flex items-start gap-3">
+              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-brand-soft text-brand"><Camera className="h-5 w-5" aria-hidden /></span>
+              <div>
+                <h2 className="text-lg font-semibold">Add at least 4 photos to get jobs</h2>
+                <p className="mt-0.5 text-sm text-muted">Pet parents only see partners with 4 or more photos. You have {partner.photos?.length ?? 0}.</p>
+              </div>
+            </div>
+            <Link href="/jobs/profile" className="btn-primary mt-4 w-full">Add my photos</Link>
+          </div>
+        )}
+
+        {(demo || (partner && (partner.photos?.length ?? 0) >= 4)) && (
           <section aria-labelledby="new-jobs" className="mt-6">
             <h2 id="new-jobs" className="sr-only">New jobs</h2>
             <JobsDeck jobs={fresh} demo={demo} rate={partner?.starting_rate_inr ?? (demo ? 300 : null)} />

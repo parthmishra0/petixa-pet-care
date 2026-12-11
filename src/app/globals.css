@@ -100,3 +100,19 @@ svg.lucide { stroke-width: 1.75; }
 @keyframes demo-up { 0%, 20% { transform: none } 55% { transform: translateY(-38%) } 85%, 100% { transform: none } }
 @keyframes demo-tap { 0%, 30% { transform: none } 45% { transform: scale(.92) } 60%, 100% { transform: none } }
 @media (prefers-reduced-motion: reduce) { .demo-card { animation: none !important } }
+
+/* Paw and tail motion. Off for visitors who ask for reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes sway { 0%, 100% { transform: rotate(-6deg); } 50% { transform: rotate(7deg); } }
+  .sway { transform-box: fill-box; transform-origin: 20% 100%; animation: sway 3.2s ease-in-out infinite; }
+  @keyframes paw-walk { 0% { opacity: 0; transform: scale(.6); } 8% { opacity: 1; transform: none; } 55% { opacity: 1; } 75%, 100% { opacity: 0; } }
+  .paw-walk { opacity: 0; transform-box: fill-box; transform-origin: center; animation: paw-walk 4.8s ease-out infinite; animation-delay: calc(var(--i, 0) * 0.32s); }
+  @keyframes paw-pop { 0% { opacity: 0; transform: scale(.4) rotate(-12deg); } 30% { opacity: 1; transform: scale(1.08) rotate(0); } 70% { opacity: 1; transform: scale(1); } 100% { opacity: 0; transform: scale(1.25); } }
+  .paw-pop { animation: paw-pop .9s cubic-bezier(.2,.8,.2,1) both; }
+  @keyframes paw-fly { 0% { opacity: 0; transform: translate(0, 0) scale(.5); } 25% { opacity: 1; } 100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(1) rotate(var(--r)); } }
+  .paw-fly { animation: paw-fly .9s ease-out both; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .paw-walk { opacity: .7; }
+  .paw-pop, .paw-fly { display: none; }
+}

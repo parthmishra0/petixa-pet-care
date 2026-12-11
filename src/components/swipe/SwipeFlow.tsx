@@ -3,8 +3,9 @@
 import Link from 'next/link';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
-  X, Heart, Send, Info, HelpCircle, ArrowLeft, MapPin, PawPrint, RotateCcw, Inbox, CalendarDays, Hand, Sparkles,
+  X, Heart, Send, HelpCircle, ArrowLeft, MapPin, PawPrint, RotateCcw, Inbox, CalendarDays, Hand, Sparkles, ChevronUp, Undo2, Briefcase,
 } from 'lucide-react';
+import { WagTail, CatTail, WalkingPaws, SampleScene, PetPair, Paw } from '@/components/art';
 import { sendMatchRequest } from '@/app/actions/match';
 import { SLOTS, type DeckCard, type SwipeService } from '@/lib/swipe';
 
@@ -23,6 +24,7 @@ const todayIso = () => {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 };
 const niceDate = (iso: string) => (iso ? new Date(`${iso}T12:00:00`).toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short' }) : '');
+const pics = (c: DeckCard): string[] => (c.sample ? ['1', '2', '3', '4'] : c.photos?.length ? c.photos : c.photo_url ? [c.photo_url] : []);
 const initials = (n: string) => n.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]!.toUpperCase()).join('');
 
 export default function SwipeFlow({ service, cards, pets, demo, signedIn }: Props) {
@@ -45,6 +47,9 @@ export default function SwipeFlow({ service, cards, pets, demo, signedIn }: Prop
   const [message, setMessage] = useState('');
   const [busy, setBusy] = useState(false);
   const [toast, setToast] = useState('');
+  const [photoIdx, setPhotoIdx] = useState(0);
+  const [lastSkip, setLastSkip] = useState<string | null>(null);
+  const [burst, setBurst] = useState(0);
   const start = useRef<{ x: number; y: number; id: number } | null>(null);
   const toastTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -56,6 +61,7 @@ export default function SwipeFlow({ service, cards, pets, demo, signedIn }: Prop
   const queue = useMemo(() => cards.filter((c) => !skipped.includes(c.id) && !gone.includes(c.id)), [cards, skipped, gone]);
   const top = queue[0];
   const pet = pets.find((p) => p.id === petId);
+  useEffect(() => { setPhotoIdx(0); }, [top?.id]);
 
   const say = useCallback((t: string) => {
     setToast(t);
@@ -83,10 +89,13 @@ export default function SwipeFlow({ service, cards, pets, demo, signedIn }: Prop
     if (dir === 'left') {
       const next = [...skipped, card.id];
       setSkipped(next);
+      setLastSkip(card.id);
       try { localStorage.setItem(skipKey(service.key), JSON.stringify(next)); } catch { /* ignore */ }
       return;
     }
     setGone((g) => [...g, card.id]);
+    setLastSkip(null);
+    setBurst((b) => b + 1);
     if (demo || card.sample) { say(`Sample only: in the app this sends a request to ${card.full_name}. Nothing was sent.`); return; }
     const res = await sendMatchRequest({
       providerId: card.id, petId, service: service.key, kind: 'request',
@@ -133,7 +142,18 @@ export default function SwipeFlow({ service, cards, pets, demo, signedIn }: Prop
     if (!start.current || start.current.id !== e.pointerId) return;
     const { x, y } = { x: e.clientX - start.current.x, y: e.clientY - start.current.y };
     start.current = null;
-    if (Math.abs(x) < 6 && Math.abs(y) < 6) { setDrag({ x: 0, y: 0, active: false }); if (top) setProfile(top); return; }
+    if (Math.abs(x) < 6 && Math.abs(y) < 6) {
+      setDrag({ x: 0, y: 0, active: false });
+      if (!top) return;
+      // Like Tinder: tap the left or right edge to flip photos, tap the middle to open the profile.
+      const r = (e.currentTarget as HTMLElement).getBoundingClientRect();
+      const fx = (e.clientX - r.left) / r.width;
+      const n = pics(top).length;
+      if (n > 1 && fx < 0.33) { setPhotoIdx((i) => Math.max(0, i - 1)); return; }
+      if (n > 1 && fx > 0.67) { setPhotoIdx((i) => Math.min(n - 1, i + 1)); return; }
+      setProfile(top);
+      return;
+    }
     if (y < -THRESHOLD && Math.abs(y) > Math.abs(x)) return fling('up');
     if (x > THRESHOLD) return fling('right');
     if (x < -THRESHOLD) return fling('left');
@@ -152,6 +172,14 @@ export default function SwipeFlow({ service, cards, pets, demo, signedIn }: Prop
     else say(res.error ?? 'That did not go through. Please try again.');
   };
 
+  const rewind = () => {
+    if (!lastSkip) return;
+    const next = skipped.filter((id) => id !== lastSkip);
+    setSkipped(next);
+    setLastSkip(null);
+    try { localStorage.setItem(skipKey(service.key), JSON.stringify(next)); } catch { /* ignore */ }
+  };
+
   const resetSkipped = () => {
     setSkipped([]);
     setGone([]);
@@ -166,17 +194,25 @@ export default function SwipeFlow({ service, cards, pets, demo, signedIn }: Prop
   const whenText = slot === 'asap' ? 'Right now' : `${range} · ${SLOTS.find((s) => s.value === slot)?.label ?? ''}`;
 
   return (
-    <div className={`relative min-h-[calc(100dvh-4rem)] ${service.soft} pb-28 lg:pb-12`}>
+    <div className="relative min-h-[calc(100dvh-4rem)] overflow-x-clip bg-page pb-28 lg:pb-12">
+      {/* Soft colour wash and paw trails behind everything */}
+      <div aria-hidden className={`pointer-events-none absolute inset-x-0 top-0 h-72 ${service.soft} opacity-70 [mask-image:linear-gradient(to_bottom,black,transparent)]`} />
+      <WalkingPaws className="pointer-events-none absolute -left-6 top-40 hidden w-80 rotate-[24deg] sm:block" tone="text-ink/[0.06]" />
+      <WalkingPaws className="pointer-events-none absolute -right-10 bottom-24 hidden w-80 -rotate-[156deg] sm:block" tone="text-brand/[0.08]" />
+
       {/* Top bar */}
-      <div className="container-page flex items-center justify-between gap-3 pt-4">
-        <Link href="/" className="press grid h-10 w-10 place-items-center rounded-full bg-white shadow-sm" aria-label="Back to all services"><ArrowLeft className="h-5 w-5" aria-hidden /></Link>
-        <h1 className={`text-lg font-semibold ${service.ink}`}>{service.title}</h1>
-        <button type="button" onClick={() => { setIntroStep(0); setIntro(true); }} className="press grid h-10 w-10 place-items-center rounded-full bg-white shadow-sm" aria-label="How swiping works"><HelpCircle className="h-5 w-5" aria-hidden /></button>
+      <div className="container-page relative flex items-center justify-between gap-3 pt-4">
+        <Link href="/" className="press grid h-10 w-10 place-items-center rounded-full bg-white shadow-sm ring-1 ring-black/5" aria-label="Back to all services"><ArrowLeft className="h-5 w-5" aria-hidden /></Link>
+        <h1 className="flex items-center gap-1.5 font-display text-xl font-extrabold tracking-tight">
+          <PawPrint className="h-5 w-5 text-brand" aria-hidden />
+          <span className="bg-gradient-to-r from-[#FF6F5E] to-brand bg-clip-text text-transparent">{service.title}</span>
+        </h1>
+        <button type="button" onClick={() => { setIntroStep(0); setIntro(true); }} className="press grid h-10 w-10 place-items-center rounded-full bg-white shadow-sm ring-1 ring-black/5" aria-label="How swiping works"><HelpCircle className="h-5 w-5" aria-hidden /></button>
       </div>
 
       {demo && (
-        <div className="container-page mt-3">
-          <p className="mx-auto flex max-w-md items-center gap-2 rounded-full bg-white px-4 py-2 text-xs font-medium text-muted shadow-sm">
+        <div className="container-page relative mt-3">
+          <p className="mx-auto flex max-w-md items-center gap-2 rounded-full bg-white px-4 py-2 text-xs font-medium text-muted shadow-sm ring-1 ring-black/5">
             <Sparkles className="h-3.5 w-3.5 shrink-0 text-brand" aria-hidden />
             Sample profiles to show how it works. Nothing is sent.
             {!signedIn && <Link href={`/signup?next=/find/${service.key}`} className="ml-auto shrink-0 font-semibold text-brand">Sign up</Link>}
@@ -185,8 +221,8 @@ export default function SwipeFlow({ service, cards, pets, demo, signedIn }: Prop
       )}
 
       {step === 'deck' && (
-        <div className="container-page mt-3 flex justify-center">
-          <button type="button" onClick={() => setStep('ask')} className="press inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm shadow-sm">
+        <div className="container-page relative mt-3 flex justify-center">
+          <button type="button" onClick={() => setStep('ask')} className="press inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm shadow-sm ring-1 ring-black/5">
             <PawPrint className={`h-4 w-4 ${service.ink}`} aria-hidden />
             <span className="inline-block font-semibold first-letter:uppercase">{pet?.name ?? 'Your pet'}</span>
             <span className="text-muted">· {whenText}</span>
@@ -197,14 +233,17 @@ export default function SwipeFlow({ service, cards, pets, demo, signedIn }: Prop
 
       {/* Deck */}
       {step === 'deck' && (
-        <div className="container-page mt-5">
-          <div className="relative mx-auto h-[min(64dvh,34rem)] max-w-sm select-none">
+        <div className="container-page relative mt-5">
+          <div className="relative mx-auto h-[min(66dvh,36rem)] max-w-sm select-none">
+            {/* A dog behind the cards, wagging */}
+            <WagTail className="absolute -left-7 bottom-10 z-0 h-20 w-auto -scale-x-100" />
+            <CatTail className="absolute -right-7 top-16 z-0 h-24 w-auto" tone="text-ink/80" />
             {queue.length === 0 ? (
-              <div className="grid h-full place-items-center rounded-[1.75rem] bg-white p-8 text-center shadow-sm">
+              <div className="relative z-10 grid h-full place-items-center rounded-[1.75rem] bg-white p-8 text-center shadow-[0_18px_40px_-20px_rgba(29,25,21,.4)] ring-1 ring-black/5">
                 <div>
-                  <span className={`mx-auto grid h-14 w-14 place-items-center rounded-full ${service.tile}`}><Inbox className="h-6 w-6" aria-hidden /></span>
                   {cards.length === 0 ? (
                     <>
+                      <PetPair className="mx-auto" />
                       <h2 className="mt-4 text-xl font-semibold">No {service.title.toLowerCase()} partners near you yet</h2>
                       <p className="mt-2 text-sm text-muted">Petixa can find and vet someone in your area for you.</p>
                       <div className="mt-5 flex flex-col gap-2">
@@ -214,6 +253,7 @@ export default function SwipeFlow({ service, cards, pets, demo, signedIn }: Prop
                     </>
                   ) : (
                     <>
+                      <span className={`mx-auto grid h-14 w-14 place-items-center rounded-full ${service.tile}`}><Inbox className="h-6 w-6" aria-hidden /></span>
                       <h2 className="mt-4 text-xl font-semibold">You have seen everyone near you</h2>
                       <p className="mt-2 text-sm text-muted">Partners you selected will confirm the time and charges before anything is booked.</p>
                       <div className="mt-5 flex flex-col gap-2">
@@ -228,70 +268,95 @@ export default function SwipeFlow({ service, cards, pets, demo, signedIn }: Prop
               queue.slice(0, 3).reverse().map((c) => {
                 const i = queue.indexOf(c);
                 const isTop = i === 0;
+                const list = pics(c);
+                const at = isTop ? Math.min(photoIdx, Math.max(0, list.length - 1)) : 0;
                 const style: React.CSSProperties = isTop
                   ? { transform: leaving ? out : live, transition: drag.active ? 'none' : 'transform 220ms cubic-bezier(.2,.8,.2,1)', touchAction: 'none', zIndex: 3 }
-                  : { transform: `translateY(${i * 12}px) scale(${1 - i * 0.04})`, transition: 'transform 220ms ease', zIndex: 3 - i };
+                  : { transform: `translateY(${i * 10}px) scale(${1 - i * 0.04})`, transition: 'transform 220ms ease', zIndex: 3 - i };
                 return (
                   <article
                     key={c.id}
                     style={style}
-                    className={`absolute inset-0 flex flex-col overflow-hidden rounded-[1.75rem] bg-white shadow-[0_12px_32px_-12px_rgba(29,25,21,.35)] ${isTop ? 'cursor-grab active:cursor-grabbing' : 'pointer-events-none'}`}
+                    className={`absolute inset-0 overflow-hidden rounded-[1.75rem] bg-ink shadow-[0_22px_44px_-20px_rgba(29,25,21,.6)] ${isTop ? 'cursor-grab active:cursor-grabbing' : 'pointer-events-none'}`}
                     aria-hidden={!isTop}
-                    aria-label={isTop ? `${c.full_name}, ${c.area}. Swipe right to select, left to skip, up to message.` : undefined}
+                    aria-label={isTop ? `${c.full_name}, ${c.area}. Swipe right to select, left to skip, up to message. Tap the edges to see more photos.` : undefined}
                     onPointerDown={isTop ? onDown : undefined}
                     onPointerMove={isTop ? onMove : undefined}
                     onPointerUp={isTop ? onUp : undefined}
                     onPointerCancel={isTop ? () => { start.current = null; setDrag({ x: 0, y: 0, active: false }); } : undefined}
                   >
-                    <div className={`relative flex-1 ${service.tile}`}>
-                      {c.photo_url ? (
-                        // eslint-disable-next-line @next/next/no-img-element
-                        <img src={c.photo_url} alt="" className="absolute inset-0 h-full w-full object-cover" draggable={false} />
-                      ) : c.sample ? (
-                        <span className="absolute inset-0 grid place-items-center opacity-70"><PawPrint className="h-24 w-24" strokeWidth={1.5} aria-hidden /></span>
-                      ) : (
-                        <span className="absolute inset-0 grid place-items-center font-display text-7xl font-semibold opacity-80">{initials(c.full_name)}</span>
-                      )}
-                      {c.sample && <span className="absolute left-4 top-4 rounded-full bg-white/90 px-3 py-1 text-xs font-semibold text-ink">Sample profile</span>}
-                      {isTop && (
-                        <>
-                          <span style={{ opacity: hint(drag.x) }} className="absolute right-4 top-4 rotate-6 rounded-xl border-2 border-aasra bg-white/90 px-3 py-1 text-sm font-bold uppercase tracking-wide text-aasra">Select</span>
-                          <span style={{ opacity: hint(-drag.x) }} className="absolute left-4 top-4 -rotate-6 rounded-xl border-2 border-brand bg-white/90 px-3 py-1 text-sm font-bold uppercase tracking-wide text-brand">Skip</span>
-                          <span style={{ opacity: hint(-drag.y) }} className="absolute inset-x-0 top-6 mx-auto w-max rounded-xl border-2 border-sit bg-white/90 px-3 py-1 text-sm font-bold uppercase tracking-wide text-sit">Message</span>
-                        </>
-                      )}
-                    </div>
-                    <div className="p-5">
-                      <div className="flex items-start justify-between gap-3">
+                    {/* Photo */}
+                    {c.sample ? (
+                      <SampleScene i={at + (Number(c.id.slice(-1)) || 0)} />
+                    ) : list.length ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img src={list[at]} alt={`${c.full_name}, photo ${at + 1} of ${list.length}`} className="absolute inset-0 h-full w-full object-cover" draggable={false} />
+                    ) : (
+                      <span className={`absolute inset-0 grid place-items-center font-display text-7xl font-semibold ${service.tile}`}>{initials(c.full_name)}</span>
+                    )}
+
+                    {/* Photo progress, like Tinder */}
+                    {list.length > 1 && (
+                      <div aria-hidden className="absolute inset-x-3 top-2.5 z-10 flex gap-1">
+                        {list.map((_, k) => <span key={k} className={`h-1 flex-1 rounded-full ${k === at ? 'bg-white' : 'bg-white/40'}`} />)}
+                      </div>
+                    )}
+                    {c.sample && <span className="absolute left-3 top-6 z-10 rounded-full bg-white/90 px-3 py-1 text-xs font-semibold text-ink">Sample profile</span>}
+
+                    {/* Stamps while dragging */}
+                    {isTop && (
+                      <>
+                        <span style={{ opacity: hint(drag.x) }} className="absolute left-5 top-12 z-20 inline-flex -rotate-[16deg] items-center gap-1.5 rounded-xl border-[5px] border-[#2BD07B] px-3 py-1 font-display text-3xl font-extrabold uppercase tracking-wider text-[#2BD07B]"><PawPrint className="h-7 w-7" strokeWidth={2.5} aria-hidden />Select</span>
+                        <span style={{ opacity: hint(-drag.x) }} className="absolute right-5 top-12 z-20 rotate-[16deg] rounded-xl border-[5px] border-[#FF4F5E] px-3 py-1 font-display text-3xl font-extrabold uppercase tracking-wider text-[#FF4F5E]">Skip</span>
+                        <span style={{ opacity: hint(-drag.y) }} className="absolute inset-x-0 bottom-44 z-20 mx-auto w-max -rotate-3 rounded-xl border-[5px] border-[#3BA4FF] px-3 py-1 font-display text-3xl font-extrabold uppercase tracking-wider text-[#3BA4FF]">Message</span>
+                      </>
+                    )}
+
+                    {/* Name and details over the photo */}
+                    <div aria-hidden className="absolute inset-x-0 bottom-0 h-[58%] bg-gradient-to-t from-black/90 via-black/45 to-transparent" />
+                    <div className="absolute inset-x-0 bottom-0 z-10 p-5 text-white">
+                      <div className="flex items-end justify-between gap-3">
                         <div className="min-w-0">
-                          <h2 className="truncate text-xl font-semibold">{c.full_name}</h2>
-                          <p className="mt-0.5 flex items-center gap-1 text-sm text-muted"><MapPin className="h-3.5 w-3.5 shrink-0" aria-hidden />{c.area}{c.distance_km != null ? ` · ${c.distance_km} km away` : ''}</p>
+                          <h2 className="flex items-baseline gap-2 font-display text-[1.75rem] font-extrabold leading-tight">
+                            <span className="truncate">{c.full_name}</span>
+                          </h2>
+                          <p className="mt-1 flex items-center gap-1.5 text-sm text-white/90"><MapPin className="h-4 w-4 shrink-0" aria-hidden />{c.area}{c.distance_km != null ? ` · ${c.distance_km} km away` : ''}</p>
+                          <p className="mt-0.5 flex items-center gap-1.5 text-sm text-white/90"><Briefcase className="h-4 w-4 shrink-0" aria-hidden />{c.experience_years} {c.experience_years === 1 ? 'year' : 'years'} experience{c.pet_types ? ` · ${PETS[c.pet_types] ?? c.pet_types}` : ''}</p>
                         </div>
-                        <p className="shrink-0 text-right text-sm"><span className="text-muted">from</span><br /><span className="text-lg font-semibold">₹{c.starting_rate_inr}</span></p>
+                        {isTop && (
+                          <button type="button" onPointerDown={(e) => e.stopPropagation()} onPointerUp={(e) => e.stopPropagation()} onClick={() => setProfile(c)} aria-label={`Open ${c.full_name}'s profile`} className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-white text-ink shadow"><ChevronUp className="h-5 w-5" strokeWidth={2.5} aria-hidden /></button>
+                        )}
                       </div>
-                      {c.headline && <p className="mt-2 line-clamp-2 text-sm">{c.headline}</p>}
-                      <div className="mt-3 flex flex-wrap gap-1.5 text-xs font-medium">
-                        <span className={`rounded-full px-2.5 py-1 ${service.tile}`}>{c.experience_years} {c.experience_years === 1 ? 'year' : 'years'} experience</span>
-                        {c.pet_types && <span className="rounded-full bg-sunken px-2.5 py-1">{PETS[c.pet_types] ?? c.pet_types}</span>}
-                        {isTop && <button type="button" onPointerDown={(e) => e.stopPropagation()} onClick={() => setProfile(c)} className="ml-auto inline-flex items-center gap-1 rounded-full px-2 py-1 text-brand"><Info className="h-3.5 w-3.5" aria-hidden />Profile</button>}
-                      </div>
+                      {c.headline && <p className="mt-2 line-clamp-2 text-[15px] leading-snug">{c.headline}</p>}
+                      <p className="mt-3 inline-flex items-center gap-1 rounded-full bg-white/20 px-3 py-1 text-sm font-semibold backdrop-blur-sm">From ₹{c.starting_rate_inr}</p>
                     </div>
                   </article>
                 );
               })
             )}
+
+            {/* Paws pop out when you select someone */}
+            {burst > 0 && (
+              <div key={burst} aria-hidden className="pointer-events-none absolute inset-0 z-30 grid place-items-center">
+                <svg viewBox="0 0 24 24" className="paw-pop h-28 w-28 text-[#2BD07B] drop-shadow-lg" fill="currentColor"><Paw kind="dog" x={12} y={12} size={24} /></svg>
+                {[[-110, -140, -30], [120, -120, 25], [-140, 40, -60], [140, 60, 50], [0, -180, 0], [-40, 150, -20], [60, 160, 30]].map(([dx, dy, r], k) => (
+                  <svg key={k} viewBox="0 0 24 24" className="paw-fly absolute h-8 w-8 text-brand" style={{ ['--dx' as string]: `${dx}px`, ['--dy' as string]: `${dy}px`, ['--r' as string]: `${r}deg`, animationDelay: `${k * 40}ms` }} fill="currentColor"><Paw kind={k % 2 ? 'cat' : 'dog'} x={12} y={12} size={24} /></svg>
+                ))}
+              </div>
+            )}
           </div>
 
           {queue.length > 0 && (
-            <div className="mx-auto mt-6 flex max-w-sm items-start justify-center gap-6">
-              <SwipeButton label="Skip" onClick={() => fling('left')} className="h-14 w-14 text-brand"><X className="h-6 w-6" aria-hidden /></SwipeButton>
-              <SwipeButton label="Message" onClick={() => fling('up')} className="h-12 w-12 text-sit"><Send className="h-5 w-5" aria-hidden /></SwipeButton>
-              <SwipeButton label="Select" onClick={() => fling('right')} className="h-14 w-14 text-aasra"><Heart className="h-6 w-6" aria-hidden /></SwipeButton>
+            <div className="mx-auto mt-6 flex max-w-sm items-center justify-center gap-4">
+              <RoundButton label="Undo skip" onClick={rewind} disabled={!lastSkip} size="h-12 w-12" tone="text-sage"><Undo2 className="h-5 w-5" strokeWidth={2.5} aria-hidden /></RoundButton>
+              <RoundButton label="Skip" onClick={() => fling('left')} size="h-16 w-16" tone="text-[#FF4F5E]" grow={hint(-drag.x)}><X className="h-8 w-8" strokeWidth={3} aria-hidden /></RoundButton>
+              <RoundButton label="Message" onClick={() => fling('up')} size="h-12 w-12" tone="text-[#3BA4FF]" grow={hint(-drag.y)}><Send className="h-5 w-5" strokeWidth={2.5} aria-hidden /></RoundButton>
+              <RoundButton label="Select" onClick={() => fling('right')} size="h-16 w-16" tone="text-[#2BD07B]" grow={hint(drag.x)}><Heart className="h-8 w-8 fill-current" aria-hidden /></RoundButton>
             </div>
           )}
+          {queue.length > 0 && <p className="mt-3 text-center text-xs text-muted">Tap the photo edges to see more photos</p>}
         </div>
       )}
-
       {/* Step 1: the short form */}
       {step === 'ask' && (
         <Sheet label={isVet ? 'Tell the vet what is happening' : 'When do you need help?'} onClose={undefined}>
@@ -361,15 +426,18 @@ export default function SwipeFlow({ service, cards, pets, demo, signedIn }: Prop
       {/* Full profile */}
       {profile && (
         <Sheet label={`${profile.full_name} profile`} onClose={() => setProfile(null)}>
-          <div className="flex items-center gap-4">
-            <span className={`grid h-16 w-16 shrink-0 place-items-center overflow-hidden rounded-2xl font-display text-2xl font-semibold ${service.tile}`}>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              {profile.photo_url ? <img src={profile.photo_url} alt="" className="h-full w-full object-cover" /> : initials(profile.full_name)}
-            </span>
-            <div className="min-w-0">
-              <h2 className="text-xl font-semibold">{profile.full_name}</h2>
-              <p className="text-sm text-muted">{profile.area}{profile.distance_km != null ? ` · ${profile.distance_km} km away` : ''}</p>
-            </div>
+          <div className="-mx-6 flex snap-x gap-2 overflow-x-auto px-6 pb-1 no-scrollbar">
+            {pics(profile).map((u, k) => (
+              <div key={u + k} className={`relative aspect-[3/4] w-32 shrink-0 snap-start overflow-hidden rounded-2xl ${service.tile}`}>
+                {profile.sample
+                  ? <SampleScene i={k + (Number(profile.id.slice(-1)) || 0)} />
+                  : /* eslint-disable-next-line @next/next/no-img-element */ <img src={u} alt={`${profile.full_name}, photo ${k + 1}`} className="h-full w-full object-cover" />}
+              </div>
+            ))}
+          </div>
+          <div className="mt-4">
+            <h2 className="font-display text-2xl font-extrabold tracking-tight">{profile.full_name}</h2>
+            <p className="text-sm text-muted">{profile.area}{profile.distance_km != null ? ` · ${profile.distance_km} km away` : ''}</p>
           </div>
           {profile.headline && <p className="mt-4 font-medium">{profile.headline}</p>}
           {profile.bio && <p className="mt-2 text-sm leading-relaxed text-muted">{profile.bio}</p>}
@@ -409,12 +477,15 @@ export default function SwipeFlow({ service, cards, pets, demo, signedIn }: Prop
   );
 }
 
-function SwipeButton({ label, onClick, className, children }: { label: string; onClick: () => void; className: string; children: React.ReactNode }) {
+function RoundButton({ label, onClick, size, tone, grow = 0, disabled = false, children }: { label: string; onClick: () => void; size: string; tone: string; grow?: number; disabled?: boolean; children: React.ReactNode }) {
   return (
-    <div className="flex flex-col items-center gap-1.5">
-      <button type="button" onClick={onClick} aria-label={label} className={`press grid place-items-center rounded-full bg-white shadow-[0_6px_18px_-8px_rgba(29,25,21,.45)] ${className}`}>{children}</button>
-      <span className="text-xs font-medium text-muted">{label}</span>
-    </div>
+    <button
+      type="button" onClick={onClick} aria-label={label} title={label} disabled={disabled}
+      style={{ transform: `scale(${1 + grow * 0.18})` }}
+      className={`grid place-items-center rounded-full bg-white shadow-[0_8px_22px_-10px_rgba(29,25,21,.55)] ring-1 ring-black/5 transition-[transform,opacity] duration-150 hover:scale-110 active:scale-95 disabled:opacity-40 disabled:hover:scale-100 ${size} ${tone}`}
+    >
+      {children}
+    </button>
   );
 }
 
@@ -430,6 +501,7 @@ function Sheet({ label, onClose, children }: { label: string; onClose?: () => vo
       <div className="absolute inset-0 bg-ink/40 motion-safe:animate-[fade_.2s_ease]" onClick={onClose} />
       <div className="relative max-h-[90dvh] w-full max-w-md overflow-y-auto rounded-t-[1.75rem] bg-white p-6 pb-8 shadow-xl motion-safe:animate-[sheet_.25s_cubic-bezier(.2,.8,.2,1)] sm:rounded-[1.75rem]">
         <span className="mx-auto mb-4 block h-1.5 w-10 rounded-full bg-line sm:hidden" aria-hidden />
+        <WalkingPaws className="pointer-events-none absolute right-14 top-4 w-28" tone="text-brand/15" n={4} />
         {onClose && <button type="button" onClick={onClose} className="absolute right-4 top-4 grid h-9 w-9 place-items-center rounded-full bg-sunken" aria-label="Close"><X className="h-4 w-4" aria-hidden /></button>}
         {children}
       </div>
@@ -441,7 +513,7 @@ const STEPS: Array<{ title: string; text: string; anim: string; icon: typeof Hea
   { title: 'Swipe right to select', text: 'This sends your request. Nothing is booked until the partner confirms they are free and tells you the charges.', anim: 'demo-right', icon: Heart, tone: 'text-aasra' },
   { title: 'Swipe left to skip', text: 'The partner is hidden for now. You can bring skipped partners back at the end.', anim: 'demo-left', icon: X, tone: 'text-brand' },
   { title: 'Swipe up to message', text: 'Ask a question right away, before you decide.', anim: 'demo-up', icon: Send, tone: 'text-sit' },
-  { title: 'Tap a card to see the full profile', text: 'See their experience, days and starting price. The buttons under the cards do the same as swiping.', anim: 'demo-tap', icon: Hand, tone: 'text-ink' },
+  { title: 'Tap to see more', text: 'Tap the left or right edge of a card to flip through their photos, or the middle to see their full profile. The buttons under the cards do the same as swiping.', anim: 'demo-tap', icon: Hand, tone: 'text-ink' },
 ];
 
 function Intro({ step, setStep, onDone, service }: { step: number; setStep: (n: number) => void; onDone: () => void; service: SwipeService }) {
