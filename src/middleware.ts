@@ -1,7 +1,6 @@
 import { createServerClient, type CookieOptions } from '@supabase/ssr';
 import { NextResponse, type NextRequest } from 'next/server';
 
-const PRIVATE = ['/dashboard', '/pets', '/bookings', '/partner', '/admin', '/onboarding', '/notifications', '/requests', '/chat', '/chats'];
 const STAFF_HOME: Record<string, string> = { admin: '/admin', handler: '/partner', city_host: '/partner', pet_parent: '/dashboard' };
 const AUTH_PAGES = ['/login', '/signup', '/forgot-password'];
 /** Like Facebook: visitors see only these pages. Everything else opens after they sign in. */
@@ -39,7 +38,6 @@ export async function middleware(request: NextRequest) {
 
   const { data: { user } } = await supabase.auth.getUser();
   const path = request.nextUrl.pathname;
-  const isPrivate = PRIVATE.some((p) => path === p || path.startsWith(p + '/'));
   const isAuthPage = AUTH_PAGES.includes(path);
 
   const redirect = (to: string, next?: string) => {
@@ -72,14 +70,17 @@ export async function middleware(request: NextRequest) {
     return response;
   }
 
-  if (!isPrivate && !isAuthPage) return response;
+  // Open pages load as they are. Every other page needs a finished profile, so someone who signed in
+  // with Google and skipped the profile step is sent back to it before using the site.
+  const skipsProfileCheck = (isPublic(path) && !isAuthPage) || path === '/onboarding' || path.startsWith('/providers/apply');
+  if (skipsProfileCheck) return response;
 
   const { data: profile } = await supabase.from('profiles').select('role, onboarded').eq('id', user.id).maybeSingle();
   const role: string = profile?.role ?? 'pet_parent';
   const home = STAFF_HOME[role] ?? '/dashboard';
 
   if (isAuthPage) return redirect(profile?.onboarded === false ? '/onboarding' : home);
-  if (profile && !profile.onboarded && path !== '/onboarding') return redirect('/onboarding');
+  if (profile && !profile.onboarded) return redirect('/onboarding', path + request.nextUrl.search);
 
   if (path === '/admin' || path.startsWith('/admin/')) {
     if (role !== 'admin') return redirect(home);

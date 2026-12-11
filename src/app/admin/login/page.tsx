@@ -3,6 +3,7 @@ import { adminLogin, adminSignOut } from '@/app/actions/auth';
 import { Field, Flash, Logo } from '@/components/ui';
 import { getSessionProfile } from '@/lib/utils';
 import { ShieldCheck } from 'lucide-react';
+import GoogleButton from '@/components/GoogleButton';
 
 export const metadata = { title: 'Admin sign in', robots: { index: false, follow: false } };
 export const dynamic = 'force-dynamic';
@@ -25,6 +26,7 @@ export default async function AdminLogin({ searchParams }: { searchParams: Promi
               <form action={adminSignOut} className="mt-2"><button className="btn-outline btn-sm">Sign out and use another account</button></form>
             </div>
           )}
+          <GoogleButton next="/admin" from="/admin/login" />
           <form action={adminLogin} className="space-y-4">
             <Field name="email" label="Email" type="email" required autoComplete="email" />
             <Field name="password" label="Password" type="password" required autoComplete="current-password" />
