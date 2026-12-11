@@ -21,6 +21,7 @@ export default function Privacy() {
         <p>Pet details: name, species, breed, age, weight, vaccination status, temperament, diet and medical notes, and any photo you upload.</p>
         <p>Booking details: services booked, address for the visit, special instructions, payment method and reference, and the check-in notes and photos your partner records.</p>
         <p>Foster and adoption applications: home type and the experience you describe.</p>
+        <p>Shop orders: the products you buy, your delivery name, phone and address, and the payment reference from Razorpay.</p>
         <p>Location: if you allow it, your phone’s location, used only to show care near you. You can enter a pincode instead.</p>
         <p>Messages and reviews: chats with your partner about a booking, star ratings and comments you post, and any problem you report.</p>
         <p>Partners also share identity and address verification documents with our team during onboarding.</p>
