@@ -7,6 +7,7 @@ import SwipeFlow from '@/components/swipe/SwipeFlow';
 import PetBasicsForm from '@/components/swipe/PetBasicsForm';
 import { Flash } from '@/components/ui';
 import { getPartner } from '@/lib/jobs';
+import { getSiteSettings, whatsappLink } from '@/lib/theme';
 
 export const dynamic = 'force-dynamic';
 
@@ -87,10 +88,14 @@ export default async function FindPage({ params, searchParams }: { params: Promi
   if (error) console.error('get_swipe_providers failed', error.code, error.message);
   const cards: DeckCard[] = ((rows ?? []) as DeckCard[]).map((r) => ({ ...r, distance_km: r.distance_km == null ? null : Number(r.distance_km) }));
 
+  const { general } = await getSiteSettings();
+  const digits = general.whatsapp.replace(/\D/g, '');
+  const help = { wa: general.whatsapp ? whatsappLink(general.whatsapp) : '', tel: digits ? `tel:+${digits.length === 10 ? '91' + digits : digits}` : '' };
+
   return (
     <>
       {(sp.error || sp.message) && <div className="container-page pt-3"><Flash error={sp.error} message={sp.message} /></div>}
-      <SwipeFlow service={service} cards={cards} pets={ready.map((p) => ({ id: p.id, name: p.name, photo_url: p.photo_url }))} demo={false} signedIn />
+      <SwipeFlow service={service} cards={cards} pets={ready.map((p) => ({ id: p.id, name: p.name, photo_url: p.photo_url }))} demo={false} signedIn help={help} />
     </>
   );
 }

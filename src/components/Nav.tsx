@@ -38,18 +38,22 @@ export default async function Nav() {
   ] : [
     { label: 'Home', href: '/' },
     { label: 'Find Partners', href: '/providers' },
-    { label: 'Aasra Ghar', href: '/aasra-ghar' },
+    { label: 'Services and pricing', href: '/how-it-works#services' },
+    { label: 'How it works', href: '/how-it-works#how' },
+    { label: 'Vetting and standards', href: '/how-it-works#standards' },
+    { label: 'Reviews', href: '/how-it-works#reviews' },
+    { label: 'Questions', href: '/how-it-works#faq' },
     { label: 'Shop', href: '/shop' },
     { label: 'Blog', href: '/blog' },
     { label: 'Contact', href: '/contact' },
   ];
   const account: NavLink[] = [];
   if (partnerApp) account.push({ label: 'Partner profile', href: '/jobs/profile' });
-  else if (role === 'pet_parent') account.push({ label: 'My dashboard', href: '/dashboard' }, { label: 'My pets', href: '/pets' }, { label: 'Bookings', href: '/bookings' });
+  else if (role === 'pet_parent') account.push({ label: 'My requests', href: '/requests' }, { label: 'Bookings', href: '/bookings' }, { label: 'My pets', href: '/pets' }, { label: 'My account', href: '/dashboard' });
   if (role === 'handler' || role === 'city_host') account.push({ label: 'Partner workspace', href: '/partner' });
   if (role === 'admin') account.push({ label: 'Bookings', href: '/bookings' });
   if (role === 'admin' && isPartner) account.push({ label: 'Partner jobs app', href: '/jobs' });
-  account.push({ label: 'About Petixa', href: '/about' });
+  account.push({ label: 'About Petixa', href: '/about' }, { label: 'Privacy policy', href: '/privacy' }, { label: 'Terms of service', href: '/terms' });
 
   const wa = general.whatsapp ? whatsappLink(general.whatsapp) : '';
   const digits = general.whatsapp.replace(/\D/g, '');

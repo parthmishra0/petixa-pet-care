@@ -8,7 +8,7 @@ type Props = { back: string; pin?: string; city?: string; service?: string; open
 /** "Request a Petixa-appointed partner": goes to Admin > Inquiries so the team can assign someone. */
 export default function AppointForm({ back, pin = '', city = '', service = '', open = false, error, message, defaults }: Props) {
   const place = pin || city || 'you';
-  const noun = service === 'dog_walker' ? 'Walker' : service === 'pet_sitter' ? 'Sitter' : service === 'groomer' ? 'Groomer' : 'Sitter/Walker';
+  const noun = service === 'dog_walker' ? 'Walker' : service === 'pet_sitter' ? 'Sitter' : service === 'groomer' ? 'Groomer' : service === 'vet' ? 'Vet' : 'Sitter/Walker';
   return (
     <section id="appoint" className="card scroll-mt-24 overflow-hidden">
       <details open={open || !!error || !!message} className="group">

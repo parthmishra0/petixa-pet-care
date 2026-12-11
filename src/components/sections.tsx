@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import {
   ShieldCheck, GraduationCap, Camera, HeartHandshake, Footprints, Home as HomeIcon, Scissors,
-  MapPin, ArrowRight, PawPrint, CheckCircle2, Search, Heart, UserCheck,
+  MapPin, ArrowRight, PawPrint, CheckCircle2, Search, Heart, UserCheck, Stethoscope,
 } from 'lucide-react';
 import Photo from '@/components/Photo';
 import JsonLd from '@/components/JsonLd';
@@ -24,7 +24,7 @@ const s = (c: C, k: string) => String(c[k] ?? '');
 const items = (c: C): Item[] => (c.items ?? []) as Item[];
 const TRUST_ICONS = [ShieldCheck, GraduationCap, Camera, HeartHandshake, MapPin, PawPrint];
 const TONES = ['tone-walk', 'tone-sit', 'tone-groom', 'tone-aasra', 'tone-brand'];
-const TYPE_ICONS: Record<ProviderType, typeof Footprints> = { pet_sitter: HomeIcon, dog_walker: Footprints, groomer: Scissors };
+const TYPE_ICONS: Record<ProviderType, typeof Footprints> = { pet_sitter: HomeIcon, dog_walker: Footprints, groomer: Scissors, vet: Stethoscope };
 
 export function Eyebrow({ children, light = false }: { children: React.ReactNode; light?: boolean }) {
   return children ? <p className={`eyebrow ${light ? '!text-white/60' : ''}`}>{children}</p> : null;

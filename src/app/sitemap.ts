@@ -5,7 +5,7 @@ import { SITE_URL } from '@/lib/theme';
 export const revalidate = 3600;
 
 const STATIC: Array<[string, MetadataRoute.Sitemap[number]['changeFrequency'], number]> = [
-  ['/', 'weekly', 1], ['/providers', 'daily', 0.9], ['/blog', 'weekly', 0.8], ['/shop', 'daily', 0.8], ['/about', 'monthly', 0.6], ['/contact', 'monthly', 0.6],
+  ['/', 'weekly', 1], ['/providers', 'daily', 0.9], ['/blog', 'weekly', 0.8], ['/shop', 'daily', 0.8], ['/how-it-works', 'monthly', 0.7], ['/about', 'monthly', 0.6], ['/contact', 'monthly', 0.6],
   ['/aasra-ghar', 'weekly', 0.7], ['/providers/apply', 'monthly', 0.5], ['/privacy', 'yearly', 0.2], ['/terms', 'yearly', 0.2],
 ];
 

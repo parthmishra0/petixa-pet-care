@@ -10,7 +10,7 @@ import { sendMatchRequest } from '@/app/actions/match';
 import { SLOTS, type DeckCard, type SwipeService } from '@/lib/swipe';
 
 type Pet = { id: string; name: string; photo_url: string | null };
-type Props = { service: SwipeService; cards: DeckCard[]; pets: Pet[]; demo: boolean; signedIn: boolean };
+type Props = { service: SwipeService; cards: DeckCard[]; pets: Pet[]; demo: boolean; signedIn: boolean; help?: { wa: string; tel: string } };
 type Dir = 'left' | 'right' | 'up';
 
 const INTRO_KEY = 'px-swipe-intro-v1';
@@ -27,7 +27,7 @@ const niceDate = (iso: string) => (iso ? new Date(`${iso}T12:00:00`).toLocaleDat
 const pics = (c: DeckCard): string[] => (c.sample ? ['1', '2', '3', '4'] : c.photos?.length ? c.photos : c.photo_url ? [c.photo_url] : []);
 const initials = (n: string) => n.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]!.toUpperCase()).join('');
 
-export default function SwipeFlow({ service, cards, pets, demo, signedIn }: Props) {
+export default function SwipeFlow({ service, cards, pets, demo, signedIn, help }: Props) {
   const isVet = service.type === 'vet';
   const [step, setStep] = useState<'ask' | 'deck'>('ask');
   const [petId, setPetId] = useState(pets[0]?.id ?? '');
@@ -241,7 +241,18 @@ export default function SwipeFlow({ service, cards, pets, demo, signedIn }: Prop
             {queue.length === 0 ? (
               <div className="relative z-10 grid h-full place-items-center rounded-[1.75rem] bg-white p-8 text-center shadow-[0_18px_40px_-20px_rgba(29,25,21,.4)] ring-1 ring-black/5">
                 <div>
-                  {cards.length === 0 ? (
+                  {cards.length === 0 && isVet ? (
+                    <>
+                      <PetPair className="mx-auto" />
+                      <h2 className="mt-4 text-xl font-semibold">No on-call vets near you on Petixa yet</h2>
+                      <p className="mt-2 text-sm text-muted">If your pet needs help now, message or call Petixa and we will find a vet for you. In an emergency, go to your nearest animal hospital.</p>
+                      <div className="mt-5 flex flex-col gap-2">
+                        {help?.wa && <a href={`${help.wa}?text=${encodeURIComponent(`Hi Petixa, I need a vet for my pet. ${problem}`.trim())}`} target="_blank" rel="noopener noreferrer" className="btn-primary">Message Petixa on WhatsApp</a>}
+                        {help?.tel && <a href={help.tel} className="btn-outline">Call Petixa</a>}
+                        <Link href="/providers#appoint" className="text-sm font-semibold text-brand">Ask Petixa to find a vet</Link>
+                      </div>
+                    </>
+                  ) : cards.length === 0 ? (
                     <>
                       <PetPair className="mx-auto" />
                       <h2 className="mt-4 text-xl font-semibold">No {service.title.toLowerCase()} partners near you yet</h2>

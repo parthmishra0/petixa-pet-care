@@ -1,5 +1,6 @@
 import { Field, SelectField, TextArea } from '@/components/ui';
 import type { Row } from '@/lib/utils';
+import PhotoInput from '@/components/PhotoInput';
 
 export default function PetForm({ action, pet, submitLabel }: { action: (f: FormData) => Promise<void>; pet?: Row; submitLabel: string }) {
   return (
@@ -38,8 +39,8 @@ export default function PetForm({ action, pet, submitLabel }: { action: (f: Form
       <div>
         <label htmlFor="photo" className="label">Photo</label>
         {pet?.photo_url && <p className="mb-2 text-xs text-gray-500">A photo is already saved. Choose a new one only to replace it.</p>}
-        <input id="photo" name="photo" type="file" required={!pet?.photo_url} accept="image/jpeg,image/png,image/webp" className="block w-full text-sm file:mr-4 file:rounded-lg file:border-0 file:bg-brand-soft file:px-4 file:py-2 file:text-sm file:font-semibold file:text-brand" />
-        <p className="mt-1 text-xs text-gray-500">JPG, PNG or WebP, up to 5 MB.</p>
+        <PhotoInput id="photo" name="photo" required={!pet?.photo_url} className="block w-full text-sm file:mr-4 file:rounded-lg file:border-0 file:bg-brand-soft file:px-4 file:py-2 file:text-sm file:font-semibold file:text-brand" />
+        <p className="mt-1 text-xs text-gray-500">JPG, PNG or WebP. Big phone photos are made smaller for you.</p>
       </div>
       <button className="btn-primary">{submitLabel}</button>
     </form>

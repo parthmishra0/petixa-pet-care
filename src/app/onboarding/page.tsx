@@ -2,6 +2,7 @@ import { completeOnboarding } from '@/app/actions/auth';
 import { Field, Flash, SelectField } from '@/components/ui';
 import { requireUser } from '@/lib/utils';
 import LocationFields from '@/components/LocationFields';
+import PhotoInput from '@/components/PhotoInput';
 import { getPartner } from '@/lib/jobs';
 
 export const metadata = { title: 'Welcome to Petixa' };
@@ -65,8 +66,8 @@ export default async function OnboardingPage({ searchParams }: { searchParams: P
             </div>
             <div>
               <label htmlFor="pet_photo" className="label">Photo of your pet</label>
-              <input id="pet_photo" name="pet_photo" type="file" required accept="image/jpeg,image/png,image/webp" className="block w-full text-sm file:mr-4 file:rounded-full file:border-0 file:bg-brand-soft file:px-4 file:py-2 file:text-sm file:font-semibold file:text-brand" />
-              <p className="mt-1 text-xs text-gray-500">JPG, PNG or WebP, up to 5 MB.</p>
+              <PhotoInput id="pet_photo" name="pet_photo" required className="block w-full text-sm file:mr-4 file:rounded-full file:border-0 file:bg-brand-soft file:px-4 file:py-2 file:text-sm file:font-semibold file:text-brand" />
+              <p className="mt-1 text-xs text-gray-500">JPG, PNG or WebP. Big phone photos are made smaller for you.</p>
             </div>
           </section>
           )}

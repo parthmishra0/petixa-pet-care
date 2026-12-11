@@ -1,4 +1,5 @@
 import { savePetBasics } from '@/app/actions/match';
+import PhotoInput from '@/components/PhotoInput';
 
 type Pet = { id: string; name: string; species: string; date_of_birth?: string | null; identifying_marks?: string | null; photo_url?: string | null };
 
@@ -40,8 +41,8 @@ export default function PetBasicsForm({ back, pet, tone, error }: { back: string
         <div className="col-span-2">
           <label htmlFor="pb-photo" className="label">Photo of your pet</label>
           {pet?.photo_url && <p className="mb-2 text-xs text-muted">A photo is already saved. Choose a new one only to replace it.</p>}
-          <input id="pb-photo" name="photo" type="file" accept="image/jpeg,image/png,image/webp" required={!pet?.photo_url} className="block w-full text-sm file:mr-4 file:rounded-full file:border-0 file:bg-brand-soft file:px-4 file:py-2 file:text-sm file:font-semibold file:text-brand" />
-          <p className="mt-1 text-xs text-muted">JPG, PNG or WebP, up to 5 MB.</p>
+          <PhotoInput id="pb-photo" name="photo" required={!pet?.photo_url} className="block w-full text-sm file:mr-4 file:rounded-full file:border-0 file:bg-brand-soft file:px-4 file:py-2 file:text-sm file:font-semibold file:text-brand" />
+          <p className="mt-1 text-xs text-muted">JPG, PNG or WebP. Big phone photos are made smaller for you.</p>
         </div>
       </div>
       <button className="btn-primary btn-lg w-full">Save and continue</button>
