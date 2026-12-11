@@ -9,6 +9,8 @@ import { MatcherSection, ProvidersTeaser, Trust, Services, How, Rescues, Testimo
 import HomeTabs from '@/components/HomeTabs';
 import ServiceTiles from '@/components/ServiceTiles';
 import { getSessionProfile } from '@/lib/utils';
+import { redirect } from 'next/navigation';
+import { getPartner } from '@/lib/jobs';
 import JsonLd from '@/components/JsonLd';
 
 export async function generateMetadata() {
@@ -28,6 +30,8 @@ const PANELS: { id: string; label: string; hint: string; keys: string[] }[] = [
 
 export default async function Landing() {
   const [sections, data, rateHints, { general }, ld, stats, session] = await Promise.all([getPage('home'), getLandingData(), getRateHints(), getSiteSettings(), businessLd(), getPublicStats(), getSessionProfile()]);
+  // Partners open straight into their jobs app.
+  if (session.user && session.profile?.role !== 'admin' && (await getPartner(session.supabase, session.user.id))) redirect('/jobs');
   const wa = whatsappLink(general.whatsapp);
   const on = new Map(sections.filter((x) => x.enabled).map((x) => [x.key, x.content]));
   const render = (key: string): React.ReactNode => {

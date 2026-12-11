@@ -4,12 +4,16 @@ import { RESCUER_STATUS, APP_STATUS, ORG_TYPES } from '@/lib/aasra';
 import { requireUser, inr, fmtDateTime, label, type Row } from '@/lib/utils';
 import { Empty, Flash, PageHeader, Stat, StatusBadge } from '@/components/ui';
 import LiveRefresh from '@/components/LiveRefresh';
+import { redirect } from 'next/navigation';
+import { getPartner } from '@/lib/jobs';
 
 export const metadata = { title: 'Dashboard' };
 
 export default async function Dashboard({ searchParams }: { searchParams: Promise<{ error?: string; message?: string }> }) {
   const sp = await searchParams;
   const { supabase, user, profile } = await requireUser('/dashboard');
+  // Partners open into their own jobs app.
+  if (profile.role !== 'admin' && (await getPartner(supabase, user.id))) redirect(sp.message ? `/jobs?message=${encodeURIComponent(sp.message)}` : '/jobs');
   const now = new Date().toISOString();
   const [{ data: upcoming }, { data: recent }, { data: pets }, { data: notes }, { data: apps }, { data: support }, { data: fosterHomes }, { data: rescuerReqs }, { data: inquiries }, { data: partnerApp }] = await Promise.all([
     supabase.from('bookings').select('*, services(title), pets(name)').eq('parent_id', user.id).gte('scheduled_at', now).neq('status', 'cancelled').order('scheduled_at').limit(5),

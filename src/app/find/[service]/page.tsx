@@ -6,6 +6,7 @@ import { SWIPE_SERVICES, SAMPLE_CARDS, type DeckCard, type SwipeKey } from '@/li
 import SwipeFlow from '@/components/swipe/SwipeFlow';
 import PetBasicsForm from '@/components/swipe/PetBasicsForm';
 import { Flash } from '@/components/ui';
+import { getPartner } from '@/lib/jobs';
 
 export const dynamic = 'force-dynamic';
 
@@ -32,6 +33,9 @@ export default async function FindPage({ params, searchParams }: { params: Promi
   if (sp.demo === '1') {
     return <SwipeFlow service={service} cards={SAMPLE_CARDS[service.key]} pets={[{ id: 'sample', name: 'your pet', photo_url: null }]} demo signedIn={!!user} />;
   }
+
+  // Partners see jobs, not the pet parent screens.
+  if (user && profile && profile.role !== 'admin' && (await getPartner(supabase, user.id))) redirect('/jobs');
 
   if (!user || !profile) {
     return (

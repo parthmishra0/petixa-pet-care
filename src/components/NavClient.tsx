@@ -2,7 +2,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
-import { Menu, X, Bell, MessageCircle, Phone, ArrowRight, ShieldCheck, Home as HomeIcon, Inbox, CalendarDays, PawPrint, User } from 'lucide-react';
+import { Menu, X, Bell, MessageCircle, Phone, ArrowRight, ShieldCheck, Home as HomeIcon, Inbox, CalendarDays, PawPrint, User, Briefcase } from 'lucide-react';
 
 /* Phone tab bar for pet parents: each tab lights up in its own colour. */
 const TABS = [
@@ -13,14 +13,21 @@ const TABS = [
   { label: 'Account', href: '/dashboard', Icon: User, on: 'text-aasra', dot: 'bg-aasra-soft' },
 ] as const;
 
+/* Phone tab bar for partners: their own app, like a delivery partner app. */
+const PARTNER_TABS = [
+  { label: 'Jobs', href: '/jobs', Icon: Briefcase, on: 'text-walk', dot: 'bg-walk-soft' },
+  { label: 'Chats', href: '/chats', Icon: MessageCircle, on: 'text-sit', dot: 'bg-sit-soft' },
+  { label: 'Alerts', href: '/notifications', Icon: Bell, on: 'text-brand', dot: 'bg-brand-soft' },
+] as const;
+
 export type NavLink = { label: string; href: string };
 type Props = {
   logo: React.ReactNode; drawerLogo: React.ReactNode;
-  links: NavLink[]; account: NavLink[]; role: string | null; hasPet: boolean; signedIn: boolean; name: string; unread: number;
+  links: NavLink[]; account: NavLink[]; role: string | null; hasPet: boolean; isPartner: boolean; signedIn: boolean; name: string; unread: number;
   wa: string; tel: string; signOutAction: () => void | Promise<void>;
 };
 
-export default function NavClient({ logo, drawerLogo, links, account, role, hasPet, signedIn, name, unread, wa, tel, signOutAction }: Props) {
+export default function NavClient({ logo, drawerLogo, links, account, role, hasPet, isPartner, signedIn, name, unread, wa, tel, signOutAction }: Props) {
   const path = usePathname();
   const [open, setOpen] = useState(false);
   const btn = useRef<HTMLButtonElement>(null);
@@ -60,7 +67,9 @@ export default function NavClient({ logo, drawerLogo, links, account, role, hasP
   const active = (h: string) => (h === '/' ? path === '/' : !h.includes('#') && path.startsWith(h));
   const isAdmin = role === 'admin';
   // Pet parents with a pet listed keep a header focused on finding care; the apply path stays in the footer.
-  const joinable = !signedIn || role === 'pet_parent';
+  const partnerApp = isPartner && !isAdmin;
+  const partnerPage = ['/jobs', '/chats', '/chat/'].some((p) => path === p || path.startsWith(p.endsWith('/') ? p : p + '/'));
+  const joinable = !partnerApp && (!signedIn || role === 'pet_parent');
   const provider = joinable && !hasPet;
 
   return (
@@ -88,7 +97,7 @@ export default function NavClient({ logo, drawerLogo, links, account, role, hasP
             )}
             {isAdmin && <Link href="/admin" className="btn-outline btn-sm"><ShieldCheck className="h-4 w-4" />Admin</Link>}
             {provider && <Link href="/providers/apply" className="btn-outline btn-sm">Apply as Partner</Link>}
-            <Link href="/providers" className="btn-primary btn-sm">Find Partners</Link>
+            {partnerApp ? <Link href="/jobs" className="btn-primary btn-sm">Jobs</Link> : <Link href="/providers" className="btn-primary btn-sm">Find Partners</Link>}
             {signedIn ? (
               <form action={signOutAction}><button className="btn-ghost btn-sm">Sign out</button></form>
             ) : (
@@ -170,7 +179,25 @@ export default function NavClient({ logo, drawerLogo, links, account, role, hasP
           </div>
         </div>
       </div>
-      {signedIn && role === 'pet_parent' && !path.startsWith('/admin') && (
+      {signedIn && isPartner && (partnerApp || partnerPage) && !path.startsWith('/admin') && (
+        <nav id="tabbar" aria-label="Partner app" className="no-print fixed inset-x-0 bottom-0 z-40 border-t border-line bg-white/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md lg:hidden">
+          <ul className="mx-auto grid max-w-md grid-cols-3">
+            {PARTNER_TABS.map((t) => {
+              const on = path === t.href || path.startsWith(t.href + '/') || (t.href === '/chats' && path.startsWith('/chat/'));
+              return (
+                <li key={t.href}>
+                  <Link href={t.href} aria-current={on ? 'page' : undefined} className={`relative flex min-h-16 flex-col items-center justify-center gap-0.5 text-[11px] font-semibold transition-colors duration-150 ${on ? t.on : 'text-muted hover:text-ink'}`}>
+                    <span className={`grid h-7 w-12 place-items-center rounded-full transition-colors duration-150 ${on ? t.dot : ''}`}><t.Icon className="h-5 w-5" aria-hidden /></span>
+                    {t.label}
+                    {t.href === '/notifications' && unread > 0 && <span className="absolute right-[calc(50%-1.4rem)] top-2 grid h-4 min-w-4 place-items-center rounded-full bg-brand px-1 text-[10px] font-semibold text-white">{unread > 9 ? '9+' : unread}</span>}
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </nav>
+      )}
+      {signedIn && role === 'pet_parent' && !partnerApp && !path.startsWith('/admin') && (
         <nav id="tabbar" aria-label="App" className="no-print fixed inset-x-0 bottom-0 z-40 border-t border-line bg-white/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md lg:hidden">
           <ul className="mx-auto grid max-w-md grid-cols-5">
             {TABS.map((t) => {

@@ -30,6 +30,7 @@ export default function SwipeFlow({ service, cards, pets, demo, signedIn }: Prop
   const [step, setStep] = useState<'ask' | 'deck'>('ask');
   const [petId, setPetId] = useState(pets[0]?.id ?? '');
   const [date, setDate] = useState('');
+  const [endDate, setEndDate] = useState('');
   const [slot, setSlot] = useState<string>(isVet ? 'asap' : 'morning');
   const [problem, setProblem] = useState('');
   const [formError, setFormError] = useState('');
@@ -65,7 +66,8 @@ export default function SwipeFlow({ service, cards, pets, demo, signedIn }: Prop
   const openDeck = (e: React.FormEvent) => {
     e.preventDefault();
     if (isVet && problem.trim().length < 3) { setFormError('Tell the vet in a few words what is happening'); return; }
-    if (slot !== 'asap' && !date) { setFormError('Pick a day'); return; }
+    if (slot !== 'asap' && !date) { setFormError(isVet ? 'Pick a day' : 'Pick the day you need help from'); return; }
+    if (!isVet && endDate && endDate < date) { setFormError('The end date has to be on or after the start date'); return; }
     setFormError('');
     setStep('deck');
     try { if (!localStorage.getItem(INTRO_KEY)) { setIntroStep(0); setIntro(true); } } catch { setIntro(true); }
@@ -88,11 +90,11 @@ export default function SwipeFlow({ service, cards, pets, demo, signedIn }: Prop
     if (demo || card.sample) { say(`Sample only: in the app this sends a request to ${card.full_name}. Nothing was sent.`); return; }
     const res = await sendMatchRequest({
       providerId: card.id, petId, service: service.key, kind: 'request',
-      date: slot === 'asap' ? todayIso() : date, slot, note: isVet ? problem : undefined,
+      date: slot === 'asap' ? todayIso() : date, endDate: isVet ? undefined : (endDate || date), slot, note: isVet ? problem : undefined,
     });
-    if (res.ok) say(`Request sent to ${card.full_name}. You can book once they confirm the time and charges.`);
+    if (res.ok) say(`Request sent to ${card.full_name}. They get an alert now, and you can book once they confirm the charges.`);
     else { setGone((g) => g.filter((id) => id !== card.id)); say(res.error ?? 'That did not go through. Please try again.'); }
-  }, [skipped, service.key, demo, say, petId, slot, date, isVet, problem]);
+  }, [skipped, service.key, demo, say, petId, slot, date, endDate, isVet, problem]);
 
   const fling = useCallback((dir: Dir) => {
     if (!top || leaving) return;
@@ -144,9 +146,9 @@ export default function SwipeFlow({ service, cards, pets, demo, signedIn }: Prop
     if (!card || message.trim().length < 2) return;
     if (demo || card.sample) { setMessageFor(null); say('Sample only: in the app your message goes straight to the partner. Nothing was sent.'); return; }
     setBusy(true);
-    const res = await sendMatchRequest({ providerId: card.id, petId, service: service.key, kind: 'message', date: slot === 'asap' ? todayIso() : date, slot, note: message });
+    const res = await sendMatchRequest({ providerId: card.id, petId, service: service.key, kind: 'message', date: slot === 'asap' ? todayIso() : date, endDate: isVet ? undefined : (endDate || date), slot, note: message });
     setBusy(false);
-    if (res.ok) { setMessageFor(null); say(`Message sent to ${card.full_name}. Their reply shows in My requests.`); }
+    if (res.ok) { setMessageFor(null); say(`Message sent to ${card.full_name}. Their reply shows in Requests.`); }
     else say(res.error ?? 'That did not go through. Please try again.');
   };
 
@@ -160,7 +162,8 @@ export default function SwipeFlow({ service, cards, pets, demo, signedIn }: Prop
   const out = leaving === 'right' ? 'translate(140%, -4%) rotate(18deg)' : leaving === 'left' ? 'translate(-140%, -4%) rotate(-18deg)' : '';
   const live = `translate(${drag.x}px, ${Math.min(drag.y, 40)}px) rotate(${drag.x / 18}deg)`;
   const hint = (v: number) => Math.max(0, Math.min(1, v / THRESHOLD));
-  const whenText = slot === 'asap' ? 'Right now' : `${niceDate(date)} · ${SLOTS.find((s) => s.value === slot)?.label ?? ''}`;
+  const range = !isVet && endDate && endDate !== date ? `${niceDate(date)} to ${niceDate(endDate)}` : niceDate(date);
+  const whenText = slot === 'asap' ? 'Right now' : `${range} · ${SLOTS.find((s) => s.value === slot)?.label ?? ''}`;
 
   return (
     <div className={`relative min-h-[calc(100dvh-4rem)] ${service.soft} pb-28 lg:pb-12`}>
@@ -291,7 +294,7 @@ export default function SwipeFlow({ service, cards, pets, demo, signedIn }: Prop
 
       {/* Step 1: the short form */}
       {step === 'ask' && (
-        <Sheet label={isVet ? 'Tell the vet what is happening' : `When do you need ${service.short.toLowerCase()}?`} onClose={undefined}>
+        <Sheet label={isVet ? 'Tell the vet what is happening' : 'When do you need help?'} onClose={undefined}>
           <form onSubmit={openDeck} className="space-y-5">
             <div>
               <p className={`text-sm font-semibold ${service.ink}`}>{service.title}</p>
@@ -325,7 +328,7 @@ export default function SwipeFlow({ service, cards, pets, demo, signedIn }: Prop
                 ))}
               </div>
             </fieldset>
-            {slot !== 'asap' && (
+            {slot !== 'asap' && (isVet ? (
               <div>
                 <label htmlFor="date" className="label">Day</label>
                 <div className="relative">
@@ -333,7 +336,19 @@ export default function SwipeFlow({ service, cards, pets, demo, signedIn }: Prop
                   <input id="date" type="date" value={date} min={todayIso()} onChange={(e) => setDate(e.target.value)} className="input pl-9" />
                 </div>
               </div>
-            )}
+            ) : (
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label htmlFor="date" className="label">From</label>
+                  <input id="date" type="date" value={date} min={todayIso()} onChange={(e) => { setDate(e.target.value); if (endDate && e.target.value > endDate) setEndDate(e.target.value); }} className="input" />
+                </div>
+                <div>
+                  <label htmlFor="end" className="label">To</label>
+                  <input id="end" type="date" value={endDate || date} min={date || todayIso()} onChange={(e) => setEndDate(e.target.value)} className="input" />
+                </div>
+                <p className="col-span-2 -mt-1 text-xs text-muted">{service.type === 'dog_walker' ? 'For one walk, keep both dates the same.' : 'For one day, keep both dates the same.'}</p>
+              </div>
+            ))}
             {formError && <p className="text-sm font-medium text-brand" role="alert">{formError}</p>}
             <button className="btn-primary btn-lg w-full">Show partners near me</button>
           </form>

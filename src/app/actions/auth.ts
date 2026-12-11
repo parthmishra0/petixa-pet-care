@@ -2,6 +2,7 @@
 
 import { redirect } from 'next/navigation';
 import { uploadPetPhoto, checkPetBasics, monthsSince } from '@/lib/petPhoto';
+import { getPartner } from '@/lib/jobs';
 import { revalidatePath } from 'next/cache';
 import { createClient } from '@/lib/supabase/server';
 import { loginSchema, signupSchema, emailSchema, resetSchema, onboardingSchema, petSchema, firstError } from '@/lib/schemas';
@@ -107,8 +108,10 @@ export async function completeOnboarding(formData: FormData) {
   if (!parsed.success) fail(`/onboarding${nq}`, firstError(parsed.error));
   if (!/^[1-9][0-9]{5}$/.test(str(formData, 'pincode').trim())) fail(`/onboarding${nq}`, 'Enter a valid 6-digit PIN code');
   const wantsHandler = formData.get('wants_handler') === 'on';
+  const isPartner = !!(await getPartner(supabase, user!.id));
 
   // Every pet parent adds their pet at sign-up: name, type, birth date, a mark to identify them and a photo.
+  if (!isPartner) {
   const petName = str(formData, 'pet_name').trim();
   if (!petName) fail(`/onboarding${nq}`, 'Enter your pet’s name');
   const pet = petSchema.safeParse({
@@ -141,6 +144,7 @@ export async function completeOnboarding(formData: FormData) {
     });
     if (error) fail(`/onboarding${nq}`, 'Could not save your pet. Please try again.');
   }
+  }
 
   const { error } = await supabase
     .from('profiles')
@@ -158,6 +162,7 @@ export async function completeOnboarding(formData: FormData) {
   }
   revalidatePath('/', 'layout');
   if (next) redirect(next);
+  if (isPartner) redirect('/jobs');
   redirect(wantsHandler && profile?.role === 'pet_parent' ? '/dashboard?message=Thanks. Our team will contact you about partner training.' : '/dashboard');
 }
 
