@@ -24,8 +24,8 @@ export default function HomeTabs({ panels }: { panels: TabPanel[] }) {
           {panels.map((p) => {
             const l = LOOK[p.id] ?? LOOK.partners;
             return (
-              <li key={p.id}>
-                <a href={`#${p.id}`} className="chip shadow-[0_4px_14px_rgb(29,25,21,0.06)]">
+              <li key={p.id} className="shrink-0">
+                <a href={`#${p.id}`} className="chip whitespace-nowrap shadow-card">
                   <span className={`grid h-6 w-6 place-items-center rounded-full ${l.tone}`}><l.Icon className="h-3.5 w-3.5" aria-hidden /></span>
                   {p.label}
                 </a>

@@ -67,7 +67,7 @@ export default async function Contact({ searchParams }: { searchParams: Promise<
                   <p className="text-xs text-gray-500">We only use your details to reply to this message.</p>
                 </form>
               </div>
-              <DogWithLetter className="mx-auto w-full max-w-[17rem] order-first lg:order-none" />
+              <DogWithLetter className="mx-auto hidden w-full max-w-[17rem] lg:block" />
               </div>
             </section>
           );

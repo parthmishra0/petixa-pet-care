@@ -36,10 +36,10 @@ export default async function Blog({ searchParams }: { searchParams: Promise<{ c
         ) : (
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {posts.map((p, i) => (
-              <div key={p.id} className="relative mt-6">
+              <div key={p.id} className="relative">
               <PeekingCat small className="right-5" tone={i % 2 ? 'text-brand/80' : 'text-ink'} />
               <Link href={`/blog/${p.slug}`} className="card group flex h-full flex-col overflow-hidden transition">
-                <div className="relative aspect-[16/9] bg-brand-soft">{p.cover_url && <Photo src={p.cover_url} alt="" priority={i < 3} />}</div>
+                {p.cover_url && <div className="relative aspect-[16/9] bg-sunken"><Photo src={p.cover_url} alt="" priority={i < 3} /></div>}
                 <div className="flex flex-1 flex-col p-5">
                   <span className="badge self-start bg-surface text-ink">{p.category}</span>
                   <h2 className="mt-3 text-lg font-semibold group-hover:text-brand">{p.title}</h2>
