@@ -1,14 +1,19 @@
 import type { MetadataRoute } from 'next';
+import { publicClient } from '@/lib/supabase/public';
 import { SITE_URL } from '@/lib/theme';
 
 export const revalidate = 3600;
 
-// Only the pages visitors can open without signing in. Everything else is behind sign-in, like Facebook.
+// Only the pages visitors can open without signing in: the welcome page, the blog, How Petixa works and the legal pages.
 const STATIC: Array<[string, MetadataRoute.Sitemap[number]['changeFrequency'], number]> = [
-  ['/', 'weekly', 1], ['/about', 'monthly', 0.6], ['/contact', 'monthly', 0.6], ['/privacy', 'yearly', 0.2], ['/terms', 'yearly', 0.2],
+  ['/', 'weekly', 1], ['/how-it-works', 'monthly', 0.8], ['/blog', 'weekly', 0.8], ['/about', 'monthly', 0.6], ['/contact', 'monthly', 0.6], ['/privacy', 'yearly', 0.2], ['/terms', 'yearly', 0.2],
 ];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const { data: posts } = await publicClient().from('blog_posts').select('slug, updated_at, published_at').eq('status', 'published').limit(5000);
   const now = new Date();
-  return STATIC.map(([p, changeFrequency, priority]) => ({ url: `${SITE_URL}${p === '/' ? '' : p}`, lastModified: now, changeFrequency, priority }));
+  return [
+    ...STATIC.map(([p, changeFrequency, priority]) => ({ url: `${SITE_URL}${p === '/' ? '' : p}`, lastModified: now, changeFrequency, priority })),
+    ...(posts ?? []).map((p) => ({ url: `${SITE_URL}/blog/${p.slug}`, lastModified: new Date(p.updated_at ?? p.published_at ?? now), changeFrequency: 'monthly' as const, priority: 0.7 })),
+  ];
 }
