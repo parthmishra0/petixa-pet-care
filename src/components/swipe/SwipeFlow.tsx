@@ -205,7 +205,7 @@ export default function SwipeFlow({ service, cards, pets, demo, signedIn, help }
         <Link href="/" className="press grid h-10 w-10 place-items-center rounded-full bg-white shadow-sm ring-1 ring-black/5" aria-label="Back to all services"><ArrowLeft className="h-5 w-5" aria-hidden /></Link>
         <h1 className="flex items-center gap-1.5 font-display text-xl font-extrabold tracking-tight">
           <PawPrint className="h-5 w-5 text-brand" aria-hidden />
-          <span className="bg-gradient-to-r from-[#FF6F5E] to-brand bg-clip-text text-transparent">{service.title}</span>
+          <span className="text-brand">{service.title}</span>
         </h1>
         <button type="button" onClick={() => { setIntroStep(0); setIntro(true); }} className="press grid h-10 w-10 place-items-center rounded-full bg-white shadow-sm ring-1 ring-black/5" aria-label="How swiping works"><HelpCircle className="h-5 w-5" aria-hidden /></button>
       </div>

@@ -3,6 +3,7 @@ import { publicClient } from '@/lib/supabase/public';
 
 const SANS = 'ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif';
 export const FONTS = {
+  premium: { label: 'Premium (Plus Jakarta Sans + Inter)', body: `var(--font-inter), ${SANS}`, head: `var(--font-jakarta), var(--font-inter), ${SANS}` },
   friendly: { label: 'Friendly (Bricolage + Figtree)', body: `var(--font-figtree), ${SANS}`, head: `var(--font-bricolage), ${SANS}` },
   modern: { label: 'Modern sans', body: SANS, head: SANS },
   rounded: { label: 'Warm rounded', body: 'ui-rounded, "SF Pro Rounded", "Hiragino Maru Gothic ProN", "Varela Round", Nunito, Quicksand, system-ui, sans-serif', head: 'ui-rounded, "SF Pro Rounded", "Hiragino Maru Gothic ProN", "Varela Round", Nunito, Quicksand, system-ui, sans-serif' },
@@ -38,8 +39,8 @@ export type General = {
 
 export const DEFAULT_LOGO = '/petixa-logo.png';
 export const DEFAULT_THEME: Theme = {
-  primary: '#CF2B1A', accent: '#1D1915', background: '#FDF9F6', text: '#1D1915',
-  font: 'friendly', roundness: 'friendly', hero: 'split',
+  primary: '#D91E2A', accent: '#111827', background: '#F8F9FA', text: '#111827',
+  font: 'premium', roundness: 'friendly', hero: 'split',
   logo_url: DEFAULT_LOGO, logo_height: 40, favicon_url: '', og_image_url: '',
 };
 export const DEFAULT_GENERAL: General = {

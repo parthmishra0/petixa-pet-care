@@ -35,6 +35,8 @@ export function Paw({ kind = 'dog', x = 0, y = 0, size = 24, rot = 0, i = 0 }: {
 /** Organic, curving trail of alternating dog and cat paws. Fades in as it scrolls into view. */
 export function PawTrail({ n = 9, kinds = 'mixed', amp = 26, height = 90, width = 640, tone = 'text-sage/35', className = '', size = 18, flip = false }:
   { n?: number; kinds?: 'mixed' | 'dog' | 'cat'; amp?: number; height?: number; width?: number; tone?: string; className?: string; size?: number; flip?: boolean }) {
+  return null; // Decorative doodles removed in the premium restyle.
+
   const pts = Array.from({ length: n }, (_, i) => {
     const t = i / (n - 1);
     const x = 20 + t * (width - 40);
@@ -54,12 +56,14 @@ export function PawTrail({ n = 9, kinds = 'mixed', amp = 26, height = 90, width 
 }
 
 /** Frames a section edge with a paw trail. Parent must be `relative` with `overflow-x-clip`. */
-export function TrailLayer({ className = '', ...rest }: { className?: string } & Parameters<typeof PawTrail>[0]) {
-  return <div aria-hidden className={`pointer-events-none absolute z-0 ${className}`}><PawTrail {...rest} /></div>;
+export function TrailLayer(_props: { className?: string } & Parameters<typeof PawTrail>[0]) {
+  return null; // Decorative doodles removed in the premium restyle.
 }
 
 /** Soft paw-print divider for between content blocks. */
 export function PawDivider({ className = '' }: { className?: string }) {
+  return null; // Decorative doodles removed in the premium restyle.
+
   return (
     <div aria-hidden className={`pointer-events-none flex items-center gap-4 text-sage/40 ${className}`}>
       <span className="h-px flex-1 bg-gradient-to-r from-transparent to-current" />
@@ -71,6 +75,8 @@ export function PawDivider({ className = '' }: { className?: string }) {
 
 /** Cat head and ears peeking over the top edge of a card. Sits with its base on the edge. */
 export function PeekingCat({ className = '', small = false, tone = 'text-sage' }: { className?: string; small?: boolean; tone?: string }) {
+  return null; // Decorative doodles removed in the premium restyle.
+
   return (
     <svg {...A} viewBox="0 0 120 54" className={`art absolute z-10 ${tone} ${small ? 'h-7 w-[3.9rem] -top-[1.72rem]' : 'h-[3.4rem] w-[7.5rem] -top-[3.35rem]'} ${className}`} fill="currentColor">
       <path d="M26 54C24 40 26 30 32 24L30 4c-.2-1.6 1.6-2.4 2.8-1.4L48 14c8-2.6 16-2.6 24 0L87.2 2.6c1.2-1 3-.2 2.8 1.4l-2 20c6 6 8 16 6 30z" />
@@ -109,14 +115,16 @@ export function DogSilhouette({ className = '', wag = true, eyes = false }: { cl
 export function PetPair({ className = '' }: { className?: string }) {
   return (
     <div aria-hidden className={`pointer-events-none flex items-end justify-center gap-2 ${className}`}>
-      <DogSilhouette className="h-24 w-auto text-sage" eyes />
-      <CatSilhouette className="h-[5.4rem] w-auto text-[#F4B3AA]" eyes />
+      <DogSilhouette className="h-24 w-auto text-ink" eyes />
+      <CatSilhouette className="h-[5.4rem] w-auto text-brand" eyes />
     </div>
   );
 }
 
 /** Dog and cat resting along the top edge of the footer, with a wagging tail. The footer must be relative. */
 export function FooterPets() {
+  return null; // Decorative doodles removed in the premium restyle.
+
   return (
     <div aria-hidden className="pointer-events-none absolute bottom-full right-5 flex items-end gap-1 text-accent sm:right-[12%]">
       <CatSilhouette className="h-12 w-auto sm:h-16" />
@@ -127,6 +135,8 @@ export function FooterPets() {
 
 /** Leash curling across a page header, ending in a loop. */
 export function LeashTrail({ className = '' }: { className?: string }) {
+  return null; // Decorative doodles removed in the premium restyle.
+
   return (
     <svg {...A} viewBox="0 0 520 90" className={`art text-sage/40 ${className || "w-full"}`} fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round">
       <path d="M6 70C70 20 130 20 190 52S320 84 380 40" strokeDasharray="2 9" />
@@ -140,23 +150,23 @@ export function LeashTrail({ className = '' }: { className?: string }) {
 export function HomeShelter({ className = '' }: { className?: string }) {
   return (
     <svg {...A} viewBox="0 0 340 250" className={`art ${className}`} fill="none" strokeLinecap="round" strokeLinejoin="round">
-      <ellipse cx="170" cy="228" rx="150" ry="9" fill="rgb(var(--sage-soft))" />
-      <path d="M30 118L170 22l140 96" stroke="rgb(var(--sage))" strokeWidth="5" />
-      <path d="M52 104v120h236V104" stroke="rgb(var(--sage))" strokeWidth="4" fill="rgb(var(--blush))" />
-      <rect x="236" y="38" width="20" height="36" rx="3" fill="rgb(var(--sage-soft))" stroke="rgb(var(--sage))" strokeWidth="4" transform="rotate(8 246 56)" />
+      <ellipse cx="170" cy="228" rx="150" ry="9" fill="#F3F4F6" />
+      <path d="M30 118L170 22l140 96" stroke="rgb(var(--ink))" strokeWidth="5" />
+      <path d="M52 104v120h236V104" stroke="rgb(var(--ink))" strokeWidth="4" fill="rgb(var(--blush))" />
+      <rect x="236" y="38" width="20" height="36" rx="3" fill="#F3F4F6" stroke="rgb(var(--ink))" strokeWidth="4" transform="rotate(8 246 56)" />
       <path d="M170 74c-8-9-22-2-16 9 3 5 10 10 16 14 6-4 13-9 16-14 6-11-8-18-16-9z" fill="rgb(var(--brand))" stroke="none" />
       {/* dog, curled */}
-      <path d="M78 214c-6-22 6-42 30-44 22-2 40 8 44 28 2 8-2 16-8 16z" fill="#fff" stroke="rgb(var(--sage))" strokeWidth="4" />
-      <circle cx="146" cy="186" r="17" fill="#fff" stroke="rgb(var(--sage))" strokeWidth="4" />
-      <path d="M134 176c-10 2-14 14-8 22 4-2 8-10 8-22z" fill="rgb(var(--sage))" stroke="none" />
-      <circle cx="150" cy="184" r="2.2" fill="rgb(var(--sage))" stroke="none" /><circle cx="160" cy="190" r="2.6" fill="rgb(var(--sage))" stroke="none" />
-      <path d="M80 206c-12 0-16-14-8-22" stroke="rgb(var(--sage))" strokeWidth="4" />
+      <path d="M78 214c-6-22 6-42 30-44 22-2 40 8 44 28 2 8-2 16-8 16z" fill="#fff" stroke="rgb(var(--ink))" strokeWidth="4" />
+      <circle cx="146" cy="186" r="17" fill="#fff" stroke="rgb(var(--ink))" strokeWidth="4" />
+      <path d="M134 176c-10 2-14 14-8 22 4-2 8-10 8-22z" fill="rgb(var(--ink))" stroke="none" />
+      <circle cx="150" cy="184" r="2.2" fill="rgb(var(--ink))" stroke="none" /><circle cx="160" cy="190" r="2.6" fill="rgb(var(--ink))" stroke="none" />
+      <path d="M80 206c-12 0-16-14-8-22" stroke="rgb(var(--ink))" strokeWidth="4" />
       {/* cat, curled */}
-      <path d="M196 214c-4-22 10-40 34-40s40 18 36 40z" fill="rgb(var(--sage-soft))" stroke="rgb(var(--sage))" strokeWidth="4" />
-      <path d="M205 186l-4-18 14 8M232 178l12-14 4 18" fill="rgb(var(--sage-soft))" stroke="rgb(var(--sage))" strokeWidth="4" />
-      <path d="M216 192c3 3 8 3 11 0M236 192c3 3 8 3 11 0" stroke="rgb(var(--sage))" strokeWidth="3" />
-      <path d="M268 212c18 2 26-12 18-24" stroke="rgb(var(--sage))" strokeWidth="4" />
-      <path d="M212 160c0-8 6-8 6-14M244 156c0-7 6-7 6-13" stroke="#F4B3AA" strokeWidth="3" />
+      <path d="M196 214c-4-22 10-40 34-40s40 18 36 40z" fill="#F3F4F6" stroke="rgb(var(--ink))" strokeWidth="4" />
+      <path d="M205 186l-4-18 14 8M232 178l12-14 4 18" fill="#F3F4F6" stroke="rgb(var(--ink))" strokeWidth="4" />
+      <path d="M216 192c3 3 8 3 11 0M236 192c3 3 8 3 11 0" stroke="rgb(var(--ink))" strokeWidth="3" />
+      <path d="M268 212c18 2 26-12 18-24" stroke="rgb(var(--ink))" strokeWidth="4" />
+      <path d="M212 160c0-8 6-8 6-14M244 156c0-7 6-7 6-13" stroke="rgb(var(--brand))" strokeWidth="3" />
     </svg>
   );
 }
@@ -165,16 +175,15 @@ export function HomeShelter({ className = '' }: { className?: string }) {
 export function DogWithLetter({ className = '' }: { className?: string }) {
   return (
     <svg {...A} viewBox="0 0 300 230" className={`art ${className}`} fill="none" strokeLinecap="round" strokeLinejoin="round">
-      <ellipse cx="150" cy="212" rx="120" ry="8" fill="rgb(var(--sage-soft))" />
+      <ellipse cx="150" cy="212" rx="120" ry="8" fill="#F3F4F6" />
       <path d="M96 210c-4-34 6-64 34-76h40c28 12 38 42 34 76z" fill="#fff" stroke="rgb(var(--ink))" strokeWidth="4" />
       <path className="wag" style={{ ['--wag-x' as string]: '216px', ['--wag-y' as string]: '200px' }} d="M216 200c26-2 36-28 24-48" stroke="rgb(var(--ink))" strokeWidth="5" />
       <circle cx="150" cy="96" r="42" fill="#fff" stroke="rgb(var(--ink))" strokeWidth="4" />
-      <path d="M116 70c-22 4-30 28-20 52 10-4 18-20 20-52zM184 70c22 4 30 28 20 52-10-4-18-20-20-52z" fill="rgb(var(--sage))" stroke="rgb(var(--ink))" strokeWidth="4" />
+      <path d="M116 70c-22 4-30 28-20 52 10-4 18-20 20-52zM184 70c22 4 30 28 20 52-10-4-18-20-20-52z" fill="rgb(var(--ink))" stroke="rgb(var(--ink))" strokeWidth="4" />
       <circle cx="135" cy="90" r="4" fill="rgb(var(--ink))" stroke="none" /><circle cx="165" cy="90" r="4" fill="rgb(var(--ink))" stroke="none" />
       <path d="M144 106h12l-6 7z" fill="rgb(var(--ink))" stroke="rgb(var(--ink))" strokeWidth="2" />
       <rect x="112" y="118" width="76" height="52" rx="5" fill="rgb(var(--blush))" stroke="rgb(var(--brand))" strokeWidth="4" />
       <path d="M114 122l36 28 36-28" stroke="rgb(var(--brand))" strokeWidth="4" />
-      <g fill="rgb(var(--sage))" stroke="none" opacity=".55"><Paw kind="dog" x={34} y={176} size={22} rot={-20} /><Paw kind="cat" x={62} y={150} size={18} rot={-10} /><Paw kind="dog" x={252} y={64} size={20} rot={24} /></g>
     </svg>
   );
 }
@@ -196,6 +205,8 @@ export const HomeHeartIcon = ({ className = 'h-5 w-5' }) => (
 
 /** A dog's tail that wags, for peeking out from behind cards and tiles. Drawn pointing up and to the right. */
 export function WagTail({ className = '', tone = 'text-[#C98A5E]' }: { className?: string; tone?: string }) {
+  return null; // Decorative doodles removed in the premium restyle.
+
   return (
     <svg {...A} viewBox="0 0 60 80" className={`art ${tone} ${className}`} fill="none">
       <path className="wag" style={{ ['--wag-x' as string]: '10px', ['--wag-y' as string]: '74px' }} d="M10 74C8 52 18 34 30 24c8-7 14-14 16-20" stroke="currentColor" strokeWidth="11" strokeLinecap="round" />
@@ -205,6 +216,8 @@ export function WagTail({ className = '', tone = 'text-[#C98A5E]' }: { className
 
 /** A cat's tail with a curl at the tip, swaying slowly. */
 export function CatTail({ className = '', tone = 'text-ink' }: { className?: string; tone?: string }) {
+  return null; // Decorative doodles removed in the premium restyle.
+
   return (
     <svg {...A} viewBox="0 0 70 110" className={`art ${tone} ${className}`} fill="none">
       <path className="sway" d="M14 106C10 80 26 66 34 50c8-16 4-30-6-34-9-4-17 4-13 12 3 6 11 5 12-1" stroke="currentColor" strokeWidth="8" strokeLinecap="round" />
@@ -214,6 +227,8 @@ export function CatTail({ className = '', tone = 'text-ink' }: { className?: str
 
 /** Very faint paw trails behind every page. Fixed, so they stay put as you scroll. */
 export function PawBackdrop() {
+  return null; // Decorative doodles removed in the premium restyle.
+
   const trail = (pts: Array<[number, number, number]>, kind: 'dog' | 'cat', tone: string) => (
     <g className={tone}>{pts.map(([x, y, r], i) => <Paw key={i} kind={kind} x={x + (i % 2 ? 9 : -9)} y={y} rot={r} size={22} />)}</g>
   );
@@ -230,6 +245,8 @@ export function PawBackdrop() {
 
 /** Paws that step across an area one after another, then fade, on a loop. */
 export function WalkingPaws({ className = '', tone = 'text-ink/10', n = 8 }: { className?: string; tone?: string; n?: number }) {
+  return null; // Decorative doodles removed in the premium restyle.
+
   return (
     <svg {...A} viewBox={`0 0 ${n * 40 + 20} 60`} className={`art ${tone} ${className}`} fill="currentColor">
       {Array.from({ length: n }, (_, i) => (
@@ -244,10 +261,10 @@ export function WalkingPaws({ className = '', tone = 'text-ink/10', n = 8 }: { c
 /** Drawn stand-ins for photos on sample cards, so the preview still feels real. Four scenes to flip through. */
 export function SampleScene({ i = 0, className = '' }: { i?: number; className?: string }) {
   const scenes = [
-    <div key="a" className="absolute inset-0 bg-gradient-to-br from-[#FFE3DC] via-[#FFD1C7] to-[#F7A99B]"><DogSilhouette className="absolute bottom-[18%] left-1/2 h-[48%] w-auto -translate-x-1/2 text-[#7A3B2E]" eyes /></div>,
-    <div key="b" className="absolute inset-0 bg-gradient-to-br from-sit-soft via-[#CFE3F7] to-[#9CC3EA]"><CatSilhouette className="absolute bottom-[18%] left-1/2 h-[46%] w-auto -translate-x-1/2 text-[#123B63]" eyes /></div>,
-    <div key="c" className="absolute inset-0 bg-gradient-to-br from-walk-soft via-[#C8E7E3] to-[#8FCBC3]"><LeashTrail className="absolute left-0 top-[30%] w-full text-walk/70" /></div>,
-    <div key="d" className="absolute inset-0 bg-gradient-to-br from-aasra-soft via-[#CDEFD5] to-[#9AD8A9]"><HomeShelter className="absolute bottom-[16%] left-1/2 h-[50%] w-auto -translate-x-1/2" /></div>,
+    <div key="a" className="absolute inset-0 bg-gradient-to-br from-[#FFF5F5] via-[#FEE2E2] to-[#FCA5A5]"><DogSilhouette className="absolute bottom-[18%] left-1/2 h-[48%] w-auto -translate-x-1/2 text-[#7F1D1D]" eyes /></div>,
+    <div key="b" className="absolute inset-0 bg-gradient-to-br from-[#F9FAFB] via-[#E5E7EB] to-[#9CA3AF]"><CatSilhouette className="absolute bottom-[18%] left-1/2 h-[46%] w-auto -translate-x-1/2 text-[#111827]" eyes /></div>,
+    <div key="c" className="absolute inset-0 bg-gradient-to-br from-[#1F2937] via-[#111827] to-[#030712]"><DogSilhouette className="absolute bottom-[18%] left-1/2 h-[46%] w-auto -translate-x-1/2 text-[#F9FAFB]" wag={false} eyes /></div>,
+    <div key="d" className="absolute inset-0 bg-gradient-to-br from-[#FFF5F5] via-[#F3F4F6] to-[#D1D5DB]"><HomeShelter className="absolute bottom-[16%] left-1/2 h-[50%] w-auto -translate-x-1/2" /></div>,
   ];
   return <div aria-hidden className={`absolute inset-0 ${className}`}>{scenes[((i % 4) + 4) % 4]}</div>;
 }

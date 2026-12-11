@@ -1,9 +1,10 @@
 import Link from 'next/link';
 import Image from 'next/image';
-import { PawPrint, AlertCircle, CheckCircle2 } from 'lucide-react';
+import { PawPrint, AlertCircle } from 'lucide-react';
 import { getSiteSettings } from '@/lib/theme';
 import { optimisable } from '@/components/Photo';
 import { cx, label, STATUS_STYLE } from '@/lib/utils';
+import Toast from '@/components/Toast';
 
 export async function Logo({ light = false, height, showName = true }: { light?: boolean; height?: number; showName?: boolean }) {
   const { theme, general } = await getSiteSettings();
@@ -25,16 +26,12 @@ export async function Logo({ light = false, height, showName = true }: { light?:
 
 export function Flash({ error, message }: { error?: string; message?: string }) {
   if (!error && !message) return null;
+  // Successes show as a toast that slides up and fades; problems stay in place next to the form.
+  if (!error && message) return <Toast message={message} />;
   return (
-    <div
-      role={error ? 'alert' : 'status'}
-      className={cx(
-        'mb-5 flex items-start gap-2 rounded-lg border px-4 py-3 text-sm',
-        error ? 'border-red-200 bg-red-50 text-red-800' : 'border-green-200 bg-green-50 text-green-800',
-      )}
-    >
-      {error ? <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" /> : <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" />}
-      <span>{error ?? message}</span>
+    <div role="alert" className="mb-5 flex items-start gap-2.5 rounded-2xl border border-red-200 bg-[#FFF5F5] px-4 py-3 text-sm text-red-800">
+      <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-brand" />
+      <span>{error}</span>
     </div>
   );
 }

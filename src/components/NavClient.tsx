@@ -63,7 +63,7 @@ export default function NavClient({ logo, drawerLogo, links, account, role, hasP
 
   return (
     <>
-      <header className="sticky top-0 z-50 h-16 border-b border-line/70 bg-white/90 backdrop-blur-md">
+      <header className="sticky top-0 z-50 h-16 border-b border-gray-200/70 bg-white/85 backdrop-blur-md">
         <div className="container-page flex h-full items-center justify-between gap-4">
           <Link href="/" aria-label="Petixa home" className="-ml-1 flex min-h-11 items-center rounded-md px-1">{logo}</Link>
 
@@ -71,9 +71,9 @@ export default function NavClient({ logo, drawerLogo, links, account, role, hasP
 
           <div className="flex items-center gap-1">
             {signedIn && (
-              <Link href="/notifications" className="relative grid h-11 w-11 place-items-center rounded-md text-ink hover:bg-gray-100" aria-label={`Notifications${unread ? `, ${unread} unread` : ''}`}>
+              <Link href="/notifications" className="relative grid h-11 w-11 place-items-center rounded-xl text-ink transition-all duration-200 hover:bg-gray-100 active:scale-90 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand" aria-label={`Notifications${unread ? `, ${unread} unread` : ''}`}>
                 <Bell className="h-5 w-5" />
-                {unread > 0 && <span className="absolute right-1.5 top-1.5 grid h-4 min-w-4 place-items-center rounded-full bg-brand px-1 text-[10px] font-semibold text-white">{unread > 9 ? '9+' : unread}</span>}
+                {unread > 0 && <span className="absolute right-1 top-1 grid h-[18px] min-w-[18px] place-items-center rounded-full bg-brand px-1 text-[10px] font-bold text-white ring-2 ring-white motion-safe:animate-[toast-in_.35s_ease_both]">{unread > 9 ? '9+' : unread}</span>}
               </Link>
             )}
             {!signedIn && (
@@ -83,7 +83,7 @@ export default function NavClient({ logo, drawerLogo, links, account, role, hasP
               </>
             )}
             {signedIn && <button ref={btn} type="button" onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-controls="mobile-menu" aria-label={open ? 'Close menu' : 'Open menu'}
-              className="relative grid h-11 w-11 place-items-center rounded-md text-ink transition-colors duration-150 hover:bg-gray-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand">
+              className="relative grid h-11 w-11 place-items-center rounded-xl text-ink transition-all duration-200 hover:bg-gray-100 active:scale-90 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand">
               <Menu className={`absolute h-6 w-6 transition-all duration-200 ${open ? 'rotate-90 opacity-0' : 'rotate-0 opacity-100'}`} />
               <X className={`absolute h-6 w-6 transition-all duration-200 ${open ? 'rotate-0 opacity-100' : '-rotate-90 opacity-0'}`} />
             </button>}
@@ -93,27 +93,28 @@ export default function NavClient({ logo, drawerLogo, links, account, role, hasP
 
       {/* Sibling of the header on purpose: backdrop-filter on the header would trap a fixed child inside it. */}
       {signedIn && <div className={`fixed inset-0 z-[60] ${open ? '' : 'pointer-events-none'}`} aria-hidden={!open} inert={!open ? true : undefined}>
-        <div onClick={() => setOpen(false)} className={`absolute inset-0 bg-ink/40 transition-opacity duration-300 ${open ? 'opacity-100' : 'opacity-0'}`} />
+        <div onClick={() => setOpen(false)} className={`absolute inset-0 bg-charcoal/40 backdrop-blur-sm transition-opacity duration-300 ${open ? 'opacity-100' : 'opacity-0'}`} />
         <div id="mobile-menu" ref={sheet} role="dialog" aria-modal="true" aria-label="Menu"
           className={`absolute right-0 top-0 flex h-[100dvh] max-h-[100dvh] w-full max-w-full flex-col bg-white transition-transform duration-300 ease-[cubic-bezier(.2,.8,.2,1)] motion-reduce:transition-none sm:max-w-sm ${open ? 'translate-x-0' : 'translate-x-full'}`}>
           <div className="flex h-16 shrink-0 items-center justify-between border-b border-gray-100 px-4">
             <Link href="/" className="flex min-h-11 items-center">{drawerLogo}</Link>
-            <button type="button" onClick={() => setOpen(false)} aria-label="Close menu" className="grid h-11 w-11 place-items-center rounded-md hover:bg-gray-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand"><X className="h-6 w-6" /></button>
+            <button type="button" onClick={() => setOpen(false)} aria-label="Close menu" className="grid h-11 w-11 place-items-center rounded-xl transition-all duration-200 hover:bg-gray-100 active:scale-90 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand"><X className="h-6 w-6" /></button>
           </div>
 
           <nav className="flex-1 overflow-y-auto px-4 py-4" aria-label="Mobile">
-            <ul className="divide-y divide-gray-100">
+            <ul className="space-y-1">
               {links.map((l) => (
                 <li key={l.href}>
                   <Link href={l.href} aria-current={active(l.href) ? 'page' : undefined}
-                    className={`flex min-h-14 items-center justify-between text-lg font-semibold tracking-tight transition-colors duration-150 ${active(l.href) ? 'text-brand' : 'text-ink'}`}>
-                    {l.label}<ArrowRight className="h-4 w-4 text-slate-400" />
+                    className={`group flex min-h-12 items-center justify-between rounded-2xl px-3 font-display text-[17px] font-semibold tracking-[-0.01em] transition-all duration-200 active:scale-[0.98] ${active(l.href) ? 'bg-brand-soft text-brand' : 'text-ink hover:bg-gray-50'}`}>
+                    {l.label}<ArrowRight className="h-4 w-4 text-slate-400 transition-transform duration-200 group-hover:translate-x-0.5" />
                   </Link>
                 </li>
               ))}
+              {account.length > 0 && <li aria-hidden className="mx-3 my-2 h-px bg-gray-100" />}
               {account.map((l) => (
                 <li key={l.href}>
-                  <Link href={l.href} className="flex min-h-12 items-center justify-between text-base font-medium text-slate-600">{l.label}<ArrowRight className="h-4 w-4 text-slate-300" /></Link>
+                  <Link href={l.href} className="group flex min-h-11 items-center justify-between rounded-2xl px-3 text-[15px] font-medium text-slate-600 transition-all duration-200 hover:bg-gray-50 active:scale-[0.98]">{l.label}<ArrowRight className="h-4 w-4 text-slate-300 transition-transform duration-200 group-hover:translate-x-0.5" /></Link>
                 </li>
               ))}
             </ul>
