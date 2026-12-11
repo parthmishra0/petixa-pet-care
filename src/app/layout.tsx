@@ -1,11 +1,16 @@
 import type { Metadata, Viewport } from 'next';
+import { Bricolage_Grotesque, Figtree } from 'next/font/google';
 import './globals.css';
 import Nav from '@/components/Nav';
 import Footer from '@/components/Footer';
 import Announcement from '@/components/Announcement';
 import WhatsAppButton from '@/components/WhatsAppButton';
+import { PawBackdrop } from '@/components/art';
 import { getSiteSettings, themeCss, SITE_URL, whatsappLink, DEFAULT_SEO_TITLE } from '@/lib/theme';
 import { defaultDescription } from '@/lib/seo';
+
+const display = Bricolage_Grotesque({ subsets: ['latin'], variable: '--font-bricolage', display: 'swap' });
+const body = Figtree({ subsets: ['latin'], variable: '--font-figtree', display: 'swap' });
 
 export async function generateMetadata(): Promise<Metadata> {
   const { theme, general } = await getSiteSettings();
@@ -32,11 +37,12 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const { theme, general } = await getSiteSettings();
   const wa = whatsappLink(general.whatsapp);
   return (
-    <html lang="en">
+    <html lang="en" className={`${display.variable} ${body.variable}`}>
       <head>
         <style dangerouslySetInnerHTML={{ __html: themeCss(theme) }} />
       </head>
       <body className="flex min-h-screen flex-col font-sans">
+        <PawBackdrop />
         <Announcement />
         <Nav />
         <main className="flex-1">{children}</main>

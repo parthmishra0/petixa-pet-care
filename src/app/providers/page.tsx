@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import Accordion from '@/components/Accordion';
 import { LeashTrail, PeekingCat, PetPair } from '@/components/art';
-import { Search, Footprints, Scissors, Home as HomeIcon, X, RotateCcw, MapPin, PawPrint, Unlock, UserPlus, ArrowRight, Dog, Cat } from 'lucide-react';
+import { Search, Footprints, Scissors, Stethoscope, Home as HomeIcon, X, RotateCcw, MapPin, PawPrint, Unlock, UserPlus, ArrowRight, Dog, Cat } from 'lucide-react';
 import { TYPE_META, type ProviderType } from '@/lib/providers';
 import { createClient } from '@/lib/supabase/server';
 import { pageMeta } from '@/lib/seo';
@@ -20,7 +20,7 @@ export const generateMetadata = () => pageMeta({
 });
 export const dynamic = 'force-dynamic';
 
-const ICON: Record<ProviderType, typeof Footprints> = { pet_sitter: HomeIcon, dog_walker: Footprints, groomer: Scissors };
+const ICON: Record<ProviderType, typeof Footprints> = { pet_sitter: HomeIcon, dog_walker: Footprints, groomer: Scissors, vet: Stethoscope };
 const RADII = [5, 10, 25, 50, 100] as const;
 type Filters = { type?: string; pet?: string; radius?: number };
 type SP = { type?: string; pet?: string; radius?: string; error?: string; message?: string };

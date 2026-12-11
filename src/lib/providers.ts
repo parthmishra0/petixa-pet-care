@@ -5,6 +5,7 @@ export const TYPE_META = {
   pet_sitter: { label: 'Pet sitter', plural: 'Pet sitters', blurb: 'Home visits and stays while you are away' },
   dog_walker: { label: 'Dog walker', plural: 'Dog walkers', blurb: 'Regular walks and exercise' },
   groomer: { label: 'Groomer', plural: 'Groomers', blurb: 'Baths, trims and coat care' },
+  vet: { label: 'Vet', plural: 'On-call vets', blurb: 'Home visits and call-backs for sick pets' },
 } as const;
 export type ProviderType = keyof typeof TYPE_META;
 

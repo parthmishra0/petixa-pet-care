@@ -3,6 +3,8 @@ const nextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
   eslint: { ignoreDuringBuilds: true },
+  // Pet photos are shrunk in the browser, but allow up to 4 MB in case a browser cannot.
+  experimental: { serverActions: { bodySizeLimit: '4mb' } },
   async redirects() {
     return [
       { source: '/handler', destination: '/partner', permanent: false },

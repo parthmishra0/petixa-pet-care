@@ -11,7 +11,7 @@ export type GridProvider = {
   distance_km?: number | null; pet_match?: boolean | null; match_scope?: string | null;
 };
 const PET_LABEL: Record<string, string> = { dogs: 'Dogs', cats: 'Cats', both: 'Dogs and cats' };
-const TYPE_LABEL: Record<string, string> = { pet_sitter: 'Pet sitter', dog_walker: 'Dog walker', groomer: 'Groomer' };
+const TYPE_LABEL: Record<string, string> = { pet_sitter: 'Pet sitter', dog_walker: 'Dog walker', groomer: 'Groomer', vet: 'Vet' };
 const DAYS: Array<[string, string]> = [['mon', 'Mon'], ['tue', 'Tue'], ['wed', 'Wed'], ['thu', 'Thu'], ['fri', 'Fri'], ['sat', 'Sat'], ['sun', 'Sun']];
 
 export default function ProviderGrid({ providers }: { providers: GridProvider[] }) {

@@ -85,7 +85,7 @@ export function firstError(err: z.ZodError) {
   return err.issues[0]?.message ?? 'Please check the form and try again';
 }
 
-export const PROVIDER_TYPES = ['pet_sitter', 'dog_walker', 'groomer'] as const;
+export const PROVIDER_TYPES = ['pet_sitter', 'dog_walker', 'groomer', 'vet'] as const;
 export const DAYS = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'] as const;
 
 export const providerSchema = z.object({

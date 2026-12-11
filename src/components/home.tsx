@@ -25,7 +25,7 @@ export function SectionHead({ eyebrow, title, text, center = false }: { eyebrow:
 
 /* ---------- Hero visual ---------- */
 function FloatCard({ className = '', children, href, delay = 0 }: { className?: string; children: React.ReactNode; href?: string; delay?: number }) {
-  const cls = `float-in rounded-[var(--r-card)] border border-gray-100 bg-white p-3.5 shadow-[0_8px_30px_rgb(0,0,0,0.06)] transition-all duration-300 motion-safe:hover:-translate-y-1 hover:shadow-md ${className}`;
+  const cls = `float-in rounded-[var(--r-card)] border border-line bg-white p-3.5 shadow-[0_8px_30px_rgb(29,25,21,0.08)] transition-all duration-300 motion-safe:hover:-translate-y-1 hover:shadow-md ${className}`;
   const style = { animationDelay: `${delay}ms` };
   return href ? <Link href={href} className={`block ${cls}`} style={style}>{children}</Link> : <div className={cls} style={style}>{children}</div>;
 }
@@ -33,19 +33,19 @@ function FloatCard({ className = '', children, href, delay = 0 }: { className?: 
 export function HeroVisual({ image, alt, sample, stats }: { image: string; alt: string; sample: React.ReactNode; stats: PublicStats }) {
   return (
     <div className="relative">
-      <div aria-hidden className="absolute -inset-3 hidden rounded-[0.75rem] border border-gray-100 bg-surface lg:block" />
+      <div aria-hidden className="absolute -inset-3 hidden rounded-[calc(var(--r-card)+0.5rem)] bg-gradient-to-br from-sit-soft via-walk-soft to-aasra-soft lg:block" />
       <div className="relative">
         {image ? (
           <div className="relative aspect-[4/5] overflow-hidden rounded-[var(--r-card)] border border-gray-100 bg-surface shadow-[0_8px_30px_rgb(0,0,0,0.05)]"><Photo src={image} alt={alt} sizes="(min-width: 1024px) 45vw, 100vw" priority /></div>
         ) : (
-          <div className="lg:py-20">{sample}</div>
+          <div className="lg:py-24">{sample}</div>
         )}
       </div>
 
       <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:contents">
         <FloatCard href="/providers" delay={150} className="lg:absolute lg:-left-6 lg:top-0 lg:w-64">
           <div className="flex items-center gap-3">
-            <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-gray-200 bg-surface"><MapPin className="h-4 w-4 text-brand" /></span>
+            <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full tone-brand"><MapPin className="h-4 w-4" /></span>
             <div className="min-w-0">
               <p className="truncate text-sm font-semibold">Care partners near your home</p>
               <p className="flex items-center gap-1 text-xs text-slate-600"><CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-brand" />Vetted, interviewed, trained</p>
@@ -53,8 +53,8 @@ export function HeroVisual({ image, alt, sample, stats }: { image: string; alt: 
           </div>
         </FloatCard>
 
-        <FloatCard href="/aasra-ghar" delay={300} className="lg:absolute lg:-right-4 lg:bottom-24 lg:w-64">
-          <p className="eyebrow">Aasra Ghar</p>
+        <FloatCard href="/aasra-ghar" delay={300} className="!border-aasra/15 !bg-aasra-soft lg:absolute lg:-bottom-4 lg:-right-4 lg:w-60">
+          <p className="eyebrow !text-aasra">Aasra Ghar</p>
           <p className="mt-1 text-sm font-semibold">{stats.fosters > 0 ? `${stats.fosters} verified foster ${stats.fosters > 1 ? 'homes' : 'home'}` : 'Foster homes opening soon'}</p>
           <p className="mt-0.5 text-xs text-slate-600">{stats.fosters > 0 ? 'Temporary safe space for rescued dogs and cats.' : 'Join the neighbourhood foster network.'}</p>
         </FloatCard>

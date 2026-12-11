@@ -14,12 +14,15 @@ export default async function Nav() {
   let unread = 0;
   let hasLocation = false;
   let hasPet = false;
+  let isPartner = false;
   if (uid) {
-    const [{ data: p }, { count }, { count: petCount }] = await Promise.all([
+    const [{ data: p }, { count }, { count: petCount }, { count: partnerCount }] = await Promise.all([
       supabase.from('profiles').select('role, full_name, location_updated_at').eq('id', uid).maybeSingle(),
       supabase.from('notifications').select('id', { count: 'exact', head: true }).eq('user_id', uid).eq('is_read', false),
       supabase.from('pets').select('id', { count: 'exact', head: true }).eq('owner_id', uid),
+      supabase.from('providers').select('id', { count: 'exact', head: true }).eq('user_id', uid),
     ]);
+    isPartner = (partnerCount ?? 0) > 0;
     hasPet = (petCount ?? 0) > 0;
     role = p?.role ?? 'pet_parent';
     name = p?.full_name ?? '';
@@ -27,19 +30,30 @@ export default async function Nav() {
     hasLocation = !!p?.location_updated_at;
   }
 
-  const links: NavLink[] = [
+  const partnerApp = isPartner && role !== 'admin';
+  const links: NavLink[] = partnerApp ? [
+    { label: 'Jobs', href: '/jobs' },
+    { label: 'Chats', href: '/chats' },
+    { label: 'Contact', href: '/contact' },
+  ] : [
     { label: 'Home', href: '/' },
     { label: 'Find Partners', href: '/providers' },
-    { label: 'Aasra Ghar', href: '/aasra-ghar' },
+    { label: 'Services and pricing', href: '/how-it-works#services' },
+    { label: 'How it works', href: '/how-it-works#how' },
+    { label: 'Vetting and standards', href: '/how-it-works#standards' },
+    { label: 'Reviews', href: '/how-it-works#reviews' },
+    { label: 'Questions', href: '/how-it-works#faq' },
     { label: 'Shop', href: '/shop' },
     { label: 'Blog', href: '/blog' },
     { label: 'Contact', href: '/contact' },
   ];
   const account: NavLink[] = [];
-  if (role === 'pet_parent') account.push({ label: 'My dashboard', href: '/dashboard' }, { label: 'My pets', href: '/pets' }, { label: 'Bookings', href: '/bookings' });
+  if (partnerApp) account.push({ label: 'Partner profile', href: '/jobs/profile' });
+  else if (role === 'pet_parent') account.push({ label: 'My requests', href: '/requests' }, { label: 'Bookings', href: '/bookings' }, { label: 'My pets', href: '/pets' }, { label: 'My account', href: '/dashboard' });
   if (role === 'handler' || role === 'city_host') account.push({ label: 'Partner workspace', href: '/partner' });
   if (role === 'admin') account.push({ label: 'Bookings', href: '/bookings' });
-  account.push({ label: 'About Petixa', href: '/about' });
+  if (role === 'admin' && isPartner) account.push({ label: 'Partner jobs app', href: '/jobs' });
+  account.push({ label: 'About Petixa', href: '/about' }, { label: 'Privacy policy', href: '/privacy' }, { label: 'Terms of service', href: '/terms' });
 
   const wa = general.whatsapp ? whatsappLink(general.whatsapp) : '';
   const digits = general.whatsapp.replace(/\D/g, '');
@@ -49,7 +63,7 @@ export default async function Nav() {
     <>
     <NavClient
       logo={<Logo />} drawerLogo={<span className="flex items-center gap-2.5"><Logo showName={false} height={32} /><span className="text-base font-semibold tracking-tight">{general.site_name}</span></span>}
-      links={links} account={account} role={role} hasPet={hasPet} signedIn={!!uid} name={name} unread={unread}
+      links={links} account={account} role={role} hasPet={hasPet} isPartner={isPartner} signedIn={!!uid} name={name} unread={unread}
       wa={wa} tel={tel} signOutAction={signOut}
     />
     {uid && role !== 'admin' && <LocationSync signedIn hasLocation={hasLocation} />}

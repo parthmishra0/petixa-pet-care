@@ -193,3 +193,61 @@ export const PhotoPawIcon = ({ className = 'h-5 w-5' }) => (
 export const HomeHeartIcon = ({ className = 'h-5 w-5' }) => (
   <svg {...ICON} className={`art ${className}`}><path d="M3 11l9-7.500 9 7.500" /><path d="M5.500 9.500V20h13V9.500" /><path d="M12 17c-2.500-1.600-3.800-3-3.800-4.400a2 2 0 013.800-.8 2 2 0 013.800.8c0 1.400-1.300 2.800-3.800 4.400z" /></svg>
 );
+
+/** A dog's tail that wags, for peeking out from behind cards and tiles. Drawn pointing up and to the right. */
+export function WagTail({ className = '', tone = 'text-[#C98A5E]' }: { className?: string; tone?: string }) {
+  return (
+    <svg {...A} viewBox="0 0 60 80" className={`art ${tone} ${className}`} fill="none">
+      <path className="wag" style={{ ['--wag-x' as string]: '10px', ['--wag-y' as string]: '74px' }} d="M10 74C8 52 18 34 30 24c8-7 14-14 16-20" stroke="currentColor" strokeWidth="11" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+/** A cat's tail with a curl at the tip, swaying slowly. */
+export function CatTail({ className = '', tone = 'text-ink' }: { className?: string; tone?: string }) {
+  return (
+    <svg {...A} viewBox="0 0 70 110" className={`art ${tone} ${className}`} fill="none">
+      <path className="sway" d="M14 106C10 80 26 66 34 50c8-16 4-30-6-34-9-4-17 4-13 12 3 6 11 5 12-1" stroke="currentColor" strokeWidth="8" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+/** Very faint paw trails behind every page. Fixed, so they stay put as you scroll. */
+export function PawBackdrop() {
+  const trail = (pts: Array<[number, number, number]>, kind: 'dog' | 'cat', tone: string) => (
+    <g className={tone}>{pts.map(([x, y, r], i) => <Paw key={i} kind={kind} x={x + (i % 2 ? 9 : -9)} y={y} rot={r} size={22} />)}</g>
+  );
+  return (
+    <div aria-hidden className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
+      <svg {...A} viewBox="0 0 1200 900" preserveAspectRatio="xMidYMid slice" className="art h-full w-full" fill="currentColor">
+        {trail([[40, 860, 20], [90, 790, 28], [150, 730, 36], [220, 680, 44], [300, 650, 60], [380, 640, 76], [460, 650, 90]], 'dog', 'text-sage/[0.07]')}
+        {trail([[1180, 60, 200], [1120, 120, 210], [1070, 190, 216], [1030, 270, 200], [1010, 350, 186], [1010, 430, 180]], 'cat', 'text-brand/[0.06]')}
+        {trail([[700, 900, -10], [720, 820, -6], [760, 750, 10], [820, 700, 30], [890, 670, 50]], 'dog', 'text-brand/[0.05]')}
+      </svg>
+    </div>
+  );
+}
+
+/** Paws that step across an area one after another, then fade, on a loop. */
+export function WalkingPaws({ className = '', tone = 'text-ink/10', n = 8 }: { className?: string; tone?: string; n?: number }) {
+  return (
+    <svg {...A} viewBox={`0 0 ${n * 40 + 20} 60`} className={`art ${tone} ${className}`} fill="currentColor">
+      {Array.from({ length: n }, (_, i) => (
+        <g key={i} className="paw-walk" style={{ ['--i' as string]: i, ['--n' as string]: n }}>
+          <Paw kind="dog" x={24 + i * 40} y={i % 2 ? 40 : 20} rot={90} size={20} />
+        </g>
+      ))}
+    </svg>
+  );
+}
+
+/** Drawn stand-ins for photos on sample cards, so the preview still feels real. Four scenes to flip through. */
+export function SampleScene({ i = 0, className = '' }: { i?: number; className?: string }) {
+  const scenes = [
+    <div key="a" className="absolute inset-0 bg-gradient-to-br from-[#FFE3DC] via-[#FFD1C7] to-[#F7A99B]"><DogSilhouette className="absolute bottom-[18%] left-1/2 h-[48%] w-auto -translate-x-1/2 text-[#7A3B2E]" eyes /></div>,
+    <div key="b" className="absolute inset-0 bg-gradient-to-br from-sit-soft via-[#CFE3F7] to-[#9CC3EA]"><CatSilhouette className="absolute bottom-[18%] left-1/2 h-[46%] w-auto -translate-x-1/2 text-[#123B63]" eyes /></div>,
+    <div key="c" className="absolute inset-0 bg-gradient-to-br from-walk-soft via-[#C8E7E3] to-[#8FCBC3]"><LeashTrail className="absolute left-0 top-[30%] w-full text-walk/70" /></div>,
+    <div key="d" className="absolute inset-0 bg-gradient-to-br from-aasra-soft via-[#CDEFD5] to-[#9AD8A9]"><HomeShelter className="absolute bottom-[16%] left-1/2 h-[50%] w-auto -translate-x-1/2" /></div>,
+  ];
+  return <div aria-hidden className={`absolute inset-0 ${className}`}>{scenes[((i % 4) + 4) % 4]}</div>;
+}

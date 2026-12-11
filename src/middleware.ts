@@ -1,7 +1,7 @@
 import { createServerClient, type CookieOptions } from '@supabase/ssr';
 import { NextResponse, type NextRequest } from 'next/server';
 
-const PRIVATE = ['/dashboard', '/pets', '/bookings', '/partner', '/admin', '/onboarding', '/notifications'];
+const PRIVATE = ['/dashboard', '/pets', '/bookings', '/partner', '/admin', '/onboarding', '/notifications', '/requests', '/chat', '/chats'];
 const STAFF_HOME: Record<string, string> = { admin: '/admin', handler: '/partner', city_host: '/partner', pet_parent: '/dashboard' };
 
 export async function middleware(request: NextRequest) {

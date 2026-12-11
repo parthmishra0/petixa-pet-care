@@ -3,45 +3,58 @@
 @tailwind utilities;
 
 :root {
-  --brand: 234 56 41;
-  --brand-dark: 201 48 35;
-  --brand-soft: 253 239 238;
-  --accent: 24 24 27;
-  --bg: 250 248 245;
-  --ink: 24 24 27;
-  --cream: 250 248 245;
-  --blush: 255 242 240;
+  --brand: 207 43 26;
+  --brand-dark: 173 25 3;
+  --brand-soft: 254 244 243;
+  --accent: 29 25 21;
+  --bg: 253 249 246;
+  --ink: 29 25 21;
+  --cream: 247 243 239;
+  --blush: 254 244 243;
   --sage: 42 111 104;
   --sage-soft: 237 246 245;
-  --r-btn: 0.5rem;
-  --r-card: 0.5rem;
-  --r-input: 0.5rem;
+  --r-btn: 0.875rem;
+  --r-card: 1.375rem;
+  --r-input: 0.75rem;
   --font-body: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-head: var(--font-body);
 }
 
 html { scroll-behavior: smooth; overflow-x: clip; }
 body { @apply bg-page font-sans text-ink antialiased; overflow-x: clip; }
-h1, h2, h3, h4 { font-family: var(--font-head); letter-spacing: -0.025em; }
+h1, h2, h3, h4 { font-family: var(--font-head); letter-spacing: -0.02em; }
 svg.lucide { stroke-width: 1.75; }
-::selection { background: #fde2e0; }
+::selection { background: #FEF4F3; }
 
 @layer components {
-  .btn { @apply inline-flex items-center justify-center gap-2 rounded-[var(--r-btn)] px-4 py-2.5 text-sm font-medium transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50; }
-  .btn-primary { @apply btn bg-brand text-white hover:bg-brand-dark; }
-  .btn-outline { @apply btn border border-line bg-white text-ink hover:border-ink; }
-  .btn-ghost { @apply btn text-ink hover:bg-gray-100; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-[var(--r-btn)] px-4 py-2.5 text-sm font-semibold transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50; }
+  .btn-primary { @apply btn bg-brand text-white shadow-[0_1px_0_rgb(0,0,0,0.04)] hover:bg-brand-dark; }
+  .btn-outline { @apply btn border border-line bg-white text-ink hover:border-line-strong; }
+  .btn-ghost { @apply btn text-ink hover:bg-sunken; }
   .btn-sm { @apply px-3 py-1.5 text-xs; }
   .btn-lg { @apply px-6 py-3 text-[15px]; }
-  .input { @apply w-full rounded-[var(--r-input)] border border-line bg-white px-3 py-2.5 text-sm text-ink transition-colors duration-150 placeholder:text-gray-400 hover:border-gray-300 focus:border-ink focus:outline-none focus:ring-2 focus:ring-brand/25; }
+  .input { @apply w-full rounded-[var(--r-input)] border border-line bg-white px-3 py-2.5 text-sm text-ink transition-colors duration-150 placeholder:text-gray-400 hover:border-gray-300 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20; }
   .label { @apply mb-1.5 block text-sm font-medium text-ink; }
-  .eyebrow { @apply text-xs font-medium uppercase tracking-[0.14em] text-slate-500; }
-  .card { @apply rounded-[var(--r-card)] border border-gray-100 bg-white shadow-[0_8px_30px_rgb(0,0,0,0.03)]; }
-  .badge { @apply inline-flex items-center rounded-md px-2 py-0.5 text-xs font-medium; }
+  .eyebrow { @apply text-xs font-semibold uppercase tracking-[0.12em] text-brand; }
+  .card { @apply rounded-[var(--r-card)] border border-line bg-white shadow-[0_6px_24px_rgb(29,25,21,0.05)]; }
+  .badge { @apply inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold; }
+  /* Service colours: walks teal, sitting blue, grooming plum, Aasra Ghar green. */
+  .tone-walk { @apply bg-walk-soft text-walk; }
+  .tone-sit { @apply bg-sit-soft text-sit; }
+  .tone-groom { @apply bg-groom-soft text-groom; }
+  .tone-aasra { @apply bg-aasra-soft text-aasra; }
+  .tone-brand { @apply bg-brand-soft text-brand-dark; }
+  .chip { @apply inline-flex shrink-0 items-center gap-1.5 rounded-full border border-line bg-white px-3.5 py-2 text-sm font-semibold text-ink transition-colors duration-150 hover:border-line-strong focus:outline-none focus-visible:ring-2 focus-visible:ring-brand; }
   .th { @apply px-3 py-2 text-left text-xs font-medium uppercase tracking-wide text-gray-500; }
   .td { @apply px-3 py-3 text-sm align-top; }
   .container-page { @apply mx-auto w-full max-w-6xl px-4 sm:px-6; }
   .section { @apply py-16 md:py-24; }
+}
+
+/* Room for the phone tab bar, and lift the chat button above it. */
+@media (max-width: 1023px) {
+  body:has(#tabbar) { padding-bottom: calc(4rem + env(safe-area-inset-bottom)); }
+  body:has(#tabbar) .wa-float { bottom: calc(5rem + env(safe-area-inset-bottom)); }
 }
 
 @media print {
@@ -77,4 +90,29 @@ svg.lucide { stroke-width: 1.75; }
   .reveal-armed.reveal-in .paw-step { opacity: 1; transform: none; }
   @keyframes wag { 0%, 100% { transform: rotate(-14deg); } 50% { transform: rotate(16deg); } }
   .wag { transform-origin: var(--wag-x, 10px) var(--wag-y, 60px); animation: wag 1.1s ease-in-out infinite; }
+}
+
+/* Swipe app */
+@keyframes fade { from { opacity: 0 } to { opacity: 1 } }
+@keyframes sheet { from { transform: translateY(24px); opacity: 0 } to { transform: none; opacity: 1 } }
+@keyframes demo-right { 0%, 20% { transform: none } 60% { transform: translateX(70%) rotate(14deg); opacity: 1 } 80% { opacity: 0 } 100% { transform: translateX(70%) rotate(14deg); opacity: 0 } }
+@keyframes demo-left { 0%, 20% { transform: none } 60% { transform: translateX(-70%) rotate(-14deg); opacity: 1 } 80% { opacity: 0 } 100% { transform: translateX(-70%) rotate(-14deg); opacity: 0 } }
+@keyframes demo-up { 0%, 20% { transform: none } 55% { transform: translateY(-38%) } 85%, 100% { transform: none } }
+@keyframes demo-tap { 0%, 30% { transform: none } 45% { transform: scale(.92) } 60%, 100% { transform: none } }
+@media (prefers-reduced-motion: reduce) { .demo-card { animation: none !important } }
+
+/* Paw and tail motion. Off for visitors who ask for reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes sway { 0%, 100% { transform: rotate(-6deg); } 50% { transform: rotate(7deg); } }
+  .sway { transform-box: fill-box; transform-origin: 20% 100%; animation: sway 3.2s ease-in-out infinite; }
+  @keyframes paw-walk { 0% { opacity: 0; transform: scale(.6); } 8% { opacity: 1; transform: none; } 55% { opacity: 1; } 75%, 100% { opacity: 0; } }
+  .paw-walk { opacity: 0; transform-box: fill-box; transform-origin: center; animation: paw-walk 4.8s ease-out infinite; animation-delay: calc(var(--i, 0) * 0.32s); }
+  @keyframes paw-pop { 0% { opacity: 0; transform: scale(.4) rotate(-12deg); } 30% { opacity: 1; transform: scale(1.08) rotate(0); } 70% { opacity: 1; transform: scale(1); } 100% { opacity: 0; transform: scale(1.25); } }
+  .paw-pop { animation: paw-pop .9s cubic-bezier(.2,.8,.2,1) both; }
+  @keyframes paw-fly { 0% { opacity: 0; transform: translate(0, 0) scale(.5); } 25% { opacity: 1; } 100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(1) rotate(var(--r)); } }
+  .paw-fly { animation: paw-fly .9s ease-out both; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .paw-walk { opacity: .7; }
+  .paw-pop, .paw-fly { display: none; }
 }

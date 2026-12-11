@@ -8,6 +8,9 @@ import { TYPE_META, DAY_LABEL, PET_LABEL, type ProviderType } from '@/lib/provid
 import { EXPERIENCE_WITH } from '@/lib/schemas';
 import { CheckCircle2 } from 'lucide-react';
 import { requireUser } from '@/lib/utils';
+import { redirect } from 'next/navigation';
+import { getPartner } from '@/lib/jobs';
+import PartnerPhotos from '@/components/PartnerPhotos';
 
 export const generateMetadata = () => pageMeta({ title: 'Apply to work with Petixa', description: 'Petixa hires and vets trained pet sitters, dog walkers and groomers. Apply in detail, pass a manual review and a one-on-one interview before a profile goes live.', path: '/providers/apply' });
 
@@ -23,7 +26,7 @@ const check = 'flex cursor-pointer items-start gap-3 text-sm';
 
 export default async function Apply({ searchParams }: { searchParams: Promise<{ error?: string; message?: string }> }) {
   const sp = await searchParams;
-  const { profile } = await requireUser('/providers/apply');
+  const { supabase, user, profile } = await requireUser('/providers/apply');
   if (sp.message) {
     return (
       <div className="mx-auto max-w-xl px-4 py-24 text-center">
@@ -37,6 +40,8 @@ export default async function Apply({ searchParams }: { searchParams: Promise<{ 
       </div>
     );
   }
+  // Someone who has already applied manages their profile and photos from the partner app.
+  if (profile.role !== 'admin' && (await getPartner(supabase, user.id))) redirect('/jobs/profile');
   return (
     <div className="relative overflow-x-clip">
     <TrailLayer className="-right-24 top-2 hidden w-[26rem] rotate-90 lg:block" n={7} amp={18} height={80} width={400} />
@@ -74,6 +79,14 @@ export default async function Apply({ searchParams }: { searchParams: Promise<{ 
           </div>
           <Field name="headline" label="One-line headline" placeholder="Calm, reliable walker for small and senior dogs" />
           <TextArea name="bio" label="About you" rows={5} required placeholder="Your background with animals, how you work, and anything a pet parent should know." />
+        </section>
+
+        <section className={sect}>
+          <div>
+            <h2 className="text-base font-semibold tracking-tight">Your photos</h2>
+            <p className="mt-1 text-sm text-slate-600">Add at least 4 clear photos of yourself, ideally with pets. Pet parents swipe through them on your card, so a smiling face in good light works best.</p>
+          </div>
+          <PartnerPhotos userId={user.id} />
         </section>
 
         <section className={sect}>

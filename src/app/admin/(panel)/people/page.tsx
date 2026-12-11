@@ -1,7 +1,8 @@
 import Link from 'next/link';
 import { requireRole, label, fmtDate, fmtDateTime, PROFILE_COLS, type Row } from '@/lib/utils';
 import { mapsLink } from '@/lib/admin';
-import { saveRoleAndVerification } from '@/app/actions/admin';
+import { saveRoleAndVerification, deletePerson } from '@/app/actions/admin';
+import ConfirmButton from '@/components/ConfirmButton';
 import { Flash, PageHeader } from '@/components/ui';
 
 export const metadata = { title: 'People' };
@@ -60,6 +61,13 @@ export default async function People({ searchParams }: { searchParams: Promise<{
                     <button className="btn-primary btn-sm">Save</button>
                     {p.id === user.id && <span className="text-xs text-gray-500">(you)</span>}
                   </form>
+                  {p.id !== user.id && (
+                    <form action={deletePerson} className="mt-2">
+                      <input type="hidden" name="user_id" value={p.id} />
+                      <input type="hidden" name="back" value={back} />
+                      <ConfirmButton message={`Delete ${p.full_name || p.email || 'this person'} for good? Their account, pets, requests and any partner profile will be removed. This can't be undone.`} className="text-xs font-medium text-red-700 underline hover:text-red-800">Delete account</ConfirmButton>
+                    </form>
+                  )}
                 </td>
               </tr>
             ))}

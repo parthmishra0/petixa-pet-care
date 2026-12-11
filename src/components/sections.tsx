@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import {
   ShieldCheck, GraduationCap, Camera, HeartHandshake, Footprints, Home as HomeIcon, Scissors,
-  MapPin, ArrowRight, PawPrint, CheckCircle2, Search, Heart, UserCheck,
+  MapPin, ArrowRight, PawPrint, CheckCircle2, Search, Heart, UserCheck, Stethoscope,
 } from 'lucide-react';
 import Photo from '@/components/Photo';
 import JsonLd from '@/components/JsonLd';
@@ -14,6 +14,7 @@ import { TrailLayer, DogSilhouette } from '@/components/art';
 import { HeroVisual } from '@/components/home';
 import type { PublicStats } from '@/lib/stats';
 import { TYPE_META, type ProviderType } from '@/lib/providers';
+import { TYPE_TONE } from '@/lib/tones';
 import { inr, fmtDateTime, label, type Row } from '@/lib/utils';
 import type { SectionContent, Item } from '@/lib/content';
 import type { HeroKey } from '@/lib/theme';
@@ -22,7 +23,8 @@ type C = SectionContent;
 const s = (c: C, k: string) => String(c[k] ?? '');
 const items = (c: C): Item[] => (c.items ?? []) as Item[];
 const TRUST_ICONS = [ShieldCheck, GraduationCap, Camera, HeartHandshake, MapPin, PawPrint];
-const TYPE_ICONS: Record<ProviderType, typeof Footprints> = { pet_sitter: HomeIcon, dog_walker: Footprints, groomer: Scissors };
+const TONES = ['tone-walk', 'tone-sit', 'tone-groom', 'tone-aasra', 'tone-brand'];
+const TYPE_ICONS: Record<ProviderType, typeof Footprints> = { pet_sitter: HomeIcon, dog_walker: Footprints, groomer: Scissors, vet: Stethoscope };
 
 export function Eyebrow({ children, light = false }: { children: React.ReactNode; light?: boolean }) {
   return children ? <p className={`eyebrow ${light ? '!text-white/60' : ''}`}>{children}</p> : null;
@@ -54,7 +56,7 @@ function SampleCard() {
           <p className="eyebrow">Sample visit log</p>
           <p className="mt-1 font-semibold">60-minute dog walk, Bruno</p>
         </div>
-        <span className="badge border border-line bg-white text-slate-700">In progress</span>
+        <span className="badge tone-walk">In progress</span>
       </div>
       <ol className="divide-y divide-line">
         {[
@@ -63,7 +65,7 @@ function SampleCard() {
           ['5:03 pm', 'Checked out', 'Home safe, fresh water in his bowl.'],
         ].map(([t, h, b]) => (
           <li key={t} className="grid grid-cols-[4.5rem_1fr] gap-3 px-5 py-4">
-            <span className="text-xs font-medium tabular-nums text-slate-500">{t}</span>
+            <span className="text-xs font-semibold tabular-nums text-walk">{t}</span>
             <div>
               <p className="text-sm font-semibold">{h}</p>
               <p className="mt-0.5 text-sm text-slate-600">{b}</p>
@@ -111,21 +113,21 @@ export function Hero({ c, layout, stats }: { c: C; layout: HeroKey; stats: Publi
     );
   }
   return (
-    <section className="relative overflow-x-clip border-b border-gray-100 bg-white">
-      <div aria-hidden className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-blush/70 to-white" />
-      <div aria-hidden className="pointer-events-none absolute -left-24 top-10 h-64 w-64 rounded-full bg-blush" />
-      <div aria-hidden className="pointer-events-none absolute -right-20 bottom-0 h-72 w-72 rounded-full bg-sage-soft" />
+    <section className="relative overflow-x-clip pb-6">
+      <div aria-hidden className="pointer-events-none absolute -left-24 top-10 h-64 w-64 rounded-full bg-brand-soft" />
+      <div aria-hidden className="pointer-events-none absolute right-1/3 -top-24 h-56 w-56 rounded-full bg-sit-soft/70" />
+      <div aria-hidden className="pointer-events-none absolute -right-20 bottom-0 h-72 w-72 rounded-full bg-walk-soft" />
       <TrailLayer className="left-0 right-0 bottom-3 hidden lg:block" n={16} amp={14} height={70} width={1280} size={16} tone="text-sage/25" />
       <div className="container-page relative grid items-center gap-12 py-12 md:py-20 lg:grid-cols-[1.05fr_1fr] lg:gap-20">
         <div>
-          {s(c, 'eyebrow') && <p className="inline-flex items-center gap-2 rounded-full border border-sage/20 bg-sage-soft px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-sage"><DogSilhouette className="-my-1 h-5 w-auto" />{s(c, 'eyebrow')}</p>}
+          {s(c, 'eyebrow') && <p className="inline-flex items-center gap-2 rounded-full bg-walk-soft px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-walk"><DogSilhouette className="-my-1 h-5 w-auto" />{s(c, 'eyebrow')}</p>}
           <h1 className={`mt-5 text-[2.5rem] sm:text-5xl lg:text-[3.6rem] ${h1}`}>{title}</h1>
           <p className="mt-5 max-w-xl text-lg leading-relaxed text-slate-600">{s(c, 'subheadline')}</p>
           <Buttons c={c} />
-          <ul className="mt-9 flex flex-wrap gap-x-6 gap-y-3 border-t border-gray-100 pt-6 text-sm font-medium text-slate-700">
-            {[[ShieldCheck, 'Manually screened'], [UserCheck, 'Interviewed 1-on-1'], [HeartHandshake, 'NGO partnered']].map(([I, t]) => {
+          <ul className="mt-9 flex flex-wrap gap-2 text-sm font-semibold">
+            {[[ShieldCheck, 'Manually screened', 'tone-sit'], [UserCheck, 'Interviewed 1-on-1', 'tone-groom'], [HeartHandshake, 'NGO partnered', 'tone-aasra']].map(([I, t, tone]) => {
               const Icon = I as typeof ShieldCheck;
-              return <li key={t as string} className="flex items-center gap-2"><Icon className="h-4 w-4 text-sage" aria-hidden />{t as string}</li>;
+              return <li key={t as string} className={`flex items-center gap-2 rounded-full px-3 py-1.5 ${tone as string}`}><Icon className="h-4 w-4" aria-hidden />{t as string}</li>;
             })}
           </ul>
         </div>
@@ -145,14 +147,15 @@ export function ProvidersTeaser({ c }: { c: C }) {
           <p className="mt-4 text-slate-600">{s(c, 'subtitle')}</p>
           {s(c, 'cta_text') && <Link href={s(c, 'cta_href') || '/providers'} className="btn-outline mt-6">{s(c, 'cta_text')} <ArrowRight className="h-4 w-4" /></Link>}
         </div>
-        <div className="divide-y divide-line border-y border-line">
+        <div className="grid gap-3 sm:grid-cols-3">
           {(Object.keys(TYPE_META) as ProviderType[]).map((t) => {
             const I = TYPE_ICONS[t];
+            const tone = TYPE_TONE[t];
             return (
-              <Link key={t} href={`/providers?type=${t}`} className="group flex items-center gap-4 py-5 transition-colors duration-150 hover:bg-surface md:px-3">
-                <I className="h-5 w-5 shrink-0 text-slate-500 group-hover:text-brand" />
-                <span className="min-w-0 flex-1"><span className="block font-semibold">{TYPE_META[t].plural}</span><span className="block text-sm text-slate-600">{TYPE_META[t].blurb}</span></span>
-                <ArrowRight className="h-4 w-4 text-slate-400 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:text-ink" />
+              <Link key={t} href={`/providers?type=${t}`} className={`group flex flex-col gap-3 rounded-[1.25rem] p-5 transition-transform duration-150 motion-safe:hover:-translate-y-0.5 ${tone.soft}`}>
+                <span className={`grid h-11 w-11 place-items-center rounded-2xl bg-white ${tone.text}`}><I className="h-5 w-5" aria-hidden /></span>
+                <span className="min-w-0 flex-1"><span className={`block font-display text-lg font-semibold ${tone.text}`}>{TYPE_META[t].plural}</span><span className="mt-0.5 block text-sm text-muted">{TYPE_META[t].blurb}</span></span>
+                <span className={`inline-flex items-center gap-1 text-sm font-semibold ${tone.text}`}>See partners <ArrowRight className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-0.5" aria-hidden /></span>
               </Link>
             );
           })}
@@ -172,12 +175,12 @@ export function Trust({ c }: { c: C }) {
           <h2 className={H2}>{s(c, 'title')}</h2>
           <p className="mt-4 text-slate-600">{s(c, 'subtitle')}</p>
         </div>
-        <ul className="divide-y divide-line border-y border-line bg-white">
+        <ul className="divide-y divide-line overflow-hidden rounded-[var(--r-card)] border border-line bg-white">
           {items(c).map((it, i) => {
             const I = TRUST_ICONS[i % TRUST_ICONS.length];
             return (
-              <li key={i} className="grid grid-cols-[2rem_1fr] gap-4 p-5 sm:p-6">
-                <I className="mt-0.5 h-5 w-5 text-brand" />
+              <li key={i} className="grid grid-cols-[2.5rem_1fr] gap-4 p-5 sm:p-6">
+                <span className={`grid h-10 w-10 place-items-center rounded-full ${TONES[i % TONES.length]}`}><I className="h-5 w-5" aria-hidden /></span>
                 <div>
                   <h3 className="font-semibold">{it.title}</h3>
                   <p className="mt-1 text-sm leading-relaxed text-slate-600">{it.text}</p>
@@ -239,10 +242,10 @@ export function How({ c }: { c: C }) {
         <Eyebrow>{s(c, 'eyebrow')}</Eyebrow>
         <h2 className={H2}>{s(c, 'title')}</h2>
       </div>
-      <ol className={`mt-12 grid border-t border-line ${list.length >= 4 ? 'md:grid-cols-4' : 'md:grid-cols-3'}`}>
+      <ol className={`mt-12 grid gap-4 sm:grid-cols-2 ${list.length >= 4 ? 'lg:grid-cols-4' : 'lg:grid-cols-3'}`}>
         {list.map((it, i) => (
-          <li key={i} className="border-b border-line py-6 md:border-b-0 md:border-r md:px-6 md:first:pl-0 md:last:border-r-0 md:last:pr-0">
-            <span className="text-sm font-medium tabular-nums text-brand">{String(i + 1).padStart(2, '0')}</span>
+          <li key={i} className="card p-6">
+            <span className={`grid h-9 w-9 place-items-center rounded-full text-sm font-semibold tabular-nums ${TONES[i % TONES.length]}`}>{i + 1}</span>
             <h3 className="mt-3 font-semibold">{it.title}</h3>
             <p className="mt-2 text-sm leading-relaxed text-slate-600">{it.text}</p>
           </li>
@@ -351,7 +354,7 @@ export function Faq({ c }: { c: C }) {
 export function Cta({ c }: { c: C }) {
   return (
     <section className="container-page pb-4">
-      <div className="flex flex-col items-start justify-between gap-6 rounded-[var(--r-card)] border border-line bg-surface px-6 py-10 sm:flex-row sm:items-center sm:px-10">
+      <div className="flex flex-col items-start justify-between gap-6 rounded-[var(--r-card)] bg-brand-soft px-6 py-10 sm:flex-row sm:items-center sm:px-10">
         <div className="max-w-xl">
           <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">{s(c, 'title')}</h2>
           <p className="mt-2 text-slate-600">{s(c, 'text')}</p>

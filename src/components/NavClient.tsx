@@ -2,16 +2,24 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
-import { Menu, X, Bell, MessageCircle, Phone, ArrowRight, ShieldCheck } from 'lucide-react';
+import { Menu, X, Bell, MessageCircle, Phone, ArrowRight, ShieldCheck, User, Briefcase } from 'lucide-react';
+
+/* Phone tab bar for partners: their own app, like a delivery partner app. */
+const PARTNER_TABS = [
+  { label: 'Jobs', href: '/jobs', Icon: Briefcase, on: 'text-walk', dot: 'bg-walk-soft' },
+  { label: 'Chats', href: '/chats', Icon: MessageCircle, on: 'text-sit', dot: 'bg-sit-soft' },
+  { label: 'Alerts', href: '/notifications', Icon: Bell, on: 'text-brand', dot: 'bg-brand-soft' },
+  { label: 'Profile', href: '/jobs/profile', Icon: User, on: 'text-groom', dot: 'bg-groom-soft' },
+] as const;
 
 export type NavLink = { label: string; href: string };
 type Props = {
   logo: React.ReactNode; drawerLogo: React.ReactNode;
-  links: NavLink[]; account: NavLink[]; role: string | null; hasPet: boolean; signedIn: boolean; name: string; unread: number;
+  links: NavLink[]; account: NavLink[]; role: string | null; hasPet: boolean; isPartner: boolean; signedIn: boolean; name: string; unread: number;
   wa: string; tel: string; signOutAction: () => void | Promise<void>;
 };
 
-export default function NavClient({ logo, drawerLogo, links, account, role, hasPet, signedIn, name, unread, wa, tel, signOutAction }: Props) {
+export default function NavClient({ logo, drawerLogo, links, account, role, hasPet, isPartner, signedIn, name, unread, wa, tel, signOutAction }: Props) {
   const path = usePathname();
   const [open, setOpen] = useState(false);
   const btn = useRef<HTMLButtonElement>(null);
@@ -36,14 +44,11 @@ export default function NavClient({ logo, drawerLogo, links, account, role, hasP
       if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); }
       else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); }
     };
-    const onResize = () => { if (window.innerWidth >= 1024) setOpen(false); };
     document.addEventListener('keydown', onKey);
-    window.addEventListener('resize', onResize);
     const trigger = btn.current;
     return () => {
       document.body.style.overflow = prev;
       document.removeEventListener('keydown', onKey);
-      window.removeEventListener('resize', onResize);
       trigger?.focus();
     };
   }, [open]);
@@ -51,43 +56,20 @@ export default function NavClient({ logo, drawerLogo, links, account, role, hasP
   const active = (h: string) => (h === '/' ? path === '/' : !h.includes('#') && path.startsWith(h));
   const isAdmin = role === 'admin';
   // Pet parents with a pet listed keep a header focused on finding care; the apply path stays in the footer.
-  const joinable = !signedIn || role === 'pet_parent';
+  const partnerApp = isPartner && !isAdmin;
+  const partnerPage = ['/jobs', '/chats', '/chat/'].some((p) => path === p || path.startsWith(p.endsWith('/') ? p : p + '/'));
+  const joinable = !partnerApp && (!signedIn || role === 'pet_parent');
   const provider = joinable && !hasPet;
 
   return (
     <>
-      <header className="sticky top-0 z-50 h-16 border-b border-gray-100 bg-white/95 backdrop-blur-md">
+      <header className="sticky top-0 z-50 h-16 border-b border-line/70 bg-white/90 backdrop-blur-md">
         <div className="container-page flex h-full items-center justify-between gap-4">
           <Link href="/" aria-label="Petixa home" className="-ml-1 flex min-h-11 items-center rounded-md px-1">{logo}</Link>
 
-          <nav className="hidden items-center gap-7 text-sm font-medium lg:flex" aria-label="Main">
-            {links.map((l) => (
-              <Link key={l.href} href={l.href} aria-current={active(l.href) ? 'page' : undefined}
-                className={`group relative py-2 transition-colors duration-150 hover:text-ink ${active(l.href) ? 'text-ink' : 'text-slate-600'}`}>
-                {l.label}
-                <span className={`absolute inset-x-0 -bottom-0.5 h-0.5 origin-left bg-brand transition-transform duration-200 ${active(l.href) ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'}`} />
-              </Link>
-            ))}
-          </nav>
 
-          <div className="hidden items-center gap-2 lg:flex">
-            {signedIn && (
-              <Link href="/notifications" className="btn-ghost btn-sm relative" aria-label={`Notifications${unread ? `, ${unread} unread` : ''}`}>
-                <Bell className="h-4 w-4" />
-                {unread > 0 && <span className="absolute -right-0.5 -top-0.5 grid h-4 min-w-4 place-items-center rounded-full bg-brand px-1 text-[10px] font-semibold text-white">{unread > 9 ? '9+' : unread}</span>}
-              </Link>
-            )}
-            {isAdmin && <Link href="/admin" className="btn-outline btn-sm"><ShieldCheck className="h-4 w-4" />Admin</Link>}
-            {provider && <Link href="/providers/apply" className="btn-outline btn-sm">Apply as Partner</Link>}
-            <Link href="/providers" className="btn-primary btn-sm">Find Partners</Link>
-            {signedIn ? (
-              <form action={signOutAction}><button className="btn-ghost btn-sm">Sign out</button></form>
-            ) : (
-              <Link href="/login" className="btn-ghost btn-sm">Sign in</Link>
-            )}
-          </div>
 
-          <div className="flex items-center gap-1 lg:hidden">
+          <div className="flex items-center gap-1">
             {signedIn && (
               <Link href="/notifications" className="relative grid h-11 w-11 place-items-center rounded-md text-ink hover:bg-gray-100" aria-label={`Notifications${unread ? `, ${unread} unread` : ''}`}>
                 <Bell className="h-5 w-5" />
@@ -104,7 +86,7 @@ export default function NavClient({ logo, drawerLogo, links, account, role, hasP
       </header>
 
       {/* Sibling of the header on purpose: backdrop-filter on the header would trap a fixed child inside it. */}
-      <div className={`fixed inset-0 z-[60] lg:hidden ${open ? '' : 'pointer-events-none'}`} aria-hidden={!open} inert={!open ? true : undefined}>
+      <div className={`fixed inset-0 z-[60] ${open ? '' : 'pointer-events-none'}`} aria-hidden={!open} inert={!open ? true : undefined}>
         <div onClick={() => setOpen(false)} className={`absolute inset-0 bg-ink/40 transition-opacity duration-300 ${open ? 'opacity-100' : 'opacity-0'}`} />
         <div id="mobile-menu" ref={sheet} role="dialog" aria-modal="true" aria-label="Menu"
           className={`absolute right-0 top-0 flex h-[100dvh] max-h-[100dvh] w-full max-w-full flex-col bg-white transition-transform duration-300 ease-[cubic-bezier(.2,.8,.2,1)] motion-reduce:transition-none sm:max-w-sm ${open ? 'translate-x-0' : 'translate-x-full'}`}>
@@ -134,7 +116,7 @@ export default function NavClient({ logo, drawerLogo, links, account, role, hasP
             )}
           </nav>
 
-          <div className="shrink-0 space-y-3 border-t border-gray-100 bg-[#FAF9F6] px-4 pb-[max(1rem,env(safe-area-inset-bottom))] pt-4">
+          <div className="shrink-0 space-y-3 border-t border-gray-100 bg-sunken px-4 pb-[max(1rem,env(safe-area-inset-bottom))] pt-4">
             {joinable && (
               <div className={`grid gap-2 ${provider ? 'grid-cols-2' : 'grid-cols-1'}`}>
                 {provider && <Link href="/providers/apply" className="btn-primary btn-lg w-full !px-3 text-center">Become a Partner</Link>}
@@ -161,6 +143,24 @@ export default function NavClient({ logo, drawerLogo, links, account, role, hasP
           </div>
         </div>
       </div>
+      {signedIn && isPartner && (partnerApp || partnerPage) && !path.startsWith('/admin') && (
+        <nav id="tabbar" aria-label="Partner app" className="no-print fixed inset-x-0 bottom-0 z-40 border-t border-line bg-white/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md lg:hidden">
+          <ul className="mx-auto grid max-w-md grid-cols-4">
+            {PARTNER_TABS.map((t) => {
+              const on = t.href === '/jobs' ? path === '/jobs' : path === t.href || path.startsWith(t.href + '/') || (t.href === '/chats' && path.startsWith('/chat/'));
+              return (
+                <li key={t.href}>
+                  <Link href={t.href} aria-current={on ? 'page' : undefined} className={`relative flex min-h-16 flex-col items-center justify-center gap-0.5 text-[11px] font-semibold transition-colors duration-150 ${on ? t.on : 'text-muted hover:text-ink'}`}>
+                    <span className={`grid h-7 w-12 place-items-center rounded-full transition-colors duration-150 ${on ? t.dot : ''}`}><t.Icon className="h-5 w-5" aria-hidden /></span>
+                    {t.label}
+                    {t.href === '/notifications' && unread > 0 && <span className="absolute right-[calc(50%-1.4rem)] top-2 grid h-4 min-w-4 place-items-center rounded-full bg-brand px-1 text-[10px] font-semibold text-white">{unread > 9 ? '9+' : unread}</span>}
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </nav>
+      )}
     </>
   );
 }
