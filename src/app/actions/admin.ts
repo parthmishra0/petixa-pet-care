@@ -191,3 +191,29 @@ export async function markPayoutPaid(formData: FormData) {
   revalidatePath('/admin/settings');
   done(back, 'Payout marked as paid.');
 }
+
+/** Deletes a person's whole account. The database function checks admin rights and keeps anyone with money records. */
+export async function deletePerson(formData: FormData) {
+  const back = str(formData, 'back') || '/admin/people';
+  const { supabase, user } = await admin(back);
+  const id = str(formData, 'user_id');
+  if (!id) fail(back, 'Choose a person.');
+  if (id === user.id) fail(back, 'You cannot delete your own account here.');
+  const { error } = await supabase.rpc('admin_delete_user', { p_user: id });
+  if (error) fail(back, error.message?.startsWith('This ') || error.message?.startsWith('You ') ? error.message : 'Could not delete this person.');
+  revalidatePath('/admin/people');
+  revalidatePath('/admin/providers');
+  revalidatePath('/providers');
+  done(back, 'Account deleted.');
+}
+
+/** Deletes one partner listing. The person's account stays. */
+export async function deletePartnerProfile(formData: FormData) {
+  const back = str(formData, 'back') || '/admin/providers';
+  const { supabase } = await admin(back);
+  const { error } = await supabase.rpc('admin_delete_provider', { p_id: str(formData, 'provider_id') });
+  if (error) fail(back, error.message?.startsWith('This ') ? error.message : 'Could not delete this partner profile.');
+  revalidatePath('/admin/providers');
+  revalidatePath('/providers');
+  done(back, 'Partner profile deleted.');
+}

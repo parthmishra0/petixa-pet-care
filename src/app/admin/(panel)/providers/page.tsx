@@ -1,5 +1,7 @@
 import { requireRole, fmtDateTime, inr, label, type Row } from '@/lib/utils';
 import { setProviderStatus } from '@/app/actions/providers';
+import { deletePartnerProfile } from '@/app/actions/admin';
+import ConfirmButton from '@/components/ConfirmButton';
 import { TYPE_META, DAY_LABEL, PET_LABEL, type PetTypes, type ProviderType } from '@/lib/providers';
 import { EXPERIENCE_WITH } from '@/lib/schemas';
 import { Flash, PageHeader, StatusBadge } from '@/components/ui';
@@ -107,6 +109,11 @@ export default async function AdminProviders({ searchParams }: { searchParams: P
                 {p.status !== 'pending' && <button name="status" value="pending" className="btn-ghost btn-sm">Back to pending</button>}
                 {p.status === 'approved' && <Link href={`/providers/${p.slug}`} className="text-sm font-medium text-brand underline">View public page</Link>}
               </div>
+            </form>
+            <form action={deletePartnerProfile} className="mt-3 flex justify-end">
+              <input type="hidden" name="provider_id" value={p.id} />
+              <input type="hidden" name="back" value={back} />
+              <ConfirmButton message={`Delete ${p.full_name}'s partner profile for good? Their listing, services and match requests will be removed. Their sign-in account stays. This can't be undone.`} className="text-xs font-medium text-red-700 underline hover:text-red-800">Delete partner profile</ConfirmButton>
             </form>
           </article>
         ))}
