@@ -104,3 +104,20 @@ export async function alertTeamWhatsApp(text: string) {
     return { simulated: false, ok: false };
   }
 }
+
+// ---------- Email alert to the Petixa team ----------
+/** Inbox that gets an email for every request or booking. Override with TEAM_ALERT_EMAIL. */
+export const teamAlertEmail = () => process.env.TEAM_ALERT_EMAIL || 'info@petixa.in';
+
+const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+/** Emails the team through Resend (simulated until RESEND_API_KEY is set). Never throws. */
+export async function alertTeamEmail(subject: string, lines: string[]) {
+  const html = `<div style="font-family:Arial,sans-serif;font-size:15px;line-height:1.5;color:#111827">${lines.map((l) => `<p style="margin:0 0 8px">${esc(l)}</p>`).join('')}</div>`;
+  try {
+    return await sendEmail(teamAlertEmail(), subject, html);
+  } catch (e) {
+    console.error('team email alert error', e instanceof Error ? e.message : e);
+    return { simulated: false, ok: false };
+  }
+}

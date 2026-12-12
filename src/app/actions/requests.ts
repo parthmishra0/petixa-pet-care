@@ -7,7 +7,7 @@ import { phone, pincode } from '@/lib/schemas';
 import { done, fail, requireRole } from '@/lib/utils';
 import { after } from 'next/server';
 import { cleanAnswers, isRequestService, answerLines, REQUEST_LABEL } from '@/lib/requests';
-import { alertTeamWhatsApp } from '@/lib/adapters';
+import { alertTeamWhatsApp, alertTeamEmail } from '@/lib/adapters';
 
 const base = z.object({
   service: z.string(),
@@ -70,7 +70,7 @@ export async function submitServiceRequest(input: unknown): Promise<RequestResul
     console.error('service request insert failed', insErr.code, insErr.message);
     return { ok: false, error: 'We could not send your request. Please try again, or message us on WhatsApp.' };
   }
-  // WhatsApp alert to the Petixa team, sent after the reply so the pet parent is not kept waiting.
+  // Email and WhatsApp alerts to the Petixa team, sent after the reply so the pet parent is not kept waiting.
   const prefText = { whatsapp: 'WhatsApp', call: 'a call', either: 'WhatsApp or a call' }[d.contactPref];
   const lines = [
     `New Petixa request: ${REQUEST_LABEL[d.service]} for ${petName} (${petSpecies})`,
@@ -80,7 +80,10 @@ export async function submitServiceRequest(input: unknown): Promise<RequestResul
     ...(d.notes ? [`Notes: ${d.notes}`] : []),
     'Open: Admin > Requests',
   ];
-  after(() => alertTeamWhatsApp(lines.join('\n')));
+  after(() => Promise.all([
+    alertTeamWhatsApp(lines.join('\n')),
+    alertTeamEmail(`New request: ${REQUEST_LABEL[d.service]} for ${petName}, ${d.locality}`, lines),
+  ]));
 
   revalidatePath('/requests');
   revalidatePath('/admin/requests');
