@@ -71,9 +71,10 @@ export async function submitServiceRequest(input: unknown): Promise<RequestResul
     return { ok: false, error: 'We could not send your request. Please try again, or message us on WhatsApp.' };
   }
   // Email and WhatsApp alerts to the Petixa team, sent after the reply so the pet parent is not kept waiting.
+  const label = REQUEST_LABEL[d.service];
   const prefText = { whatsapp: 'WhatsApp', call: 'a call', either: 'WhatsApp or a call' }[d.contactPref];
   const lines = [
-    `New Petixa request: ${REQUEST_LABEL[d.service]} for ${petName} (${petSpecies})`,
+    `New Petixa request: ${label} for ${petName} (${petSpecies})`,
     `From: ${d.contactName}, ${d.contactPhone.replace(/[\s-]/g, '')} (prefers ${prefText})`,
     `Where: ${d.locality}, ${d.city} ${d.pincode}`,
     ...answerLines(d.service, answers).map(([q, a]) => `${q} ${a}`),
@@ -82,7 +83,7 @@ export async function submitServiceRequest(input: unknown): Promise<RequestResul
   ];
   after(() => Promise.all([
     alertTeamWhatsApp(lines.join('\n')),
-    alertTeamEmail(`New request: ${REQUEST_LABEL[d.service]} for ${petName}, ${d.locality}`, lines),
+    alertTeamEmail(`New request: ${label} for ${petName}, ${d.locality}`, lines),
   ]));
 
   revalidatePath('/requests');
