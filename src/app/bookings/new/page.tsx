@@ -1,11 +1,14 @@
 import Link from 'next/link';
 import BookingWizard from '@/components/BookingWizard';
 import { PageHeader } from '@/components/ui';
+import { redirect } from 'next/navigation';
+import { BOOKINGS_OPEN } from '@/lib/launch';
 import { requireUser } from '@/lib/utils';
 
 export const metadata = { title: 'Book a service' };
 
 export default async function NewBooking({ searchParams }: { searchParams: Promise<{ error?: string }> }) {
+  if (!BOOKINGS_OPEN) redirect('/');
   const sp = await searchParams;
   const { supabase, user, profile } = await requireUser('/bookings/new');
   const [{ data: services }, { data: pets }, { data: last }] = await Promise.all([

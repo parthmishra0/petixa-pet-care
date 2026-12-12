@@ -1,12 +1,14 @@
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { Inbox, Clock, CheckCircle2, XCircle, MessageCircle } from 'lucide-react';
-import { requireUser, type Row } from '@/lib/utils';
+import { requireUser, fmtDateTime, type Row } from '@/lib/utils';
 import { Flash } from '@/components/ui';
 import LiveRefresh from '@/components/LiveRefresh';
 import { decideRequest } from '@/app/actions/match';
 import { SWIPE_SERVICES } from '@/lib/swipe';
 import { getPartner, whenText, SERVICE_LABEL } from '@/lib/jobs';
+import { BOOKINGS_OPEN } from '@/lib/launch';
+import { REQUEST_LABEL, REQUEST_STATUS, answerLines, type Answers, type RequestService } from '@/lib/requests';
 
 export const metadata = { title: 'My requests' };
 export const dynamic = 'force-dynamic';
@@ -32,17 +34,57 @@ export default async function RequestsPage({ searchParams }: { searchParams: Pro
   const { supabase, user, profile } = await requireUser('/requests');
   // Partners have their own app with a jobs feed.
   if (profile.role !== 'admin' && (await getPartner(supabase, user.id))) redirect('/jobs');
-  const { data: mine } = await supabase.rpc('my_match_requests');
+  const [{ data: mine }, { data: asked }] = await Promise.all([
+    supabase.rpc('my_match_requests'),
+    supabase.from('service_requests').select('id, service, pet_name, answers, notes, status, created_at').eq('user_id', user.id).order('created_at', { ascending: false }).limit(50),
+  ]);
   const my = (mine ?? []) as Row[];
+  const askedList = (asked ?? []) as Row[];
 
   return (
     <div className="container-page max-w-2xl py-8">
       <LiveRefresh userId={user.id} />
       <h1 className="text-3xl font-semibold tracking-tight">My requests</h1>
-      <p className="mt-1 text-muted">Partners get an alert when you swipe right. They confirm their charge, you chat, then you book.</p>
+      <p className="mt-1 text-muted">{BOOKINGS_OPEN ? 'Partners get an alert when you swipe right. They confirm their charge, you chat, then you book.' : 'What you asked the Petixa team for. We reach out on WhatsApp or a call to arrange care.'}</p>
       <div className="mt-4"><Flash error={sp.error} message={sp.message} /></div>
 
-      <section className="mt-8">
+      {(!BOOKINGS_OPEN || askedList.length > 0) && (
+        <section className="mt-8">
+          {askedList.length === 0 ? (
+            <div className="rounded-[1.75rem] bg-white p-8 text-center shadow-sm">
+              <span className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-brand-soft text-brand"><Inbox className="h-6 w-6" aria-hidden /></span>
+              <p className="mt-4 font-semibold">No requests yet</p>
+              <p className="mt-1 text-sm text-muted">Pick a service and tell us what your pet needs.</p>
+              <div className="mt-5 grid grid-cols-2 gap-2">
+                {Object.values(SWIPE_SERVICES).map((t) => <Link key={t.key} href={`/find/${t.key}`} className={`press rounded-2xl px-3 py-3 text-sm font-semibold ${t.tile}`}>{t.title}</Link>)}
+              </div>
+            </div>
+          ) : (
+            <ul className="space-y-3">
+              {askedList.map((r) => {
+                const st = REQUEST_STATUS[r.status] ?? REQUEST_STATUS.new!;
+                return (
+                  <li key={r.id} className="card p-5">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <p className="font-semibold">{REQUEST_LABEL[r.service as RequestService] ?? r.service} for {r.pet_name}</p>
+                      <span className={`inline-flex items-center rounded-full px-2.5 py-1 text-xs font-semibold ${st.cls}`}>{st.text}</span>
+                    </div>
+                    <p className="mt-0.5 text-xs text-muted">Sent {fmtDateTime(r.created_at)}</p>
+                    <dl className="mt-3 space-y-1 text-sm">
+                      {answerLines(r.service, (r.answers ?? {}) as Answers).map(([q, a]) => (
+                        <div key={q} className="flex gap-2"><dt className="shrink-0 text-muted">{q}</dt><dd className="font-medium">{a}</dd></div>
+                      ))}
+                    </dl>
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+        </section>
+      )}
+
+      {(BOOKINGS_OPEN || my.length > 0) && <section className="mt-8">
+        {!BOOKINGS_OPEN && <h2 className="mb-3 text-lg font-semibold">Earlier partner requests</h2>}
         {my.length === 0 ? (
           <div className="mt-3 rounded-[1.75rem] bg-white p-8 text-center shadow-sm">
             <span className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-brand-soft text-brand"><Inbox className="h-6 w-6" aria-hidden /></span>
@@ -86,7 +128,7 @@ export default async function RequestsPage({ searchParams }: { searchParams: Pro
             ))}
           </ul>
         )}
-      </section>
+      </section>}
     </div>
   );
 }

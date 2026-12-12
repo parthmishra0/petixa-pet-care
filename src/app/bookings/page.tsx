@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { Plus } from 'lucide-react';
 import { requireUser, inr, fmtDateTime, type Row } from '@/lib/utils';
 import { Empty, Flash, PageHeader, StatusBadge } from '@/components/ui';
+import { BOOK_HREF, BOOK_LABEL } from '@/lib/launch';
 import LiveRefresh from '@/components/LiveRefresh';
 
 export const metadata = { title: 'Bookings' };
@@ -19,11 +20,11 @@ export default async function Bookings({ searchParams }: { searchParams: Promise
       <PageHeader
         title={isAdmin ? 'All bookings' : 'My bookings'}
         subtitle={isAdmin ? 'Assign partners and confirm payments from the admin console.' : 'Track every visit, check-in and receipt.'}
-        action={!isAdmin && <Link href="/bookings/new" className="btn-primary"><Plus className="h-4 w-4" />Book a service</Link>}
+        action={!isAdmin && <Link href={BOOK_HREF} className="btn-primary"><Plus className="h-4 w-4" />{BOOK_LABEL}</Link>}
       />
       <Flash error={sp.error} message={sp.message} />
       {!bookings?.length ? (
-        <Empty title="No bookings yet" hint="Book a walk, a stay, grooming or an event. Your partner is assigned after you book." href="/bookings/new" cta="Book a service" />
+        <Empty title="No bookings yet" hint="Book a walk, a stay, grooming or an event. Your partner is assigned after you book." href={BOOK_HREF} cta={BOOK_LABEL} />
       ) : (
         <div className="card overflow-x-auto">
           <table className="w-full min-w-[640px]">

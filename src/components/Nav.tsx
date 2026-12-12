@@ -4,6 +4,7 @@ import { Logo } from '@/components/ui';
 import { getSiteSettings, whatsappLink } from '@/lib/theme';
 import NavClient, { type NavLink } from '@/components/NavClient';
 import LocationSync from '@/components/LocationSync';
+import { BOOKINGS_OPEN } from '@/lib/launch';
 
 export default async function Nav() {
   const supabase = await createClient();
@@ -37,7 +38,7 @@ export default async function Nav() {
     { label: 'Contact', href: '/contact' },
   ] : [
     { label: 'Home', href: '/' },
-    { label: 'Find Partners', href: '/providers' },
+    ...(BOOKINGS_OPEN ? [{ label: 'Find Partners', href: '/providers' }] : []),
     { label: 'On-call vet', href: '/find/on-call-vet' },
     { label: 'Services and pricing', href: '/how-it-works#services' },
     { label: 'How it works', href: '/how-it-works#how' },

@@ -5,6 +5,7 @@ import { requireUser, inr, fmtDateTime, label, type Row } from '@/lib/utils';
 import { Empty, Flash, PageHeader, Stat, StatusBadge } from '@/components/ui';
 import LiveRefresh from '@/components/LiveRefresh';
 import { redirect } from 'next/navigation';
+import { BOOK_HREF, BOOK_LABEL } from '@/lib/launch';
 import { getPartner } from '@/lib/jobs';
 
 export const metadata = { title: 'Dashboard' };
@@ -41,7 +42,7 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
       <PageHeader
         title={`Hello, ${(profile.full_name || 'there').split(' ')[0]}`}
         subtitle={`${profile.city ?? ''} · Your pets, bookings and updates in one place.`}
-        action={<Link href="/bookings/new" className="btn-primary"><Plus className="h-4 w-4" />Book a service</Link>}
+        action={<Link href={BOOK_HREF} className="btn-primary"><Plus className="h-4 w-4" />{BOOK_LABEL}</Link>}
       />
       <Flash error={sp.error} message={sp.message} />
 
@@ -65,7 +66,7 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
         <section className="lg:col-span-2">
           <h2 className="mb-3 flex items-center gap-2 text-lg font-semibold"><CalendarDays className="h-5 w-5 text-brand" />Upcoming</h2>
           {!upcoming?.length ? (
-            <Empty title="Nothing booked" hint="Book a walk, a stay, grooming or an event." href="/bookings/new" cta="Book a service" />
+            <Empty title="Nothing booked" hint="Book a walk, a stay, grooming or an event." href={BOOK_HREF} cta={BOOK_LABEL} />
           ) : (
             <div className="card divide-y divide-line">
               {upcoming.map((b: Row) => (

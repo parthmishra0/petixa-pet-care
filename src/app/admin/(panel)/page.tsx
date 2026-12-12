@@ -10,7 +10,7 @@ const EXPORTS = ['bookings', 'payments', 'profiles', 'handler_payouts', 'foster_
 
 export default async function AdminHome() {
   const { supabase } = await requireRole(['admin'], '/admin');
-  const [{ data: bookings }, { data: payments }, { data: people }, { data: apps }, { data: rescues }, { data: b2b }, { data: services }] = await Promise.all([
+  const [{ data: bookings }, { data: payments }, { data: people }, { data: apps }, { data: rescues }, { data: b2b }, { data: services }, { count: newRequests }] = await Promise.all([
     supabase.from('bookings').select('id, status, city, created_at, total_amount_inr, service_id'),
     supabase.from('payments').select('id, booking_id, amount_inr, status, paid_at, created_at'),
     supabase.from('profiles').select('id, role, is_verified, wants_handler'),
@@ -18,6 +18,7 @@ export default async function AdminHome() {
     supabase.from('aasra_ghar_rescues').select('id, foster_status'),
     supabase.from('b2b_campaigns').select('id, status, budget_inr'),
     supabase.from('services').select('id, category'),
+    supabase.from('service_requests').select('id', { count: 'exact', head: true }).eq('status', 'new'),
   ]);
 
   const B = (bookings ?? []) as Row[];
@@ -63,6 +64,12 @@ export default async function AdminHome() {
   return (
     <div className="container-page py-10">
       <PageHeader title="Control center" subtitle="Live numbers across all neighbourhoods." />
+      {(newRequests ?? 0) > 0 && (
+        <Link href="/admin/requests?status=new" className="mb-6 flex items-center justify-between gap-3 rounded-[var(--r-input)] bg-brand p-5 text-white">
+          <span><span className="block text-xs font-semibold uppercase tracking-wide text-red-100">Waiting for a reply</span><span className="text-lg font-semibold">{newRequests} new service request{newRequests === 1 ? '' : 's'}</span></span>
+          <span className="btn bg-white text-brand">Open requests</span>
+        </Link>
+      )}
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <Stat title="Revenue collected" value={inr(revenue)} hint={`${paid.length} paid payments`} />
         <Stat title="Total bookings" value={B.length} hint={`${B.filter((b) => ['confirmed', 'handler_assigned', 'in_progress'].includes(b.status)).length} active`} />
