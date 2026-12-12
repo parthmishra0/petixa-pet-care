@@ -16,7 +16,7 @@ export default async function Settings({ searchParams }: { searchParams: Promise
   const integrations: Array<[string, boolean, string]> = [
     ['Razorpay payments', razorpayLive(), 'Add RAZORPAY_KEY_ID and RAZORPAY_KEY_SECRET in Vercel'],
     ['Resend email', emailLive(), 'Add RESEND_API_KEY in Vercel'],
-    ['WhatsApp Business alerts', whatsappLive(), 'Add WHATSAPP_TOKEN and WHATSAPP_PHONE_ID in Vercel'],
+    ['WhatsApp Business alerts', whatsappLive(), 'Add WHATSAPP_TOKEN and WHATSAPP_PHONE_ID in Vercel. For alerts to the team number, also add WHATSAPP_TEAM_TEMPLATE (an approved template with one variable)'],
   ];
   return (
     <div className="container-page py-10">

@@ -316,7 +316,7 @@ export default function RequestForm({ service, title, tone, pets, defaults, help
       </div>
 
       <p className="mt-4 flex items-center justify-center gap-1.5 text-center text-xs text-muted">
-        <PawPrint className="h-3.5 w-3.5" aria-hidden />No payment now. A real person from the Petixa team reads every request.
+        <PawPrint className="h-3.5 w-3.5 shrink-0" aria-hidden />No payment now. Your request goes straight to the Petixa team, who will contact you about it.
       </p>
     </div>
   );
