@@ -2,11 +2,11 @@
 import Link from 'next/link';
 import { BOOKINGS_OPEN, FIND_HREF, FIND_LABEL } from '@/lib/launch';
 import { useRef, useState } from 'react';
-import { Home as HomeIcon, Footprints, Scissors, ShieldCheck, Check, ArrowRight } from 'lucide-react';
+import { Home as HomeIcon, Footprints, Stethoscope, ShieldCheck, Check, ArrowRight } from 'lucide-react';
 import { TYPE_TONE } from '@/lib/tones';
 
-export type Tab = { type: 'pet_sitter' | 'dog_walker' | 'groomer'; title: string; blurb: string; inclusions: string[]; vetting: string[]; rate: string | null };
-const ICON = { pet_sitter: HomeIcon, dog_walker: Footprints, groomer: Scissors };
+export type Tab = { type: 'pet_sitter' | 'dog_walker' | 'vet'; title: string; blurb: string; inclusions: string[]; vetting: string[]; rate: string | null };
+const ICON = { pet_sitter: HomeIcon, dog_walker: Footprints, vet: Stethoscope };
 
 export default function ServiceTabs({ tabs }: { tabs: Tab[] }) {
   const [i, setI] = useState(0);

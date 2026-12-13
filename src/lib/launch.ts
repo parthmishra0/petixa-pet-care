@@ -12,3 +12,9 @@ export const FIND_HREF = BOOKINGS_OPEN ? '/providers' : '/';
 export const FIND_LABEL = BOOKINGS_OPEN ? 'Find a partner' : 'Request a service';
 
 export const BOOK_LABEL = BOOKINGS_OPEN ? 'Book a service' : 'Request a service';
+
+/**
+ * Verified foster homes Petixa works with that are not in the app yet (confirmed by Parth, Dec 13 2026).
+ * The public stats box shows this number, or the app's own count once that is higher.
+ */
+export const FOSTER_HOMES_SHOWN = 65;

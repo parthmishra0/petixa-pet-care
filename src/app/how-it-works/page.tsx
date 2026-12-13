@@ -5,29 +5,33 @@ import { MeetGreet, NgoStrip, VettingRoadmap, Guarantees, Impact, CalculatorSect
 import { getPage } from '@/lib/content';
 import { getSiteSettings, whatsappLink } from '@/lib/theme';
 import { pageMeta } from '@/lib/seo';
-import { MatcherSection, ProvidersTeaser, Trust, Services, How, Rescues, Testimonials, Faq, Cta } from '@/components/sections';
+import { MatcherSection, ProvidersTeaser, Services, Rescues, Testimonials, Faq, Cta } from '@/components/sections';
 import HomeTabs from '@/components/HomeTabs';
 import { PawPrint } from 'lucide-react';
 import { BOOKINGS_OPEN } from '@/lib/launch';
 
 export function generateMetadata() {
-  return pageMeta({ title: 'How Petixa works', description: 'Services and pricing, how booking works, how partners are vetted, Aasra Ghar, reviews and answers to common questions.', path: '/how-it-works' });
+  return pageMeta({ title: 'How Petixa works', description: 'Pet sitting, dog walking and on-call vets, how the Petixa team arranges care, how partners are vetted, Aasra Ghar and answers to common questions.', path: '/how-it-works' });
 }
 
 const PANELS: { id: string; label: string; hint: string; keys: string[] }[] = [
   { id: 'partners', label: 'Find a Partner', hint: 'Match by area and pet', keys: ['matcher', 'providers'] },
-  { id: 'services', label: 'Services and pricing', hint: 'Walks, stays, grooming', keys: ['services'] },
-  { id: 'how', label: 'How it works', hint: 'Book, meet, relax', keys: ['how'] },
-  { id: 'standards', label: 'Vetting and standards', hint: 'How Partners are checked', keys: ['vetting', 'trust'] },
+  { id: 'services', label: 'Services', hint: 'Sitting, walking, vets', keys: ['services'] },
+  { id: 'how', label: 'How it works', hint: 'Request, meet, relax', keys: ['how'] },
+  { id: 'standards', label: 'Vetting', hint: 'How Partners are checked', keys: ['vetting', 'trust'] },
   { id: 'aasra', label: 'Aasra Ghar', hint: 'Rescue and foster homes', keys: ['rescues'] },
   { id: 'reviews', label: 'Reviews', hint: 'What pet parents say', keys: ['testimonials'] },
-  { id: 'faq', label: 'FAQ and contact', hint: 'Quick answers', keys: ['faq', 'cta'] },
+  { id: 'faq', label: 'FAQ', hint: 'Quick answers', keys: ['faq', 'cta'] },
 ];
 
 export default async function HowItWorks() {
   const [sections, data, rateHints, { general }, stats] = await Promise.all([getPage('home'), getLandingData(), getRateHints(), getSiteSettings(), getPublicStats()]);
   const wa = whatsappLink(general.whatsapp);
   const on = new Map(sections.filter((x) => x.enabled).map((x) => [x.key, x.content]));
+  const hasRates = Object.values(rateHints).some((v) => Number(v) > 0);
+  /* Reviews stay hidden until there is a real quote to show. */
+  const quotes = ((on.get('testimonials')?.items ?? []) as Array<Record<string, string>>).filter((i) => i.quote);
+  if (!quotes.length) on.delete('testimonials');
   const render = (key: string): React.ReactNode => {
     const c = on.get(key);
     if (!c) return null;
@@ -35,9 +39,9 @@ export default async function HowItWorks() {
       case 'matcher': return <><MatcherSection c={c} waHref={wa} /></>;
       case 'providers': return <ProvidersTeaser c={c} />;
       case 'vetting': return <VettingRoadmap c={c} />;
-      case 'trust': return <><Trust c={c} /><Guarantees /></>;
-      case 'services': return <><Services c={c} services={data.services} rateHints={rateHints} /><CalculatorSection rateHints={rateHints} waHref={wa} /></>;
-      case 'how': return <><How c={c} /><Impact stats={stats} /><MeetGreet /></>;
+      case 'trust': return <Guarantees />;
+      case 'services': return <><Services c={c} services={data.services} rateHints={rateHints} />{hasRates && <CalculatorSection rateHints={rateHints} waHref={wa} />}</>;
+      case 'how': return <><MeetGreet /><Impact stats={stats} /></>;
       case 'rescues': return <><Rescues c={c} rescues={data.rescues} /><NgoStrip /></>;
       case 'testimonials': return <Testimonials c={c} />;
       case 'faq': return <Faq c={c} />;

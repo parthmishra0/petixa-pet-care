@@ -196,8 +196,8 @@ export function Trust({ c }: { c: C }) {
 }
 
 export function Services({ c, services, rateHints }: { c: C; services: Row[]; rateHints: Record<string, number> }) {
-  const ORDER = ['pet_sitter', 'dog_walker', 'groomer'] as const;
-  const FALLBACK_CAT = { pet_sitter: 'boarding', dog_walker: 'walking', groomer: 'grooming' } as const;
+  const ORDER = ['pet_sitter', 'dog_walker', 'vet'] as const;
+  const FALLBACK_CAT = { pet_sitter: 'boarding', dog_walker: 'walking', vet: 'vet' } as const;
   const lines = (v: string | undefined) => String(v ?? '').split('\n').map((x) => x.trim()).filter(Boolean);
   const tabs: Tab[] = items(c).slice(0, 3).map((it, n) => {
     const type = ORDER[n];

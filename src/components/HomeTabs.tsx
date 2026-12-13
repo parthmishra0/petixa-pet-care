@@ -13,7 +13,7 @@ const LOOK: Record<string, { tone: string; Icon: typeof Users }> = {
   faq: { tone: 'tone-sit', Icon: HelpCircle },
 };
 /* These sections already carry their own anchor id, so the wrapper must not repeat it. */
-const OWN_ID = new Set(['services', 'how', 'faq']);
+const OWN_ID = new Set(['services', 'faq']);
 
 /** Open home page: every section is shown, with coloured shortcuts to jump to each one. */
 export default function HomeTabs({ panels }: { panels: TabPanel[] }) {
@@ -25,7 +25,7 @@ export default function HomeTabs({ panels }: { panels: TabPanel[] }) {
             const l = LOOK[p.id] ?? LOOK.partners;
             return (
               <li key={p.id}>
-                <a href={`#${p.id}`} className="chip shadow-[0_4px_14px_rgb(29,25,21,0.06)]">
+                <a href={`#${p.id}`} className="chip whitespace-nowrap shadow-[0_4px_14px_rgb(29,25,21,0.06)]">
                   <span className={`grid h-6 w-6 place-items-center rounded-full ${l.tone}`}><l.Icon className="h-3.5 w-3.5" aria-hidden /></span>
                   {p.label}
                 </a>

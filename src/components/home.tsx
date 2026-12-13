@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { BOOKINGS_OPEN, FIND_HREF, FIND_LABEL } from '@/lib/launch';
+import { BOOKINGS_OPEN, FIND_HREF, FIND_LABEL, FOSTER_HOMES_SHOWN } from '@/lib/launch';
 import {
   ShieldCheck, UserCheck, HeartHandshake, ArrowRight, FileText, IdCard, MessagesSquare, Camera, GraduationCap, Handshake, Footprints, Stethoscope, DoorOpen,
   PawPrint, MapPin, CheckCircle2,
@@ -154,14 +154,15 @@ export function Guarantees() {
 export function Impact({ stats }: { stats: PublicStats }) {
   const tiles = [
     { v: stats.handlers, l: 'Approved partners', icon: ShieldCheck },
-    { v: stats.fosters, l: 'Verified foster homes', icon: HeartHandshake },
+    { v: Math.max(stats.fosters, FOSTER_HOMES_SHOWN), l: 'Verified foster homes', icon: HeartHandshake },
     { v: stats.visits, l: 'Visits completed', icon: PawPrint },
   ].filter((t) => t.v > 0);
-  if (stats.handlers + stats.fosters + stats.visits === 0) return null;
+  if (!tiles.length) return null;
+  const cols = tiles.length === 1 ? 'max-w-xs grid-cols-1' : tiles.length === 2 ? 'max-w-2xl grid-cols-2' : 'grid-cols-2 lg:grid-cols-3';
   return (
     <section className="container-page section">
       <SectionHead eyebrow="Where we are today" title="Real numbers, updated as we grow" />
-      <dl className="mt-10 grid grid-cols-2 gap-px overflow-hidden rounded-[var(--r-card)] border border-gray-100 bg-gray-100 lg:grid-cols-4">
+      <dl className={`mt-10 grid gap-px overflow-hidden rounded-[var(--r-card)] border border-gray-100 bg-gray-100 ${cols}`}>
         {tiles.map((t) => (
           <div key={t.l} className="bg-white p-6 sm:p-8">
             <t.icon className="h-5 w-5 text-slate-400" aria-hidden />

@@ -38,7 +38,7 @@ export default async function Post({ params }: { params: Promise<{ slug: string 
         publisher: { '@type': 'Organization', name: general.site_name, logo: { '@type': 'ImageObject', url: abs(theme.logo_url) } },
       }} />
       <Link href="/blog" className="text-sm font-medium text-brand hover:underline">← All posts</Link>
-      <span className="badge ml-3 bg-surface text-ink">{post.category}</span>
+      {post.category && post.category !== 'General' && <span className="badge ml-3 bg-surface text-ink">{post.category}</span>}
       <h1 className="mt-4 text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">{post.title}</h1>
       <p className="mt-3 text-sm text-gray-500">{fmtDate(post.published_at)} · {readingMinutes(post.content)} min read</p>
       {post.cover_url && <div className="relative mt-6 aspect-[16/9] overflow-hidden rounded-[var(--r-card)] border border-line"><Photo src={post.cover_url} alt={post.title} sizes="(min-width: 768px) 768px, 100vw" priority /></div>}
@@ -53,7 +53,7 @@ export default async function Post({ params }: { params: Promise<{ slug: string 
       <div className="relative mt-16 rounded-[var(--r-card)] bg-brand px-6 py-10 text-center text-white">
         <PeekingCat className="right-8" tone="text-brand" />
         <h2 className="text-2xl font-semibold tracking-tight">Need someone you can trust with your pet?</h2>
-        <p className="mx-auto mt-2 max-w-lg text-white/90">Browse sitters, walkers and groomers reviewed by the Petixa team.</p>
+        <p className="mx-auto mt-2 max-w-lg text-white/90">Tell us what your pet needs, and the Petixa team appoints a vetted sitter, walker or vet near you.</p>
         <Link href={FIND_HREF} className="btn mt-5 bg-white text-brand hover:bg-gray-100">{FIND_LABEL}</Link>
       </div>
     </article>

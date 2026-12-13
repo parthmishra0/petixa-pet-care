@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { PawPrint, Home as HomeIcon, Footprints, Stethoscope, HeartHandshake, Briefcase } from 'lucide-react';
+import { PawPrint, Home as HomeIcon, Footprints, Stethoscope, HeartHandshake, Briefcase, MessageSquareText, PhoneCall, Camera, ShieldCheck, ArrowRight } from 'lucide-react';
 import { login } from '@/app/actions/auth';
 import { Field, Flash } from '@/components/ui';
 import { TrailLayer } from '@/components/art';
@@ -12,6 +12,12 @@ const SERVICES = [
   { label: 'Aasra Ghar', href: '/aasra-ghar', Icon: HeartHandshake, tone: 'bg-brand-soft text-brand' },
 ] as const;
 
+const STEPS = [
+  { Icon: MessageSquareText, title: 'Tell us what your pet needs', text: 'Pick a service and share a few details about your pet and your home.' },
+  { Icon: PhoneCall, title: 'We appoint a vetted partner', text: 'The Petixa team calls you and appoints a trained partner near you.' },
+  { Icon: Camera, title: 'Meet first, then relax', text: 'Your pet meets the partner first. During care you get photo updates.' },
+] as const;
+
 /** What visitors see before they sign in, like Facebook's front page: who we are, and a sign-in box. */
 export default function Welcome({ error, message }: { error?: string; message?: string }) {
   return (
@@ -21,7 +27,7 @@ export default function Welcome({ error, message }: { error?: string; message?: 
         <div>
           <p className="flex items-center gap-1.5 text-sm font-semibold text-brand"><PawPrint className="h-4 w-4" aria-hidden />Petixa Pet Care</p>
           <h1 className="mt-2 max-w-lg font-display text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl">
-            Trusted pet care in your <span className="bg-gradient-to-r from-[#FF6F5E] to-brand bg-clip-text text-transparent">neighbourhood.</span>
+            Trusted pet care in your <span className="text-brand">neighbourhood.</span>
           </h1>
           <p className="mt-3 max-w-md text-base text-ink/70">Sign in to ask for a vetted sitter, walker or on-call vet near your home, or to foster a rescued pet. The Petixa team then reaches out to arrange care.</p>
           <ul className="mt-6 grid max-w-md grid-cols-2 gap-2">
@@ -58,6 +64,27 @@ export default function Welcome({ error, message }: { error?: string; message?: 
             <Briefcase className="h-4 w-4" aria-hidden />Pet care professional?
             <Link href="/signup?next=%2Fproviders%2Fapply" className="font-semibold text-brand hover:underline">Join as a partner</Link>
           </p>
+        </div>
+      </div>
+
+      <div className="container-page relative pb-14">
+        <div className="rounded-[var(--r-card)] border border-line bg-white p-6 sm:p-8">
+          <h2 className="text-xl font-semibold tracking-tight sm:text-2xl">How Petixa works</h2>
+          <ol className="mt-6 grid gap-6 sm:grid-cols-3">
+            {STEPS.map(({ Icon, title, text }, n) => (
+              <li key={title} className="flex gap-3">
+                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-brand-soft text-brand"><Icon className="h-5 w-5" aria-hidden /></span>
+                <div>
+                  <p className="font-semibold"><span className="text-brand">{n + 1}.</span> {title}</p>
+                  <p className="mt-1 text-sm text-gray-600">{text}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+          <div className="mt-6 flex flex-col gap-3 border-t border-line pt-5 sm:flex-row sm:items-center sm:justify-between">
+            <p className="flex items-start gap-2 text-sm text-gray-700"><ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-brand" aria-hidden />Every partner passes a written application, ID verification and a 1-on-1 interview with our team.</p>
+            <Link href="/how-it-works" className="inline-flex shrink-0 items-center gap-1 text-sm font-semibold text-brand hover:underline">See how it works <ArrowRight className="h-4 w-4" aria-hidden /></Link>
+          </div>
         </div>
       </div>
     </section>

@@ -1,10 +1,19 @@
 import Link from 'next/link';
+import { PawPrint, Footprints, Home as HomeIcon, HeartHandshake } from 'lucide-react';
 import { PawDivider, PeekingCat } from '@/components/art';
 import Photo from '@/components/Photo';
 import { listPosts } from '@/lib/blog';
 import { fmtDate } from '@/lib/utils';
 import { Eyebrow } from '@/components/sections';
 import { pageMeta } from '@/lib/seo';
+
+/* Covers for posts without a photo: one soft service colour and an icon each, so the grid never shows blank boxes. */
+const COVERS = [
+  { bg: 'bg-sit-soft', ink: 'text-sit', Icon: HomeIcon },
+  { bg: 'bg-walk-soft', ink: 'text-walk', Icon: Footprints },
+  { bg: 'bg-aasra-soft', ink: 'text-aasra', Icon: HeartHandshake },
+  { bg: 'bg-groom-soft', ink: 'text-groom', Icon: PawPrint },
+] as const;
 
 export const generateMetadata = () => pageMeta({ title: 'Pet care advice and stories', description: 'Practical pet care advice, stories and updates from the Petixa team.', path: '/blog' });
 
@@ -39,10 +48,21 @@ export default async function Blog({ searchParams }: { searchParams: Promise<{ c
               <div key={p.id} className="relative mt-6">
               <PeekingCat small className="right-5" tone={i % 2 ? 'text-brand/80' : 'text-sage'} />
               <Link href={`/blog/${p.slug}`} className="card group flex h-full flex-col overflow-hidden transition">
-                <div className="relative aspect-[16/9] bg-brand-soft">{p.cover_url && <Photo src={p.cover_url} alt="" priority={i < 3} />}</div>
+                {p.cover_url ? (
+                  <div className="relative aspect-[16/9] bg-brand-soft"><Photo src={p.cover_url} alt="" priority={i < 3} /></div>
+                ) : (() => {
+                  const { bg, ink, Icon } = COVERS[i % COVERS.length];
+                  return (
+                    <div className={`relative grid aspect-[16/9] place-items-center overflow-hidden ${bg}`} aria-hidden>
+                      <PawPrint className={`absolute -left-3 top-3 h-14 w-14 -rotate-12 opacity-20 ${ink}`} />
+                      <PawPrint className={`absolute bottom-2 right-6 h-10 w-10 rotate-12 opacity-20 ${ink}`} />
+                      <span className={`grid h-16 w-16 place-items-center rounded-2xl bg-white/80 shadow-sm ${ink}`}><Icon className="h-8 w-8" /></span>
+                    </div>
+                  );
+                })()}
                 <div className="flex flex-1 flex-col p-5">
-                  <span className="badge self-start bg-surface text-ink">{p.category}</span>
-                  <h2 className="mt-3 text-lg font-semibold group-hover:text-brand">{p.title}</h2>
+                  {p.category && p.category !== 'General' && <span className="badge mb-3 self-start bg-surface text-ink">{p.category}</span>}
+                  <h2 className="text-lg font-semibold group-hover:text-brand">{p.title}</h2>
                   {p.excerpt && <p className="mt-2 line-clamp-3 flex-1 text-sm text-gray-600">{p.excerpt}</p>}
                   <p className="mt-4 text-xs text-gray-500">{fmtDate(p.published_at)} · {p.minutes} min read</p>
                 </div>

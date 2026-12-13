@@ -102,7 +102,7 @@ export default async function Design({ searchParams }: { searchParams: Promise<{
             </div>
             <div>
               <label className="label" htmlFor="seo_description">Default meta description</label>
-              <textarea id="seo_description" name="seo_description" rows={3} maxLength={200} defaultValue={g.seo_description} placeholder="Book trained, vetted pet sitters, dog walkers and groomers in your neighbourhood." className="input" />
+              <textarea id="seo_description" name="seo_description" rows={3} maxLength={200} defaultValue={g.seo_description} placeholder="Request trained, vetted pet sitters, dog walkers and on-call vets in your neighbourhood." className="input" />
               <p className="mt-1 text-xs text-gray-500">Shown under your link in Google. Around 155 characters works best. Provider and blog pages write their own.</p>
             </div>
           </div>
