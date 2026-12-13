@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState, useTransition } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { ArrowLeft, ArrowRight, Check, PawPrint, Phone, MessageCircle, AlertTriangle, Loader2, BookOpen } from 'lucide-react';
-import { visibleSteps, type Answers, type RequestService, type Step } from '@/lib/requests';
+import { visibleSteps, optionsFor, toSpecies, type Answers, type RequestService, type Species, type Step } from '@/lib/requests';
 import { submitServiceRequest } from '@/app/actions/requests';
 
 type Pet = { id: string; name: string; species: string; photo_url: string | null };
@@ -35,6 +35,7 @@ export default function RequestForm({ service, title, tone, pets, defaults, help
   const [left, setLeft] = useState(BLOG_DELAY);
   const [pending, start] = useTransition();
 
+  const species: Species = petChoice && petChoice !== 'new' ? toSpecies(pets.find((p) => p.id === petChoice)?.species) : petSpecies;
   const steps = visibleSteps(service, answers);
   const i = Math.min(idx, steps.length - 1);
   const step = steps[i]!;
@@ -187,16 +188,16 @@ export default function RequestForm({ service, title, tone, pets, defaults, help
             </>
           )}
 
-          {step.kind === 'choice' && (
-            <div className={step.options.length > 5 && step.options.every((o) => o.label.length <= 4) ? 'grid grid-cols-4 gap-2' : 'space-y-2.5'}>
-              {step.options.map((o) => {
+          {step.kind === 'choice' && (() => { const opts = optionsFor(step, species); return (
+            <div className={opts.length > 5 && opts.every((o) => o.label.length <= 4) ? 'grid grid-cols-4 gap-2' : 'space-y-2.5'}>
+              {opts.map((o) => {
                 const on = step.multi ? list(step.id).includes(o.value) : str(step.id) === o.value;
                 return (
                   <button
                     key={o.value}
                     type="button"
                     aria-pressed={on}
-                    className={step.options.length > 5 && o.label.length <= 4 ? `${choiceBtn(on)} justify-center px-2` : choiceBtn(on)}
+                    className={opts.length > 5 && o.label.length <= 4 ? `${choiceBtn(on)} justify-center px-2` : choiceBtn(on)}
                     onClick={() => {
                       if (step.multi) {
                         const cur = list(step.id);
@@ -212,12 +213,12 @@ export default function RequestForm({ service, title, tone, pets, defaults, help
                       <span className="block font-semibold">{o.label}</span>
                       {o.hint && <span className="mt-0.5 block text-xs font-normal text-muted">{o.hint}</span>}
                     </span>
-                    {on && !(step.options.length > 5 && o.label.length <= 4) && <Check className="h-5 w-5 shrink-0" aria-hidden />}
+                    {on && !(opts.length > 5 && o.label.length <= 4) && <Check className="h-5 w-5 shrink-0" aria-hidden />}
                   </button>
                 );
               })}
             </div>
-          )}
+          ); })()}
 
           {step.kind === 'choice' && step.id === 'urgency' && str('urgency') === 'emergency' && (
             <div className="flex gap-3 rounded-2xl bg-brand-soft p-4 text-sm text-brand-dark" role="alert">

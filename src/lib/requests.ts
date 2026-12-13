@@ -3,7 +3,9 @@
 
 export type RequestService = 'pet-sitting' | 'dog-walking' | 'on-call-vet';
 export type Answers = Record<string, string | string[]>;
-export type Opt = { value: string; label: string; hint?: string };
+export type Species = 'dog' | 'cat' | 'other';
+/** `for` limits an option to some kinds of pet, so a dog owner never sees litter cleaning. */
+export type Opt = { value: string; label: string; hint?: string; for?: Species[] };
 
 type Base = { id: string; title: string; help?: string; showIf?: (a: Answers) => boolean };
 export type ChoiceStep = Base & { kind: 'choice'; options: Opt[]; multi?: boolean; optional?: boolean };
@@ -56,20 +58,13 @@ export const REQUEST_STEPS: Record<RequestService, Step[]> = {
       options: [
         { value: 'feeding', label: 'Feeding on my schedule' },
         { value: 'medicines', label: 'Giving medicines' },
-        { value: 'walks', label: 'Walks' },
-        { value: 'litter', label: 'Litter or cleaning up' },
+        { value: 'walks', label: 'Walks', for: ['dog'] },
+        { value: 'potty', label: 'Cleaning up after accidents', for: ['dog'] },
+        { value: 'litter', label: 'Cleaning the litter box', for: ['cat'] },
+        { value: 'cage', label: 'Cleaning the cage or tank', for: ['other'] },
         { value: 'grooming', label: 'Brushing and grooming' },
         { value: 'company', label: 'Playtime and company' },
         { value: 'photos', label: 'Photo updates' },
-      ],
-    },
-    {
-      kind: 'choice', id: 'budget', title: 'Roughly what budget per day?', optional: true,
-      options: [
-        { value: 'under_500', label: 'Under ₹500' },
-        { value: '500_800', label: '₹500 to ₹800' },
-        { value: 'over_800', label: 'Over ₹800' },
-        { value: 'unsure', label: 'Not sure yet' },
       ],
     },
     { kind: 'text', id: 'notes', title: 'Anything the sitter should know?', optional: true, placeholder: 'Eats twice a day, scared of loud sounds, takes a thyroid tablet in the morning' },
@@ -158,18 +153,23 @@ export const REQUEST_STEPS: Record<RequestService, Step[]> = {
 
 export const isRequestService = (s: string): s is RequestService => s in REQUEST_STEPS;
 
+export const toSpecies = (s: string | null | undefined): Species => (s === 'dog' || s === 'cat' ? s : 'other');
+
+/** The options of a choice step that fit this kind of pet. */
+export const optionsFor = (step: ChoiceStep, species: Species) => step.options.filter((o) => !o.for || o.for.includes(species));
+
 /** Steps that apply to these answers, in order. */
 export const visibleSteps = (service: RequestService, a: Answers) => REQUEST_STEPS[service].filter((s) => !('showIf' in s) || !s.showIf || s.showIf(a));
 
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 
 /** Keeps only answers to visible steps, with known option values. Returns an error message if a required one is missing. */
-export function cleanAnswers(service: RequestService, raw: unknown, today: string): { answers: Answers; error?: string } {
+export function cleanAnswers(service: RequestService, raw: unknown, today: string, species: Species): { answers: Answers; error?: string } {
   const src: Answers = raw && typeof raw === 'object' ? (raw as Answers) : {};
   const out: Answers = {};
   for (const step of visibleSteps(service, src)) {
     if (step.kind === 'choice') {
-      const allowed = new Set(step.options.map((o) => o.value));
+      const allowed = new Set(optionsFor(step, species).map((o) => o.value));
       const v = src[step.id];
       if (step.multi) {
         const list = (Array.isArray(v) ? v : []).filter((x) => typeof x === 'string' && allowed.has(x));

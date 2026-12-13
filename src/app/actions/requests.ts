@@ -38,8 +38,6 @@ export async function submitServiceRequest(input: unknown): Promise<RequestResul
   if (!user) return { ok: false, error: 'Please sign in again, then send your request.' };
 
   const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata' }).format(new Date());
-  const { answers, error } = cleanAnswers(d.service, d.answers, today);
-  if (error) return { ok: false, error };
 
   let petName = d.petName;
   let petSpecies = d.petSpecies;
@@ -50,6 +48,8 @@ export async function submitServiceRequest(input: unknown): Promise<RequestResul
     petSpecies = (['dog', 'cat', 'other'].includes(pet.species) ? pet.species : 'other') as typeof petSpecies;
   }
   if (!petName) return { ok: false, error: "Enter your pet's name" };
+  const { answers, error } = cleanAnswers(d.service, d.answers, today, petSpecies);
+  if (error) return { ok: false, error };
 
   const { error: insErr } = await supabase.from('service_requests').insert({
     user_id: user.id,
