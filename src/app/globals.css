@@ -56,7 +56,7 @@ svg.lucide { stroke-width: 1.75; }
   body:has(#tabbar) { padding-bottom: calc(4rem + env(safe-area-inset-bottom)); }
   body:has(#tabbar) .wa-float { bottom: calc(5rem + env(safe-area-inset-bottom)); }
   /* On the signed-out front page the log-in box fills a phone screen; the footer already has WhatsApp. */
-  @media (max-width: 1023px) { body:has(#welcome) .wa-float { display: none; } }
+  body:has(#welcome) .wa-float { display: none; }
 }
 
 @media print {
