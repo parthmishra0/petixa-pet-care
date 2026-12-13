@@ -7,6 +7,8 @@ const nextConfig = {
   experimental: { serverActions: { bodySizeLimit: '4mb' } },
   async redirects() {
     return [
+      // The old vercel.app address sends visitors to petixa.in, so Google lists one site.
+      { source: '/:path*', has: [{ type: 'host', value: 'petixa-pet-care.vercel.app' }], destination: 'https://petixa.in/:path*', permanent: true },
       { source: '/handler', destination: '/partner', permanent: false },
       { source: '/handler/:path*', destination: '/partner/:path*', permanent: false },
     ];
