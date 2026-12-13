@@ -78,6 +78,7 @@ export default function NavClient({ logo, drawerLogo, links, account, role, hasP
             )}
             {!signedIn && (
               <>
+                {path !== '/blog' && <Link href="/blog" className="btn-ghost btn-sm">Blog</Link>}
                 {path !== '/login' && path !== '/' && <Link href="/login" className="btn-ghost btn-sm">Log in</Link>}
                 {path !== '/signup' && <Link href="/signup" className="btn-primary btn-sm">Sign up</Link>}
               </>
