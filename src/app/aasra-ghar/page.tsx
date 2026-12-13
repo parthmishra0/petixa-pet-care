@@ -67,7 +67,7 @@ export default async function AasraGhar({ searchParams }: { searchParams: Promis
       </section>
 
 </> },
-          { id: 'paths', title: 'Foster at home, or request help as an NGO', node: <>      <section className="border-y border-line bg-surface">
+          { id: 'paths', title: 'Foster at home, or request help as an NGO', node: <>      <section className="soft-band mx-3 sm:mx-6">
         <div className="container-page section grid gap-12 md:grid-cols-2">
           <div>
             <HomeIcon className="h-5 w-5 text-brand" />

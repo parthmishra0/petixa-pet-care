@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { PawPrint, Footprints, Home as HomeIcon, HeartHandshake } from 'lucide-react';
-import { PawDivider, PeekingCat } from '@/components/art';
+import { PawDivider, PeekingCat, SoftDecor } from '@/components/art';
 import Photo from '@/components/Photo';
 import { listPosts } from '@/lib/blog';
 import { fmtDate } from '@/lib/utils';
@@ -25,15 +25,15 @@ export default async function Blog({ searchParams }: { searchParams: Promise<{ c
   const posts = cat ? all.filter((p) => p.category === cat) : all;
   return (
     <div>
-      <section className="border-b border-line bg-white">
+      <section className="relative isolate overflow-hidden"><SoftDecor />
         <div className="container-page py-12 md:py-16">
           <Eyebrow>Blog</Eyebrow>
-          <h1 className="mt-2 text-4xl font-semibold tracking-tight sm:text-5xl">Pet care, explained</h1>
+          <h1 className="mt-2 text-4xl font-extrabold tracking-tight sm:text-5xl">Pet care, explained</h1>
           <p className="mt-3 max-w-2xl text-lg text-gray-600">Advice, stories and updates from the Petixa team.</p>
           {categories.length > 1 && (
             <div className="mt-6 flex flex-wrap gap-2">
-              <Link href="/blog" className={`rounded-[var(--r-btn)] border px-3.5 py-2 text-sm font-medium transition-colors duration-150 ${!cat ? 'border-ink bg-ink text-white' : 'border-line bg-white hover:border-ink'}`}>All</Link>
-              {categories.map((c) => <Link key={c} href={`/blog?category=${encodeURIComponent(c)}`} className={`rounded-[var(--r-btn)] border px-3.5 py-2 text-sm font-medium transition-colors duration-150 ${cat === c ? 'border-ink bg-ink text-white' : 'border-line bg-white hover:border-ink'}`}>{c}</Link>)}
+              <Link href="/blog" className={`rounded-[var(--r-btn)] border px-3.5 py-2 text-sm font-medium transition-colors duration-150 ${!cat ? 'border-brand bg-brand text-white' : 'border-[#F6E6E2] bg-white hover:border-brand/40'}`}>All</Link>
+              {categories.map((c) => <Link key={c} href={`/blog?category=${encodeURIComponent(c)}`} className={`rounded-[var(--r-btn)] border px-3.5 py-2 text-sm font-medium transition-colors duration-150 ${cat === c ? 'border-brand bg-brand text-white' : 'border-[#F6E6E2] bg-white hover:border-brand/40'}`}>{c}</Link>)}
             </div>
           )}
         </div>

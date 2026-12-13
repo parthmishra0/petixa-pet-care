@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { BOOKINGS_OPEN, FIND_HREF, FIND_LABEL } from '@/lib/launch';
 import { getPage } from '@/lib/content';
 import Photo from '@/components/Photo';
-import { HomeShelter } from '@/components/art';
+import { HomeShelter, SoftDecor } from '@/components/art';
 import { Cta, Eyebrow } from '@/components/sections';
 import { pageMeta, businessLd } from '@/lib/seo';
 import JsonLd from '@/components/JsonLd';
@@ -21,11 +21,11 @@ export default async function About() {
         const items = (c.items ?? []) as Array<Record<string, string>>;
         if (s.key === 'hero') {
           return (
-            <section key={s.key} className="border-b border-line bg-white">
+            <section key={s.key} className="relative isolate overflow-hidden"><SoftDecor />
               <div className="container-page grid items-center gap-10 py-14 md:py-20 md:grid-cols-2">
                 <div>
                   <Eyebrow>{str('eyebrow')}</Eyebrow>
-                  <h1 className="mt-2 text-4xl font-semibold tracking-tight sm:text-5xl">{str('headline')}</h1>
+                  <h1 className="mt-2 text-4xl font-extrabold tracking-tight sm:text-5xl">{str('headline')}</h1>
                   <p className="mt-4 max-w-xl text-lg leading-relaxed text-gray-600">{str('subheadline')}</p>
                 </div>
                 {str('image_url')
@@ -49,7 +49,7 @@ export default async function About() {
         }
         if (s.key === 'values') {
           return (
-            <section key={s.key} className="border-y border-line bg-surface py-14">
+            <section key={s.key} className="soft-band mx-3 sm:mx-6 py-14">
               <div className="container-page">
                 <h2 className="text-3xl font-semibold tracking-tight">{str('title')}</h2>
                 <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">

@@ -20,13 +20,13 @@ export default function HomeTabs({ panels }: { panels: TabPanel[] }) {
   return (
     <>
       <nav aria-label="Jump to a section" className="container-page -mt-6 relative z-10">
-        <ul className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:px-0">
+        <ul className="no-scrollbar -mx-4 flex gap-2.5 overflow-x-auto px-4 py-2 sm:mx-0 sm:flex-wrap sm:px-0">
           {panels.map((p) => {
             const l = LOOK[p.id] ?? LOOK.partners;
             return (
               <li key={p.id}>
-                <a href={`#${p.id}`} className="chip whitespace-nowrap shadow-[0_4px_14px_rgb(29,25,21,0.06)]">
-                  <span className={`grid h-6 w-6 place-items-center rounded-full ${l.tone}`}><l.Icon className="h-3.5 w-3.5" aria-hidden /></span>
+                <a href={`#${p.id}`} className="chip whitespace-nowrap py-1.5 pl-1.5 pr-4 hover:bg-brand hover:text-white">
+                  <span className={`grid h-8 w-8 place-items-center rounded-full ${l.tone}`}><l.Icon className="h-4 w-4" aria-hidden /></span>
                   {p.label}
                 </a>
               </li>

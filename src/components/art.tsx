@@ -251,3 +251,28 @@ export function SampleScene({ i = 0, className = '' }: { i?: number; className?:
   ];
   return <div aria-hidden className={`absolute inset-0 ${className}`}>{scenes[((i % 4) + 4) % 4]}</div>;
 }
+
+/** Four-point sparkle, like the little stars on a soft pastel app screen. */
+export function Sparkle({ className = '' }: { className?: string }) {
+  return (
+    <svg {...A} viewBox="0 0 24 24" className={`art ${className}`} fill="currentColor">
+      <path d="M12 0c.9 6.200 2.800 8.100 12 12-9.200 3.900-11.100 5.800-12 12-.9-6.200-2.800-8.100-12-12 9.200-3.900 11.100-5.800 12-12z" />
+    </svg>
+  );
+}
+
+/** Soft pink circles and sparkles drawn behind a section. The parent must be relative and clip overflow. */
+export function SoftDecor({ dense = false }: { dense?: boolean }) {
+  return (
+    <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
+      <span className="absolute -left-24 -top-24 h-72 w-72 rounded-full bg-[#FBDAD5] opacity-70 blur-[2px]" />
+      <span className="absolute -right-20 top-1/3 h-64 w-64 rounded-full bg-[#FDE7E2] opacity-80" />
+      {dense && <span className="absolute bottom-[-6rem] left-1/3 h-56 w-56 rounded-full bg-[#FBDAD5] opacity-50" />}
+      <Sparkle className="absolute left-[8%] top-[18%] h-4 w-4 text-brand/40" />
+      <Sparkle className="absolute right-[12%] top-[10%] h-6 w-6 text-brand/30" />
+      <Sparkle className="absolute right-[42%] top-[6%] h-3 w-3 text-brand/40" />
+      {dense && <Sparkle className="absolute bottom-[14%] left-[46%] h-5 w-5 text-brand/25" />}
+      {dense && <Sparkle className="absolute bottom-[22%] right-[6%] h-3 w-3 text-brand/40" />}
+    </div>
+  );
+}

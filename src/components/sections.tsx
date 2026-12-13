@@ -28,10 +28,10 @@ const TONES = ['tone-walk', 'tone-sit', 'tone-groom', 'tone-aasra', 'tone-brand'
 const TYPE_ICONS: Record<ProviderType, typeof Footprints> = { pet_sitter: HomeIcon, dog_walker: Footprints, groomer: Scissors, vet: Stethoscope };
 
 export function Eyebrow({ children, light = false }: { children: React.ReactNode; light?: boolean }) {
-  return children ? <p className={`eyebrow ${light ? '!text-white/60' : ''}`}>{children}</p> : null;
+  return children ? <p className={`eyebrow ${light ? '!bg-white/10 !text-white/70' : ''}`}>{children}</p> : null;
 }
 
-const H2 = 'mt-3 text-3xl font-semibold tracking-tight sm:text-4xl';
+const H2 = 'mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl';
 
 function Buttons({ c, light = false, center = false }: { c: C; light?: boolean; center?: boolean }) {
   return (
@@ -92,7 +92,7 @@ export function Hero({ c, layout, stats }: { c: C; layout: HeroKey; stats: Publi
         <div className="absolute inset-0 -z-10"><Photo src={img} alt={s(c, 'headline')} sizes="100vw" priority /></div>
         <div className="absolute inset-0 -z-10 bg-black/60" />
         <div className="container-page py-24 md:py-32">
-          {s(c, 'eyebrow') && <p className="eyebrow !text-white/70">{s(c, 'eyebrow')}</p>}
+          {s(c, 'eyebrow') && <p className="eyebrow !bg-white/10 !text-white/70">{s(c, 'eyebrow')}</p>}
           <h1 className={`mt-4 max-w-3xl text-4xl sm:text-5xl lg:text-6xl ${h1}`}>{title}</h1>
           <p className="mt-5 max-w-xl text-lg leading-relaxed text-white/85">{s(c, 'subheadline')}</p>
           <Buttons c={c} light />
@@ -169,7 +169,7 @@ export function ProvidersTeaser({ c }: { c: C }) {
 
 export function Trust({ c }: { c: C }) {
   return (
-    <section className="border-y border-line bg-surface">
+    <section className="soft-band mx-3 sm:mx-6">
       <div className="container-page section grid gap-12 md:grid-cols-[1fr_1.6fr] md:gap-16">
         <div className="md:sticky md:top-28 md:self-start">
           <Eyebrow>{s(c, 'eyebrow')}</Eyebrow>
@@ -263,7 +263,7 @@ export function Rescues({ c, rescues }: { c: C; rescues: Row[] }) {
     ['The animal goes back, or stays', 'It returns to the NGO when ready. If you get attached, you can adopt.'],
   ];
   return (
-    <section className="bg-accent text-white">
+    <section className="mx-3 overflow-hidden rounded-[2.25rem] bg-accent text-white sm:mx-6">
       <div className="container-page section grid gap-14 md:grid-cols-2 md:gap-20">
         <div>
           <Eyebrow light>{s(c, 'eyebrow')}</Eyebrow>
@@ -283,7 +283,7 @@ export function Rescues({ c, rescues }: { c: C; rescues: Row[] }) {
           </div>
         </div>
         <div>
-          <p className="eyebrow !text-white/60">Waiting for a safe place</p>
+          <p className="eyebrow !bg-white/10 !text-white/70">Waiting for a safe place</p>
           {rescues.length === 0 ? (
             <p className="mt-4 border-y border-white/10 py-8 text-sm text-white/60">No animals are listed right now. Partner NGOs can reach us any time through the Aasra Ghar page.</p>
           ) : (
@@ -314,7 +314,7 @@ export function Rescues({ c, rescues }: { c: C; rescues: Row[] }) {
 export function Testimonials({ c }: { c: C }) {
   const list = items(c).filter((i) => i.quote).map((i) => ({ quote: i.quote, name: i.name, role: i.role }));
   return (
-    <section className="border-y border-gray-100 bg-surface">
+    <section className="soft-band mx-3 sm:mx-6">
       <div className="container-page section">
         <Eyebrow>{s(c, 'eyebrow')}</Eyebrow>
         <h2 className={H2}>{s(c, 'title')}</h2>

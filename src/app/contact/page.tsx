@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { BOOKINGS_OPEN, FIND_HREF, FIND_LABEL } from '@/lib/launch';
-import { DogWithLetter } from '@/components/art';
+import { DogWithLetter, SoftDecor } from '@/components/art';
 import { Mail, MessageCircle, MapPin, Clock, Phone } from 'lucide-react';
 import { getPage } from '@/lib/content';
 import { getSiteSettings, whatsappLink, phoneDisplay } from '@/lib/theme';
@@ -28,10 +28,10 @@ export default async function Contact({ searchParams }: { searchParams: Promise<
         const str = (k: string) => String(c[k] ?? '');
         if (s.key === 'hero') {
           return (
-            <section key={s.key} className="border-b border-line bg-white">
+            <section key={s.key} className="relative isolate overflow-hidden"><SoftDecor />
               <div className="container-page py-14 md:py-20">
                 <Eyebrow>{str('eyebrow')}</Eyebrow>
-                <h1 className="mt-2 max-w-3xl text-4xl font-semibold tracking-tight sm:text-5xl">{str('headline')}</h1>
+                <h1 className="mt-2 max-w-3xl text-4xl font-extrabold tracking-tight sm:text-5xl">{str('headline')}</h1>
                 <p className="mt-4 max-w-2xl text-lg leading-relaxed text-gray-600">{str('subheadline')}</p>
                 <div className="mt-8 flex flex-wrap gap-3">
                   {wa && <a href={wa} className="btn-primary btn-lg" target="_blank" rel="noopener noreferrer"><MessageCircle className="h-5 w-5" />WhatsApp {phoneDisplay(general.whatsapp)}</a>}
