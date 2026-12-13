@@ -21,7 +21,7 @@ const STEPS = [
 /** What visitors see before they sign in, like Facebook's front page: who we are, and a sign-in box. */
 export default function Welcome({ error, message }: { error?: string; message?: string }) {
   return (
-    <section className="relative overflow-x-clip bg-gradient-to-b from-brand-soft/70 to-transparent">
+    <section id="welcome" className="relative overflow-x-clip bg-gradient-to-b from-brand-soft/70 to-transparent">
       <TrailLayer className="-right-16 top-6 w-[22rem] sm:right-4 sm:w-[30rem]" n={7} amp={16} height={70} width={420} tone="text-brand/15" />
       <div className="container-page relative grid min-h-[calc(100dvh-4rem)] items-center gap-10 py-10 lg:grid-cols-2 lg:gap-16">
         <div>
