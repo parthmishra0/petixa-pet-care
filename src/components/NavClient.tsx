@@ -63,7 +63,7 @@ export default function NavClient({ logo, drawerLogo, links, account, role, hasP
 
   return (
     <>
-      <header className="sticky top-0 z-50 h-16 border-b border-line/70 bg-white/90 backdrop-blur-md">
+      <header className="sticky top-0 z-50 h-16 border-b border-[#F6E6E2] bg-page/85 backdrop-blur-md">
         <div className="container-page flex h-full items-center justify-between gap-4">
           <Link href="/" aria-label="Petixa home" className="-ml-1 flex min-h-11 items-center rounded-md px-1">{logo}</Link>
 
@@ -78,6 +78,8 @@ export default function NavClient({ logo, drawerLogo, links, account, role, hasP
             )}
             {!signedIn && (
               <>
+                {path !== '/how-it-works' && <Link href="/how-it-works" className="btn-ghost btn-sm hidden sm:inline-flex">How it works</Link>}
+                {path !== '/blog' && <Link href="/blog" className="btn-ghost btn-sm">Blog</Link>}
                 {path !== '/login' && path !== '/' && <Link href="/login" className="btn-ghost btn-sm">Log in</Link>}
                 {path !== '/signup' && <Link href="/signup" className="btn-primary btn-sm">Sign up</Link>}
               </>

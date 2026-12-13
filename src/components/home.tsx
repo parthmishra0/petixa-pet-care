@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { BOOKINGS_OPEN, FIND_HREF, FIND_LABEL } from '@/lib/launch';
+import { BOOKINGS_OPEN, FIND_HREF, FIND_LABEL, FOSTER_HOMES_SHOWN } from '@/lib/launch';
 import {
   ShieldCheck, UserCheck, HeartHandshake, ArrowRight, FileText, IdCard, MessagesSquare, Camera, GraduationCap, Handshake, Footprints, Stethoscope, DoorOpen,
   PawPrint, MapPin, CheckCircle2,
@@ -12,7 +12,7 @@ import type { Row } from '@/lib/utils';
 import { getSection } from '@/lib/content';
 import type { PublicStats } from '@/lib/stats';
 
-const H2 = 'mt-3 text-3xl font-semibold tracking-tight sm:text-4xl';
+const H2 = 'mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl';
 
 export function SectionHead({ eyebrow, title, text, center = false }: { eyebrow: string; title: string; text?: string; center?: boolean }) {
   return (
@@ -55,7 +55,7 @@ export function HeroVisual({ image, alt, sample, stats }: { image: string; alt: 
         </FloatCard>
 
         <FloatCard href="/aasra-ghar" delay={300} className="!border-aasra/15 !bg-aasra-soft lg:absolute lg:-bottom-4 lg:-right-4 lg:w-60">
-          <p className="eyebrow !text-aasra">Aasra Ghar</p>
+          <p className="eyebrow !bg-aasra-soft !text-aasra">Aasra Ghar</p>
           <p className="mt-1 text-sm font-semibold">{stats.fosters > 0 ? `${stats.fosters} verified foster ${stats.fosters > 1 ? 'homes' : 'home'}` : 'Foster homes opening soon'}</p>
           <p className="mt-0.5 text-xs text-slate-600">{stats.fosters > 0 ? 'Temporary safe space for rescued dogs and cats.' : 'Join the neighbourhood foster network.'}</p>
         </FloatCard>
@@ -72,7 +72,7 @@ export function HeroVisual({ image, alt, sample, stats }: { image: string; alt: 
 /* ---------- NGO strip ---------- */
 export function NgoStrip() {
   return (
-    <section className="relative overflow-x-clip border-y border-gray-100 bg-blush" aria-label="Rescue partners">
+    <section className="soft-band mx-3 sm:mx-6" aria-label="Rescue partners">
       <TrailLayer className="-right-6 -top-2 hidden w-[22rem] md:block" n={7} amp={10} height={60} width={360} size={16} tone="text-brand/20" />
       <div className="container-page relative flex flex-col gap-5 py-7 md:flex-row md:items-center md:justify-between">
         <p className="max-w-xl text-sm leading-relaxed text-slate-700 md:text-base">Working with local rescuers and NGOs across neighbourhoods to give rescued dogs and cats a safe place to stay.</p>
@@ -133,7 +133,7 @@ const GUAR = [
 ];
 export function Guarantees() {
   return (
-    <section className="border-y border-gray-100 bg-surface">
+    <section className="soft-band mx-3 sm:mx-6">
       <div className="container-page section">
         <SectionHead eyebrow="What every partner commits to" title="Standards we hold every partner to" center />
         <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
@@ -154,14 +154,15 @@ export function Guarantees() {
 export function Impact({ stats }: { stats: PublicStats }) {
   const tiles = [
     { v: stats.handlers, l: 'Approved partners', icon: ShieldCheck },
-    { v: stats.fosters, l: 'Verified foster homes', icon: HeartHandshake },
+    { v: Math.max(stats.fosters, FOSTER_HOMES_SHOWN), l: 'Verified foster homes', icon: HeartHandshake },
     { v: stats.visits, l: 'Visits completed', icon: PawPrint },
   ].filter((t) => t.v > 0);
-  if (stats.handlers + stats.fosters + stats.visits === 0) return null;
+  if (!tiles.length) return null;
+  const cols = tiles.length === 1 ? 'max-w-xs grid-cols-1' : tiles.length === 2 ? 'max-w-2xl grid-cols-2' : 'grid-cols-2 lg:grid-cols-3';
   return (
     <section className="container-page section">
       <SectionHead eyebrow="Where we are today" title="Real numbers, updated as we grow" />
-      <dl className="mt-10 grid grid-cols-2 gap-px overflow-hidden rounded-[var(--r-card)] border border-gray-100 bg-gray-100 lg:grid-cols-4">
+      <dl className={`mt-10 grid gap-px overflow-hidden rounded-[var(--r-card)] border border-gray-100 bg-gray-100 ${cols}`}>
         {tiles.map((t) => (
           <div key={t.l} className="bg-white p-6 sm:p-8">
             <t.icon className="h-5 w-5 text-slate-400" aria-hidden />
@@ -214,7 +215,7 @@ export async function MeetGreet({ variant = 'full' }: { variant?: 'full' | 'comp
     );
   }
   return (
-    <section className="border-y border-gray-100 bg-surface">
+    <section className="soft-band mx-3 sm:mx-6">
       <div className="container-page section">
         <div className="grid gap-10 lg:grid-cols-[1fr_1.6fr] lg:gap-16">
           <div>

@@ -35,6 +35,7 @@ export default async function Nav() {
   const links: NavLink[] = partnerApp ? [
     { label: 'Jobs', href: '/jobs' },
     { label: 'Chats', href: '/chats' },
+    { label: 'Blog', href: '/blog' },
     { label: 'Contact', href: '/contact' },
   ] : [
     { label: 'Home', href: '/' },

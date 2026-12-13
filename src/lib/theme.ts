@@ -118,8 +118,8 @@ export const whatsappLink = (n: string) => {
   return d ? `https://wa.me/${d.length === 10 ? '91' + d : d}` : '';
 };
 
-export const DEFAULT_SEO_TITLE = 'Petixa Pet Care | Trained pet sitters, dog walkers and groomers';
-export const DEFAULT_SEO_DESCRIPTION = 'Book trained, vetted pet sitters, dog walkers and groomers in your neighbourhood. Photo check-ins on every visit.';
+export const DEFAULT_SEO_TITLE = 'Petixa Pet Care | Trained pet sitters, dog walkers and on-call vets';
+export const DEFAULT_SEO_DESCRIPTION = 'Request trained, vetted pet sitters, dog walkers and on-call vets in your neighbourhood. Photo check-ins on every visit.';
 export const phoneDisplay = (n: string) => {
   const d = n.replace(/\D/g, '');
   const t = d.length === 12 && d.startsWith('91') ? d.slice(2) : d;

@@ -10,7 +10,7 @@ export default async function Footer() {
   const socials: Array<[string, string]> = ([['Instagram', general.instagram], ['Facebook', general.facebook], ['YouTube', general.youtube], ['X', general.x], ['LinkedIn', general.linkedin]] as Array<[string, string]>).filter(([, u]) => u);
   const wa = whatsappLink(general.whatsapp);
   return (
-    <footer className="relative mt-24 bg-accent text-gray-300">
+    <footer className="relative mt-24 rounded-t-[2.5rem] bg-accent text-gray-300">
       <FooterPets />
       <div className="container-page py-12">
         <div>

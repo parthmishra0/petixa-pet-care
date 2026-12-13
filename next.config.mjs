@@ -13,6 +13,10 @@ const nextConfig = {
       { source: '/handler/:path*', destination: '/partner/:path*', permanent: false },
     ];
   },
+  // The Petixa Pet Squad game is one self-contained page in public/games.
+  async rewrites() {
+    return [{ source: '/game', destination: '/games/pet-squad.html' }];
+  },
   images: { remotePatterns: [{ protocol: 'https', hostname: '**.supabase.co' }], formats: ['image/avif', 'image/webp'] },
 };
 export default nextConfig;

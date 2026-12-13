@@ -1,0 +1,37 @@
+import { NextResponse } from 'next/server';
+import { createClient } from '@/lib/supabase/server';
+
+/**
+ * Saved progress for the Petixa Pet Squad game at /game.
+ * Guests get { signedIn: false } and play without saving. Signed-in players read and write their own row only (RLS).
+ */
+const NO_STORE = { 'Cache-Control': 'no-store' };
+const MAX_BYTES = 60_000;
+
+export async function GET() {
+  const supabase = await createClient();
+  const { data: { user } } = await supabase.auth.getUser();
+  if (!user) return NextResponse.json({ signedIn: false }, { headers: NO_STORE });
+  const { data, error } = await supabase.from('game_progress').select('data').eq('user_id', user.id).maybeSingle();
+  if (error) return NextResponse.json({ signedIn: true, error: 'read_failed' }, { status: 500, headers: NO_STORE });
+  return NextResponse.json({ signedIn: true, data: data?.data ?? null }, { headers: NO_STORE });
+}
+
+export async function POST(req: Request) {
+  const supabase = await createClient();
+  const { data: { user } } = await supabase.auth.getUser();
+  if (!user) return NextResponse.json({ signedIn: false }, { status: 401, headers: NO_STORE });
+  const raw = await req.text();
+  if (raw.length > MAX_BYTES) return NextResponse.json({ ok: false, error: 'too_large' }, { status: 413, headers: NO_STORE });
+  let body: unknown;
+  try { body = JSON.parse(raw); } catch { return NextResponse.json({ ok: false, error: 'bad_json' }, { status: 400, headers: NO_STORE }); }
+  const data = (body as { data?: unknown })?.data;
+  if (!data || typeof data !== 'object' || Array.isArray(data)) {
+    return NextResponse.json({ ok: false, error: 'bad_data' }, { status: 400, headers: NO_STORE });
+  }
+  const { error } = await supabase
+    .from('game_progress')
+    .upsert({ user_id: user.id, data, updated_at: new Date().toISOString() }, { onConflict: 'user_id' });
+  if (error) return NextResponse.json({ ok: false, error: 'save_failed' }, { status: 500, headers: NO_STORE });
+  return NextResponse.json({ ok: true }, { headers: NO_STORE });
+}

@@ -17,7 +17,7 @@ import { BOOKINGS_OPEN } from '@/lib/launch';
 
 export const generateMetadata = () => pageMeta({
   title: 'Find care partners near your home',
-  description: 'Sign up, share your neighbourhood and add your pet to see vetted pet sitters, dog walkers and groomers near your home.',
+  description: 'Sign up, share your neighbourhood and add your pet and send a request, and the Petixa team appoints a vetted pet sitter, dog walker or vet near your home.',
   path: '/providers',
 });
 export const dynamic = 'force-dynamic';
@@ -86,7 +86,7 @@ export default async function Providers({ searchParams }: { searchParams: Promis
     const next = encodeURIComponent(href({ type: sp.type, pet: sp.pet }));
     return (
       <div>
-        <Header title={txt('title', 'Find care partners near your home')} text={txt('text', 'Petixa shows vetted sitters, walkers and groomers in your own neighbourhood, to registered pet parents. It takes about two minutes.')} />
+        <Header title={txt('title', 'Find care partners near your home')} text={txt('text', 'Tell us about you and your pet, and the Petixa team appoints a vetted sitter, walker or vet in your neighbourhood. It takes about two minutes.')} />
         <div className="container-page max-w-4xl py-10">
           <section className="card relative mt-14 p-6 sm:p-8" aria-labelledby="unlock-h">
             <PeekingCat className="left-6 sm:left-10" />

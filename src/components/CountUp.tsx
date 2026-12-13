@@ -13,7 +13,7 @@ export default function CountUp({ value, suffix = '' }: { value: number; suffix?
       io.disconnect();
       const t0 = performance.now();
       const tick = (t: number) => {
-        const p = Math.min(1, (t - t0) / 1200);
+        const p = Math.min(1, Math.max(0, (t - t0) / 1200));
         setN(Math.round(value * (1 - Math.pow(1 - p, 3))));
         if (p < 1) requestAnimationFrame(tick);
       };

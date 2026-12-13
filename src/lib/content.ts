@@ -37,7 +37,7 @@ export const SECTIONS: SectionDef[] = [
       t('cta_tertiary_text', 'Third button text'), ln('cta_tertiary_href', 'Third button link')],
     defaults: {
       eyebrow: 'Pet care service in your neighbourhood', headline: 'Reliable pet care by people we', highlight: 'actually interview.',
-      subheadline: 'Dog walking, sitting and grooming from partners in your neighbourhood, who pass a written application, ID verification and a 1-on-1 interview. You get photo updates on every visit.',
+      subheadline: 'Pet sitting, dog walking and on-call vets from partners in your neighbourhood, who pass a written application, ID verification and a 1-on-1 interview. You get photo updates on every visit.',
       image_url: '', cta_primary_text: 'Find care partners near your home', cta_primary_href: '/providers', cta_secondary_text: 'Apply as partner', cta_secondary_href: '/providers/apply',
       cta_tertiary_text: '', cta_tertiary_href: '',
     },
@@ -48,7 +48,7 @@ export const SECTIONS: SectionDef[] = [
     defaults: { eyebrow: 'Find your care', title: 'Tell us what your pet needs. See who is near your home.', subtitle: 'Pick your pet and the service. Then sign up, add your pet and see vetted partners in your neighbourhood, nearest first.' },
   },
   {
-    page: 'home', key: 'providers', title: 'Partner directory teaser', description: 'Links to the sitter, walker and groomer directory.',
+    page: 'home', key: 'providers', title: 'Partner directory teaser', description: 'Links to the sitter, walker and vet directory.',
     fields: [t('eyebrow', 'Small label'), t('title', 'Title'), ta('subtitle', 'Text'), t('cta_text', 'Button text'), ln('cta_href', 'Button link')],
     defaults: { eyebrow: 'Pet care partners', title: 'Find care partners near your home', subtitle: 'Every profile is reviewed by the Petixa team before it appears. Register your pet to see partners in your neighbourhood, nearest first.', cta_text: 'Find care partners near your home', cta_href: '/providers' },
   },
@@ -83,18 +83,18 @@ export const SECTIONS: SectionDef[] = [
     },
   },
   {
-    page: 'home', key: 'services', title: 'Services and events', description: 'Prices and upcoming events come from the booking system.',
+    page: 'home', key: 'services', title: 'Services', description: 'Prices come from the booking system.',
     fields: [t('eyebrow', 'Small label'), t('title', 'Title')],
-    list: { label: 'Category tab (in order: Pet sitters, Dog walkers, Groomers)', max: 3, fields: [t('title', 'Tab name'), ta('blurb', 'Short description'), ta('inclusions', 'What is included', 'One item per line'), ta('vetting', 'How we vet them', 'One item per line')] },
+    list: { label: 'Category tab (in order: Pet sitters, Dog walkers, On-call vets)', max: 3, fields: [t('title', 'Tab name'), ta('blurb', 'Short description'), ta('inclusions', 'What is included', 'One item per line'), ta('vetting', 'How we vet them', 'One item per line')] },
     defaults: {
-      eyebrow: 'Services and events', title: 'Everyday care, and days out for you and your pet',
+      eyebrow: 'Services', title: 'Everyday care for your pet, close to home',
       items: [
         { title: 'Pet sitters', blurb: 'Someone you can trust at home with your pet, or looking after them in theirs, while you are away.',
           inclusions: 'Home visits or stays\nFeeding and fresh water\nPlay, cuddles and company\nMedication as instructed\nPhoto and note updates', vetting: 'Identity and address checks\nReferences confirmed\nIn-person interview with our city team\nTrained by Petixa before a first booking' },
         { title: 'Dog walkers', blurb: 'Regular walks with a partner who knows your dog’s pace, with a photo at pickup and drop.',
           inclusions: 'Thirty or sixty minute walks\nSafe leash handling\nWater breaks on the way\nPhoto at pickup and drop\nNotes on how the walk went', vetting: 'Identity and address checks\nReferences confirmed\nTrained in dog body language and first aid\nCheck-in and check-out on every walk' },
-        { title: 'Groomers', blurb: 'Baths, brushing and coat care with gentle products, at your home or theirs.',
-          inclusions: 'Bath and blow dry\nBrushing and de-matting\nNail trim\nEar cleaning\nGentle handling for nervous pets', vetting: 'Identity and address checks\nReferences confirmed\nSkills checked in person\nReviewed by the Petixa team before listing' },
+        { title: 'On-call vets', blurb: 'A vet who comes to your home or calls you back when your pet is unwell.',
+          inclusions: 'Home visit or a call back\nCheck-up for common worries\nAdvice on next steps\nNotes on what the vet found', vetting: 'Identity and address checks\nVeterinary qualifications checked\nInterview with the Petixa team\nReviewed by the Petixa team before a first visit' },
       ],
     },
   },
@@ -103,11 +103,11 @@ export const SECTIONS: SectionDef[] = [
     fields: [t('eyebrow', 'Small label'), t('title', 'Title')],
     list: { label: 'Step', max: 5, fields: [t('title', 'Step title'), ta('text', 'Step text')] },
     defaults: {
-      eyebrow: 'How it works', title: 'Meet first. Book only if your pet is comfortable.',
+      eyebrow: 'How it works', title: 'Meet first. Go ahead only if your pet is comfortable.',
       items: [
-        { title: 'Choose a partner, or let us appoint one', text: 'Pick an approved partner near your home, or ask the Petixa team to match one for you.' },
+        { title: 'Tell us what your pet needs', text: 'Send a request, and the Petixa team appoints a vetted partner near your home.' },
         { title: 'Meet-and-greet first', text: 'Before any paid booking, the partner visits your home or you bring your pet to theirs.' },
-        { title: 'Book if you both click', text: 'You go ahead only when you and your pet feel comfortable with the partner.' },
+        { title: 'Go ahead if you both click', text: 'Care starts only when you and your pet feel comfortable with the partner.' },
         { title: 'Follow along', text: 'Photo and WhatsApp updates on every visit, so you are never left wondering.' },
       ],
     },
@@ -133,7 +133,7 @@ export const SECTIONS: SectionDef[] = [
         { q: 'Who actually looks after my pet?', a: 'Only partners who work with Petixa. Each one is interviewed, verified and trained by our team before taking a first booking. We do not list freelancers.' },
         { q: 'How will I know my pet is okay during a visit?', a: 'Your partner checks in when they arrive, posts a note and a photo during the visit, and checks out when they finish. You see all of it on your booking page as it happens.' },
         { q: 'How do I pay?', a: 'Pay by UPI QR or in cash. Card payments are coming soon. Your booking is confirmed once we see the payment. You get a printable receipt for every booking.' },
-        { q: 'Where do you operate?', a: 'Petixa works neighbourhood by neighbourhood. Sign up, share your location or PIN code and add your pet, and we show approved partners near your home. If nobody is nearby yet, request a Petixa-appointed partner and our team will find and vet one for you.' },
+        { q: 'Where do you operate?', a: 'Petixa works neighbourhood by neighbourhood. Sign up, share your location or PIN code, add your pet and send a request. The Petixa team then finds and appoints a vetted partner near your home.' },
         { q: 'What if my pet has a medical condition or special diet?', a: 'Add it to your pet profile once. Your partner sees the temperament, diet and medical notes before every visit.' },
         { q: 'Can I cancel a booking?', a: 'Yes. You can cancel any booking that has not started from its page. If you have already paid, our team will contact you about the refund.' },
         { q: 'What is Aasra Ghar?', a: 'Aasra Ghar is our temporary foster home network. Anyone with a small safe space at home can join. Partner NGOs and rescuers reach us when a dog or cat needs a few days of safety, and we place the animal with a verified foster. The animal goes back to the NGO when ready, or the family can choose to adopt.' },
@@ -143,7 +143,7 @@ export const SECTIONS: SectionDef[] = [
   {
     page: 'home', key: 'cta', title: 'Closing call to action',
     fields: [t('title', 'Title'), ta('text', 'Text'), t('button_text', 'Button text'), ln('button_href', 'Button link')],
-    defaults: { title: 'Ready to book a first visit?', text: 'Add your pet’s profile once. We show you who is assigned before the visit starts.', button_text: 'Create an account', button_href: '/signup' },
+    defaults: { title: 'Ready for a first visit?', text: 'Add your pet’s profile once and send a request. We tell you who is assigned before the visit starts.', button_text: 'Create an account', button_href: '/signup' },
   },
   // ABOUT
   {
@@ -176,13 +176,13 @@ export const SECTIONS: SectionDef[] = [
   {
     page: 'about', key: 'cta', title: 'Call to action',
     fields: [t('title', 'Title'), ta('text', 'Text'), t('button_text', 'Button text'), ln('button_href', 'Button link')],
-    defaults: { title: 'Ready to meet your partner?', text: 'Create your account, add your pet and book a first visit.', button_text: 'Get started', button_href: '/signup' },
+    defaults: { title: 'Ready to meet your partner?', text: 'Create your account, add your pet and request a first visit.', button_text: 'Get started', button_href: '/signup' },
   },
   // CONTACT
   {
     page: 'contact', key: 'hero', title: 'Page header',
     fields: [t('eyebrow', 'Small label'), t('headline', 'Headline'), ta('subheadline', 'Sub-headline')],
-    defaults: { eyebrow: 'Contact', headline: 'Talk to the Petixa team', subheadline: 'Questions about a booking, a partner profile or Aasra Ghar? Reach us on WhatsApp or email.' },
+    defaults: { eyebrow: 'Contact', headline: 'Talk to the Petixa team', subheadline: 'Questions about a request, a partner or Aasra Ghar? Reach us on WhatsApp or email.' },
   },
   {
     page: 'contact', key: 'form', title: 'Message form', description: 'Messages from this form arrive in Admin → Inquiries → Contact messages.',
@@ -203,7 +203,7 @@ export const SECTIONS: SectionDef[] = [
       t('cta_text', 'Sign-up button'), t('login_text', 'Log-in button'), t('pet_title', 'Headline when a pet is still needed'), ta('pet_text', 'Text when a pet is still needed')],
     defaults: {
       title: 'Find care partners near your home',
-      text: 'Petixa shows vetted sitters, walkers and groomers in your own neighbourhood, to registered pet parents. It takes about two minutes.',
+      text: 'Tell us about you and your pet, and the Petixa team appoints a vetted sitter, walker or vet in your neighbourhood. It takes about two minutes.',
       step_1: 'Sign up & share your neighbourhood location', step_2: 'Add your pet’s details', step_3: 'Unlock vetted partners near you',
       cta_text: 'Sign up to find care', login_text: 'I already have an account',
       pet_title: 'One quick step: list your pet to unlock nearby care partners',
@@ -219,7 +219,7 @@ export const SECTIONS: SectionDef[] = [
       eyebrow: 'Compatibility guarantee', title: 'Your pet meets the partner before anything is booked',
       subtitle: 'A good match matters more than a fast booking. This is how every Petixa booking starts.',
       items: [
-        { title: 'Choose a partner, or let Petixa appoint one', text: 'Pick an approved sitter or walker near your home, or ask our team to match one for you.' },
+        { title: 'Tell us what your pet needs', text: 'Send a request, and the Petixa team appoints a vetted sitter, walker or vet near your home.' },
         { title: 'Compatibility meet-and-greet first', text: 'Before any paid booking begins, the partner visits your home, or you bring your pet to the partner’s place, so your pet can meet them in a relaxed setting.' },
         { title: 'Proceed only if they click', text: 'You move ahead only when you and your pet feel genuinely comfortable and compatible with the partner.' },
         { title: 'Free reassignment if it is not a match', text: 'If your pet is not comfortable with the first match, Petixa appoints a different vetted partner right away. Your pet’s comfort comes first.' },
@@ -229,7 +229,7 @@ export const SECTIONS: SectionDef[] = [
   {
     page: 'global', key: 'footer', title: 'Footer',
     fields: [ta('text', 'Footer description'), t('legal_note', 'Extra line under the copyright (optional)')],
-    defaults: { text: 'Walks, stays, grooming and community events for pets in your neighbourhood. Every visit is done by a partner Petixa has vetted and trained.', legal_note: '' },
+    defaults: { text: 'Pet sitting, dog walking, on-call vets and rescue fostering in your neighbourhood. Every visit is done by a partner Petixa has vetted and trained.', legal_note: '' },
   },
 ];
 
