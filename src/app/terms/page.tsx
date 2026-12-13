@@ -24,7 +24,7 @@ export default function Terms() {
         <p>Tell us truthfully about your pet’s health, vaccinations and behaviour, including any history of biting or aggression. Vaccinations should be current for boarding and events. We may decline or end a booking if a pet’s information was inaccurate or if continuing would put the pet, the partner or others at risk.</p>
       </S>
       <S t="Bookings and payment">
-        <p>Prices are shown in Indian rupees at the time of booking. A booking is confirmed when payment is received or, for cash bookings, when our team confirms it. You can pay by UPI QR, through Razorpay, or in cash.</p>
+        <p>Prices are shown in Indian rupees at the time of booking. A booking is confirmed when payment is received or, for cash bookings, when our team confirms it. You can pay by UPI QR or in cash. Card payments through Razorpay will be added later.</p>
       </S>
       <S t="Cancellation and refunds">
         <p>You can cancel a booking that has not started from its page. If you have paid, contact us and we will review the refund. Refunds for a service that a partner could not deliver are made in full.</p>

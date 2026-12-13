@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { BOOKINGS_OPEN, FIND_HREF, FIND_LABEL } from '@/lib/launch';
 import {
   ShieldCheck, UserCheck, HeartHandshake, ArrowRight, FileText, IdCard, MessagesSquare, Camera, GraduationCap, Handshake, Footprints, Stethoscope, DoorOpen,
   PawPrint, MapPin, CheckCircle2,
@@ -43,7 +44,7 @@ export function HeroVisual({ image, alt, sample, stats }: { image: string; alt: 
       </div>
 
       <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:contents">
-        <FloatCard href="/providers" delay={150} className="lg:absolute lg:-left-6 lg:top-0 lg:w-64">
+        <FloatCard href={FIND_HREF} delay={150} className="lg:absolute lg:-left-6 lg:top-0 lg:w-64">
           <div className="flex items-center gap-3">
             <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full tone-brand"><MapPin className="h-4 w-4" /></span>
             <div className="min-w-0">
@@ -220,7 +221,7 @@ export async function MeetGreet({ variant = 'full' }: { variant?: 'full' | 'comp
             <p className="eyebrow">{String(c.eyebrow ?? '')}</p>
             <h2 className={H2}>{String(c.title ?? '')}</h2>
             {c.subtitle && <p className="mt-4 text-slate-600">{String(c.subtitle)}</p>}
-            <Link href="/providers" className="btn-primary mt-6">Find a partner near you <ArrowRight className="h-4 w-4" /></Link>
+            <Link href={FIND_HREF} className="btn-primary mt-6">{BOOKINGS_OPEN ? 'Find a partner near you' : FIND_LABEL} <ArrowRight className="h-4 w-4" /></Link>
           </div>
           <ol className="grid gap-4 sm:grid-cols-2">
             {list.map((it, i) => (

@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { BOOKINGS_OPEN, FIND_HREF, FIND_LABEL } from '@/lib/launch';
 import { getPage } from '@/lib/content';
 import Photo from '@/components/Photo';
 import { Cta, Eyebrow } from '@/components/sections';
@@ -60,7 +61,7 @@ export default async function About() {
         if (s.key === 'cta') return <div key={s.key} className="pt-14"><Cta c={c} /></div>;
         return null;
       })}
-      <p className="container-page mt-10 text-center text-sm text-gray-600">Looking for a sitter, walker or groomer? <Link href="/providers" className="font-semibold text-brand underline">Browse the directory</Link>.</p>
+      <p className="container-page mt-10 text-center text-sm text-gray-600">Looking for a sitter, walker or groomer? <Link href={FIND_HREF} className="font-semibold text-brand underline">{BOOKINGS_OPEN ? 'Browse the directory' : 'Tell us what your pet needs'}</Link>.</p>
     </>
   );
 }

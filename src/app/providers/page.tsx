@@ -12,6 +12,8 @@ import PetQuickForm from '@/components/PetQuickForm';
 import LocationSync from '@/components/LocationSync';
 import { MeetGreet } from '@/components/home';
 import { getSection } from '@/lib/content';
+import { redirect } from 'next/navigation';
+import { BOOKINGS_OPEN } from '@/lib/launch';
 
 export const generateMetadata = () => pageMeta({
   title: 'Find care partners near your home',
@@ -70,6 +72,8 @@ function StepRail({ done, steps }: { done: number; steps: string[] }) {
 }
 
 export default async function Providers({ searchParams }: { searchParams: Promise<SP> }) {
+  // Solo launch: no partner directory yet. Service tiles open a request form instead.
+  if (!BOOKINGS_OPEN) redirect('/');
   const sp = await searchParams;
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();

@@ -8,6 +8,7 @@ import { pageMeta } from '@/lib/seo';
 import { MatcherSection, ProvidersTeaser, Trust, Services, How, Rescues, Testimonials, Faq, Cta } from '@/components/sections';
 import HomeTabs from '@/components/HomeTabs';
 import { PawPrint } from 'lucide-react';
+import { BOOKINGS_OPEN } from '@/lib/launch';
 
 export function generateMetadata() {
   return pageMeta({ title: 'How Petixa works', description: 'Services and pricing, how booking works, how partners are vetted, Aasra Ghar, reviews and answers to common questions.', path: '/how-it-works' });
@@ -44,7 +45,7 @@ export default async function HowItWorks() {
       default: return null;
     }
   };
-  const panels = PANELS.map((p) => ({ id: p.id, label: p.label, hint: p.hint, node: <>{p.keys.map((k) => <Fragment key={k}>{render(k)}</Fragment>)}</>, has: p.keys.some((k) => on.has(k)) }))
+  const panels = PANELS.filter((p) => BOOKINGS_OPEN || p.id !== 'partners').map((p) => ({ id: p.id, label: p.label, hint: p.hint, node: <>{p.keys.map((k) => <Fragment key={k}>{render(k)}</Fragment>)}</>, has: p.keys.some((k) => on.has(k)) }))
     .filter((p) => p.has).map(({ has, ...p }) => p);
   return (
     <>

@@ -1,16 +1,18 @@
 import Link from 'next/link';
-import { Home as HomeIcon, Footprints, Stethoscope, HeartHandshake, ArrowRight, Sparkles, PawPrint } from 'lucide-react';
+import { Home as HomeIcon, Footprints, Stethoscope, HeartHandshake, ShoppingBag, ArrowRight, Sparkles, PawPrint } from 'lucide-react';
 import { TILES, type TileKey } from '@/lib/swipe';
 import { TrailLayer, WagTail, CatTail, Paw } from '@/components/art';
+import { BOOKINGS_OPEN } from '@/lib/launch';
 
 const ICON: Record<TileKey, typeof HomeIcon> = {
   'pet-sitting': HomeIcon,
   'dog-walking': Footprints,
   'on-call-vet': Stethoscope,
   'aasra-ghar': HeartHandshake,
+  shop: ShoppingBag,
 };
 
-/** The first thing on the home screen: four big service tiles. */
+/** The first thing on the home screen: four big tiles. */
 export default function ServiceTiles({ name }: { name?: string | null }) {
   return (
     <section className="relative overflow-x-clip bg-gradient-to-b from-brand-soft/70 to-transparent">
@@ -44,8 +46,11 @@ export default function ServiceTiles({ name }: { name?: string | null }) {
         </ul>
         <p className="mt-5 flex items-center gap-2 text-sm text-muted">
           <Sparkles className="h-4 w-4 text-brand" aria-hidden />
-          Pick a service, then swipe right on partners you like.
-          <Link href="/find/dog-walking?demo=1" className="font-semibold text-brand">See how</Link>
+          {BOOKINGS_OPEN ? (
+            <>Pick a service, then swipe right on partners you like.<Link href="/find/dog-walking?demo=1" className="font-semibold text-brand">See how</Link></>
+          ) : (
+            <>Pick a service and tell us what your pet needs. The Petixa team will reach out to you.</>
+          )}
         </p>
       </div>
     </section>

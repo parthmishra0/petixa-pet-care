@@ -34,7 +34,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
           {p.image_url ? <Photo src={p.image_url} alt={p.name} priority sizes="(min-width: 768px) 50vw, 100vw" /> : <span className="absolute inset-0 grid place-items-center"><PawPrint className="h-16 w-16 text-brand/40" aria-hidden /></span>}
         </div>
         <div>
-          <Link href={`/shop?category=${encodeURIComponent(p.category)}`} className="badge bg-surface text-ink">{p.category}</Link>
+          <Link href={p.category_slug ? `/shop?category=${p.category_slug}` : '/shop'} className="badge bg-surface text-ink">{p.category}</Link>
           <h1 className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">{p.name}</h1>
           <p className="mt-4">
             <span className="text-3xl font-semibold">{inr(p.price_inr)}</span>

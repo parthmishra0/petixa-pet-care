@@ -13,10 +13,10 @@ export default async function EditProduct({ params, searchParams }: { params: Pr
   if (!/^[0-9a-f-]{36}$/i.test(id)) notFound();
   const [{ data }, { data: cats }] = await Promise.all([
     supabase.from('shop_products').select('*').eq('id', id).maybeSingle(),
-    supabase.from('shop_products').select('category').limit(1000),
+    supabase.from('shop_categories').select('id, name, is_active').order('sort_order').order('name').limit(1000),
   ]);
   if (!data) notFound();
-  const categories = [...new Set((cats ?? []).map((r) => r.category as string))].sort();
+  const categories = cats ?? [];
   return (
     <div className="container-page max-w-4xl py-10">
       <Link href="/admin/shop" className="text-sm font-medium text-brand hover:underline">← All products</Link>

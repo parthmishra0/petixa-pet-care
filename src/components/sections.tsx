@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { BOOKINGS_OPEN, FIND_HREF, FIND_LABEL } from '@/lib/launch';
 import {
   ShieldCheck, GraduationCap, Camera, HeartHandshake, Footprints, Home as HomeIcon, Scissors,
   MapPin, ArrowRight, PawPrint, CheckCircle2, Search, Heart, UserCheck, Stethoscope,
@@ -145,17 +146,17 @@ export function ProvidersTeaser({ c }: { c: C }) {
           <Eyebrow>{s(c, 'eyebrow')}</Eyebrow>
           <h2 className={H2}>{s(c, 'title')}</h2>
           <p className="mt-4 text-slate-600">{s(c, 'subtitle')}</p>
-          {s(c, 'cta_text') && <Link href={s(c, 'cta_href') || '/providers'} className="btn-outline mt-6">{s(c, 'cta_text')} <ArrowRight className="h-4 w-4" /></Link>}
+          {s(c, 'cta_text') && <Link href={BOOKINGS_OPEN ? s(c, 'cta_href') || '/providers' : FIND_HREF} className="btn-outline mt-6">{s(c, 'cta_text')} <ArrowRight className="h-4 w-4" /></Link>}
         </div>
         <div className="grid gap-3 sm:grid-cols-3">
           {(Object.keys(TYPE_META) as ProviderType[]).map((t) => {
             const I = TYPE_ICONS[t];
             const tone = TYPE_TONE[t];
             return (
-              <Link key={t} href={`/providers?type=${t}`} className={`group flex flex-col gap-3 rounded-[1.25rem] p-5 transition-transform duration-150 motion-safe:hover:-translate-y-0.5 ${tone.soft}`}>
+              <Link key={t} href={BOOKINGS_OPEN ? `/providers?type=${t}` : FIND_HREF} className={`group flex flex-col gap-3 rounded-[1.25rem] p-5 transition-transform duration-150 motion-safe:hover:-translate-y-0.5 ${tone.soft}`}>
                 <span className={`grid h-11 w-11 place-items-center rounded-2xl bg-white ${tone.text}`}><I className="h-5 w-5" aria-hidden /></span>
                 <span className="min-w-0 flex-1"><span className={`block font-display text-lg font-semibold ${tone.text}`}>{TYPE_META[t].plural}</span><span className="mt-0.5 block text-sm text-muted">{TYPE_META[t].blurb}</span></span>
-                <span className={`inline-flex items-center gap-1 text-sm font-semibold ${tone.text}`}>See partners <ArrowRight className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-0.5" aria-hidden /></span>
+                <span className={`inline-flex items-center gap-1 text-sm font-semibold ${tone.text}`}>{BOOKINGS_OPEN ? 'See partners' : FIND_LABEL} <ArrowRight className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-0.5" aria-hidden /></span>
               </Link>
             );
           })}
@@ -326,7 +327,7 @@ export function Testimonials({ c }: { c: C }) {
               <p className="text-lg font-semibold tracking-tight">Stories from the first families will appear here</p>
               <p className="mt-1 text-sm text-slate-600">We only publish words from real pet parents and rescuers, after a completed visit or placement.</p>
             </div>
-            <Link href="/providers" className="btn-primary">Find a partner <ArrowRight className="h-4 w-4" /></Link>
+            <Link href={FIND_HREF} className="btn-primary">{FIND_LABEL} <ArrowRight className="h-4 w-4" /></Link>
           </div>
         )}
       </div>

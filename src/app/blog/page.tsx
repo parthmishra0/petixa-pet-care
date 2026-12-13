@@ -32,7 +32,7 @@ export default async function Blog({ searchParams }: { searchParams: Promise<{ c
       <div className="container-page py-10">
         <PawDivider className="mb-10" />
         {posts.length === 0 ? (
-          <div className="card px-6 py-14 text-center"><p className="text-lg font-semibold">No posts yet</p><p className="mt-1 text-sm text-gray-600">Check back soon, or browse our partners in the meantime.</p><Link href="/providers" className="btn-primary mt-5">Find a partner</Link></div>
+          <div className="card px-6 py-14 text-center"><p className="text-lg font-semibold">No posts yet</p><p className="mt-1 text-sm text-gray-600">Check back soon for pet care advice from the Petixa team.</p><Link href="/" className="btn-primary mt-5">Back to home</Link></div>
         ) : (
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {posts.map((p, i) => (

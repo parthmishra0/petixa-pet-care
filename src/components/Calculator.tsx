@@ -1,6 +1,7 @@
 'use client';
 import { useState } from 'react';
 import Link from 'next/link';
+import { BOOKINGS_OPEN, FIND_HREF, FIND_LABEL } from '@/lib/launch';
 import { Footprints, Home as HomeIcon, Scissors, MessageCircle, ArrowRight } from 'lucide-react';
 import { inr } from '@/lib/format';
 
@@ -9,7 +10,9 @@ const SVC = [
   { key: 'pet_sitter', label: 'Pet sitting', unit: 'visit', icon: HomeIcon },
   { key: 'groomer', label: 'Grooming', unit: 'session', icon: Scissors },
 ] as const;
-const STEPS = ['Pick a partner and send an inquiry', 'The partner confirms on WhatsApp', 'Petixa verifies the booking details', 'Photo and WhatsApp updates every visit'];
+const STEPS = BOOKINGS_OPEN
+  ? ['Pick a partner and send an inquiry', 'The partner confirms on WhatsApp', 'Petixa verifies the booking details', 'Photo and WhatsApp updates every visit']
+  : ['Tell us what your pet needs', 'The Petixa team calls or messages you', 'We arrange a vetted partner near you', 'Photo and WhatsApp updates every visit'];
 
 export default function Calculator({ rateHints, waHref }: { rateHints: Record<string, number>; waHref: string }) {
   const [svc, setSvc] = useState<(typeof SVC)[number]['key']>('dog_walker');
@@ -49,7 +52,7 @@ export default function Calculator({ rateHints, waHref }: { rateHints: Record<st
           <>
             <p className="mt-3 text-4xl font-semibold tracking-[-0.03em]">From {inr(lo * days)}</p>
             <p className="mt-2 text-sm text-slate-600">For {days} {cur.unit}{days > 1 ? 's' : ''}, based on the lowest starting rate among approved partners. Rates vary by neighbourhood and partner; the partner confirms the final price before you book.</p>
-            <Link href={`/providers?${qs}`} className="btn-primary btn-lg mt-5">Find care partners near your home <ArrowRight className="h-4 w-4" /></Link>
+            <Link href={BOOKINGS_OPEN ? `/providers?${qs}` : FIND_HREF} className="btn-primary btn-lg mt-5">{BOOKINGS_OPEN ? 'Find care partners near your home' : FIND_LABEL} <ArrowRight className="h-4 w-4" /></Link>
           </>
         ) : (
           <div className="mt-3">

@@ -5,6 +5,7 @@ import { requireUser, inr, fmtDateTime, label, type Row } from '@/lib/utils';
 import { Empty, Flash, PageHeader, Stat, StatusBadge } from '@/components/ui';
 import LiveRefresh from '@/components/LiveRefresh';
 import { redirect } from 'next/navigation';
+import { BOOK_HREF, BOOK_LABEL, FIND_HREF, FIND_LABEL } from '@/lib/launch';
 import { getPartner } from '@/lib/jobs';
 
 export const metadata = { title: 'Dashboard' };
@@ -41,7 +42,7 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
       <PageHeader
         title={`Hello, ${(profile.full_name || 'there').split(' ')[0]}`}
         subtitle={`${profile.city ?? ''} · Your pets, bookings and updates in one place.`}
-        action={<Link href="/bookings/new" className="btn-primary"><Plus className="h-4 w-4" />Book a service</Link>}
+        action={<Link href={BOOK_HREF} className="btn-primary"><Plus className="h-4 w-4" />{BOOK_LABEL}</Link>}
       />
       <Flash error={sp.error} message={sp.message} />
 
@@ -65,7 +66,7 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
         <section className="lg:col-span-2">
           <h2 className="mb-3 flex items-center gap-2 text-lg font-semibold"><CalendarDays className="h-5 w-5 text-brand" />Upcoming</h2>
           {!upcoming?.length ? (
-            <Empty title="Nothing booked" hint="Book a walk, a stay, grooming or an event." href="/bookings/new" cta="Book a service" />
+            <Empty title="Nothing booked" hint="Book a walk, a stay, grooming or an event." href={BOOK_HREF} cta={BOOK_LABEL} />
           ) : (
             <div className="card divide-y divide-line">
               {upcoming.map((b: Row) => (
@@ -102,11 +103,11 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
               <h2 className="mb-3 mt-8 flex items-center gap-2 text-lg font-semibold"><MapPin className="h-5 w-5 text-brand" />Care Partners near you</h2>
               <div className="card flex flex-wrap items-center justify-between gap-3 p-5 text-sm">
                 <p className="max-w-md text-gray-600">Find vetted Care Partners near your home and send an inquiry. Your pet’s profile is already unlocked.</p>
-                <Link href="/providers" className="btn-primary btn-sm">Find Partners</Link>
+                <Link href={FIND_HREF} className="btn-primary btn-sm">{FIND_LABEL}</Link>
               </div>
               <h2 className="mb-3 mt-8 text-lg font-semibold">My care inquiries</h2>
               {!inquiries?.length ? (
-                <div className="card p-5 text-sm text-gray-600">No inquiries yet. <Link href="/providers" className="font-semibold text-brand underline">Find a Care Partner</Link>.</div>
+                <div className="card p-5 text-sm text-gray-600">No inquiries yet. <Link href={FIND_HREF} className="font-semibold text-brand underline">{FIND_LABEL}</Link>.</div>
               ) : (
                 <div className="card divide-y divide-line">
                   {(inquiries as Row[]).map((i) => (

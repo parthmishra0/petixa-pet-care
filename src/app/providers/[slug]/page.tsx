@@ -8,6 +8,7 @@ import { TYPE_META, DAY_LABEL, type ProviderType } from '@/lib/providers';
 import { Field, Flash, TextArea } from '@/components/ui';
 import { inr } from '@/lib/utils';
 import LocationFields from '@/components/LocationFields';
+import { BOOKINGS_OPEN } from '@/lib/launch';
 import { MeetGreet } from '@/components/home';
 
 type Prov = {
@@ -33,6 +34,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 }
 
 export default async function ProviderProfile({ params, searchParams }: { params: Promise<{ slug: string }>; searchParams: Promise<{ error?: string; message?: string }> }) {
+  if (!BOOKINGS_OPEN) redirect('/');
   const { slug } = await params;
   const sp = await searchParams;
   const p = await getProvider(slug);

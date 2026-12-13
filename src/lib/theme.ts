@@ -49,7 +49,7 @@ export const DEFAULT_GENERAL: General = {
 };
 
 export const HEX = /^#[0-9a-fA-F]{6}$/;
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://petixa-pet-care.vercel.app').replace(/\/$/, '');
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://petixa.in').replace(/\/$/, '');
 
 /** Only relative paths and https URLs are accepted anywhere an admin can enter a link or image. */
 export function safeLink(v: string, opts: { mailto?: boolean } = {}): string | null {

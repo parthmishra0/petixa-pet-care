@@ -1,7 +1,7 @@
-// The four services on the home screen, and the swipe flow behind three of them.
+// The four tiles on the home screen, and the swipe flow behind the services.
 
 export type SwipeKey = 'pet-sitting' | 'dog-walking' | 'on-call-vet';
-export type TileKey = SwipeKey | 'aasra-ghar';
+export type TileKey = SwipeKey | 'aasra-ghar' | 'shop';
 
 export type SwipeService = {
   key: SwipeKey;
@@ -37,7 +37,7 @@ export const SWIPE_SERVICES: Record<SwipeKey, SwipeService> = {
 export const TILES: Array<{ key: TileKey; title: string; blurb: string; href: string; tile: string }> = [
   { key: 'pet-sitting', title: 'Pet sitting', blurb: SWIPE_SERVICES['pet-sitting'].blurb, href: '/find/pet-sitting', tile: SWIPE_SERVICES['pet-sitting'].tile },
   { key: 'dog-walking', title: 'Dog walking', blurb: SWIPE_SERVICES['dog-walking'].blurb, href: '/find/dog-walking', tile: SWIPE_SERVICES['dog-walking'].tile },
-  { key: 'on-call-vet', title: 'On-call vet', blurb: SWIPE_SERVICES['on-call-vet'].blurb, href: '/find/on-call-vet', tile: SWIPE_SERVICES['on-call-vet'].tile },
+  { key: 'shop', title: 'Shop', blurb: 'Leashes, collars, wearables and more', href: '/shop', tile: 'bg-groom-soft text-groom' },
   { key: 'aasra-ghar', title: 'Aasra Ghar', blurb: 'Foster or adopt a rescued pet', href: '/aasra-ghar', tile: 'bg-aasra-soft text-aasra' },
 ];
 
