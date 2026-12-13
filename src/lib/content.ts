@@ -132,7 +132,7 @@ export const SECTIONS: SectionDef[] = [
       items: [
         { q: 'Who actually looks after my pet?', a: 'Only partners who work with Petixa. Each one is interviewed, verified and trained by our team before taking a first booking. We do not list freelancers.' },
         { q: 'How will I know my pet is okay during a visit?', a: 'Your partner checks in when they arrive, posts a note and a photo during the visit, and checks out when they finish. You see all of it on your booking page as it happens.' },
-        { q: 'How do I pay?', a: 'Pay by UPI QR, by card or UPI through Razorpay, or in cash. Your booking is confirmed once we see the payment. You get a printable receipt for every booking.' },
+        { q: 'How do I pay?', a: 'Pay by UPI QR or in cash. Card payments are coming soon. Your booking is confirmed once we see the payment. You get a printable receipt for every booking.' },
         { q: 'Where do you operate?', a: 'Petixa works neighbourhood by neighbourhood. Sign up, share your location or PIN code and add your pet, and we show approved partners near your home. If nobody is nearby yet, request a Petixa-appointed partner and our team will find and vet one for you.' },
         { q: 'What if my pet has a medical condition or special diet?', a: 'Add it to your pet profile once. Your partner sees the temperament, diet and medical notes before every visit.' },
         { q: 'Can I cancel a booking?', a: 'Yes. You can cancel any booking that has not started from its page. If you have already paid, our team will contact you about the refund.' },
