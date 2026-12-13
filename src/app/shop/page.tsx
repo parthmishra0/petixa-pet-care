@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { BOOKINGS_OPEN, FIND_HREF, FIND_LABEL } from '@/lib/launch';
 import { Eyebrow } from '@/components/sections';
 import { PawDivider } from '@/components/art';
 import ProductCard from '@/components/shop/ProductCard';
@@ -46,7 +47,7 @@ export default async function Shop({ searchParams }: { searchParams: Promise<{ c
       <div className="container-page py-10">
         <PawDivider className="mb-10" />
         {all.length === 0 ? (
-          <div className="card px-6 py-14 text-center"><p className="text-lg font-semibold">The shop opens soon</p><p className="mt-1 text-sm text-gray-600">We are stocking the shelves. Meanwhile, book trusted care for your pet.</p><Link href="/providers" className="btn-primary mt-5">Find a partner</Link></div>
+          <div className="card px-6 py-14 text-center"><p className="text-lg font-semibold">The shop opens soon</p><p className="mt-1 text-sm text-gray-600">We are stocking the shelves. Meanwhile, book trusted care for your pet.</p><Link href={FIND_HREF} className="btn-primary mt-5">{FIND_LABEL}</Link></div>
         ) : current ? (
           <Grid items={bySlug.get(current.slug) ?? []} first />
         ) : (

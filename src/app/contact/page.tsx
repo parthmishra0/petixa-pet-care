@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { BOOKINGS_OPEN, FIND_HREF, FIND_LABEL } from '@/lib/launch';
 import { DogWithLetter } from '@/components/art';
 import { Mail, MessageCircle, MapPin, Clock, Phone } from 'lucide-react';
 import { getPage } from '@/lib/content';
@@ -84,7 +85,7 @@ export default async function Contact({ searchParams }: { searchParams: Promise<
                 <div className="card p-6">
                   <h2 className="text-xl font-semibold">Other ways to reach us</h2>
                   <ul className="mt-3 space-y-2 text-sm">
-                    <li><Link href="/providers" className="font-semibold text-brand underline">Find a partner</Link> and send an inquiry from their profile.</li>
+                    {BOOKINGS_OPEN ? <li><Link href="/providers" className="font-semibold text-brand underline">Find a partner</Link> and send an inquiry from their profile.</li> : <li><Link href={FIND_HREF} className="font-semibold text-brand underline">{FIND_LABEL}</Link> and the Petixa team will reach out to you.</li>}
                     <li><Link href="/providers/apply" className="font-semibold text-brand underline">Apply to be listed</Link> as a sitter, walker or groomer.</li>
                     <li><Link href="/login" className="font-semibold text-brand underline">Sign in</Link> to see your bookings and updates.</li>
                   </ul>

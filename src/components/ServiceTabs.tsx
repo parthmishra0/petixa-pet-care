@@ -1,5 +1,6 @@
 'use client';
 import Link from 'next/link';
+import { BOOKINGS_OPEN, FIND_HREF, FIND_LABEL } from '@/lib/launch';
 import { useRef, useState } from 'react';
 import { Home as HomeIcon, Footprints, Scissors, ShieldCheck, Check, ArrowRight } from 'lucide-react';
 import { TYPE_TONE } from '@/lib/tones';
@@ -44,7 +45,7 @@ export default function ServiceTabs({ tabs }: { tabs: Tab[] }) {
             <ul className="mt-3 space-y-2 text-sm text-gray-800">{t.vetting.map((x) => <li key={x} className="flex items-start gap-2"><span className={`mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full ${TYPE_TONE[t.type].text} bg-current`} />{x}</li>)}</ul>
             <div className="mt-5 border-t border-black/10 pt-4">
               {t.rate ? <p className="text-sm"><span className="text-gray-600">Starting from</span> <span className="text-2xl font-semibold">{t.rate}</span></p> : <p className="text-sm text-gray-600">Rates appear here as partners are approved.</p>}
-              <Link href={`/providers?type=${t.type}`} className="btn-primary mt-3 w-full">See {t.title.toLowerCase()} <ArrowRight className="h-4 w-4" /></Link>
+              <Link href={BOOKINGS_OPEN ? `/providers?type=${t.type}` : FIND_HREF} className="btn-primary mt-3 w-full">{BOOKINGS_OPEN ? `See ${t.title.toLowerCase()}` : FIND_LABEL} <ArrowRight className="h-4 w-4" /></Link>
             </div>
           </div>
         </div>

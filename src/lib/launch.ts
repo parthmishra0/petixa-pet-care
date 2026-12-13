@@ -7,4 +7,8 @@ export const BOOKINGS_OPEN: boolean = false;
 
 /** Where "Book a service" buttons go. While bookings are paused, back to the service tiles. */
 export const BOOK_HREF = BOOKINGS_OPEN ? '/bookings/new' : '/';
+/** Where "Find a partner" links go. While bookings are paused there is no partner directory, so they go to the service tiles. */
+export const FIND_HREF = BOOKINGS_OPEN ? '/providers' : '/';
+export const FIND_LABEL = BOOKINGS_OPEN ? 'Find a partner' : 'Request a service';
+
 export const BOOK_LABEL = BOOKINGS_OPEN ? 'Book a service' : 'Request a service';
