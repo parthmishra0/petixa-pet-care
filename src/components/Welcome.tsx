@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { PawPrint, Home as HomeIcon, Footprints, Stethoscope, HeartHandshake, Briefcase, MessageSquareText, PhoneCall, Camera, ShieldCheck, ArrowRight, ArrowUpRight } from 'lucide-react';
+import { PawPrint, Home as HomeIcon, Footprints, Stethoscope, HeartHandshake, Briefcase, MessageSquareText, PhoneCall, Camera, ShieldCheck, ArrowRight, ArrowUpRight, Smartphone } from 'lucide-react';
 import { login } from '@/app/actions/auth';
 import { Field, Flash } from '@/components/ui';
 import { SoftDecor, Sparkle, DogSilhouette, CatSilhouette } from '@/components/art';
@@ -75,6 +75,10 @@ export default function Welcome({ error, message }: { error?: string; message?: 
           <p className="mt-4 flex items-center justify-center gap-1.5 text-center text-sm text-gray-600">
             <Briefcase className="h-4 w-4" aria-hidden />Pet care professional?
             <Link href="/signup?next=%2Fproviders%2Fapply" className="font-semibold text-brand hover:underline">Join as a partner</Link>
+          </p>
+          <p className="hide-in-app mt-2 flex items-center justify-center gap-1.5 text-center text-sm text-gray-600">
+            <Smartphone className="h-4 w-4" aria-hidden />On Android?
+            <Link href="/app" className="font-semibold text-brand hover:underline">Get the Petixa app</Link>
           </p>
         </div>
       </div>

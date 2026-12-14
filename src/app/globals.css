@@ -123,3 +123,8 @@ svg.lucide { stroke-width: 1.75; }
 
 /* Inside a pastel band, labels sit on white so they still read as badges. */
 .soft-band .eyebrow { background: #fff; }
+
+/* Inside the Petixa Android app (and home-screen installs) the site runs standalone: hide "Get the app" links there. */
+@media (display-mode: standalone) {
+  .hide-in-app { display: none !important; }
+}

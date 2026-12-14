@@ -13,6 +13,17 @@ const nextConfig = {
       { source: '/handler/:path*', destination: '/partner/:path*', permanent: false },
     ];
   },
+  // The Android app download and the file Chrome reads to open petixa.in full screen in the app.
+  async headers() {
+    return [
+      { source: '/downloads/:path*', headers: [
+        { key: 'Content-Type', value: 'application/vnd.android.package-archive' },
+        { key: 'Content-Disposition', value: 'attachment; filename="Petixa.apk"' },
+        { key: 'Cache-Control', value: 'public, max-age=300' },
+      ] },
+      { source: '/.well-known/assetlinks.json', headers: [{ key: 'Content-Type', value: 'application/json' }] },
+    ];
+  },
   // The Petixa Pet Squad game is one self-contained page in public/games.
   async rewrites() {
     return [{ source: '/game', destination: '/games/pet-squad.html' }];
