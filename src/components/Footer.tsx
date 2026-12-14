@@ -3,11 +3,12 @@ import { FooterPets } from '@/components/art';
 import { Logo } from '@/components/ui';
 import { getSiteSettings, whatsappLink, phoneDisplay } from '@/lib/theme';
 import { getSection } from '@/lib/content';
+import { WhatsAppIcon, InstagramIcon, instagramHandle } from '@/components/SocialIcons';
 
 export default async function Footer() {
   const [{ general }, section] = await Promise.all([getSiteSettings(), getSection('global', 'footer')]);
   const c = section?.content ?? {};
-  const socials: Array<[string, string]> = ([['Instagram', general.instagram], ['Facebook', general.facebook], ['YouTube', general.youtube], ['X', general.x], ['LinkedIn', general.linkedin]] as Array<[string, string]>).filter(([, u]) => u);
+  const socials: Array<[string, string]> = ([['Facebook', general.facebook], ['YouTube', general.youtube], ['X', general.x], ['LinkedIn', general.linkedin]] as Array<[string, string]>).filter(([, u]) => u);
   const wa = whatsappLink(general.whatsapp);
   return (
     <footer className="relative mt-24 rounded-t-[2.5rem] bg-accent text-gray-300">
@@ -16,6 +17,20 @@ export default async function Footer() {
         <div>
           <Logo light />
           <p className="mt-4 max-w-sm text-sm leading-relaxed">{String(c.text ?? '')}</p>
+          {(wa || general.instagram) && (
+            <div className="mt-5 flex flex-wrap gap-3">
+              {wa && (
+                <a href={`${wa}?text=${encodeURIComponent('Hi Petixa, I have a question.')}`} target="_blank" rel="noopener noreferrer" className="press inline-flex min-h-11 items-center gap-2 rounded-full bg-brand px-4 text-sm font-semibold text-white transition-colors duration-150 hover:bg-brand-dark focus:outline-none focus-visible:ring-2 focus-visible:ring-white">
+                  <WhatsAppIcon className="h-5 w-5" />Chat on WhatsApp
+                </a>
+              )}
+              {general.instagram && (
+                <a href={general.instagram} target="_blank" rel="noopener noreferrer" className="press inline-flex min-h-11 items-center gap-2 rounded-full bg-white px-4 text-sm font-semibold text-brand transition-colors duration-150 hover:bg-brand-soft focus:outline-none focus-visible:ring-2 focus-visible:ring-white">
+                  <InstagramIcon className="h-5 w-5" />Follow {instagramHandle(general.instagram) || 'us on Instagram'}
+                </a>
+              )}
+            </div>
+          )}
           {(wa || general.email || socials.length > 0) && (
             <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm">
               {wa && <li><a href={wa} className="hover:text-white" target="_blank" rel="noopener noreferrer">WhatsApp {phoneDisplay(general.whatsapp)}</a></li>}
