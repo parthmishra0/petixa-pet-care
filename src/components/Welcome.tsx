@@ -4,6 +4,7 @@ import { login } from '@/app/actions/auth';
 import { Field, Flash } from '@/components/ui';
 import { SoftDecor, Sparkle, DogSilhouette, CatSilhouette } from '@/components/art';
 import GoogleButton from '@/components/GoogleButton';
+import GameBanner from '@/components/GameBanner';
 
 const SERVICES = [
   { label: 'Pet sitting', note: 'At your home', href: '/find/pet-sitting', Icon: HomeIcon, tone: 'bg-sit-soft text-sit' },
@@ -44,6 +45,7 @@ export default function Welcome({ error, message }: { error?: string; message?: 
                 </Link>
               </li>
             ))}
+            <li className="col-span-2"><GameBanner compact /></li>
           </ul>
         </div>
 
