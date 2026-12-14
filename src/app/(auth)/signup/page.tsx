@@ -8,11 +8,23 @@ export const metadata = { title: 'Create your account' };
 
 export default async function SignupPage({ searchParams }: { searchParams: Promise<{ error?: string; next?: string }> }) {
   const sp = await searchParams;
+  // Someone who came from a "Join as a partner" link creates an account first, then fills in the partner application.
+  const partner = (sp.next ?? '').startsWith('/providers/apply');
   return (
     <div className="container-page grid min-h-[70vh] place-items-center py-12">
       <div className="w-full max-w-md">
-        <h1 className="text-3xl font-semibold tracking-tight">Create your account</h1>
-        <p className="mt-1 text-sm text-gray-600">Share your neighbourhood, and the Petixa team appoints a vetted care partner near your home.</p>
+        {partner ? (
+          <>
+            <p className="eyebrow">Work with Petixa</p>
+            <h1 className="mt-2 text-3xl font-semibold tracking-tight">Become a Petixa partner</h1>
+            <p className="mt-1 text-sm text-gray-600">Step 1: create your account. Step 2: fill in the partner application. Our team reviews every application and calls shortlisted partners for a 1-on-1 interview.</p>
+          </>
+        ) : (
+          <>
+            <h1 className="text-3xl font-semibold tracking-tight">Create your account</h1>
+            <p className="mt-1 text-sm text-gray-600">Share your neighbourhood, and the Petixa team appoints a vetted care partner near your home.</p>
+          </>
+        )}
         <div className="card mt-6 p-6">
           <Flash error={sp.error} />
           <GoogleButton label="Sign up with Google" next={sp.next ?? ''} from={`/signup${sp.next ? `?next=${encodeURIComponent(sp.next)}` : ''}`} />

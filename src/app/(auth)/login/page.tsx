@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { login, magicLink } from '@/app/actions/auth';
 import { Field, Flash } from '@/components/ui';
 import GoogleButton from '@/components/GoogleButton';
+import { Briefcase } from 'lucide-react';
 
 export const metadata = { title: 'Sign in' };
 
@@ -34,6 +35,10 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
         </div>
         <p className="mt-5 text-center text-sm text-gray-600">
           New to Petixa? <Link href={`/signup${sp.next ? `?next=${encodeURIComponent(sp.next)}` : ''}`} className="font-semibold text-brand hover:underline">Create an account</Link>
+        </p>
+        <p className="mt-3 flex items-center justify-center gap-1.5 text-center text-sm text-gray-600">
+          <Briefcase className="h-4 w-4" aria-hidden />Pet care professional?
+          <Link href="/signup?next=%2Fproviders%2Fapply" className="font-semibold text-brand hover:underline">Join as a Petixa partner</Link>
         </p>
       </div>
     </div>
