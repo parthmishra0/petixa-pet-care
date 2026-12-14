@@ -56,7 +56,7 @@ export default function OpeningAnimation() {
 
         {/* The top of the screen, stretched into a soft bump by the paw. */}
         <g className="pxi-sheet" filter="url(#pxi-soft)">
-          <path d="M-20 0H320C262 0 236 168 150 168C64 168 38 0 -20 0Z" fill="url(#pxi-sh)" />
+          <path d="M6 0H294C244 0 234 168 150 168C66 168 56 0 6 0Z" fill="url(#pxi-sh)" />
         </g>
 
         {/* Creases in the stretched sheet. */}
