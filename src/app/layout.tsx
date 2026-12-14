@@ -6,6 +6,7 @@ import Footer from '@/components/Footer';
 import Announcement from '@/components/Announcement';
 import WhatsAppButton from '@/components/WhatsAppButton';
 import { PawBackdrop } from '@/components/art';
+import OpeningAnimation from '@/components/OpeningAnimation';
 import { getSiteSettings, themeCss, SITE_URL, whatsappLink, DEFAULT_SEO_TITLE } from '@/lib/theme';
 import { defaultDescription } from '@/lib/seo';
 
@@ -43,6 +44,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       </head>
       <body className="flex min-h-screen flex-col font-sans">
         <PawBackdrop />
+        <OpeningAnimation />
         <Announcement />
         <Nav />
         <main className="flex-1">{children}</main>
