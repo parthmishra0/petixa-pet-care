@@ -96,6 +96,7 @@ nav.acts button:focus-visible{outline-color:#fff}
 .svc{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}
 .svc .ic{width:48px;height:48px;border-radius:14px;background:var(--red);display:grid;place-items:center;flex:none}
 .svc b{font-size:17px}.svc p{margin:2px 0 0;font-size:15px;color:var(--mute)}
+.tgl[hidden]{display:none!important}
 .tgl{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:10px 12px;border-radius:14px;background:var(--soft);margin-bottom:12px;min-height:56px}
 .tgl .tx{flex:1;font-weight:800}.tgl .tx small{display:block;font-weight:700;color:var(--mute);font-size:13px}
 .sw{width:50px;height:30px;border-radius:99px;background:var(--line);position:relative;flex:none;transition:background .2s}
@@ -442,7 +443,7 @@ body.bedtime .stage .when{opacity:.7}
 <div class="modal" id="petM" hidden>
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="petH">
     <div class="shd"><div><h2 id="petH">The Petixa Squad</h2><p>Finish story quests to unlock new friends.</p></div><button class="close" data-close aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-    <button class="tgl" id="testTgl" role="switch" aria-checked="false"><span class="tx">Unlock All / Test Mode<small>Try every animal right away</small></span><span class="sw"></span></button>
+    <button class="tgl" id="testTgl" hidden role="switch" aria-checked="false"><span class="tx">Unlock All / Test Mode<small>Try every animal right away</small></span><span class="sw"></span></button>
     <div class="pets" id="pets"></div>
   </div>
 </div>
@@ -506,7 +507,7 @@ body.bedtime .stage .when{opacity:.7}
 <section id="map" hidden aria-label="Story and Quest Map">
   <div class="mhd"><b>Story &amp; Quest Map<small id="mapSub">0 of 100 quests done</small></b><button class="close" id="mapClose" aria-label="Close map"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
   <div class="mscroll" id="mscroll"><div class="mwrap">
-    <button class="tgl" id="jumpTgl" role="switch" aria-checked="false"><span class="tx">Jump to Any Quest (Test Mode)<small>Open every quest without finishing the ones before</small></span><span class="sw"></span></button>
+    <button class="tgl" id="jumpTgl" hidden role="switch" aria-checked="false"><span class="tx">Jump to Any Quest (Test Mode)<small>Open every quest without finishing the ones before</small></span><span class="sw"></span></button>
     <div class="mprog"><b id="mpT">Chapter 1</b><div class="bar"><i id="mpB" style="width:0%"></i></div></div>
     <div class="gbadge" id="gBadge" hidden></div>
     <div id="chaps"></div>
@@ -5857,12 +5858,14 @@ function petImg(b){if(!imgCache[b.id]){const im=new Image();im.src=petURL(b);img
 const KEY='petixa.squad.v2';
 let S={stars:0,xp:0,active:null,starter:null,unl:[],done:[],testPets:false,testQuests:false,m:{},t:Date.now(),feedN:0};
 const meters=id=>S.m[id]||(S.m[id]={hap:72,hun:64,cln:70});
-const isUnl=b=>S.testPets||S.unl.includes(b.id);
+/* test mode (unlock all pets, jump to any quest) is for the Petixa admin only; the server and database drop it for everyone else */
+const testOn=k=>!!(ACCT.admin&&S[k]);
+const isUnl=b=>testOn('testPets')||S.unl.includes(b.id);
 const lvOf=xp=>Math.floor(Math.sqrt(xp/50))+1, xpFor=l=>50*(l-1)**2;
 const otherStarter=()=>S.starter==='billu'?'sheru':'billu';
 /* ---------- saving: guests keep progress for this tab only, signed-in players save to their account ---------- */
 const GKEY='petixa.squad.guest',SITE=!!window.PETIXA_SITE;
-const ACCT={signedIn:false,checked:false,db:null,doc:null,busy:false,again:false,t:0};
+const ACCT={signedIn:false,admin:false,checked:false,db:null,doc:null,busy:false,again:false,t:0};
 function guestRead(){try{return JSON.parse(sessionStorage.getItem(GKEY)||'null')}catch(e){return null}}
 function legacyRead(){try{return JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){return null}}
 function hasProg(o){return !!(o&&typeof o==='object'&&(+o.stars>0||+o.xp>0||(o.done&&o.done.length)||o.starter))}
@@ -5923,7 +5926,7 @@ async function acctInit(){
   if(SITE){
    const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),10000);
    const r=await fetch('/api/game-progress',{credentials:'same-origin',cache:'no-store',signal:ctl.signal});clearTimeout(to);
-   if(r.ok){const j=await r.json();if(j&&j.signedIn){ok=true;data=j.data||null}}
+   if(r.ok){const j=await r.json();if(j&&j.signedIn){ok=true;data=j.data||null;ACCT.admin=j.isAdmin===true}}
   }else if(window.claude&&window.claude.use){
    const db=await window.claude.use('db');
    if(db){const u=await window.claude.use('user');const id=u&&await u.id();
@@ -5945,6 +5948,7 @@ async function acctInit(){
 }
 function pushSoon(){if(!ACCT.signedIn)return;clearTimeout(ACCT.t);ACCT.t=setTimeout(()=>pushNow(false),1500)}
 function renderAcct(){
+ ['#testTgl','#jumpTgl'].forEach(s=>{const t=$(s);if(t)t.hidden=!ACCT.admin});
  const box=$('#acct');if(!box)return;
  if(ACCT.signedIn){box.hidden=true}
  else if(ACCT.checked){box.hidden=false;
@@ -6428,7 +6432,7 @@ function renderPets(){
   const btn=a?`<button class="btn ghost" disabled>Playing now</button>`:u?`<button class="btn red" data-pick="${b.id}">Choose ${b.name}</button>`:`<span class="lockbadge">${LOCK_SVG}${unlockText(b)}</span>`;
   return `<div class="pc${a?' act':''}${u?'':' lock'}"><img src="${petURL(b)}" alt="${b.name}"><b>${b.name}</b><span class="br">${b.breed}</span><span class="ps">${b.trait}</span>${b.kind==='bigcat'?'<span class="wild">Sanctuary friend. In real life, wild animals are never pets.</span>':''}${btn}</div>`}).join('');
 }
-$('#testTgl').onclick=()=>{S.testPets=!S.testPets;if(!S.testPets&&!isUnl(BR[S.active])){S.active=S.starter||'sheru';mountPet()}save();renderPets()};
+$('#testTgl').onclick=()=>{if(!ACCT.admin)return;S.testPets=!S.testPets;if(!S.testPets&&!isUnl(BR[S.active])){S.active=S.starter||'sheru';mountPet()}save();renderPets()};
 $('#pets').addEventListener('click',e=>{
  const pk=e.target.closest('[data-pick]');if(!pk)return;
  S.active=pk.dataset.pick;save();mountPet();closeM($('#petM'));ac();
@@ -6447,7 +6451,7 @@ let bedMsgT=0;
 function bedBlock(){
  if(!asleep())return false;const T=now();if(T-bedMsgT<1500)return true;bedMsgT=T;
  say('Shh... '+pet.name+' is asleep',1600);
- toast(esc(pet.name)+' wakes up at '+fmtTime(bedUntil(pet.id))+'.'+(S.unl.length>1||S.testPets?' Switch pets to keep playing.':''),2800);
+ toast(esc(pet.name)+' wakes up at '+fmtTime(bedUntil(pet.id))+'.'+(S.unl.length>1||testOn('testPets')?' Switch pets to keep playing.':''),2800);
  return true}
 function openBed(){
  ac();if(bedBlock())return;
@@ -6516,14 +6520,14 @@ $('#starters').addEventListener('click',e=>{const b=e.target.closest('[data-st]'
  setTimeout(()=>guideSeen()?toast('Tap Quests to start the story'):openGuide(),2600)});
 
 /* ---------- story map ---------- */
-const avail=id=>S.testQuests||id===1||S.done.includes(id)||S.done.includes(id-1);
+const avail=id=>testOn('testQuests')||id===1||S.done.includes(id)||S.done.includes(id-1);
 const xpOf=q=>30+q.id*2+q.d*10, stOf=(q,m)=>Math.max(2,5+q.d*3-m);
 const dots=d=>`<span class="dots" aria-label="Difficulty ${d} of 5">${[1,2,3,4,5].map(i=>`<i class="${i<=d?'on':''}"></i>`).join('')}</span>`;
 function openMap(){ac();if(bedBlock())return;$('#feedTray').hidden=true;renderMap();$('#map').hidden=false;loopOff(true);
  requestAnimationFrame(()=>{const c=$('#chaps .qn.av');const sc=$('#mscroll');if(c&&sc){const r=c.getBoundingClientRect(),s=sc.getBoundingClientRect();sc.scrollTop+=r.top-s.top-s.height*.4}$('#mapClose').focus()})}
 function closeMap(){$('#map').hidden=true;lastTouch=now();$('#mapBtn').focus()}
 $('#mapBtn').onclick=openMap;$('#mapClose').onclick=closeMap;
-$('#jumpTgl').onclick=()=>{S.testQuests=!S.testQuests;save();renderMap()};
+$('#jumpTgl').onclick=()=>{if(!ACCT.admin)return;S.testQuests=!S.testQuests;save();renderMap()};
 function renderMap(){
  const dn=S.done.length;$('#mapSub').textContent=dn+' of 100 quests done';
  const cur=QUESTS_DATA.find(q=>!S.done.includes(q.id)&&avail(q.id))||QUESTS_DATA[99],ch0=STORY_CHAPTERS[cur.ch-1];
