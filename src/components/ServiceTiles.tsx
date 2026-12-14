@@ -3,6 +3,7 @@ import { Home as HomeIcon, Footprints, Stethoscope, HeartHandshake, ShoppingBag,
 import { TILES, type TileKey } from '@/lib/swipe';
 import { TrailLayer, WagTail, CatTail, Paw } from '@/components/art';
 import { BOOKINGS_OPEN } from '@/lib/launch';
+import GameBanner from '@/components/GameBanner';
 
 const ICON: Record<TileKey, typeof HomeIcon> = {
   'pet-sitting': HomeIcon,
@@ -43,6 +44,7 @@ export default function ServiceTiles({ name }: { name?: string | null }) {
               </li>
             );
           })}
+          <li className="col-span-2 lg:col-span-4"><GameBanner /></li>
         </ul>
         <p className="mt-5 flex items-center gap-2 text-sm text-muted">
           <Sparkles className="h-4 w-4 text-brand" aria-hidden />

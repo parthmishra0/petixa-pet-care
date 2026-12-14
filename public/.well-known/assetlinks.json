@@ -1,0 +1,10 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.petixa.app",
+      "sha256_cert_fingerprints": ["38:AC:79:90:29:A2:B5:C8:C2:C0:C9:37:3C:19:C9:99:88:2C:B1:72:85:33:A4:11:AD:7B:A9:A9:9E:C9:5F:ED"]
+    }
+  }
+]

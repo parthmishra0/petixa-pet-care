@@ -46,6 +46,7 @@ export default async function Nav() {
     { label: 'Vetting and standards', href: '/how-it-works#standards' },
     { label: 'Reviews', href: '/how-it-works#reviews' },
     { label: 'Questions', href: '/how-it-works#faq' },
+    { label: 'Pet game', href: '/game' },
     { label: 'Shop', href: '/shop' },
     { label: 'Blog', href: '/blog' },
     { label: 'Contact', href: '/contact' },
@@ -67,7 +68,7 @@ export default async function Nav() {
     <NavClient
       logo={<Logo />} drawerLogo={<span className="flex items-center gap-2.5"><Logo showName={false} height={32} /><span className="text-base font-semibold tracking-tight">{general.site_name}</span></span>}
       links={links} account={account} role={role} hasPet={hasPet} isPartner={isPartner} signedIn={!!uid} name={name} unread={unread}
-      wa={wa} tel={tel} signOutAction={signOut}
+      wa={wa} tel={tel} instagram={general.instagram} signOutAction={signOut}
     />
     {uid && role !== 'admin' && <LocationSync signedIn hasLocation={hasLocation} />}
     </>

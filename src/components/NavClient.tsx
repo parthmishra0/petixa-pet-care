@@ -2,6 +2,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
+import { WhatsAppIcon, InstagramIcon } from '@/components/SocialIcons';
 import { Menu, X, Bell, MessageCircle, Phone, ArrowRight, ShieldCheck, User, Briefcase } from 'lucide-react';
 
 /* Phone tab bar for partners: their own app, like a delivery partner app. */
@@ -16,10 +17,10 @@ export type NavLink = { label: string; href: string };
 type Props = {
   logo: React.ReactNode; drawerLogo: React.ReactNode;
   links: NavLink[]; account: NavLink[]; role: string | null; hasPet: boolean; isPartner: boolean; signedIn: boolean; name: string; unread: number;
-  wa: string; tel: string; signOutAction: () => void | Promise<void>;
+  wa: string; tel: string; instagram?: string; signOutAction: () => void | Promise<void>;
 };
 
-export default function NavClient({ logo, drawerLogo, links, account, role, hasPet, isPartner, signedIn, name, unread, wa, tel, signOutAction }: Props) {
+export default function NavClient({ logo, drawerLogo, links, account, role, hasPet, isPartner, signedIn, name, unread, wa, tel, instagram, signOutAction }: Props) {
   const path = usePathname();
   const [open, setOpen] = useState(false);
   const btn = useRef<HTMLButtonElement>(null);
@@ -107,10 +108,17 @@ export default function NavClient({ logo, drawerLogo, links, account, role, hasP
             <ul className="divide-y divide-gray-100">
               {links.map((l) => (
                 <li key={l.href}>
+                  {l.href === '/game' ? (
+                    <a href={l.href} aria-current={active(l.href) ? 'page' : undefined}
+                      className={`flex min-h-14 items-center justify-between text-lg font-semibold tracking-tight transition-colors duration-150 ${active(l.href) ? 'text-brand' : 'text-ink'}`}>
+                      {l.label}<ArrowRight className="h-4 w-4 text-slate-400" />
+                    </a>
+                  ) : (
                   <Link href={l.href} aria-current={active(l.href) ? 'page' : undefined}
                     className={`flex min-h-14 items-center justify-between text-lg font-semibold tracking-tight transition-colors duration-150 ${active(l.href) ? 'text-brand' : 'text-ink'}`}>
                     {l.label}<ArrowRight className="h-4 w-4 text-slate-400" />
                   </Link>
+                  )}
                 </li>
               ))}
               {account.map((l) => (
@@ -133,8 +141,9 @@ export default function NavClient({ logo, drawerLogo, links, account, role, hasP
             )}
             {(wa || tel) && (
               <div className="grid grid-cols-2 gap-2">
-                {wa && <a href={wa} target="_blank" rel="noopener noreferrer" className="btn-outline w-full"><MessageCircle className="h-4 w-4" />WhatsApp</a>}
+                {wa && <a href={wa} target="_blank" rel="noopener noreferrer" className="btn-outline w-full"><WhatsAppIcon className="h-4 w-4" />WhatsApp</a>}
                 {tel && <a href={tel} className="btn-outline w-full"><Phone className="h-4 w-4" />Call us</a>}
+                {instagram && <a href={instagram} target="_blank" rel="noopener noreferrer" className="btn-outline col-span-2 w-full"><InstagramIcon className="h-4 w-4" />Follow us on Instagram</a>}
               </div>
             )}
             {signedIn ? (

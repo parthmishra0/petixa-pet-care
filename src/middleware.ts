@@ -4,7 +4,7 @@ import { NextResponse, type NextRequest } from 'next/server';
 const STAFF_HOME: Record<string, string> = { admin: '/admin', handler: '/partner', city_host: '/partner', pet_parent: '/dashboard' };
 const AUTH_PAGES = ['/login', '/signup', '/forgot-password'];
 /** Like Facebook: visitors see only these pages. Everything else opens after they sign in. */
-const PUBLIC = ['/', '/login', '/signup', '/forgot-password', '/reset-password', '/privacy', '/terms', '/delete-account', '/about', '/contact', '/how-it-works', '/blog', '/admin/login', '/game'];
+const PUBLIC = ['/', '/login', '/signup', '/forgot-password', '/reset-password', '/privacy', '/terms', '/delete-account', '/about', '/contact', '/how-it-works', '/blog', '/admin/login', '/game', '/app'];
 // The blog and How Petixa works stay open so Google can list them. The pet game at /game is open to guests too.
 const isPublic = (p: string) => PUBLIC.includes(p) || p.startsWith('/auth/') || p.startsWith('/blog/') || p.startsWith('/games/');
 
@@ -94,5 +94,5 @@ export async function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ['/((?!_next/static|_next/image|favicon.ico|sitemap.xml|robots.txt|api/|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico)$).*)'],
+  matcher: ['/((?!_next/static|_next/image|favicon.ico|sitemap.xml|robots.txt|api/|\\.well-known/|downloads/|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico|apk)$).*)'],
 };
