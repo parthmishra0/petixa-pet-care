@@ -46,6 +46,7 @@ export default async function Nav() {
     { label: 'Vetting and standards', href: '/how-it-works#standards' },
     { label: 'Reviews', href: '/how-it-works#reviews' },
     { label: 'Questions', href: '/how-it-works#faq' },
+    { label: 'Pet game', href: '/game' },
     { label: 'Shop', href: '/shop' },
     { label: 'Blog', href: '/blog' },
     { label: 'Contact', href: '/contact' },

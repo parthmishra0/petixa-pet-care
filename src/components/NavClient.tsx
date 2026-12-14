@@ -107,10 +107,17 @@ export default function NavClient({ logo, drawerLogo, links, account, role, hasP
             <ul className="divide-y divide-gray-100">
               {links.map((l) => (
                 <li key={l.href}>
+                  {l.href === '/game' ? (
+                    <a href={l.href} aria-current={active(l.href) ? 'page' : undefined}
+                      className={`flex min-h-14 items-center justify-between text-lg font-semibold tracking-tight transition-colors duration-150 ${active(l.href) ? 'text-brand' : 'text-ink'}`}>
+                      {l.label}<ArrowRight className="h-4 w-4 text-slate-400" />
+                    </a>
+                  ) : (
                   <Link href={l.href} aria-current={active(l.href) ? 'page' : undefined}
                     className={`flex min-h-14 items-center justify-between text-lg font-semibold tracking-tight transition-colors duration-150 ${active(l.href) ? 'text-brand' : 'text-ink'}`}>
                     {l.label}<ArrowRight className="h-4 w-4 text-slate-400" />
                   </Link>
+                  )}
                 </li>
               ))}
               {account.map((l) => (
