@@ -37,8 +37,8 @@ export default function Matcher({ eyebrow, title, subtitle }: Props) {
             <ol className="flex items-center gap-2 text-xs font-semibold" aria-label="Progress">
               {[1, 2, 3].map((n) => (
                 <li key={n} className="flex items-center gap-2" aria-current={step === n ? 'step' : undefined}>
-                  <span className={`grid h-6 w-6 place-items-center rounded-full ${step > n ? 'bg-ink text-white' : step === n ? 'bg-brand text-white' : 'bg-gray-100 text-gray-500'}`}>{step > n ? <Check className="h-3.5 w-3.5" /> : n}</span>
-                  <span className={step >= n ? 'text-ink' : 'text-gray-400'}>{['Pet', 'Service', 'Near you'][n - 1]}</span>
+                  <span className={`grid h-6 w-6 place-items-center rounded-full ${step > n ? 'bg-ink text-white' : step === n ? 'bg-brand text-white' : 'bg-gray-100 text-gray-600'}`}>{step > n ? <Check className="h-3.5 w-3.5" /> : n}</span>
+                  <span className={step >= n ? 'text-ink' : 'text-gray-600'}>{['Pet', 'Service', 'Near you'][n - 1]}</span>
                   {n < 3 && <span className="mx-1 h-px w-6 bg-line" />}
                 </li>
               ))}

@@ -88,7 +88,7 @@ export default async function ProviderProfile({ params, searchParams }: { params
             <div className="mt-3 flex flex-wrap gap-2">
               {Object.entries(DAY_LABEL).map(([k, v]) => {
                 const on = p.available_days.includes(k);
-                return <span key={k} className={`rounded-lg px-3 py-1.5 text-sm font-semibold ${on ? 'bg-ink text-white' : 'bg-gray-100 text-gray-400 line-through'}`}>{v}</span>;
+                return <span key={k} className={`rounded-lg px-3 py-1.5 text-sm font-semibold ${on ? 'bg-ink text-white' : 'bg-gray-100 text-gray-600 line-through'}`}>{v}<span className="sr-only">{on ? ', available' : ', not available'}</span></span>;
               })}
             </div>
           </section>

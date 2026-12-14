@@ -10,7 +10,7 @@ const config: Config = {
         accent: 'rgb(var(--accent) / <alpha-value>)',
         page: 'rgb(var(--bg) / <alpha-value>)',
         ink: 'rgb(var(--ink) / <alpha-value>)',
-        line: { DEFAULT: 'rgb(17 24 39 / 0.08)', strong: '#9CA3AF' },
+        line: { DEFAULT: 'rgb(17 24 39 / 0.08)', strong: '#9CA3AF', field: '#8B929E' },
         sunken: '#F3F4F6',
         muted: '#4B5563',
         // One palette: crimson, charcoal and white. Emerald only for success, verified and available.

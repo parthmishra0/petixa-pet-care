@@ -8,6 +8,7 @@ import {
 import { WagTail, CatTail, WalkingPaws, SampleScene, PetPair, Paw } from '@/components/art';
 import { sendMatchRequest } from '@/app/actions/match';
 import { SLOTS, type DeckCard, type SwipeService } from '@/lib/swipe';
+import { useDialogFocus } from '@/lib/useDialogFocus';
 
 type Pet = { id: string; name: string; photo_url: string | null };
 type Props = { service: SwipeService; cards: DeckCard[]; pets: Pet[]; demo: boolean; signedIn: boolean; help?: { wa: string; tel: string } };
@@ -317,9 +318,9 @@ export default function SwipeFlow({ service, cards, pets, demo, signedIn, help }
                     {/* Stamps while dragging */}
                     {isTop && (
                       <>
-                        <span style={{ opacity: hint(drag.x) }} className="absolute left-5 top-12 z-20 inline-flex -rotate-[16deg] items-center gap-1.5 rounded-xl border-[5px] border-[#2BD07B] px-3 py-1 font-display text-3xl font-extrabold uppercase tracking-wider text-[#2BD07B]"><PawPrint className="h-7 w-7" strokeWidth={2.5} aria-hidden />Select</span>
-                        <span style={{ opacity: hint(-drag.x) }} className="absolute right-5 top-12 z-20 rotate-[16deg] rounded-xl border-[5px] border-[#FF4F5E] px-3 py-1 font-display text-3xl font-extrabold uppercase tracking-wider text-[#FF4F5E]">Skip</span>
-                        <span style={{ opacity: hint(-drag.y) }} className="absolute inset-x-0 bottom-44 z-20 mx-auto w-max -rotate-3 rounded-xl border-[5px] border-[#3BA4FF] px-3 py-1 font-display text-3xl font-extrabold uppercase tracking-wider text-[#3BA4FF]">Message</span>
+                        <span style={{ opacity: hint(drag.x) }} className="absolute left-5 top-12 z-20 inline-flex -rotate-[16deg] items-center gap-1.5 rounded-xl border-[5px] border-[#047857] px-3 py-1 font-display text-3xl font-extrabold uppercase tracking-wider text-[#047857]"><PawPrint className="h-7 w-7" strokeWidth={2.5} aria-hidden />Select</span>
+                        <span style={{ opacity: hint(-drag.x) }} className="absolute right-5 top-12 z-20 rotate-[16deg] rounded-xl border-[5px] border-[#D91E2A] px-3 py-1 font-display text-3xl font-extrabold uppercase tracking-wider text-[#D91E2A]">Skip</span>
+                        <span style={{ opacity: hint(-drag.y) }} className="absolute inset-x-0 bottom-44 z-20 mx-auto w-max -rotate-3 rounded-xl border-[5px] border-[#111827] px-3 py-1 font-display text-3xl font-extrabold uppercase tracking-wider text-[#111827]">Message</span>
                       </>
                     )}
 
@@ -349,7 +350,7 @@ export default function SwipeFlow({ service, cards, pets, demo, signedIn, help }
             {/* Paws pop out when you select someone */}
             {burst > 0 && (
               <div key={burst} aria-hidden className="pointer-events-none absolute inset-0 z-30 grid place-items-center">
-                <svg viewBox="0 0 24 24" className="paw-pop h-28 w-28 text-[#2BD07B] drop-shadow-lg" fill="currentColor"><Paw kind="dog" x={12} y={12} size={24} /></svg>
+                <svg viewBox="0 0 24 24" className="paw-pop h-28 w-28 text-[#047857] drop-shadow-lg" fill="currentColor"><Paw kind="dog" x={12} y={12} size={24} /></svg>
                 {[[-110, -140, -30], [120, -120, 25], [-140, 40, -60], [140, 60, 50], [0, -180, 0], [-40, 150, -20], [60, 160, 30]].map(([dx, dy, r], k) => (
                   <svg key={k} viewBox="0 0 24 24" className="paw-fly absolute h-8 w-8 text-brand" style={{ ['--dx' as string]: `${dx}px`, ['--dy' as string]: `${dy}px`, ['--r' as string]: `${r}deg`, animationDelay: `${k * 40}ms` }} fill="currentColor"><Paw kind={k % 2 ? 'cat' : 'dog'} x={12} y={12} size={24} /></svg>
                 ))}
@@ -360,9 +361,9 @@ export default function SwipeFlow({ service, cards, pets, demo, signedIn, help }
           {queue.length > 0 && (
             <div className="mx-auto mt-6 flex max-w-sm items-center justify-center gap-4">
               <RoundButton label="Undo skip" onClick={rewind} disabled={!lastSkip} size="h-12 w-12" tone="text-sage"><Undo2 className="h-5 w-5" strokeWidth={2.5} aria-hidden /></RoundButton>
-              <RoundButton label="Skip" onClick={() => fling('left')} size="h-16 w-16" tone="text-[#FF4F5E]" grow={hint(-drag.x)}><X className="h-8 w-8" strokeWidth={3} aria-hidden /></RoundButton>
-              <RoundButton label="Message" onClick={() => fling('up')} size="h-12 w-12" tone="text-[#3BA4FF]" grow={hint(-drag.y)}><Send className="h-5 w-5" strokeWidth={2.5} aria-hidden /></RoundButton>
-              <RoundButton label="Select" onClick={() => fling('right')} size="h-16 w-16" tone="text-[#2BD07B]" grow={hint(drag.x)}><Heart className="h-8 w-8 fill-current" aria-hidden /></RoundButton>
+              <RoundButton label="Skip" onClick={() => fling('left')} size="h-16 w-16" tone="text-[#D91E2A]" grow={hint(-drag.x)}><X className="h-8 w-8" strokeWidth={3} aria-hidden /></RoundButton>
+              <RoundButton label="Message" onClick={() => fling('up')} size="h-12 w-12" tone="text-[#111827]" grow={hint(-drag.y)}><Send className="h-5 w-5" strokeWidth={2.5} aria-hidden /></RoundButton>
+              <RoundButton label="Select" onClick={() => fling('right')} size="h-16 w-16" tone="text-[#047857]" grow={hint(drag.x)}><Heart className="h-8 w-8 fill-current" aria-hidden /></RoundButton>
             </div>
           )}
           {queue.length > 0 && <p className="mt-3 text-center text-xs text-muted">Tap the photo edges to see more photos</p>}
@@ -501,14 +502,9 @@ function RoundButton({ label, onClick, size, tone, grow = 0, disabled = false, c
 }
 
 function Sheet({ label, onClose, children }: { label: string; onClose?: () => void; children: React.ReactNode }) {
-  useEffect(() => {
-    if (!onClose) return;
-    const k = (e: KeyboardEvent) => e.key === 'Escape' && onClose();
-    window.addEventListener('keydown', k);
-    return () => window.removeEventListener('keydown', k);
-  }, [onClose]);
+  const box = useDialogFocus<HTMLDivElement>(onClose);
   return (
-    <div className="fixed inset-0 z-[60] flex items-end justify-center sm:items-center" role="dialog" aria-modal="true" aria-label={label}>
+    <div ref={box} tabIndex={-1} className="fixed inset-0 z-[60] flex items-end justify-center focus:outline-none sm:items-center" role="dialog" aria-modal="true" aria-label={label}>
       <div className="absolute inset-0 bg-ink/40 motion-safe:animate-[fade_.2s_ease]" onClick={onClose} />
       <div className="relative max-h-[90dvh] w-full max-w-md overflow-y-auto rounded-t-[1.75rem] bg-white p-6 pb-8 shadow-xl motion-safe:animate-[sheet_.25s_cubic-bezier(.2,.8,.2,1)] sm:rounded-[1.75rem]">
         <span className="mx-auto mb-4 block h-1.5 w-10 rounded-full bg-line sm:hidden" aria-hidden />
@@ -530,8 +526,9 @@ const STEPS: Array<{ title: string; text: string; anim: string; icon: typeof Hea
 function Intro({ step, setStep, onDone, service }: { step: number; setStep: (n: number) => void; onDone: () => void; service: SwipeService }) {
   const s = STEPS[step]!;
   const last = step === STEPS.length - 1;
+  const box = useDialogFocus<HTMLDivElement>(onDone);
   return (
-    <div className="fixed inset-0 z-[70] flex items-end justify-center bg-ink/60 sm:items-center" role="dialog" aria-modal="true" aria-label="How swiping works">
+    <div ref={box} tabIndex={-1} className="fixed inset-0 z-[70] flex items-end justify-center bg-ink/60 focus:outline-none sm:items-center" role="dialog" aria-modal="true" aria-label="How swiping works">
       <div className="w-full max-w-md rounded-t-[1.75rem] bg-white p-6 pb-8 sm:rounded-[1.75rem]">
         <p className="text-sm font-semibold text-brand">How it works · {step + 1} of {STEPS.length}</p>
         <div className={`relative mx-auto mt-4 grid h-44 place-items-center overflow-hidden rounded-2xl ${service.soft}`}>

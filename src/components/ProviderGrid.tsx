@@ -101,7 +101,7 @@ export default function ProviderGrid({ providers }: { providers: GridProvider[] 
               <div>
                 <h3 className="flex items-center gap-2 font-semibold"><CalendarDays className="h-4 w-4 text-brand" aria-hidden />Availability</h3>
                 <div className="mt-2 flex flex-wrap gap-2">
-                  {DAYS.map(([k, l]) => { const on = (open.available_days ?? []).includes(k); return <span key={k} className={`rounded-lg px-3 py-1.5 text-sm font-semibold ${on ? 'bg-brand text-white' : 'bg-gray-100 text-gray-400 line-through'}`}>{l}</span>; })}
+                  {DAYS.map(([k, l]) => { const on = (open.available_days ?? []).includes(k); return <span key={k} className={`rounded-lg px-3 py-1.5 text-sm font-semibold ${on ? 'bg-brand text-white' : 'bg-gray-100 text-gray-600 line-through'}`}>{l}<span className="sr-only">{on ? ', available' : ', not available'}</span></span>; })}
                 </div>
               </div>
               <p className="flex items-center gap-1.5 text-xs text-gray-600"><ShieldCheck className="h-4 w-4 text-brand" aria-hidden />Reviewed by the Petixa team</p>
