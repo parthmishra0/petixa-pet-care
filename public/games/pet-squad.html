@@ -354,6 +354,104 @@ body.bedtime .stage .when{opacity:.7}
 .endc .unl small{display:block;color:var(--mute);font-weight:700}
 .toast{position:fixed;left:50%;top:max(12px,env(safe-area-inset-top));transform:translateX(-50%);background:var(--red);color:#fff;font-weight:900;padding:10px 16px;border-radius:14px;z-index:60;box-shadow:0 8px 20px rgba(0,0,0,.2);animation:up .3s ease-out;max-width:92%;text-align:center}
 @media (prefers-reduced-motion:reduce){.qn.av .dot{animation:none}.clue::before{animation:none}.calmst .shake svg .all{animation:none}}
+/* ---------- Fun Zone: wishes, combos, tricks, dress up, daily treat, badges, mini-games ---------- */
+nav.acts{grid-template-columns:repeat(6,minmax(0,1fr));padding-left:4px;padding-right:4px}
+nav.acts button{font-size:12.5px}
+@media(max-width:370px){nav.acts button{font-size:11.5px}nav.acts .ic{width:36px;height:36px}nav.acts .ic svg{width:24px;height:24px}}
+.stage .funpill{position:absolute;right:10px;top:10px;z-index:5;display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 13px 0 10px;border-radius:99px;background:var(--red);color:#fff;font-weight:900;font-size:13.5px;box-shadow:0 6px 16px rgba(229,37,33,.32)}
+.stage .funpill svg{width:18px;height:18px}
+.stage .funpill .dot{position:absolute;right:-2px;top:-2px;width:13px;height:13px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px var(--red);animation:fdot 1.6s ease-in-out infinite}
+.stage .funpill .dot[hidden]{display:none}
+@keyframes fdot{50%{transform:scale(.7)}}
+.combo{position:absolute;left:10px;top:52px;z-index:5;display:flex;flex-direction:column;align-items:center;line-height:1;background:var(--card);color:var(--red);border-radius:16px;padding:6px 10px 5px;font-weight:900;font-size:11px;letter-spacing:.04em;text-transform:uppercase;box-shadow:0 0 0 2px var(--red),0 6px 16px rgba(0,0,0,.12);pointer-events:none}
+.combo b{font-size:24px;letter-spacing:0}
+.combo[hidden]{display:none}
+.combo.pop{animation:cpop .32s cubic-bezier(.2,1.8,.4,1)}
+.combo.hot{background:var(--red);color:#fff;box-shadow:0 0 0 2px #fff,0 6px 16px rgba(229,37,33,.35)}
+@keyframes cpop{0%{transform:scale(.6)}100%{transform:scale(1)}}
+.wish{position:absolute;z-index:6;display:flex;align-items:center;gap:8px;max-width:190px;background:var(--card);color:var(--ink);border-radius:20px;padding:7px 12px 7px 7px;font-weight:800;font-size:13.5px;line-height:1.15;text-align:left;box-shadow:0 0 0 2px var(--red),0 10px 24px rgba(0,0,0,.16);animation:wIn .45s cubic-bezier(.2,1.6,.4,1) both}
+.wish[hidden]{display:none}
+.wish::before,.wish::after{content:"";position:absolute;background:var(--card);border-radius:50%;box-shadow:0 0 0 2px var(--red)}
+.wish::before{width:12px;height:12px;left:4px;bottom:-14px}
+.wish::after{width:7px;height:7px;left:-6px;bottom:-24px}
+.wish .wi{position:relative;flex:none;width:40px;height:40px;border-radius:50%;background:var(--red);display:grid;place-items:center}
+.wish .wi svg.ico{width:24px;height:24px}
+.wish .wr{position:absolute;inset:-4px;width:48px;height:48px;transform:rotate(-90deg)}
+.wish .wr circle{fill:none;stroke:var(--red);stroke-width:3;stroke-dasharray:138;stroke-dashoffset:0;stroke-linecap:round;opacity:.45}
+.wish.run .wr circle{animation:wring var(--wt,20s) linear forwards}
+.wish .wt small{display:block;color:var(--mute);font-size:11.5px;font-weight:700;margin-top:2px}
+.wish.done{animation:wOut .5s ease-in forwards}
+.wish.gone{animation:wGone .4s ease-in forwards}
+@keyframes wring{to{stroke-dashoffset:138}}
+@keyframes wIn{0%{opacity:0;transform:scale(.4) translateY(14px)}100%{opacity:1;transform:none}}
+@keyframes wOut{30%{transform:scale(1.15)}100%{opacity:0;transform:scale(.3) translateY(-30px)}}
+@keyframes wGone{to{opacity:0;transform:scale(.7)}}
+#petWrap g.glow{animation:zglow 1s ease-in-out 3}
+@keyframes zglow{50%{filter:drop-shadow(0 0 6px #E52521) drop-shadow(0 0 2px #E52521)}}
+.tray.tricks{left:8px;right:8px;transform:none;flex-wrap:wrap;justify-content:center;border-radius:20px;padding:8px}
+.tray.tricks .btn{min-height:42px;padding:0 13px;font-size:14px}
+.tray.tricks .btn .n{font-size:11px;font-weight:800;opacity:.75}
+.stage .tray.tricks:not([hidden])~.when{display:none}
+.stage .tray[hidden]{display:none}
+.fz h3{margin:18px 0 8px;font-size:15px;font-weight:900;text-transform:uppercase;letter-spacing:.05em;color:var(--mute)}
+.fz h3:first-child{margin-top:4px}
+.fzrow{display:flex;align-items:center;gap:12px;border:2px solid var(--line);border-radius:18px;padding:10px 12px;margin-bottom:10px;background:var(--card)}
+.fzrow.hot{border-color:var(--red)}
+.fzrow .fi{flex:none;width:48px;height:48px;border-radius:14px;background:var(--red);display:grid;place-items:center}
+.fzrow .fi svg{width:30px;height:30px}
+.fzrow .ft{flex:1;min-width:0;line-height:1.2}
+.fzrow .ft b{display:block;font-size:16px;font-weight:900}
+.fzrow .ft span{font-size:13px;color:var(--mute);font-weight:700}
+.fzrow .btn{flex:none;min-height:42px;padding:0 14px;font-size:14px}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin:6px 0 14px}
+.days .dy{border:2px solid var(--line);border-radius:14px;padding:6px 2px;text-align:center;font-size:11px;font-weight:800;color:var(--mute);display:flex;flex-direction:column;align-items:center;gap:3px}
+.days .dy b{font-size:16px;color:var(--ink)}
+.days .dy svg{width:18px;height:18px}
+.days .dy.got{background:var(--soft);border-color:var(--soft)}
+.days .dy.got svg path{fill:var(--mute)}
+.days .dy.now{border-color:var(--red);background:var(--red);color:#fff;animation:dnow 1.4s ease-in-out infinite}
+.days .dy.now b{color:#fff}
+@keyframes dnow{50%{transform:translateY(-3px)}}
+.dailyBig{display:flex;align-items:center;justify-content:center;gap:10px;font-size:15px;font-weight:800;color:var(--mute);margin-bottom:12px;text-align:center}
+.dailyBig b{color:var(--red);font-size:28px;font-weight:900}
+.achg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.ach{display:flex;gap:9px;align-items:center;border:2px solid var(--line);border-radius:16px;padding:8px 10px;line-height:1.15}
+.ach .md{flex:none;width:38px;height:38px}
+.ach b{display:block;font-size:13.5px;font-weight:900}
+.ach span{display:block;font-size:11.5px;color:var(--mute);font-weight:700}
+.ach .pb{height:5px;border-radius:9px;background:var(--soft);margin-top:5px;overflow:hidden}
+.ach .pb i{display:block;height:100%;background:var(--red);border-radius:9px}
+.ach.lock .md{filter:grayscale(1);opacity:.4}
+.ach.got{border-color:var(--red)}
+.dress{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.dress button{border:2px solid var(--line);border-radius:16px;padding:4px 4px 6px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;font-weight:800;background:var(--card);color:var(--ink)}
+.dress button img{width:100%;aspect-ratio:1/1;object-fit:contain;background:var(--soft);border-radius:12px}
+.dress button[aria-pressed=true]{border-color:var(--red);box-shadow:0 0 0 2px var(--red)}
+#dressM .sheet{max-height:62%}
+.pop-f{position:absolute;inset:0;overflow:hidden;background:radial-gradient(120% 80% at 50% 110%,var(--soft),var(--bg));touch-action:none;user-select:none}
+.pop-hud{position:absolute;left:12px;top:10px;z-index:3;display:flex;align-items:baseline;gap:10px;pointer-events:none}
+.pop-hud b{font-size:34px;font-weight:900;color:var(--red)}
+.pop-hud span{font-size:15px;font-weight:900;color:var(--ink)}
+.bub{position:absolute;left:0;top:0;border-radius:50%;display:grid;place-items:center;will-change:transform;touch-action:none;padding:0}
+.bub.paw{background:radial-gradient(circle at 32% 28%,#fff 0 18%,#f7f7f9 40%,#e7e7ec);box-shadow:inset 0 0 0 2.5px #d4d4dc}
+.bub.red{background:radial-gradient(circle at 32% 28%,#ff8a86 0 14%,#E52521 55%,#b81c18)}
+.bub.star{background:radial-gradient(circle at 32% 28%,#fff 0 16%,#E52521 50%,#8f1512);box-shadow:0 0 0 3px #fff,0 0 0 5px #E52521}
+.bub.cloud{background:radial-gradient(circle at 32% 28%,#d8d9de,#8d8f97);box-shadow:inset 0 0 0 2px #7a7c84}
+.bub svg{width:52%;height:52%;pointer-events:none}
+.bub.popped{animation:bpop .26s ease-out forwards;pointer-events:none}
+.bub.boom{animation:bboom .35s ease-out forwards;pointer-events:none}
+@keyframes bpop{to{opacity:0;scale:1.6}}
+@keyframes bboom{30%{scale:1.15}to{opacity:0;scale:.4}}
+.pts{position:absolute;z-index:4;font-weight:900;font-size:22px;color:var(--red);pointer-events:none;animation:pts .8s ease-out forwards;text-shadow:0 1px 0 #fff,0 0 6px #fff}
+.pts.neg{color:#4a4a52}
+@keyframes pts{to{opacity:0;transform:translateY(-46px)}}
+.trickfx{position:absolute;z-index:4;left:50%;top:22%;transform:translateX(-50%);font-weight:900;font-size:26px;color:var(--red);pointer-events:none;animation:tfx 1.1s ease-out forwards;white-space:nowrap;text-shadow:0 2px 0 #fff,0 0 10px #fff}
+@keyframes tfx{0%{opacity:0;transform:translateX(-50%) scale(.5)}20%{opacity:1;transform:translateX(-50%) scale(1.1)}100%{opacity:0;transform:translateX(-50%) translateY(-30px)}}
+#switchBtn.pulse{animation:swp 1s ease-in-out 6}
+@keyframes swp{50%{background:var(--red);color:#fff}}
+.endc .best{margin:2px 0 0;color:var(--mute);font-weight:800}
+@media (prefers-reduced-motion:reduce){.stage .funpill .dot,.days .dy.now,#switchBtn.pulse,#petWrap g.glow{animation:none}.wish.run .wr circle{animation-timing-function:steps(20)}}
+
 </style>
 </head>
 <body>
@@ -407,6 +505,11 @@ body.bedtime .stage .when{opacity:.7}
     <div class="say" id="say" aria-live="polite"></div>
     <div class="prog" id="prog" hidden><span id="progT">Scrub with your finger</span><div class="bar"><i id="progB" style="width:0%"></i></div></div>
     <div class="tray" id="feedTray" hidden></div>
+    <div class="tray tricks" id="trickTray" hidden role="group" aria-label="Tricks"></div>
+    <button class="funpill" id="funBtn" type="button" aria-label="Open the Fun Zone"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"><rect x="3.5" y="9" width="17" height="11.5" rx="2"/><path d="M2.5 9h19M12 9v11.5" /><path d="M12 9c-1.5-4-6-4.6-6-2.2S9.8 9 12 9zm0 0c1.5-4 6-4.6 6-2.2S14.2 9 12 9z" fill="#fff"/></svg>Fun Zone<i class="dot" id="funDot" hidden></i></button>
+    <div class="combo" id="combo" hidden aria-hidden="true"></div>
+    <button class="wish" id="wish" type="button" hidden></button>
+
     <div class="bedpill" id="bedPill" hidden><svg width="16" height="16" viewBox="0 0 32 32" aria-hidden="true"><path d="M21 5a11 11 0 1 0 6.5 17A9 9 0 0 1 21 5z" fill="currentColor"/></svg><span id="bedPT"></span></div>
     <button class="when" id="whenChip" type="button" hidden aria-label="Change the time and season in the room"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg><span id="whenT"></span></button>
     <div class="hint" id="hint">Tap, rub or hold your pet anywhere</div>
@@ -425,6 +528,7 @@ body.bedtime .stage .when{opacity:.7}
     <button id="feedBtn"><span class="ic"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 15h24a12 9 0 0 1-24 0z" fill="#E52521"/><path d="M6 15c2-5 18-5 20 0z" fill="#fff" stroke="#E52521" stroke-width="2"/><rect x="11" y="24" width="10" height="3" rx="1.5" fill="#E52521"/></svg></span>Feed</button>
     <button id="batheBtn"><span class="ic"><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="#E52521" stroke-width="2.4"><circle cx="12" cy="18" r="7"/><circle cx="22" cy="11" r="4.5"/><circle cx="23" cy="23" r="3"/><path d="M9 15.5a3.5 3.5 0 0 1 3-2" stroke-linecap="round"/></svg></span>Bathe</button>
     <button id="playBtn"><span class="ic"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="11" fill="#E52521"/><path d="M7 12c6 1 12 7 13 14M25 20c-6-1-12-7-13-14" stroke="#fff" stroke-width="2" fill="none"/></svg></span>Play</button>
+    <button id="trickBtn" aria-expanded="false"><span class="ic"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 21a11 11 0 0 1 19-9" fill="none" stroke="#E52521" stroke-width="2.6" stroke-linecap="round"/><path d="M26.5 6.5l-.6 6.6-6.3-1.9z" fill="#E52521"/><ellipse cx="16" cy="23.5" rx="4.2" ry="3.4" fill="#E52521"/><circle cx="10.6" cy="19.2" r="1.9" fill="#E52521"/><circle cx="13.6" cy="16.6" r="1.9" fill="#E52521"/><circle cx="18.4" cy="16.6" r="1.9" fill="#E52521"/><circle cx="21.4" cy="19.2" r="1.9" fill="#E52521"/></svg></span>Tricks</button>
     <button id="mapBtn"><span class="ic"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 8l7-3 10 3 7-3v19l-7 3-10-3-7 3z" fill="#E52521"/><path d="M11 5v19M21 8v19" stroke="#fff" stroke-width="2"/><circle cx="16" cy="15" r="3" fill="#fff"/></svg></span>Quests</button>
     <button id="bedBtn"><span class="ic"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M21 5a11 11 0 1 0 6.5 17A9 9 0 0 1 21 5z" fill="#E52521"/><circle cx="22" cy="9" r="1.4" fill="#E52521"/><circle cx="26" cy="14" r="1" fill="#E52521"/></svg></span><span id="bedL">Sleep</span></button>
   </nav>
@@ -442,7 +546,7 @@ body.bedtime .stage .when{opacity:.7}
 
 <div class="modal" id="petM" hidden>
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="petH">
-    <div class="shd"><div><h2 id="petH">The Petixa Squad</h2><p>Finish story quests to unlock new friends.</p></div><button class="close" data-close aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="shd"><div><h2 id="petH">The Petixa Squad</h2><p id="petHp">Finish story quests to unlock new friends.</p></div><button class="close" data-close aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
     <button class="tgl" id="testTgl" hidden role="switch" aria-checked="false"><span class="tx">Unlock All / Test Mode<small>Try every animal right away</small></span><span class="sw"></span></button>
     <div class="pets" id="pets"></div>
   </div>
@@ -471,7 +575,7 @@ body.bedtime .stage .when{opacity:.7}
       <ul>
         <li>Tap <b>Quests</b> to open the story map: 100 quests in 10 chapters, played in order.</li>
         <li>The paw dots show how hard a quest is, from 1 to 5.</li>
-        <li>Finishing quests unlocks new animals for your squad, up to 11 friends.</li>
+        <li id="helpUnl">Finishing quests unlocks new animals for your squad, up to 11 friends.</li>
       </ul>
       <h3>How to get more Kindness Stars</h3>
       <ul>
@@ -480,6 +584,15 @@ body.bedtime .stage .when{opacity:.7}
         <li><b>New quests first:</b> a first win pays full stars. Replaying a quest pays about a third.</li>
         <li><b>Daily care bonus:</b> feed, bathe and play with your pet on the same day for 5 extra stars.</li>
         <li><b>Level up:</b> XP from quests raises your level, shown at the top.</li>
+      </ul>
+      <h3>Fun Zone</h3>
+      <ul>
+        <li><b>Wishes:</b> now and then your pet shows a thought bubble, like "Rub my belly!" or "Throw the ball!". Do it before the ring runs out for stars and XP. Tap the bubble for a hint.</li>
+        <li><b>Touch combos:</b> keep tapping and rubbing without stopping. Every 10 in a row is a super combo with a bonus star.</li>
+        <li><b>Tricks:</b> tap Tricks in the red bar and pick Sit, Spin, Jump, High five, Speak, Roll over or Dance. Each new trick you do in a day earns a star.</li>
+        <li><b>Daily treat:</b> open the Fun Zone once a day. Your streak grows each day you come back, and so does the treat.</li>
+        <li><b>Mini-games:</b> Paw Pop and Snack Catch are quick 30 second games that pay stars. Snack Catch teaches which foods are safe for pets.</li>
+        <li><b>Dress up and badges:</b> give every pet its own outfit, and collect badges as you play.</li>
       </ul>
       <h3>Saving your progress</h3>
       <p id="helpSave">You can play right away.</p>
@@ -499,8 +612,29 @@ body.bedtime .stage .when{opacity:.7}
 
 <div class="modal" id="starterM" hidden>
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="stH">
-    <div class="shd"><div><h2 id="stH">Choose your first friend</h2><p>Your starter joins the Petixa Squad. The other one joins after Quest 10.</p></div></div>
+    <div class="shd"><div><h2 id="stH">Choose your first friend</h2><p id="stP">Your starter joins the Petixa Squad. The other one joins after Quest 10.</p></div></div>
     <div class="starters" id="starters"></div>
+  </div>
+</div>
+
+<div class="modal" id="funM" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="funH">
+    <div class="shd"><div><h2 id="funH">Fun Zone</h2><p>Daily treats, mini-games, dress up and badges.</p></div><button class="close" data-close aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="fz" id="fzBody"></div>
+  </div>
+</div>
+
+<div class="modal" id="dailyM" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="dailyH">
+    <div class="shd"><div><h2 id="dailyH">Daily treat</h2><p>Come back every day. The treat grows the longer your streak runs.</p></div><button class="close" data-close aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div id="dailyBody"></div>
+  </div>
+</div>
+
+<div class="modal" id="dressM" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="dressH">
+    <div class="shd"><div><h2 id="dressH">Dress up</h2><p id="dressP">Pick an outfit. Each pet keeps its own look.</p></div><button class="close" data-close aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="dress" id="dressBody"></div>
   </div>
 </div>
 
@@ -5860,7 +5994,9 @@ let S={stars:0,xp:0,active:null,starter:null,unl:[],done:[],testPets:false,testQ
 const meters=id=>S.m[id]||(S.m[id]={hap:72,hun:64,cln:70});
 /* test mode (unlock all pets, jump to any quest) is for the Petixa admin only; the server and database drop it for everyone else */
 const testOn=k=>!!(ACCT.admin&&S[k]);
-const isUnl=b=>testOn('testPets')||S.unl.includes(b.id);
+/* ALL_PETS_OPEN: true opens every pet for every player without touching saves. Set to false to go back to unlocking by quests. */
+const ALL_PETS_OPEN=true;
+const isUnl=b=>ALL_PETS_OPEN||testOn('testPets')||S.unl.includes(b.id);
 const lvOf=xp=>Math.floor(Math.sqrt(xp/50))+1, xpFor=l=>50*(l-1)**2;
 const otherStarter=()=>S.starter==='billu'?'sheru':'billu';
 /* ---------- saving: guests keep progress for this tab only, signed-in players save to their account ---------- */
@@ -5901,6 +6037,7 @@ function norm(){
  if(S.starter&&!BR[S.starter])S.starter=null;
  if(S.starter&&!S.unl.includes(S.starter))S.unl.push(S.starter);
  if(!S.active||!BR[S.active]||!isUnl(BR[S.active]))S.active=S.starter;
+ funNorm();
 }
 function decay(){
  const gone=clamp((Date.now()-(S.t||Date.now()))/1000,0,86400*3);
@@ -6022,6 +6159,7 @@ function mountPet(){
  $('#petName').textContent=pet.name;$('#petBreed').textContent=pet.breed;
  const wild=pet.kind==='bigcat',bo=$('#badgeOv');bo.hidden=!wild;bo.innerHTML=wild?BADGE:'';
  resetSprings();loopOff(true);renderStats();
+ funMount();
 }
 function sp(x,y){const m=P.svg.getScreenCTM();const r=stage.getBoundingClientRect();if(!m)return[r.width/2,r.height/2];const q=new DOMPoint(x,y).matrixTransform(m);return[q.x-r.left,q.y-r.top]}
 function toSvg(cx,cy){const m=P.svg.getScreenCTM();if(!m)return{x:200,y:200};return new DOMPoint(cx,cy).matrixTransform(m.inverse())}
@@ -6091,10 +6229,10 @@ function rubTick(e,seg){
  if(GS.trav-GS.heartAt>70){GS.heartAt=GS.trav;trailHeart(e.clientX,e.clientY);add('hap',.8)}
  if(T-GS.buzzT>300){GS.buzzT=T;vib(8)}
 }
-function rubEnd(g){SPR.lean.t=0;SPR[g.key+'x'].t=SPR[g.key+'y'].t=0;if(g.trav>120){hearts(3);if(pet.kind==='cat'&&g.z==='belly'&&Math.random()<.5){A.swat={t0:now(),dur:700};SND.swat();say('Okay, that\'s enough belly.')}}}
+function rubEnd(g){if(g.trav>120)funEv('rub',g.z);SPR.lean.t=0;SPR[g.key+'x'].t=SPR[g.key+'y'].t=0;if(g.trav>120){hearts(3);if(pet.kind==='cat'&&g.z==='belly'&&Math.random()<.5){A.swat={t0:now(),dur:700};SND.swat();say('Okay, that\'s enough belly.')}}}
 function setPull(k,cx,cy){const q=toSvg(cx,cy),a=P.anc[k];let dx=q.x-a[0],dy=q.y-a[1];const L=Math.hypot(dx,dy)||1,m=Math.min(22,L);SPR[k+'x'].t=dx/L*m;SPR[k+'y'].t=dy/L*m}
 function holdStart(g){vib(15);setPull(g.key,g.lx,g.ly);A.squint=now()+600;say(pick(['Stretchy!','Whoa, boing?','Squishy!']),1200);pet.kind==='cat'?trill(0,.22):pet.kind==='bigcat'?growl(0,.35,.25):huff(0,.25)}
-function holdEnd(g){SPR[g.key+'x'].t=0;SPR[g.key+'y'].t=0;SPR.sq.v+=3;boing();vib(20);add('hap',2);A.squint=now()+400;if(g.key==='earL'||g.key==='earR')SPR[g.key==='earL'?'eL':'eR'].v+=600}
+function holdEnd(g){funEv('hold',g.z);SPR[g.key+'x'].t=0;SPR[g.key+'y'].t=0;SPR.sq.v+=3;boing();vib(20);add('hap',2);A.squint=now()+400;if(g.key==='earL'||g.key==='earR')SPR[g.key==='earL'?'eL':'eR'].v+=600}
 function tapZone(g){
  const T=now(),z=g.z;expr(z==='cheek'||z==='paw'?'happy':z==='belly'&&pet.kind==='dog'?'laugh':'surprised',z==='belly'?1200:z==='cheek'||z==='paw'?900:420);if(z==='head'&&Math.random()<.4)A.jump={t0:T,dur:560,h:16};vib(12);SPR.sq.v+=4.5;SPR.hdy.v-=140;SPR.eL.v+=700;SPR.eR.v-=700;chirp();add('hap',1.5);
  SPR[g.key+'x'].v+=rnd(-60,60);SPR[g.key+'y'].v+=90;
@@ -6105,7 +6243,7 @@ function tapZone(g){
  if(z==='tail'){A.wagUntil=T+1800;voice(0,true)}
  if(swatter()&&z!=='tail'){A.swat={t0:T+80,dur:650,side:g.key==='pL'?'L':g.key==='pR'?'R':(Math.random()<.5?'L':'R')};setTimeout(SND.swat,90)}
  if(pet.id==='simha'&&z!=='tail')setTimeout(()=>growl(0,.35,.25),120);
- say(pick(TAPLINE[z]||TAPLINE.head),1100);
+ say(pick(TAPLINE[z]||TAPLINE.head),1100);funEv('tap',z);
 }
 
 /* ---------- care: feed ---------- */
@@ -6133,7 +6271,7 @@ function serve(food){
  },450);
  setTimeout(()=>{add('hun',food==='water'?10:28);add('hap',3);A.squint=now()+900;expr('happy',2200);if(pet.kind==='dog')A.pantUntil=now()+2000;
   say(food==='meat'?'Nom. Thank you, keeper.':food==='curd'?'Curd rice! So good.':food==='water'?'Ahh, refreshing.':'Crunch crunch! Yum.');
-  b.animate([{opacity:1},{opacity:0,transform:'translateY(20px)'}],{duration:400,fill:'forwards'});setTimeout(()=>b.remove(),420);busy=false},3100);
+  b.animate([{opacity:1},{opacity:0,transform:'translateY(20px)'}],{duration:400,fill:'forwards'});setTimeout(()=>b.remove(),420);busy=false;funEv('feed')},3100);
 }
 
 /* ---------- care: bathe (scrub with your finger) ---------- */
@@ -6157,7 +6295,7 @@ function addSud(cx,cy){
 }
 function bathAdd(n){if(!BATH)return;BATH.p=Math.min(100,BATH.p+n);$('#progB').style.width=BATH.p+'%';$('#progT').textContent=BATH.p<100?'Keep scrubbing: '+Math.round(BATH.p)+'%':'Rinse!';if(BATH.p>=100)finishBath()}
 function finishBath(){
- careDay('b');BATH=null;$('#batheBtn').setAttribute('aria-pressed','false');
+ careDay('b');BATH=null;funEv('bath');$('#batheBtn').setAttribute('aria-pressed','false');
  setTimeout(()=>{$('#prog').hidden=true},500);
  SND.splash();const r=stage.getBoundingClientRect();
  for(let i=0;i<26;i++){const d=part(`<svg width="10" height="16" viewBox="0 0 10 16"><path d="M5 0C7 5 10 8 10 11a5 5 0 0 1-10 0c0-3 3-6 5-11z" fill="#b9c0ca"/></svg>`,rnd(r.width*.2,r.width*.8),rnd(0,r.height*.3),'drop',`--dy:${r.height*.7}px;animation-delay:${i*30}ms;opacity:0`);setTimeout(()=>d.remove(),1000+i*30)}
@@ -6199,7 +6337,7 @@ function ballStep(dt,T){
  }
  b.el.style.transform=`translate(${b.x-b.sz/2}px,${b.y-b.sz/2}px) rotate(${b.rot}deg)`;
 }
-function catchBall(){careDay('p');const b=BALL;BALL=null;b.el.remove();const T=now();A.jump={t0:T,dur:760,h:46};expr('happy',1800);A.wagUntil=T+2500;if(pet.kind==='dog')A.pantUntil=T+2500;voice(0);voice(.22,true);add('hap',16);hearts(4);vib(30);
+function catchBall(){careDay('p');const b=BALL;BALL=null;b.el.remove();funEv('ball');const T=now();A.jump={t0:T,dur:760,h:46};expr('happy',1800);A.wagUntil=T+2500;if(pet.kind==='dog')A.pantUntil=T+2500;voice(0);voice(.22,true);add('hap',16);hearts(4);vib(30);
  say(pet.kind==='dog'?'Got it! Again?':pet.kind==='cat'?'Mine now. Again!':'Sanctuary ball champion!')}
 const act=(o,T)=>o&&T>=o.t0&&T<o.t0+o.dur;
 $('#feedBtn').onclick=feed;$('#batheBtn').onclick=bathe;$('#playBtn').onclick=play;
@@ -6451,7 +6589,7 @@ let bedMsgT=0;
 function bedBlock(){
  if(!asleep())return false;const T=now();if(T-bedMsgT<1500)return true;bedMsgT=T;
  say('Shh... '+pet.name+' is asleep',1600);
- toast(esc(pet.name)+' wakes up at '+fmtTime(bedUntil(pet.id))+'.'+(S.unl.length>1||testOn('testPets')?' Switch pets to keep playing.':''),2800);
+ toast(esc(pet.name)+' wakes up at '+fmtTime(bedUntil(pet.id))+'.'+(ALL_PETS_OPEN||S.unl.length>1||testOn('testPets')?' Switch pets to keep playing.':''),2800);
  return true}
 function openBed(){
  ac();if(bedBlock())return;
@@ -6574,7 +6712,7 @@ function finishQuest(q,res){
  const first=!S.done.includes(q.id),lv0=lvOf(S.xp);let html;
  if(res.win){
   let xp=xpOf(q),st=stOf(q,res.mistakes||0);if(!first){xp=Math.round(xp/4);st=Math.max(1,Math.round(st/3))}
-  S.xp+=xp;if(first)S.done.push(q.id);const nu=first?unlockFrom(q.id):[];addStars(st);add('hap',8);save();renderLvl(lv0);SND.win();vib([30,40,30]);
+  S.xp+=xp;if(first)S.done.push(q.id);const nu=first?unlockFrom(q.id).filter(()=>!ALL_PETS_OPEN):[];if(first)checkAchSoon();addStars(st);add('hap',8);save();renderLvl(lv0);SND.win();vib([30,40,30]);
   const nx=QBY[q.id+1],canNext=nx&&avail(nx.id);
   const guard=q.id===100?`<div class="unl"><svg width="54" height="62" viewBox="0 0 60 70">${BADGE.replace(/^<svg[^>]*>|<\/svg>$/g,'')}</svg><span>Guardian of Petixa<small>You finished the whole story. Thank you for being kind to every animal.</small></span></div>`:'';
   html=`<div class="stamp">${STAMP[q.e]}</div><h2>${esc(res.title||q.t)}</h2>${res.sub?`<p style="margin:0;color:var(--mute)">${esc(res.sub)}</p>`:''}<div class="rw"><span class="chip">${STAR_SVG}+${st} Kindness Stars</span><span>+${xp} XP</span>${first?'':'<span>Replay</span>'}</div>${nu.map(b=>`<div class="unl"><img src="${petURL(b)}" alt=""><span>${b.name} joined the squad!<small>${esc(b.breed)}</small></span></div>`).join('')}${guard}<q>${esc(q.tk)}</q><div class="bt">${canNext?`<button class="btn red" id="eNext">Next: Quest ${nx.id}</button>`:''}<button class="btn ${canNext?'ghost':'red'}" id="eMap">Story map</button><button class="btn ghost" id="eAgain">Play again</button></div>`;
@@ -6961,6 +7099,385 @@ function roomInit(){
  $('#whenChip').addEventListener('click',e=>{e.stopPropagation();WHEN_I=(WHEN_I+1)%WHEN.length;ROOM.setTime(whenDate(WHEN[WHEN_I]));ac()});
  $('#whenChip').addEventListener('pointerdown',e=>e.stopPropagation());
 }
+/* ================= Fun Zone: wishes, touch combos, tricks, dress up, daily treat, badges, mini-games ================= */
+/* everything here saves inside S.fun, so old saves load as they are */
+function funNorm(){
+ if(!S.fun||typeof S.fun!=='object'||Array.isArray(S.fun))S.fun={};const f=S.fun;
+ if(!f.c||typeof f.c!=='object')f.c={};
+ if(!Array.isArray(f.ach))f.ach=[];
+ if(!f.wear||typeof f.wear!=='object')f.wear={};
+ if(!f.st||typeof f.st!=='object')f.st={n:0,last:''};
+ if(!Array.isArray(f.pets))f.pets=[];f.pets=f.pets.filter(id=>BR[id]);
+ if(!Array.isArray(f.outfits))f.outfits=[];
+ if(!f.tr||typeof f.tr!=='object')f.tr={};
+ if(!f.dk||typeof f.dk!=='object')f.dk={};
+}
+const dayKey=(d=new Date())=>d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
+function today(){const k=dayKey();if(S.fun.dk.d!==k)S.fun.dk={d:k};return S.fun.dk}
+function cnt(k,n=1){const c=S.fun.c;c[k]=(+c[k]||0)+n;return c[k]}
+function addXP(n){if(!n)return;const lv0=lvOf(S.xp);S.xp+=n;renderLvl(lv0)}
+/* stars from repeatable fun are capped per day so quests stay the main way to earn them */
+function dayStars(k,n,cap){const d=today(),u=+d[k]||0,g=Math.max(0,Math.min(n,cap-u));d[k]=u+g;if(g)addStars(g);return g}
+const inRoom=()=>$('#game').hidden&&$('#map').hidden;
+const anyModal=()=>$$('.modal').some(m=>!m.hidden);
+const MEDAL=(on=true)=>`<svg class="md" viewBox="0 0 40 40" aria-hidden="true"><path d="M12 2h6l3 11h-6zM28 2h-6l-3 11h6z" fill="${on?'#b81c18':'#9a9aa4'}"/><circle cx="20" cy="25" r="13" fill="${on?RED:'#c4c4cc'}"/><circle cx="20" cy="25" r="9.5" fill="none" stroke="#fff" stroke-width="1.6" opacity=".7"/><path d="M20 18.2l2 4.1 4.5.6-3.3 3.1.8 4.5-4-2.1-4 2.1.8-4.5-3.3-3.1 4.5-.6z" fill="#fff"/></svg>`;
+
+/* ---------- badges ---------- */
+const ACH=[
+ {id:'pats',n:'Gentle Hands',d:'Tap, rub or hold your pets 50 times',k:'touch',g:50},
+ {id:'belly',n:'Belly Rub Boss',d:'Give 15 long belly rubs',k:'belly',g:15},
+ {id:'boop',n:'Snoot Booper',d:'Boop a nose 20 times',k:'boop',g:20},
+ {id:'chef',n:'Little Chef',d:'Serve 10 meals',k:'feed',g:10},
+ {id:'splash',n:'Splash Star',d:'Give 5 baths',k:'bath',g:5},
+ {id:'fetch',n:'Fetch Champion',d:'Catch the ball 15 times',k:'ball',g:15},
+ {id:'combo',n:'Combo Master',d:'Reach a x15 touch combo',k:'bestCombo',g:15},
+ {id:'wish',n:'Wish Granter',d:'Grant 10 pet wishes',k:'wish',g:10},
+ {id:'trick',n:'Trick Teacher',d:'Try all 7 tricks',k:'trickKinds',g:7},
+ {id:'show',n:'Show Stopper',d:'Perform 40 tricks',k:'trick',g:40},
+ {id:'style',n:'Style Icon',d:'Try 5 different outfits',k:'outfits',g:5},
+ {id:'squad',n:'Whole Squad',d:'Play with all 11 pets',k:'pets',g:11},
+ {id:'st3',n:'Three in a Row',d:'Collect the daily treat 3 days running',k:'bestStreak',g:3},
+ {id:'st7',n:'Week of Kindness',d:'Collect the daily treat 7 days running',k:'bestStreak',g:7},
+ {id:'pop',n:'Pop Pro',d:'Score 120 in Paw Pop',k:'bestPop',g:120},
+ {id:'snack',n:'Safe Snacker',d:'Score 40 in Snack Catch',k:'bestSnack',g:40},
+ {id:'quest',n:'Story Hero',d:'Win 10 story quests',k:'quests',g:10}
+];
+function achVal(a){const f=S.fun;if(a.k==='quests')return S.done.length;if(a.k==='pets')return f.pets.length;if(a.k==='trickKinds')return Object.keys(f.tr).length;if(a.k==='outfits')return f.outfits.length;return +f.c[a.k]||0}
+let achQ=0,achT=0;
+function checkAch(){
+ if(!S.fun)return;const f=S.fun;let n=0;
+ for(const a of ACH){if(f.ach.includes(a.id)||achVal(a)<a.g)continue;f.ach.push(a.id);n++;
+  const at=Math.max(now(),achQ)+(n>1?2900:0);achQ=at+2900;
+  setTimeout(()=>{addStars(3);sfx('win',{v:.35})||SND.star&&SND.star();vib([20,40,20]);toast(`<span style="display:inline-flex;align-items:center;gap:8px"><span style="width:26px;height:26px;display:inline-block">${MEDAL()}</span>Badge: ${esc(a.n)}! +3 Kindness Stars</span>`,2800)},at-now()+200)}
+ if(n){save();pushSoon()}
+}
+function checkAchSoon(){clearTimeout(achT);achT=setTimeout(checkAch,700)}
+
+/* ---------- touch combos ---------- */
+const CB={n:0,t:0,h:0};
+function combo(){
+ const T=now(),el=$('#combo');CB.n=T-CB.t<1700?CB.n+1:1;CB.t=T;
+ const c=S.fun.c;if(CB.n>(+c.bestCombo||0))c.bestCombo=CB.n;
+ if(CB.n>=3){el.innerHTML=`<b>x${CB.n}</b>combo`;el.classList.toggle('hot',CB.n>=10);el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop');el.hidden=false}
+ clearTimeout(CB.h);CB.h=setTimeout(()=>{el.hidden=true;if(CB.n>=5)say(pick(['That was fun!','Again, again!','Best friend ever!']),1300)},1800);
+ if(CB.n%5===0){sparks(6);sfx('sparkle',{v:.3});vib([10,30,10])}
+ if(CB.n%10===0){
+  A.jump={t0:T,dur:820,h:58};expr('laugh',1300);A.wagUntil=T+2000;spinPet(800);
+  const g=dayStars('cb',1,8);fxText('Super combo!');if(g)toast(STAR_SVG+' Super combo! +1 Kindness Star',1900)}
+}
+function fxText(t){const d=document.createElement('div');d.className='trickfx';d.textContent=t;stage.append(d);setTimeout(()=>d.remove(),1150)}
+
+/* ---------- events from care, touch and quests ---------- */
+function funEv(k,z){
+ if(!S.fun||!pet)return;
+ if(k==='tap'||k==='rub'||k==='hold'){cnt('touch');if(k==='rub'&&z==='belly')cnt('belly');if(k==='tap'&&z==='nose')cnt('boop');combo()}
+ else if(k==='feed'||k==='bath'||k==='ball'||k==='trick')cnt(k);
+ wishCheck(k,z);checkAchSoon();save();
+}
+
+/* ---------- wishes: the pet asks for something; do it in time for a reward ---------- */
+const WI={
+ heart:'<path d="M12 21S1 14 1 7a5.5 5.5 0 0 1 11-2 5.5 5.5 0 0 1 11 2c0 7-11 14-11 14z" fill="#fff"/>',
+ hand:'<path d="M7 13V6.5a1.6 1.6 0 0 1 3.2 0V11V4.6a1.6 1.6 0 0 1 3.2 0V11V5.6a1.6 1.6 0 0 1 3.2 0V12V8.6a1.6 1.6 0 0 1 3.2 0V15c0 4-3 7-7 7s-5.5-2-7.5-5l-2-3.2a1.6 1.6 0 0 1 2.7-1.7z" fill="#fff"/>',
+ ear:'<path d="M8 22c-2 0-3-1.5-3-3 0-3 3-4 3-8a7 7 0 0 1 14 0c0 4-3 5-4 8-1 2.5-2 3-4 3" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><path d="M11 11a4 4 0 0 1 8 0c0 2-2 3-2 5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>',
+ nose:'<path d="M4 9c0-3 4-4 8-4s8 1 8 4c0 4-4 9-8 9s-8-5-8-9z" fill="#fff"/><ellipse cx="9" cy="10" rx="1.6" ry="2" fill="#E52521"/><ellipse cx="15" cy="10" rx="1.6" ry="2" fill="#E52521"/>',
+ paw:'<ellipse cx="12" cy="16" rx="5.6" ry="4.6" fill="#fff"/><circle cx="5.2" cy="10.6" r="2.4" fill="#fff"/><circle cx="9.2" cy="6.4" r="2.4" fill="#fff"/><circle cx="14.8" cy="6.4" r="2.4" fill="#fff"/><circle cx="18.8" cy="10.6" r="2.4" fill="#fff"/>',
+ bowl:'<path d="M2 11h20a10 8 0 0 1-20 0z" fill="#fff"/><path d="M5 10c2-4 12-4 14 0" fill="none" stroke="#fff" stroke-width="2"/><rect x="8" y="19" width="8" height="2.6" rx="1.3" fill="#fff"/>',
+ suds:'<circle cx="9" cy="14" r="6" fill="none" stroke="#fff" stroke-width="2.4"/><circle cx="17.5" cy="8" r="3.8" fill="none" stroke="#fff" stroke-width="2.2"/><circle cx="18" cy="18.5" r="2.4" fill="#fff"/>',
+ ball:'<circle cx="12" cy="12" r="9.5" fill="#fff"/><path d="M4 9c5 1 9 5 10 12M20 15c-5-1-9-5-10-12" stroke="#E52521" stroke-width="1.8" fill="none"/>',
+ star:'<path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z" fill="#fff"/>'
+};
+const WISHES=[
+ {k:'rub',z:'belly',t:'Rub my belly!',h:'Rub the belly with your finger',ic:'heart'},
+ {k:'rub',z:'head',t:'Scratch my head?',h:'Rub the top of the head',ic:'hand'},
+ {k:'rub',z:'ear',t:'Ear rubs, please!',h:'Rub an ear gently',ic:'ear'},
+ {k:'tap',z:'nose',t:'Boop my nose!',h:'Tap the nose',ic:'nose'},
+ {k:'tap',z:'paw',t:'High five?',h:'Tap a front paw',ic:'paw'},
+ {k:'feed',t:'I\'m hungry!',h:'Tap here to serve a meal',ic:'bowl',act:()=>feed(),m:'hun'},
+ {k:'bath',t:'Bath time?',h:'Tap here, then scrub',ic:'suds',act:()=>bathe(),m:'cln'},
+ {k:'ball',t:'Throw the ball!',h:'Tap here, then flick the ball',ic:'ball',act:()=>play()},
+ {k:'trick',t:'Watch my trick!',h:'Tap here to pick a trick',ic:'star',act:()=>openTricks()}
+];
+const WISH_MS=20000;
+let W=null,wNext=now()+14000,wLast='';
+function wishOK(){return pet&&S.starter&&!asleep()&&!busy&&!BATH&&!BALL&&inRoom()&&!document.hidden&&!anyModal()&&$('#feedTray').hidden&&$('#trickTray').hidden&&!talking&&now()-lastTouch>2500}
+function pickWish(){
+ const m=M();
+ const pool=WISHES.filter(w=>w.t!==wLast).map(w=>{let wt=1;if(w.m){const v=m[w.m];wt=v<45?5:v<70?1.2:v<88?.4:0}if(w.k==='ball'||w.k==='trick')wt=1.1;return[w,wt]}).filter(x=>x[1]>0);
+ let r=Math.random()*pool.reduce((s,x)=>s+x[1],0);for(const[w,wt]of pool){if((r-=wt)<=0)return w}return pool[0][0];
+}
+function wishPos(){
+ const el=$('#wish');if(!el||el.hidden||!P)return;const r=stage.getBoundingClientRect();
+ let[x,y]=sp(200+AR.hrx*.62,AR.hy-AR.hry*.95);
+ const w=el.offsetWidth||170,h=el.offsetHeight||56;
+ x=clamp(x,8,r.width-w-8);y=clamp(y-h-6,54,Math.max(54,r.height-h-120));
+ el.style.left=x+'px';el.style.top=y+'px';
+}
+function showWish(){
+ const w=pickWish(),el=$('#wish');W={w,t0:now()};wLast=w.t;
+ el.innerHTML=`<span class="wi"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${WI[w.ic]}</svg><svg class="wr" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22"/></svg></span><span class="wt">${esc(w.t)}<small>${w.act?'Tap me':'Wish: +2 stars'}</small></span>`;
+ el.setAttribute('aria-label',pet.name+' wishes: '+w.t+'. '+w.h+'.');
+ el.className='wish';el.hidden=false;el.style.setProperty('--wt',WISH_MS/1000+'s');void el.offsetWidth;el.classList.add('run');wishPos();
+ sfx('click',{v:.3})||tone(990,.09,{v:.12});voice(.05,true);expr('happy',900);A.wagUntil=now()+900;
+}
+function hideWish(cls){const el=$('#wish');if(!W)return;W=null;el.classList.add(cls);setTimeout(()=>{if(!W)el.hidden=true},520);wNext=now()+rnd(22000,40000)}
+function wishTick(){
+ renderFunDot();
+ if(W){if(now()-W.t0>WISH_MS){const w=W.w;hideWish('gone');if(!asleep()&&inRoom()){expr('sad',1200);say(w.k==='feed'?'My tummy is still rumbling...':'Oh well, maybe later.',1500)}}else wishPos();return}
+ if(now()>wNext&&wishOK())showWish();
+}
+function wishCheck(k,z){
+ if(!W||W.w.k!==k)return;if(W.w.z&&W.w.z!==z)return;
+ const w=W.w;hideWish('done');cnt('wish');
+ const g=dayStars('wishS',2,24);addXP(10);
+ setTimeout(()=>{hearts(6);sparks(6);SND.star&&SND.star();vib([15,30,15]);fxText('Wish granted!');toast(g?STAR_SVG+' Wish granted! +'+g+' Kindness Stars, +10 XP':'Wish granted! +10 XP',2200)},k==='feed'?200:350);
+ save();pushSoon();
+}
+$('#wish').addEventListener('click',e=>{
+ e.stopPropagation();if(!W)return;ac();const w=W.w;
+ if(w.act){w.act();return}
+ say(w.h+'!',1600);const g=P&&$(`[data-z="${w.z}"]`,P.svg);if(g){g.classList.remove('glow');void g.getBBox;g.classList.add('glow');setTimeout(()=>g.classList.remove('glow'),3100)}
+});
+$('#wish').addEventListener('pointerdown',e=>e.stopPropagation());
+setInterval(wishTick,500);
+
+/* ---------- tricks ---------- */
+const TRICKS=[['sit','Sit'],['spin','Spin'],['jump','Jump'],['five','High five'],['speak','Speak'],['roll','Roll over'],['dance','Dance']];
+let trickUntil=0;
+function openTricks(){
+ if(bedBlock())return;if(BATH||busy)return;ac();const tr=$('#trickTray');
+ if(!tr.hidden){closeTricks();return}
+ $('#feedTray').hidden=true;
+ const d=today();
+ tr.innerHTML=TRICKS.map(([k,n],i)=>`<button class="btn ${i===0?'red':'ghost'}" data-trick="${k}">${n}${d['t_'+k]?'':' <span class="n">+1</span>'}</button>`).join('');
+ tr.hidden=false;$('#trickBtn').setAttribute('aria-expanded','true');tr.querySelector('button').focus();say('Pick a trick!',1200);
+}
+function closeTricks(){$('#trickTray').hidden=true;$('#trickBtn').setAttribute('aria-expanded','false')}
+function svgOrigin(x,y){const s=P.svg,r=s.getBoundingClientRect(),st=stage.getBoundingClientRect(),[px,py]=sp(x,y);return(px+st.left-r.left)+'px '+(py+st.top-r.top)+'px'}
+function spinPet(ms=900){if(!P)return;P.svg.style.transformOrigin=svgOrigin(200,300);P.svg.animate([{transform:'perspective(900px) rotateY(0deg)'},{transform:'perspective(900px) rotateY(360deg)'}],{duration:ms,easing:'cubic-bezier(.45,0,.2,1)'})}
+const SPEAK={dog:['Woof woof!','Bhow bhow!','Arf!'],cat:['Meow!','Mrrow?','Meeoww!'],bigcat:['Grrraah!','Rrrumble...']};
+function doTrick(k){
+ if(bedBlock())return;if(BATH||busy||!P)return;const T=now();if(T<trickUntil)return;ac();lastTouch=T;
+ const sv=P.svg;let dur=1100;
+ if(k==='sit'){sv.style.transformOrigin=svgOrigin(200,405);sv.animate([{transform:'none'},{transform:'translateY(2%) scale(1.04,.9)',offset:.25},{transform:'translateY(2%) scale(1.04,.9)',offset:.8},{transform:'none'}],{duration:1200,easing:'ease-in-out'});expr('happy',1300);voice(.3,true);say(pick(['Sitting nicely!','Good '+(pet.kind==='dog'?'dog':pet.kind==='cat'?'cat':'friend')+', right?','Sit! Done.']),1300);dur=1250}
+ else if(k==='spin'){spinPet(950);sfx('whoosh',{v:.35})||SND.whoosh();A.wagUntil=T+1500;say('Wheee!',1100);dur=1000}
+ else if(k==='jump'){A.jump={t0:T,dur:950,h:96};boing();expr('happy',1100);say('Boing!',1000);dur=1000}
+ else if(k==='five'){if(pet.kind==='dog')A.paw={side:'R',t0:T,dur:1100,ang:150};else A.swat={t0:T,dur:700,side:'R'};setTimeout(()=>{sfx('clap',{v:.5})||SND.clap&&SND.clap()},380);expr('happy',1200);say('High five!',1100);dur=1150}
+ else if(k==='speak'){voice(0);voice(.32,true);expr(pet.kind==='bigcat'?'surprised':'laugh',1000);say(pick(SPEAK[pet.kind]||SPEAK.dog),1200);dur=1200}
+ else if(k==='roll'){sv.style.transformOrigin=svgOrigin(200,300);sv.animate([{transform:'none'},{transform:'translateX(-7%) rotate(-180deg) scale(.92)',offset:.5},{transform:'rotate(-360deg)'}],{duration:1300,easing:'ease-in-out'});sfx('whoosh',{v:.3});setTimeout(()=>{expr('laugh',900)},1000);say('Roll over!',1300);dur=1350}
+ else if(k==='dance'){sv.style.transformOrigin=svgOrigin(200,405);const kf=[];for(let i=0;i<=8;i++)kf.push({transform:`rotate(${i===0||i===8?0:(i%2?-9:9)}deg) translateY(${i%2?-3:0}%)`});sv.animate(kf,{duration:1800,easing:'ease-in-out'});sfx('beat',{v:.45});A.wagUntil=T+2000;if(pet.kind==='dog')A.pantUntil=T+1800;expr('happy',1900);setTimeout(()=>voice(0,true),900);say('Dance time!',1500);dur=1850}
+ trickUntil=T+dur;fxText((TRICKS.find(t=>t[0]===k)||[0,''])[1]+'!');vib(15);
+ setTimeout(()=>{hearts(3);add('hap',3);const f=S.fun;f.tr[k]=(+f.tr[k]||0)+1;
+  const d=today();if(!d['t_'+k]){d['t_'+k]=1;addStars(1);toast(STAR_SVG+' New trick today: +1 Kindness Star',1800);const b=$(`#trickTray [data-trick="${k}"] .n`);b&&b.remove()}
+  funEv('trick')},dur-200);
+}
+$('#trickTray').addEventListener('click',e=>{const b=e.target.closest('[data-trick]');if(b)doTrick(b.dataset.trick)});
+$('#trickBtn').onclick=openTricks;
+/* any other button in the red bar closes the tricks tray */
+$('nav.acts').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&b.id!=='trickBtn')closeTricks()},true);
+
+/* ---------- dress up: one outfit per pet, drawn inside the head so it moves with it ---------- */
+const OUTFITS=[['none','None'],['safa','Red safa'],['cap','Cap'],['party','Party hat'],['gajra','Flower crown'],['bow','Bow'],['shades','Sunglasses'],['crown','Kindness crown']];
+function accSVG(id,b){
+ const a=(b||pet).art,cx=200,hy=a.hy,rx=a.hrx,ry=a.hry,top=hy-ry,R=RED,D='#b81c18';
+ const ey=hy-(a.hound?ry*.18:ry*.1),ex=rx*(a.hound?.42:.4);const f=n=>n.toFixed(1);
+ if(id==='safa'){const W=rx*1.32,by=top+ry*.36,tt=top-ry*.34;
+  return `<g class="acc"><path d="M${f(cx-W/2)} ${f(by)}C${f(cx-W/2)} ${f(tt+ry*.05)} ${f(cx-W*.2)} ${f(tt)} ${f(cx)} ${f(tt)}C${f(cx+W*.2)} ${f(tt)} ${f(cx+W/2)} ${f(tt+ry*.05)} ${f(cx+W/2)} ${f(by)}Z" fill="${R}"/>`+
+  [.25,.5,.75].map(t=>`<path d="M${f(cx-W/2+W*t*.3)} ${f(by-ry*.02)}Q${f(cx)} ${f(by-ry*(.12+t*.42))} ${f(cx+W/2-W*(1-t)*.15)} ${f(tt+ry*(.1+t*.42))}" fill="none" stroke="#fff" stroke-width="${f(rx*.045)}" opacity=".75" stroke-linecap="round"/>`).join('')+
+  `<ellipse cx="${cx}" cy="${f(by)}" rx="${f(W/2+1)}" ry="${f(ry*.11)}" fill="${D}"/><path d="M${f(cx+W*.18)} ${f(tt+ry*.08)}c${f(rx*.05)} ${f(-ry*.5)} ${f(rx*.42)} ${f(-ry*.55)} ${f(rx*.5)} ${f(-ry*.3)}c${f(-rx*.2)} ${f(ry*.02)} ${f(-rx*.32)} ${f(ry*.16)} ${f(-rx*.5)} ${f(ry*.3)}z" fill="#fff" stroke="#c4c4cc" stroke-width="1.5"/><circle cx="${cx}" cy="${f(by-ry*.12)}" r="${f(rx*.085)}" fill="#fff"/><circle cx="${cx}" cy="${f(by-ry*.12)}" r="${f(rx*.045)}" fill="${D}"/></g>`}
+ if(id==='cap'){const W=rx*1.08,by=top+ry*.3,tt=top-ry*.26;
+  return `<g class="acc"><path d="M${f(cx-W/2)} ${f(by)}C${f(cx-W/2)} ${f(tt)} ${f(cx+W/2)} ${f(tt)} ${f(cx+W/2)} ${f(by)}Z" fill="${R}"/><path d="M${f(cx)} ${f(tt+ry*.13)}V${f(by)}M${f(cx-W*.28)} ${f(tt+ry*.3)}Q${f(cx-W*.2)} ${f(by-ry*.2)} ${f(cx-W*.24)} ${f(by)}M${f(cx+W*.28)} ${f(tt+ry*.3)}Q${f(cx+W*.2)} ${f(by-ry*.2)} ${f(cx+W*.24)} ${f(by)}" stroke="${D}" stroke-width="2" fill="none"/><path d="M${f(cx-W*.55)} ${f(by)}Q${f(cx)} ${f(by+ry*.26)} ${f(cx+W*.55)} ${f(by)}Q${f(cx)} ${f(by+ry*.08)} ${f(cx-W*.55)} ${f(by)}Z" fill="${D}"/><circle cx="${cx}" cy="${f(tt+ry*.11)}" r="${f(rx*.07)}" fill="#fff"/><g transform="translate(${f(cx-W*.16)} ${f(by-ry*.36)}) scale(${f(rx/150)})" fill="#fff"><ellipse cx="12" cy="16" rx="5.6" ry="4.6"/><circle cx="5.2" cy="10.6" r="2.4"/><circle cx="9.2" cy="6.4" r="2.4"/><circle cx="14.8" cy="6.4" r="2.4"/><circle cx="18.8" cy="10.6" r="2.4"/></g></g>`}
+ if(id==='party'){const L=[cx-rx*.3,top+ry*.18],Rt=[cx+rx*.24,top+ry*.26],Ap=[cx+rx*.12,top-ry*.78];const lp=(p,q,t)=>[p[0]+(q[0]-p[0])*t,p[1]+(q[1]-p[1])*t];
+  const band=(t0,t1)=>{const a1=lp(L,Ap,t0),a2=lp(Rt,Ap,t0),b1=lp(L,Ap,t1),b2=lp(Rt,Ap,t1);return `<path d="M${f(a1[0])} ${f(a1[1])}L${f(a2[0])} ${f(a2[1])}L${f(b2[0])} ${f(b2[1])}L${f(b1[0])} ${f(b1[1])}Z" fill="#fff"/>`};
+  return `<g class="acc"><path d="M${f(L[0])} ${f(L[1])}L${f(Ap[0])} ${f(Ap[1])}L${f(Rt[0])} ${f(Rt[1])}Z" fill="${R}"/>${band(.22,.34)}${band(.55,.66)}<path d="M${f(L[0])} ${f(L[1])}Q${f(cx)} ${f(top+ry*.32)} ${f(Rt[0])} ${f(Rt[1])}" stroke="${D}" stroke-width="${f(rx*.06)}" fill="none" stroke-linecap="round"/><circle cx="${f(Ap[0])}" cy="${f(Ap[1])}" r="${f(rx*.11)}" fill="#fff" stroke="#c4c4cc" stroke-width="1.5"/></g>`}
+ if(id==='gajra'){let s='';const n=9;for(let i=0;i<n;i++){const th=Math.PI*(.13+.74*i/(n-1)),x=cx-rx*.86*Math.cos(th),y=hy-ry*.9*Math.sin(th)+ry*.06,r=rx*.085;
+   s+=`<g transform="translate(${f(x)} ${f(y)})">${[0,72,144,216,288].map(d=>`<circle cx="${f(Math.cos(d*Math.PI/180)*r)}" cy="${f(Math.sin(d*Math.PI/180)*r)}" r="${f(r*.72)}" fill="#fff" stroke="#c4c4cc" stroke-width="1"/>`).join('')}<circle r="${f(r*.5)}" fill="${i%2?R:D}"/></g>`}
+  return `<g class="acc"><path d="M${f(cx-rx*.86*Math.cos(Math.PI*.13))} ${f(hy-ry*.9*Math.sin(Math.PI*.13)+ry*.06)}A${f(rx*.86)} ${f(ry*.9)} 0 0 1 ${f(cx+rx*.86*Math.cos(Math.PI*.13))} ${f(hy-ry*.9*Math.sin(Math.PI*.13)+ry*.06)}" fill="none" stroke="#8f8f96" stroke-width="2"/>${s}</g>`}
+ if(id==='bow'){const x=cx+rx*.5,y=top+ry*.2,s=rx*.3;
+  return `<g class="acc" transform="translate(${f(x)} ${f(y)}) rotate(18)"><path d="M0 0L${f(-s)} ${f(-s*.62)}Q${f(-s*1.2)} 0 ${f(-s)} ${f(s*.62)}Z" fill="${R}"/><path d="M0 0L${f(s)} ${f(-s*.62)}Q${f(s*1.2)} 0 ${f(s)} ${f(s*.62)}Z" fill="${R}"/><circle cx="${f(-s*.6)}" cy="${f(-s*.1)}" r="${f(s*.12)}" fill="#fff"/><circle cx="${f(-s*.45)}" cy="${f(s*.3)}" r="${f(s*.09)}" fill="#fff"/><circle cx="${f(s*.6)}" cy="${f(-s*.1)}" r="${f(s*.12)}" fill="#fff"/><circle cx="${f(s*.45)}" cy="${f(s*.3)}" r="${f(s*.09)}" fill="#fff"/><rect x="${f(-s*.22)}" y="${f(-s*.3)}" width="${f(s*.44)}" height="${f(s*.6)}" rx="${f(s*.15)}" fill="${D}"/></g>`}
+ if(id==='shades'){const w=rx*.46,h=ry*.32,y=ey-h*.45;
+  const lens=x=>`<rect x="${f(x-w/2)}" y="${f(y)}" width="${f(w)}" height="${f(h)}" rx="${f(h*.42)}" fill="#2a2a30" stroke="${R}" stroke-width="${f(rx*.045)}"/><path d="M${f(x-w*.28)} ${f(y+h*.72)}L${f(x-w*.02)} ${f(y+h*.2)}" stroke="#fff" stroke-width="${f(rx*.035)}" stroke-linecap="round" opacity=".7"/>`;
+  return `<g class="acc">${lens(cx-ex)}${lens(cx+ex)}<path d="M${f(cx-ex+w/2)} ${f(y+h*.3)}Q${f(cx)} ${f(y)} ${f(cx+ex-w/2)} ${f(y+h*.3)}" stroke="${R}" stroke-width="${f(rx*.045)}" fill="none"/><path d="M${f(cx-ex-w/2)} ${f(y+h*.3)}L${f(cx-rx*.92)} ${f(y+h*.05)}M${f(cx+ex+w/2)} ${f(y+h*.3)}L${f(cx+rx*.92)} ${f(y+h*.05)}" stroke="${R}" stroke-width="${f(rx*.04)}" stroke-linecap="round"/></g>`}
+ if(id==='crown'){const W=rx*.9,by=top+ry*.22,h=ry*.42;const p=[[-.5,0],[-.5,-1],[-.25,-.45],[0,-1.15],[.25,-.45],[.5,-1],[.5,0]].map(([u,v])=>f(cx+u*W)+' '+f(by+v*h)).join('L');
+  return `<g class="acc"><path d="M${p}Z" fill="#fff" stroke="#c4c4cc" stroke-width="2" stroke-linejoin="round"/><rect x="${f(cx-W/2)}" y="${f(by-h*.18)}" width="${f(W)}" height="${f(h*.22)}" fill="${R}"/>${[-.5,0,.5].map(u=>`<circle cx="${f(cx+u*W)}" cy="${f(by-h*(u?1:1.15))}" r="${f(rx*.05)}" fill="${R}"/>`).join('')}<path d="M${f(cx)} ${f(by-h*.62)}l${f(rx*.05)} ${f(rx*.07)} ${f(-rx*.05)} ${f(rx*.07)} ${f(-rx*.05)} ${f(-rx*.07)}z" fill="${R}"/></g>`}
+ return '';
+}
+function funMount(){
+ if(!S.fun||!P)return;const f=S.fun;
+ $$('.acc',P.head).forEach(g=>g.remove());
+ const id=f.wear[pet.id];if(id&&id!=='none'){const g=document.createElementNS(NS,'g');g.innerHTML=accSVG(id);const a=g.firstElementChild;a&&P.head.append(a)}
+ if(!f.pets.includes(pet.id)){f.pets.push(pet.id);checkAchSoon()}
+}
+const dressImg={};
+function renderDress(){
+ const cur=S.fun.wear[pet.id]||'none';$('#dressP').textContent='Pick an outfit for '+pet.name+'. Each pet keeps its own look.';
+ $('#dressBody').innerHTML=OUTFITS.map(([id,n])=>{const k=pet.id+id;if(!dressImg[k])dressImg[k]='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(petSVG(pet,'dz'+k,{extra:id==='none'?'':accSVG(id)}));
+  return `<button type="button" data-out="${id}" aria-pressed="${id===cur}"><img src="${dressImg[k]}" alt="">${n}</button>`}).join('');
+}
+function openDress(){if(!pet)return;closeAllM();renderDress();openM('dressM')}
+$('#dressBody').addEventListener('click',e=>{const b=e.target.closest('[data-out]');if(!b)return;const id=b.dataset.out,f=S.fun;f.wear[pet.id]=id;
+ if(id!=='none'&&!f.outfits.includes(id))f.outfits.push(id);funMount();renderDress();save();pushSoon();checkAchSoon();
+ $$('#dressBody button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.out===id));$(`#dressBody [data-out="${id}"]`).focus();
+ if(id!=='none'&&!asleep()){expr('happy',1400);A.wagUntil=now()+1500;sparks(5);sfx('sparkle',{v:.3});say(pick(['How do I look?','So stylish!','Picture time!']),1400)}});
+
+/* ---------- daily treat with a streak ---------- */
+const DAILY=[3,4,5,6,8,10,15];
+function streak(){const s=S.fun.st,td=dayKey(),y=dayKey(new Date(Date.now()-864e5));const got=s.last===td;return{got,n:got?s.n:(s.last===y?s.n+1:1)}}
+function renderDaily(){
+ const{got,n}=streak(),i=(n-1)%7,base=n-1-i;
+ $('#dailyBody').innerHTML=`<div class="dailyBig">${got?'Day <b>'+n+'</b> collected. See you tomorrow!':'Day <b>'+n+'</b> of your streak'}</div><div class="days">${DAILY.map((v,j)=>`<div class="dy${j<i||(j===i&&got)?' got':j===i?' now':''}"><span>Day ${base+j+1}</span>${STAR_SVG.replace('#fff',j===i&&!got?'#fff':RED)}<b>+${v}</b></div>`).join('')}</div>${got?'<button class="btn ghost" data-close style="width:100%">Close</button>':`<button class="btn red" id="dailyGo" style="width:100%">Collect +${DAILY[i]} Kindness Stars</button>`}`;
+ const g=$('#dailyGo');if(g)g.onclick=claimDaily;
+}
+function claimDaily(){
+ const{got,n}=streak();if(got)return;const s=S.fun.st,v=DAILY[(n-1)%7];s.n=n;s.last=dayKey();if(n>(+S.fun.c.bestStreak||0))S.fun.c.bestStreak=n;
+ addStars(v);save();pushSoon();renderDaily();renderFunDot();
+ SND.star&&SND.star();setTimeout(()=>sfx('sparkle',{v:.35}),250);vib([20,40,20,40]);
+ setTimeout(()=>{closeM($('#dailyM'));if(!asleep()){hearts(8);sparks(10);A.jump={t0:now(),dur:800,h:50};expr('laugh',1400);voice(0);say(n>1?n+' days in a row! Thank you!':'A treat? For me? Yay!',2000)}toast(STAR_SVG+' Daily treat: +'+v+' Kindness Stars',2600);checkAchSoon()},700);
+}
+function openDaily(){closeAllM();renderDaily();openM('dailyM')}
+function renderFunDot(){const d=$('#funDot');if(d)d.hidden=!S.fun||streak().got||!S.starter}
+
+/* ---------- Fun Zone sheet ---------- */
+const FZI={
+ gift:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"><rect x="3.5" y="9" width="17" height="11.5" rx="2"/><path d="M2.5 9h19M12 9v11.5"/><path d="M12 9c-1.5-4-6-4.6-6-2.2S9.8 9 12 9zm0 0c1.5-4 6-4.6 6-2.2S14.2 9 12 9z" fill="#fff"/></svg>',
+ pop:'<svg viewBox="0 0 24 24"><circle cx="9" cy="14" r="6.5" fill="none" stroke="#fff" stroke-width="2.2"/><circle cx="17.5" cy="7.5" r="4" fill="#fff"/><circle cx="18.5" cy="17.5" r="2.4" fill="none" stroke="#fff" stroke-width="2"/><path d="M6.5 12a3 3 0 0 1 2.5-1.8" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>',
+ snack:'<svg viewBox="0 0 24 24"><path d="M5 9.5a2.3 2.3 0 1 1 2.2-3.4l9.6 0a2.3 2.3 0 1 1 2.2 3.4 2.3 2.3 0 1 1-2.2 3.4H7.2A2.3 2.3 0 1 1 5 9.5z" fill="#fff" transform="rotate(-20 12 9.5)"/><path d="M8 21l4-5 4 5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+ dress:'<svg viewBox="0 0 24 24"><path d="M4 14C4 7 8 3.5 12 3.5S20 7 20 14z" fill="#fff"/><path d="M2 14.5h20" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><circle cx="12" cy="3.6" r="1.8" fill="#fff"/><path d="M7 19h10" stroke="#fff" stroke-width="2.2" stroke-linecap="round" opacity=".6"/></svg>',
+ trick:'<svg viewBox="0 0 24 24"><path d="M4 15a8.5 8.5 0 0 1 14.5-6.5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><path d="M20 4l-.5 5.6-5.3-1.6z" fill="#fff"/><ellipse cx="12" cy="18" rx="3.4" ry="2.8" fill="#fff"/><circle cx="7.6" cy="14.6" r="1.6" fill="#fff"/><circle cx="10.1" cy="12.4" r="1.6" fill="#fff"/><circle cx="13.9" cy="12.4" r="1.6" fill="#fff"/><circle cx="16.4" cy="14.6" r="1.6" fill="#fff"/></svg>'
+};
+function closeAllM(){$$('.modal').forEach(m=>{if(!m.hidden&&m.id!=='starterM')m.hidden=true})}
+function renderFun(){
+ const f=S.fun,{got,n}=streak(),c=f.c,got_=f.ach.length;
+ const row=(ic,t,s,btn,hot)=>`<div class="fzrow${hot?' hot':''}"><span class="fi">${FZI[ic]}</span><span class="ft"><b>${t}</b><span>${s}</span></span>${btn}</div>`;
+ $('#fzBody').innerHTML=
+  `<h3>Every day</h3>`+row('gift','Daily treat',got?'Collected. Day '+n+' streak.':'Day '+n+' treat: +'+DAILY[(n-1)%7]+' stars',`<button class="btn ${got?'ghost':'red'}" data-fz="daily">${got?'View':'Collect'}</button>`,!got)+
+  `<h3>Mini-games</h3>`+row('pop','Paw Pop','Pop bubbles for 30 seconds. Best: '+(+c.bestPop||0),'<button class="btn red" data-fz="pop">Play</button>')+
+  row('snack','Snack Catch','Catch safe snacks with '+esc(pet.name)+'. Best: '+(+c.bestSnack||0),'<button class="btn red" data-fz="snack">Play</button>')+
+  `<h3>With ${esc(pet.name)}</h3>`+row('dress','Dress up','Safa, caps, crowns, sunglasses and more','<button class="btn ghost" data-fz="dress">Dress up</button>')+
+  row('trick','Tricks','Tricks tried: '+Object.keys(f.tr).length+' of 7','<button class="btn ghost" data-fz="tricks">Tricks</button>')+
+  `<h3>Badges: ${got_} of ${ACH.length}</h3><div class="achg">${ACH.map(a=>{const v=Math.min(a.g,achVal(a)),on=f.ach.includes(a.id);return `<div class="ach ${on?'got':'lock'}">${MEDAL(on)}<span><b>${esc(a.n)}</b><span>${esc(a.d)}</span><span class="pb" aria-hidden="true"><i style="width:${Math.round(v/a.g*100)}%"></i></span><span>${on?'Earned':v+' / '+a.g}</span></span></div>`}).join('')}</div>`+
+  `<button class="btn ghost" data-close style="width:100%;margin-top:14px">Back to ${esc(pet.name)}</button>`;
+}
+function openFun(){if(!S.fun)return;ac();closeTricks();$('#feedTray').hidden=true;renderFun();openM('funM')}
+$('#funBtn').onclick=openFun;$('#funBtn').addEventListener('pointerdown',e=>e.stopPropagation());
+$('#fzBody').addEventListener('click',e=>{const b=e.target.closest('[data-fz]');if(!b)return;const k=b.dataset.fz;
+ if(k==='daily')openDaily();else if(k==='dress')openDress();else if(k==='tricks'){closeM($('#funM'));setTimeout(openTricks,60)}
+ else if(k==='pop'){closeAllM();startMini('Paw Pop',MG_POP)}
+ else if(k==='snack'){if(bedBlock())return;closeAllM();startMini('Snack Catch with '+pet.name,MG_SNACK)}});
+
+/* ---------- mini-games run in the same full-screen panel as quests ---------- */
+function startMini(title,g){
+ ac();loopOff(true);GAME&&GAME.stop&&GAME.stop();GQ=null;$('#feedTray').hidden=true;closeTricks();
+ $('#game').hidden=false;$('#gend').hidden=true;GB.innerHTML='';$('#gTitle').textContent=title;$('#gTime').hidden=true;
+ GAME=g;g.start();cancelAnimationFrame(graf);glast=now();graf=requestAnimationFrame(gloop);
+}
+function miniEnd(g,k,sc){
+ const f=S.fun,bk=k==='pop'?'bestPop':'bestSnack',best=+f.c[bk]||0,nb=sc>best;if(nb)f.c[bk]=sc;
+ const want=Math.min(8,Math.floor(sc/(k==='pop'?15:5))),st=dayStars('mg',want,30),xp=Math.min(60,Math.round(sc/2));addXP(xp);save();pushSoon();
+ if(sc>0){SND.win&&SND.win();vib([30,40,30])}else SND.lose&&SND.lose();
+ const cap=want>st;
+ $('#endc').innerHTML=`<div class="stamp">${nb&&best?'New best!':sc?'Nice!':'Oops!'}</div><h2>${k==='pop'?'Paw Pop':'Snack Catch'}</h2><p class="best">Score ${sc} · Best ${Math.max(sc,best)}</p><div class="rw">${st?`<span class="chip">${STAR_SVG}+${st} Kindness Stars</span>`:''}${xp?`<span>+${xp} XP</span>`:''}</div>${cap?'<p class="best">You have collected today\'s mini-game stars. Quests still pay stars.</p>':''}${k==='snack'?'<q>Chocolate, grapes and onions can make dogs and cats very sick. Share safe treats like a plain biscuit, apple without seeds or cucumber.</q>':'<q>'+esc(pet.name)+' cheered for every pop.</q>'}<div class="bt"><button class="btn red" id="eAgain">Play again</button><button class="btn ghost" id="eMap">Back to ${esc(pet.name)}</button></div>`;
+ $('#gend').hidden=false;
+ $('#eAgain').onclick=()=>startMini($('#gTitle').textContent,g);$('#eMap').onclick=()=>{closeGame();setTimeout(()=>{if(!asleep()){hearts(4);expr('happy',1200);voice(0,true)}},200)};
+ $('#eAgain').focus();checkAchSoon();
+}
+const PAWI='<svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="16" rx="5.6" ry="4.6" fill="F"/><circle cx="5.2" cy="10.6" r="2.4" fill="F"/><circle cx="9.2" cy="6.4" r="2.4" fill="F"/><circle cx="14.8" cy="6.4" r="2.4" fill="F"/><circle cx="18.8" cy="10.6" r="2.4" fill="F"/></svg>';
+const BUBI={paw:PAWI.replace(/F/g,RED),red:PAWI.replace(/F/g,'#fff'),star:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z" fill="#fff"/></svg>',cloud:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 16a4 4 0 0 1 .4-8 5 5 0 0 1 9.4 1.3A3.4 3.4 0 0 1 17 16z" fill="#fff"/><path d="M9 18.5l-1 2.5M13 18.5l-1 2.5M17 18.5l-1 2.5" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>'};
+const MG_POP=Object.assign(Object.create(ENG_BASE),{
+ start(){this.init({});this.t=30;this.sc=0;this.cb=0;this.cbT=0;this.sp=.2;this.items=[];
+  GB.innerHTML='<div class="pop-f" id="popF"><div class="pop-hud"><b id="popS">0</b><span id="popC"></span></div><div id="ghint"></div></div>';this.f=$('#popF');setTime(this.t);
+  const hit=e=>{const b=e.target.closest('.bub');if(!b)return;e.preventDefault();this.hit(b)};
+  this.on(this.f,'pointerdown',hit);this.on(this.f,'click',e=>{if(e.detail===0)hit(e)});
+  this.hint('Pop the bubbles! Red ones are worth more, stars the most. Skip the grey rain clouds.',3800)},
+ spawn(){const r=this.f.getBoundingClientRect(),p=Math.random(),ty=p<.07?'star':p<.3?'red':p<.43?'cloud':'paw',sz=ty==='star'?58:Math.round(rnd(64,84));
+  const el=document.createElement('button');el.type='button';el.className='bub '+ty;el.setAttribute('aria-label',{star:'Star bubble, 5 points',red:'Red bubble, 3 points',paw:'Paw bubble, 1 point',cloud:'Rain cloud, do not pop'}[ty]);
+  el.style.width=el.style.height=sz+'px';el.innerHTML=BUBI[ty];this.f.append(el);
+  const lvl=(30-this.t)/30;this.items.push({el,x:rnd(6,Math.max(8,r.width-sz-6)),y:r.height+4,vy:-(rnd(85,130)+lvl*110)*(ty==='star'?1.45:ty==='red'?1.15:1),sz,ty,ph:rnd(0,6),amp:rnd(8,26)})},
+ update(dt){if(this.over)return;this.t-=dt;setTime(this.t);if(this.t<=0)return this.end();
+  this.sp-=dt;if(this.sp<=0){this.sp=Math.max(.26,.7-(30-this.t)*.015);this.spawn();if(this.t<20&&Math.random()<.3)this.spawn()}
+  for(const it of this.items){it.y+=it.vy*dt;it.ph+=dt*2.2;it.el.style.transform=`translate(${(it.x+Math.sin(it.ph)*it.amp).toFixed(1)}px,${it.y.toFixed(1)}px)`}
+  this.items=this.items.filter(it=>{if(it.y<-it.sz-8){it.el.remove();return false}return true});
+  if(this.cb&&now()-this.cbT>950){this.cb=0;$('#popC').textContent=''}},
+ pts(it,t,neg){const d=document.createElement('div');d.className='pts'+(neg?' neg':'');d.textContent=t;const m=it.el.style.transform.match(/translate\(([-\d.]+)px,\s*([-\d.]+)px/);d.style.left=((m?+m[1]:it.x)+it.sz/2-14)+'px';d.style.top=((m?+m[2]:it.y)+it.sz/3)+'px';this.f.append(d);setTimeout(()=>d.remove(),820)},
+ hit(b){const it=this.items.find(i=>i.el===b);if(!it||this.over)return;this.items=this.items.filter(i=>i!==it);
+  if(it.ty==='cloud'){this.sc=Math.max(0,this.sc-5);this.cb=0;$('#popC').textContent='';this.pts(it,'-5',true);sfx('lose',{v:.25})||noise(.2,{f:300,v:.2});vib(45);b.classList.add('boom')}
+  else{const T=now();this.cb=T-this.cbT<950?Math.min(this.cb+1,12):1;this.cbT=T;const mult=this.cb>=8?3:this.cb>=4?2:1,v=(it.ty==='star'?5:it.ty==='red'?3:1)*mult;this.sc+=v;this.pts(it,'+'+v);
+   sfx('pop',{v:.45,r:it.ty==='paw'?1:1.15})||tone(660+this.cb*40,.08,{v:.15});vib(8);$('#popC').textContent=mult>1?'x'+mult+' combo':'';b.classList.add('popped')}
+  $('#popS').textContent=this.sc;setTimeout(()=>b.remove(),300)},
+ end(){if(this.over)return;this.over=true;$('#gTime').textContent='0s';this.items.forEach(i=>i.el.classList.add('popped'));this.later(()=>miniEnd(this,'pop',this.sc),500)},
+ stop(){this.kill()}
+});
+/* snack art, 48x48: safe ones are biscuit, apple slice, cucumber; unsafe ones are chocolate, grapes, onion */
+const SNACKS={
+ bone:{good:1,n:'Biscuit',v:1,svg:'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><g transform="rotate(-25 24 24)"><path d="M9 19a5 5 0 1 1 6-4h18a5 5 0 1 1 6 4 5 5 0 1 1-6 4H15a5 5 0 1 1-6-4z" transform="translate(0 6)" fill="#f2ece4" stroke="#b9ab98" stroke-width="2.2"/></g></svg>'},
+ apple:{good:1,n:'Apple slice',v:2,svg:'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><path d="M6 20h36a18 16 0 0 1-36 0z" fill="#E52521"/><path d="M10 20h28a14 12 0 0 1-28 0z" fill="#fbf3ea"/><path d="M24 20v-6" stroke="#6b4a33" stroke-width="2.6" stroke-linecap="round"/></svg>'},
+ cuke:{good:1,n:'Cucumber',v:1,svg:'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><circle cx="24" cy="24" r="17" fill="#4f7a45"/><circle cx="24" cy="24" r="14" fill="#dfeccd"/><g fill="#b7cf9c">'+[0,60,120,180,240,300].map(d=>`<ellipse cx="${(24+Math.cos(d*Math.PI/180)*6.5).toFixed(1)}" cy="${(24+Math.sin(d*Math.PI/180)*6.5).toFixed(1)}" rx="1.6" ry="2.6" transform="rotate(${d+90} ${(24+Math.cos(d*Math.PI/180)*6.5).toFixed(1)} ${(24+Math.sin(d*Math.PI/180)*6.5).toFixed(1)})"/>`).join('')+'</g></svg>'},
+ choc:{good:0,n:'Chocolate',fact:'Chocolate is poisonous for dogs and cats!',svg:'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><rect x="9" y="6" width="30" height="36" rx="3" fill="#5a3426"/><path d="M9 18h30M9 30h30M24 6v36" stroke="#3e2219" stroke-width="2.4"/><path d="M9 28l30-12v26H9z" fill="#E52521"/><path d="M9 34l30-12" stroke="#fff" stroke-width="2" opacity=".8"/></svg>'},
+ grape:{good:0,n:'Grapes',fact:'Grapes and raisins can hurt a pet\'s kidneys!',svg:'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><path d="M24 8c0-3 3-5 6-5" stroke="#6b4a33" stroke-width="2.6" fill="none" stroke-linecap="round"/><g fill="#6d3b7a" stroke="#4e2659" stroke-width="1.4">'+[[17,14],[27,14],[12,23],[22,23],[32,23],[17,32],[27,32],[22,41]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="6"/>`).join('')+'</g></svg>'},
+ onion:{good:0,n:'Onion',fact:'Onions and garlic are unsafe for pets!',svg:'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><path d="M24 6c-1 6-15 10-15 23a15 13 0 0 0 30 0C39 16 25 12 24 6z" fill="#d8c3d9" stroke="#a487a8" stroke-width="2"/><path d="M24 12c-4 6-8 11-8 18M24 12c4 6 8 11 8 18M24 12v26" stroke="#a487a8" stroke-width="1.6" fill="none"/><path d="M20 44l4-4 4 4" stroke="#8a8f84" stroke-width="2" fill="none"/></svg>'}
+};
+const MG_SNACK=Object.assign(Object.create(ENG_BASE),{
+ start(){this.init({});this.canvas();this.t=30;this.sc=0;this.lives=3;this.items=[];this.sp=.4;this.px=this.W/2;this.tx=this.px;this.flash=0;this.msg='';this.msgT=0;this.bounce=0;this.face=1;this.pet=petImg(pet);
+  this.cols=getComputedStyle(document.documentElement);
+  const mv=e=>{const r=this.cv.getBoundingClientRect();this.tx=e.clientX-r.left};
+  this.on(this.cv,'pointerdown',e=>{e.preventDefault();mv(e)});this.on(this.cv,'pointermove',e=>{if(e.pointerType!=='mouse'||e.buttons)mv(e)});
+  this.on(document,'keydown',e=>{if(e.key==='ArrowLeft'){this.tx-=70;e.preventDefault()}if(e.key==='ArrowRight'){this.tx+=70;e.preventDefault()}});
+  this.cv.style.touchAction='none';this.cv.setAttribute('aria-label','Snack Catch. Drag or use the arrow keys to move '+pet.name+'.');
+  setTime(this.t);this.hint('Drag to move '+pet.name+'. Catch biscuits, apple and cucumber. Chocolate, grapes and onions are unsafe for pets, so dodge them!',4600)},
+ spawn(){const lvl=(30-this.t)/30,bad=Math.random()<.3+lvl*.12,keys=Object.keys(SNACKS).filter(k=>!SNACKS[k].good===bad),k=pick(keys),s=SNACKS[k];
+  this.items.push({k,s,x:rnd(30,Math.max(32,this.W-30)),y:-30,vy:rnd(130,180)+lvl*150,rot:rnd(-1,1),vr:rnd(-2,2),im:imgOf('snack_'+k,s.svg)})},
+ ps(){return Math.min(150,Math.max(96,this.W*.28))},
+ update(dt){if(this.over)return;this.t-=dt;setTime(this.t);if(this.t<=0)return this.end();
+  this.sp-=dt;if(this.sp<=0){this.sp=Math.max(.42,.85-(30-this.t)*.014);this.spawn()}
+  const ps=this.ps();this.tx=clamp(this.tx,ps*.35,this.W-ps*.35);const ox=this.px;this.px+=(this.tx-this.px)*Math.min(1,dt*14);if(Math.abs(this.px-ox)>.5)this.face=this.px>ox?1:-1;
+  this.bounce=Math.max(0,this.bounce-dt*3);this.flash=Math.max(0,this.flash-dt*2.5);if(this.msgT>0)this.msgT-=dt;
+  const top=this.H-ps*.82;
+  for(const it of this.items){it.y+=it.vy*dt;it.rot+=it.vr*dt;
+   if(!it.done&&it.y>top&&it.y<top+ps*.4&&Math.abs(it.x-this.px)<ps*.42){it.done=1;
+    if(it.s.good){this.sc+=it.s.v;this.bounce=1;sfx('pop',{v:.4})||tone(720,.07,{v:.14});vib(10);if(Math.random()<.25)chirp();this.pop=[it.x,it.y,'+'+it.s.v,.8]}
+    else{this.lives--;this.flash=1;this.msg=it.s.fact;this.msgT=2.2;sfx('lose',{v:.3})||noise(.25,{f:260,v:.2});vib([40,30,40]);this.pop=[it.x,it.y,'Unsafe!',.9];if(this.lives<=0){this.later(()=>this.end(),400)}}}}
+  this.items=this.items.filter(it=>!it.done&&it.y<this.H+40);if(this.pop){this.pop[3]-=dt;if(this.pop[3]<=0)this.pop=null}},
+ draw(){const c=this.cx,W=this.W,H=this.H,ps=this.ps(),cs=this.cols;
+  c.clearRect(0,0,W,H);c.fillStyle=cs.getPropertyValue('--soft')||'#F4F4F6';c.fillRect(0,0,W,H);
+  c.fillStyle=RED;c.globalAlpha=.08;for(let i=0;i<6;i++){c.beginPath();c.arc((i*173)%W,(i*97)%H*.7+20,40+i*6,0,7);c.fill()}c.globalAlpha=1;
+  c.fillStyle=cs.getPropertyValue('--line')||'#D9D9E0';c.fillRect(0,H-14,W,14);
+  for(const it of this.items){if(!it.im.complete)continue;c.save();c.translate(it.x,it.y);c.rotate(it.rot);c.drawImage(it.im,-24,-24,48,48);c.restore()}
+  const im=this.pet,h=ps*1.075,sq=1+this.bounce*.08;
+  if(im.complete&&im.naturalWidth){c.save();c.translate(this.px,H-8);c.scale(this.face*sq,1/sq);c.drawImage(im,-ps/2,-h,ps,h);c.restore()}
+  if(this.flash){c.fillStyle=`rgba(229,37,33,${(this.flash*.22).toFixed(3)})`;c.fillRect(0,0,W,H)}
+  c.font='900 30px system-ui,sans-serif';c.textAlign='left';c.fillStyle=RED;c.fillText(String(this.sc),14,40);
+  for(let i=0;i<3;i++){c.save();c.translate(W-30-i*30,20);c.scale(1.05,1.05);c.fillStyle=i<this.lives?RED:'#c4c4cc';c.beginPath();c.moveTo(12,21);c.bezierCurveTo(1,14,1,7,1,7);c.bezierCurveTo(1,1,9,0,12,5);c.bezierCurveTo(15,0,23,1,23,7);c.bezierCurveTo(23,7,23,14,12,21);c.fill();c.restore()}
+  if(this.pop){c.font='900 22px system-ui,sans-serif';c.textAlign='center';c.fillStyle=this.pop[2]==='Unsafe!'?'#4a4a52':RED;c.globalAlpha=Math.min(1,this.pop[3]*2);c.fillText(this.pop[2],this.pop[0],this.pop[1]-30-(1-this.pop[3])*30);c.globalAlpha=1}
+  if(this.msgT>0){c.font='800 16px system-ui,sans-serif';c.textAlign='center';const tw=Math.min(W-24,c.measureText(this.msg).width+28);c.fillStyle='rgba(255,255,255,.95)';c.beginPath();c.roundRect?c.roundRect(W/2-tw/2,64,tw,40,20):c.rect(W/2-tw/2,64,tw,40);c.fill();c.fillStyle=RED;c.fillText(this.msg,W/2,90,W-36)}
+ },
+ end(){if(this.over)return;this.over=true;$('#gTime').textContent='0s';this.later(()=>miniEnd(this,'snack',this.sc),450)},
+ stop(){this.kill()}
+});
+
+/* ---------- start-up ---------- */
+function funBoot(){
+ funNorm();
+ if(ALL_PETS_OPEN){
+  const hp=$('#petHp');if(hp)hp.textContent='Every friend is open to play right now. Pick anyone!';
+  const st=$('#stP');if(st)st.textContent='Pick who you start the story with. Every other friend is open to play too.';
+  const hu=$('#helpUnl');if(hu)hu.textContent='All 11 animals are open to play right now. Tap Switch Pet to meet them.';
+ }
+ renderFunDot();
+ let tries=0;const t=setInterval(()=>{tries++;if(!(ACCT.checked||tries>24))return;clearInterval(t);funLater()},500);
+}
+function funLater(){
+ funNorm();funMount();renderFunDot();const f=S.fun;
+ const ready=()=>S.starter&&inRoom()&&!anyModal();
+ const go=()=>{
+  if(!ready()){setTimeout(go,4000);return}
+  if(ALL_PETS_OPEN&&!f.allNote){f.allNote=1;save();toast('All 11 pets are open to play right now! Tap Switch Pet to meet them.',4200);const s=$('#switchBtn');s.classList.add('pulse');setTimeout(()=>s.classList.remove('pulse'),6200);setTimeout(go,4600);return}
+  if(!streak().got&&guideSeen())openDaily();
+ };
+ setTimeout(go,1200);
+ checkAchSoon();
+}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)renderFunDot()});
+
 /* ---------- boot ---------- */
 function start(d){
  load(d);
@@ -6972,6 +7489,7 @@ function start(d){
  if(!S.starter)openStarter();else maybeGuide();
  bedTick();
  acctInit();
+ funBoot();
 }
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 
