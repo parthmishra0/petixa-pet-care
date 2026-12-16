@@ -452,25 +452,106 @@ nav.acts button{font-size:12.5px}
 .endc .best{margin:2px 0 0;color:var(--mute);font-weight:800}
 @media (prefers-reduced-motion:reduce){.stage .funpill .dot,.days .dy.now,#switchBtn.pulse,#petWrap g.glow{animation:none}.wish.run .wr circle{animation-timing-function:steps(20)}}
 
+/* ===== game HUD (Dec 16) ===== */
+#app{position:relative}
+.vh{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important;margin:0!important}
+:root{--hudT:calc(max(8px,env(safe-area-inset-top)) + 60px)}
+.hud{position:absolute;left:0;right:0;top:0;z-index:7;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:max(8px,env(safe-area-inset-top)) 10px 0;pointer-events:none}
+.hud>*{pointer-events:auto}
+.pcard{display:flex;align-items:center;min-width:0;flex:0 1 auto}
+#lvl{position:relative;z-index:1;flex:none;width:48px;height:48px;padding:0;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#fff calc(var(--xp,0)*1%),rgba(255,255,255,.38) 0);box-shadow:0 3px 10px rgba(0,0,0,.22)}
+#lvl::before{content:"";position:absolute;inset:4px;border-radius:50%;background:var(--red)}
+#lvl b{position:relative;color:#fff;font-size:20px;font-weight:900;line-height:1}
+#lvl::after{content:"LV";position:absolute;bottom:-5px;left:50%;transform:translateX(-50%);background:#fff;color:var(--red);font-size:9px;font-weight:900;letter-spacing:.06em;padding:1px 5px;border-radius:99px;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.namep{margin-left:-14px;display:flex;align-items:center;gap:6px;min-height:42px;padding:3px 12px 3px 20px;border-radius:0 99px 99px 0;background:var(--card);box-shadow:0 3px 10px rgba(0,0,0,.18);text-align:left;max-width:160px}
+.namep .nm{display:block;line-height:1.05;min-width:0}
+.namep b{display:block;font-size:16px;font-weight:900;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.namep .nm span{display:block;font-size:11px;font-weight:800;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.namep .sw2{flex:none;color:var(--red)}
+.hr{display:flex;align-items:center;gap:8px;flex:none}
+.hud .stars{min-height:38px;font-size:17px;box-shadow:0 3px 10px rgba(229,37,33,.35)}
+.hud .stars span{display:none!important}
+.menub{position:relative;width:44px;height:44px;border-radius:50%;background:var(--card);color:var(--red);display:grid;place-items:center;box-shadow:0 3px 10px rgba(0,0,0,.18)}
+.menub .dot,.rb .dot{position:absolute;right:0;top:0;width:12px;height:12px;border-radius:50%;background:var(--red);box-shadow:0 0 0 2.5px #fff}
+.menub .dot[hidden],.rb .dot[hidden]{display:none}
+#stats{position:absolute;left:10px;top:calc(var(--hudT) + 16px);z-index:6;display:flex;flex-direction:column;gap:12px;padding:0;grid-template-columns:none;pointer-events:none}
+#stats .st{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px}
+#stats .ring{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--red) calc(var(--v,0)*1%),rgba(255,255,255,.55) 0);box-shadow:0 3px 10px rgba(0,0,0,.2)}
+#stats .ic{width:38px;height:38px;border-radius:50%;background:var(--card);display:grid;place-items:center}
+#stats .ic svg{width:22px;height:22px}
+#stats .v{font-size:11.5px;font-weight:900;color:#fff;line-height:1;text-shadow:0 1px 3px rgba(0,0,0,.75),0 0 2px rgba(0,0,0,.5)}
+#stats .st.low .ring{animation:lowp 1s ease-in-out infinite}
+@keyframes lowp{50%{transform:scale(1.1);box-shadow:0 0 0 4px rgba(229,37,33,.45),0 3px 10px rgba(0,0,0,.2)}}
+.rail{position:absolute;right:10px;top:calc(var(--hudT) + 16px);z-index:6;display:flex;flex-direction:column;gap:10px}
+.rb{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;width:62px}
+.rb .ic{position:relative;width:54px;height:54px;border-radius:50%;background:var(--red);display:grid;place-items:center;box-shadow:0 0 0 3px #fff,0 5px 0 3px var(--red2),0 8px 16px rgba(0,0,0,.25);transition:transform .12s,box-shadow .12s}
+.rb .ic svg{width:28px;height:28px;position:static}
+.rb .rl{font-size:11.5px;font-weight:900;color:#fff;line-height:1.05;text-align:center;text-shadow:0 1px 3px rgba(0,0,0,.8),0 0 2px rgba(0,0,0,.6);margin-top:4px}
+.rb:active .ic{transform:translateY(4px);box-shadow:0 0 0 3px #fff,0 1px 0 3px var(--red2),0 3px 8px rgba(0,0,0,.25)}
+.rb .dot{right:2px;top:-2px;background:#fff;box-shadow:0 0 0 3px var(--red);animation:fdot 1.6s ease-in-out infinite}
+#talkBtn{min-height:0;padding:0;font-size:inherit;box-shadow:none;border-radius:0}
+#talkBtn .ring,#talkBtn .ring2{inset:-8px;border-radius:50%}
+#talkBtn #wave{width:40px;height:22px}
+#talkBtn.rec .ic{background:var(--red2)}
+.stage{min-height:200px}
+nav.acts{position:relative;z-index:6;grid-template-columns:repeat(5,minmax(0,1fr));background:var(--card);border-radius:26px 26px 0 0;margin-top:-22px;padding:12px 4px max(10px,env(safe-area-inset-bottom));box-shadow:0 -6px 22px rgba(0,0,0,.16)}
+nav.acts button{color:var(--ink);font-size:12.5px;font-weight:900;gap:8px;min-height:74px;padding:2px 0}
+nav.acts .ic{width:52px;height:52px;background:#fff;box-shadow:0 0 0 3px var(--red),0 5px 0 3px var(--red2),0 8px 14px rgba(0,0,0,.18);transition:transform .12s,box-shadow .12s}
+nav.acts .ic svg{width:30px;height:30px}
+nav.acts button:active .ic{transform:translateY(4px);box-shadow:0 0 0 3px var(--red),0 1px 0 3px var(--red2),0 3px 6px rgba(0,0,0,.18)}
+nav.acts button:focus-visible{outline-color:var(--red)}
+@media(max-width:370px){nav.acts button{font-size:11.5px}nav.acts .ic{width:46px;height:46px}nav.acts .ic svg{width:26px;height:26px}.rb .ic{width:48px;height:48px}#stats .ring{width:44px;height:44px}#stats .ic{width:34px;height:34px}.namep{max-width:130px}}
+.stage .say,.stage .prog,.stage .bedpill{top:calc(var(--hudT) + 6px)}
+.stage .hint{bottom:30px;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.75)}
+.stage .combo{top:calc(var(--hudT) + 210px)}
+.stage .tray,.stage #mic{bottom:32px}
+.stage #mic{z-index:8}
+.stage .tray{z-index:8}
+body.bedtime #talkBtn .ic,body.bedtime #mapBtn .ic{opacity:.55}
+/* menu */
+.mbrand{display:flex;align-items:center;gap:10px}
+.mbrand h2{font-size:21px!important}
+#menuM .acct{margin:0 0 12px;padding:10px 8px 10px 14px}
+#menuM .mnote{margin:0 0 12px;padding:10px 14px;background:var(--soft);border-radius:14px;font-size:14px;font-weight:800}
+.mrow{display:flex;align-items:center;gap:12px;width:100%;text-align:left;min-height:62px;padding:8px 4px;border-top:1px solid var(--line)}
+.mrow .ic{width:42px;height:42px;border-radius:12px;background:var(--red);color:#fff;display:grid;place-items:center;font-weight:900;font-size:22px;flex:none}
+.mrow .ic svg{color:#fff}
+.mrow .tx{flex:1;font-weight:900;font-size:16px;line-height:1.2}
+.mrow .tx small{display:block;font-weight:700;color:var(--mute);font-size:13px}
+.mrow[hidden]{display:none}
+.mrow.when.pre .tx small{color:var(--red)}
+/* one-by-one tips */
+#tips{position:fixed;inset:0;z-index:45}
+#tips .hole{position:fixed;border-radius:24px;box-shadow:0 0 0 200vmax rgba(14,14,18,.62);pointer-events:none}
+#tips .hole::after{content:"";position:absolute;inset:-6px;border-radius:inherit;border:3px solid #fff;animation:tipr 1.4s ease-in-out infinite}
+@keyframes tipr{50%{inset:-12px;opacity:.35}}
+#tips .card{position:fixed;left:50%;width:min(330px,calc(100% - 28px));transform:translateX(-50%);background:var(--card);color:var(--ink);border-radius:22px;padding:16px 16px 12px;box-shadow:0 14px 40px rgba(0,0,0,.35);animation:tipin .3s cubic-bezier(.2,1.5,.4,1)}
+@keyframes tipin{from{transform:translateX(-50%) scale(.85);opacity:0}}
+#tips .card p{margin:0 0 12px;font-size:17px;font-weight:800;line-height:1.3}
+#tips .row{display:flex;align-items:center;gap:8px}
+#tips .n{flex:1;font-size:13px;font-weight:900;color:var(--red)}
+#tips .row .btn{min-height:44px}
+@media (prefers-reduced-motion:reduce){#tips .hole{transition:none}#tips .hole::after,#tips .card,#stats .st.low .ring,.rb .dot{animation:none}}
 </style>
 </head>
 <body>
 <div id="app">
-  <header class="top">
-    <div class="brand">
-      <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="9" fill="#E52521"/><g fill="#fff"><ellipse cx="15" cy="19" rx="6" ry="5"/><circle cx="8.5" cy="12.5" r="2.4"/><circle cx="12.5" cy="8.6" r="2.4"/><circle cx="17.5" cy="8.6" r="2.4"/><circle cx="21.5" cy="12.5" r="2.4"/></g></svg>
-      <div>Petixa<small>Pet Care</small></div>
+  <div class="hud" id="hud">
+    <div class="pcard">
+      <div class="lvl" id="lvl" role="img" aria-label="Level 1"><b id="lvN">1</b><div class="bar vh" role="progressbar" aria-label="XP to next level"><i id="xpBar" style="width:0%"></i></div><span id="xpT" class="vh">0 / 50 XP</span></div>
+      <button class="namep" id="switchBtn" aria-label="Switch pet"><span class="nm"><b id="petName">Sheru</b><span id="petBreed">Indie dog</span></span><svg class="sw2" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg></button>
     </div>
-    <div class="stars" id="stars" role="status" aria-label="Kindness Stars"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg><b id="starN">0</b><span>Kindness Stars</span></div>
-    <button class="care" id="careBtn">Real Pet Care</button>
-  </header>
-  <div class="lvl" id="lvl"><b id="lvN">Level 1</b><div class="bar" role="progressbar" aria-label="XP to next level"><i id="xpBar" style="width:0%"></i></div><span id="xpT">0 / 50 XP</span><button class="hbtn" id="helpBtn" aria-label="How to play">?</button></div>
-  <div class="petbar">
-    <div class="nm"><b id="petName">Sheru</b><span id="petBreed">Indie dog</span></div>
-    <button class="btn out" id="switchBtn"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg>Switch Pet</button>
+    <div class="hr">
+      <div class="stars" id="stars" role="status" aria-label="Kindness Stars"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg><b id="starN">0</b><span>Kindness Stars</span></div>
+      <button class="menub" id="menuBtn" aria-label="Menu"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><i class="dot" id="menuDot" hidden></i></button>
+    </div>
   </div>
   <div class="stats" id="stats"></div>
-  <div class="acct" id="acct" hidden><span id="acctT"></span><button class="btn red" id="acctB">Sign in</button></div>
+  <div class="rail" id="rail">
+    <button class="rb" id="mapBtn"><span class="ic"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 8l7-3 10 3 7-3v19l-7 3-10-3-7 3z" fill="#fff"/><path d="M11 5v19M21 8v19" stroke="#E52521" stroke-width="2"/><circle cx="16" cy="15" r="3" fill="#E52521"/></svg></span><span class="rl">Quests</span></button>
+    <button class="rb" id="funBtn" type="button" aria-label="Open the Fun Zone"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"><rect x="3.5" y="9" width="17" height="11.5" rx="2"/><path d="M2.5 9h19M12 9v11.5" /><path d="M12 9c-1.5-4-6-4.6-6-2.2S9.8 9 12 9zm0 0c1.5-4 6-4.6 6-2.2S14.2 9 12 9z" fill="#fff"/></svg></span><span class="rl">Fun Zone</span><i class="dot" id="funDot" hidden></i></button>
+    <button class="rb" id="talkBtn" aria-pressed="false"><span class="ic"><span class="ring"></span><span class="ring2"></span><svg class="mic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3" fill="#fff"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg><canvas id="wave" width="80" height="44"></canvas></span><span class="rl" id="talkL">Talk</span></button>
+  </div>
   <div class="stage" id="stage">
     <svg class="bgs" viewBox="0 0 400 430" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
       <rect class="wl" x="-3000" y="-3000" width="6400" height="3396"/>
@@ -506,12 +587,10 @@ nav.acts button{font-size:12.5px}
     <div class="prog" id="prog" hidden><span id="progT">Scrub with your finger</span><div class="bar"><i id="progB" style="width:0%"></i></div></div>
     <div class="tray" id="feedTray" hidden></div>
     <div class="tray tricks" id="trickTray" hidden role="group" aria-label="Tricks"></div>
-    <button class="funpill" id="funBtn" type="button" aria-label="Open the Fun Zone"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"><rect x="3.5" y="9" width="17" height="11.5" rx="2"/><path d="M2.5 9h19M12 9v11.5" /><path d="M12 9c-1.5-4-6-4.6-6-2.2S9.8 9 12 9zm0 0c1.5-4 6-4.6 6-2.2S14.2 9 12 9z" fill="#fff"/></svg>Fun Zone<i class="dot" id="funDot" hidden></i></button>
     <div class="combo" id="combo" hidden aria-hidden="true"></div>
     <button class="wish" id="wish" type="button" hidden></button>
 
     <div class="bedpill" id="bedPill" hidden><svg width="16" height="16" viewBox="0 0 32 32" aria-hidden="true"><path d="M21 5a11 11 0 1 0 6.5 17A9 9 0 0 1 21 5z" fill="currentColor"/></svg><span id="bedPT"></span></div>
-    <button class="when" id="whenChip" type="button" hidden aria-label="Change the time and season in the room"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg><span id="whenT"></span></button>
     <div class="hint" id="hint">Tap, rub or hold your pet anywhere</div>
     <div id="mic" hidden role="alert">
       <h3>I can't hear you yet</h3>
@@ -520,18 +599,25 @@ nav.acts button{font-size:12.5px}
       <button class="close x" id="micX" aria-label="Close message"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     </div>
   </div>
-  <div class="talk">
-    <button class="btn red" id="talkBtn" aria-pressed="false"><span class="ring"></span><span class="ring2"></span><svg class="mic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3" fill="#fff"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg><canvas id="wave" width="128" height="56"></canvas><span id="talkL">Talk to Me</span></button>
-    <button class="btn ghost" id="demoBtn">Demo Voice</button>
-  </div>
   <nav class="acts" aria-label="Care actions">
     <button id="feedBtn"><span class="ic"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 15h24a12 9 0 0 1-24 0z" fill="#E52521"/><path d="M6 15c2-5 18-5 20 0z" fill="#fff" stroke="#E52521" stroke-width="2"/><rect x="11" y="24" width="10" height="3" rx="1.5" fill="#E52521"/></svg></span>Feed</button>
     <button id="batheBtn"><span class="ic"><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="#E52521" stroke-width="2.4"><circle cx="12" cy="18" r="7"/><circle cx="22" cy="11" r="4.5"/><circle cx="23" cy="23" r="3"/><path d="M9 15.5a3.5 3.5 0 0 1 3-2" stroke-linecap="round"/></svg></span>Bathe</button>
     <button id="playBtn"><span class="ic"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="11" fill="#E52521"/><path d="M7 12c6 1 12 7 13 14M25 20c-6-1-12-7-13-14" stroke="#fff" stroke-width="2" fill="none"/></svg></span>Play</button>
     <button id="trickBtn" aria-expanded="false"><span class="ic"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 21a11 11 0 0 1 19-9" fill="none" stroke="#E52521" stroke-width="2.6" stroke-linecap="round"/><path d="M26.5 6.5l-.6 6.6-6.3-1.9z" fill="#E52521"/><ellipse cx="16" cy="23.5" rx="4.2" ry="3.4" fill="#E52521"/><circle cx="10.6" cy="19.2" r="1.9" fill="#E52521"/><circle cx="13.6" cy="16.6" r="1.9" fill="#E52521"/><circle cx="18.4" cy="16.6" r="1.9" fill="#E52521"/><circle cx="21.4" cy="19.2" r="1.9" fill="#E52521"/></svg></span>Tricks</button>
-    <button id="mapBtn"><span class="ic"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 8l7-3 10 3 7-3v19l-7 3-10-3-7 3z" fill="#E52521"/><path d="M11 5v19M21 8v19" stroke="#fff" stroke-width="2"/><circle cx="16" cy="15" r="3" fill="#fff"/></svg></span>Quests</button>
     <button id="bedBtn"><span class="ic"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M21 5a11 11 0 1 0 6.5 17A9 9 0 0 1 21 5z" fill="#E52521"/><circle cx="22" cy="9" r="1.4" fill="#E52521"/><circle cx="26" cy="14" r="1" fill="#E52521"/></svg></span><span id="bedL">Sleep</span></button>
   </nav>
+  <button id="demoBtn" hidden>Demo Voice</button>
+</div>
+
+<div class="modal" id="menuM" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="menuH">
+    <div class="shd"><div class="mbrand"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="9" fill="#E52521"/><g fill="#fff"><ellipse cx="15" cy="19" rx="6" ry="5"/><circle cx="8.5" cy="12.5" r="2.4"/><circle cx="12.5" cy="8.6" r="2.4"/><circle cx="17.5" cy="8.6" r="2.4"/><circle cx="21.5" cy="12.5" r="2.4"/></g></svg><h2 id="menuH">Petixa Pet Squad</h2></div><button class="close" data-close aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="acct" id="acct" hidden><span id="acctT"></span><button class="btn red" id="acctB">Sign in</button></div>
+    <p class="mnote" id="acctOk" hidden>You're signed in, so your progress saves by itself.</p>
+    <button class="mrow" id="helpBtn"><span class="ic">?</span><span class="tx">How to play<small>See the quick tips again</small></span></button>
+    <button class="mrow" id="careBtn"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" fill="#fff"/></svg></span><span class="tx">Real Pet Care<small>Walks, sitting and vet visits from Petixa</small></span></button>
+    <button class="mrow when" id="whenChip" type="button" hidden aria-label="Change the time and season in the room"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg></span><span class="tx">Room time<small id="whenT"></small></span></button>
+  </div>
 </div>
 
 <div class="modal" id="careM" hidden>
@@ -556,49 +642,6 @@ nav.acts button{font-size:12.5px}
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="qH">
     <div class="shd"><div><p id="qCh" style="margin:0;color:var(--red);font-weight:900;font-size:14px"></p><h2 id="qH">Quest</h2></div><button class="close" data-close aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
     <div id="qBody"></div>
-  </div>
-</div>
-
-<div class="modal" id="helpM" hidden>
-  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="helpH">
-    <div class="shd"><div><h2 id="helpH">How to play</h2><p>Look after your pet, finish story quests and collect Kindness Stars.</p></div><button class="close" data-close aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-    <div class="guide">
-      <h3>Care for your pet</h3>
-      <ul>
-        <li><b>Touch:</b> tap, rub, tickle or press and hold the head, cheeks, ears, nose, belly or paws. Each spot gets its own reaction.</li>
-        <li><b>Feed, Bathe and Play:</b> use the red bar at the bottom. To bathe, scrub with your finger. To play, flick the ball.</li>
-        <li><b>Keep the bars full:</b> Happiness, Hunger and Cleanliness slowly drop. A happy pet bounces and wags; a tired one lies down for a nap.</li>
-        <li><b>Bedtime:</b> after 10 minutes of play your pet gets tired and falls asleep for 4 hours. You can also tap Sleep to put it to bed sooner. While it sleeps, care and quests are closed for that pet, and it wakes up rested and happy. Other pets in your squad stay awake.</li>
-        <li><b>Talk to Me:</b> speak, and your pet repeats you in a funny voice. Demo Voice works without a microphone.</li>
-      </ul>
-      <h3>Story quests</h3>
-      <ul>
-        <li>Tap <b>Quests</b> to open the story map: 100 quests in 10 chapters, played in order.</li>
-        <li>The paw dots show how hard a quest is, from 1 to 5.</li>
-        <li id="helpUnl">Finishing quests unlocks new animals for your squad, up to 11 friends.</li>
-      </ul>
-      <h3>How to get more Kindness Stars</h3>
-      <ul>
-        <li><b>Finish quests:</b> every win pays stars and XP, and harder quests pay more.</li>
-        <li><b>Make fewer mistakes:</b> each mistake costs one star, but you always get at least two.</li>
-        <li><b>New quests first:</b> a first win pays full stars. Replaying a quest pays about a third.</li>
-        <li><b>Daily care bonus:</b> feed, bathe and play with your pet on the same day for 5 extra stars.</li>
-        <li><b>Level up:</b> XP from quests raises your level, shown at the top.</li>
-      </ul>
-      <h3>Fun Zone</h3>
-      <ul>
-        <li><b>Wishes:</b> now and then your pet shows a thought bubble, like "Rub my belly!" or "Throw the ball!". Do it before the ring runs out for stars and XP. Tap the bubble for a hint.</li>
-        <li><b>Touch combos:</b> keep tapping and rubbing without stopping. Every 10 in a row is a super combo with a bonus star.</li>
-        <li><b>Tricks:</b> tap Tricks in the red bar and pick Sit, Spin, Jump, High five, Speak, Roll over or Dance. Each new trick you do in a day earns a star.</li>
-        <li><b>Daily treat:</b> open the Fun Zone once a day. Your streak grows each day you come back, and so does the treat.</li>
-        <li><b>Mini-games:</b> Paw Pop and Snack Catch are quick 30 second games that pay stars. Snack Catch teaches which foods are safe for pets.</li>
-        <li><b>Dress up and badges:</b> give every pet its own outfit, and collect badges as you play.</li>
-      </ul>
-      <h3>Saving your progress</h3>
-      <p id="helpSave">You can play right away.</p>
-      <button class="btn red" id="helpSign" hidden>Sign in to save</button>
-      <button class="btn ghost" data-close style="margin-top:10px">Start playing</button>
-    </div>
   </div>
 </div>
 
@@ -6094,7 +6137,7 @@ function renderAcct(){
   $('#acctT').textContent=SITE?'Playing as a guest. Sign in to save your progress.':'Playing as a guest. Progress is kept only until you close this page.';
   $('#acctB').hidden=!SITE}
  const h=$('#helpSave');if(h)h.textContent=ACCT.signedIn?'You are signed in, so your progress saves to your account by itself.':SITE?'You can play without signing in. Guest progress lasts only until you close the tab. Sign in to keep your stars, quests and pets, and carry on later on any device.':'You can play right away. Progress here is kept only until you close the page.';
- const hb=$('#helpSign');if(hb)hb.hidden=!(SITE&&!ACCT.signedIn&&ACCT.checked);
+ const hb=$('#menuDot');if(hb)hb.hidden=!(SITE&&!ACCT.signedIn&&ACCT.checked);const ok=$('#acctOk');if(ok)ok.hidden=!ACCT.signedIn;
 }
 function goSignIn(){try{sessionStorage.setItem(GKEY,JSON.stringify(S))}catch(e){}location.href='/login?next='+encodeURIComponent('/game')}
 
@@ -6181,13 +6224,14 @@ function toast(h,ms=2600){const d=document.createElement('div');d.className='toa
 const hideHint=()=>{const h=$('#hint');if(h)h.style.opacity=0};
 
 /* ---------- stats, stars, level ---------- */
-const STATS=[['hap','Happiness'],['hun','Hunger'],['cln','Cleanliness']];
-$('#stats').innerHTML=STATS.map(([k,l])=>`<div class="st" id="st-${k}"><div class="lb"><span>${l}</span><span class="v">0</span></div><div class="bar" role="progressbar" aria-label="${l}" aria-valuemin="0" aria-valuemax="100"><i></i></div></div>`).join('');
-function renderStats(){if(!pet)return;const m=M();for(const[k]of STATS){const el=$('#st-'+k),v=Math.round(m[k]);$('.v',el).textContent=v+'%';$('i',el).style.width=v+'%';$('.bar',el).setAttribute('aria-valuenow',v);el.classList.toggle('low',v<25)}}
+const STATS=[['hap','Happiness'],['hun','Food'],['cln','Cleanliness']];
+const STIC={hap:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" fill="#E52521"/></svg>',hun:'<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 15h24a12 9 0 0 1-24 0z" fill="#E52521"/><path d="M8 14c2-4 14-4 16 0z" fill="#E52521" opacity=".45"/><rect x="11" y="24" width="10" height="3" rx="1.5" fill="#E52521"/></svg>',cln:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5s-7 7.6-7 12.2a7 7 0 0 0 14 0C19 10.1 12 2.5 12 2.5z" fill="#E52521"/><path d="M9 15a3 3 0 0 0 3 3" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg>'};
+$('#stats').innerHTML=STATS.map(([k,l])=>`<div class="st" id="st-${k}" role="progressbar" aria-label="${l}" aria-valuemin="0" aria-valuemax="100"><span class="ring"><span class="ic">${STIC[k]}</span></span><span class="v">0%</span></div>`).join('');
+function renderStats(){if(!pet)return;const m=M();for(const[k]of STATS){const el=$('#st-'+k),v=Math.round(m[k]);$('.v',el).textContent=v+'%';el.style.setProperty('--v',v);el.setAttribute('aria-valuenow',v);el.classList.toggle('low',v<25)}}
 function add(k,v){const m=M();m[k]=clamp(m[k]+v);renderStats();save()}
 function renderStars(bump){$('#starN').textContent=S.stars;$('#stars').setAttribute('aria-label',S.stars+' Kindness Stars');if(bump){const s=$('#stars');s.classList.add('bump');setTimeout(()=>s.classList.remove('bump'),250)}}
 function addStars(n){S.stars+=n;renderStars(true);save();pushSoon()}
-function renderLvl(prevLv){const l=lvOf(S.xp),a=xpFor(l),b=xpFor(l+1);$('#lvN').textContent='Level '+l;$('#xpBar').style.width=((S.xp-a)/(b-a)*100).toFixed(1)+'%';$('#xpT').textContent=(S.xp-a)+' / '+(b-a)+' XP';$('#lvl').querySelector('.bar').setAttribute('aria-valuenow',Math.round((S.xp-a)/(b-a)*100));
+function renderLvl(prevLv){const l=lvOf(S.xp),a=xpFor(l),b=xpFor(l+1);$('#lvN').textContent=l;$('#lvl').style.setProperty('--xp',((S.xp-a)/(b-a)*100).toFixed(1));$('#lvl').setAttribute('aria-label','Level '+l+', '+(S.xp-a)+' of '+(b-a)+' XP to the next level');$('#xpBar').style.width=((S.xp-a)/(b-a)*100).toFixed(1)+'%';$('#xpT').textContent=(S.xp-a)+' / '+(b-a)+' XP';$('#lvl').querySelector('.bar').setAttribute('aria-valuenow',Math.round((S.xp-a)/(b-a)*100));
  if(prevLv&&l>prevLv){const e=$('#lvl');e.classList.remove('up');void e.offsetWidth;e.classList.add('up');setTimeout(()=>toast('Level up! You reached Level '+l),900)}}
 
 /* ---------- eye and head tracking ---------- */
@@ -6369,12 +6413,12 @@ async function startRec(){
  if(window.MediaRecorder){try{const mr=new MediaRecorder(stream);r.mr=mr;mr.ondataavailable=e=>{if(e.data&&e.data.size)r.chunks.push(e.data)};mr.start(250)}catch(e){r.mr=null}}
  if(!r.mr){const proc=a.createScriptProcessor(4096,1,1),mute=a.createGain();mute.gain.value=0;r.proc=proc;r.mute=mute;proc.onaudioprocess=e=>{const d=e.inputBuffer.getChannelData(0);r.chunks.push(new Float32Array(d));r.len+=d.length};src.connect(proc);proc.connect(mute);mute.connect(a.destination)}
  r.timer=setTimeout(stopRec,6000);
- talkBtn.classList.add('rec');talkBtn.setAttribute('aria-pressed','true');$('#talkL').textContent='Tap to stop';
+ talkBtn.classList.add('rec');talkBtn.setAttribute('aria-pressed','true');$('#talkL').textContent='Stop';
  A.listen=true;say("I'm listening...",2000);
 }
 function stopRec(){
  const r=rec;if(!r)return;rec=null;clearTimeout(r.timer);
- talkBtn.classList.remove('rec');talkBtn.setAttribute('aria-pressed','false');$('#talkL').textContent='Talk to Me';talkBtn.style.removeProperty('--lvl');A.listen=false;
+ talkBtn.classList.remove('rec');talkBtn.setAttribute('aria-pressed','false');$('#talkL').textContent='Talk';talkBtn.style.removeProperty('--lvl');A.listen=false;
  const done=()=>{r.stream.getTracks().forEach(t=>t.stop());try{r.src.disconnect();r.proc&&r.proc.disconnect();r.mute&&r.mute.disconnect()}catch(e){}};
  if(r.mr){r.mr.onstop=async()=>{done();try{const blob=new Blob(r.chunks,{type:r.mr.mimeType||'audio/webm'});const ab=await blob.arrayBuffer();const buf=await new Promise((res,rej)=>{const p=AC.decodeAudioData(ab,res,rej);if(p&&p.then)p.then(res,rej)});playBack(buf.getChannelData(0),buf.sampleRate)}catch(e){say("I couldn't hear that clearly. Try again?")}};try{r.mr.stop()}catch(e){done()}}
  else{done();const all=new Float32Array(r.len);let o=0;for(const c of r.chunks){all.set(c,o);o+=c.length}playBack(all,AC.sampleRate)}
@@ -6564,7 +6608,8 @@ $$('.modal').forEach(m=>{if(m.id==='starterM')return;m.addEventListener('click',
 document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;
  const open=$$('.modal').filter(m=>!m.hidden&&m.id!=='starterM');if(open.length){open.forEach(closeM);return}
  if(!$('#game').hidden){closeGame();return}if(!$('#map').hidden){closeMap();return}if(!$('#feedTray').hidden)$('#feedTray').hidden=true});
-$('#careBtn').onclick=()=>openM('careM');
+$('#careBtn').onclick=()=>{$('#menuM').hidden=true;openM('careM')};
+$('#menuBtn').onclick=()=>{ac();renderAcct();openM('menuM')};
 $('#switchBtn').onclick=()=>{renderPets();openM('petM')};
 
 /* ---------- pet drawer ---------- */
@@ -6647,11 +6692,59 @@ function careDay(k){
  save();
 }
 /* ---------- how to play ---------- */
-function guideSeen(){try{return localStorage.getItem('petixa.guide.seen')==='1'}catch(e){return true}}
-function openGuide(){renderAcct();openM('helpM');try{localStorage.setItem('petixa.guide.seen','1')}catch(e){}}
-function maybeGuide(){if(!guideSeen())setTimeout(openGuide,900)}
-$('#helpBtn').onclick=()=>{ac();openGuide()};
-$('#acctB').onclick=goSignIn;$('#helpSign').onclick=goSignIn;
+const TIPS_KEY='petixa.tips.v2';
+function guideSeen(){try{return localStorage.getItem(TIPS_KEY)==='1'}catch(e){return true}}
+function tipsDone(){try{localStorage.setItem(TIPS_KEY,'1')}catch(e){}}
+function tipSteps(){
+ const nm=pet?pet.name:'your pet',guest=SITE&&ACCT.checked&&!ACCT.signedIn;
+ return[
+  ['pet','Tap, rub or hold '+nm+' anywhere and watch them react.'],
+  ['#stats','These circles show happiness, food and cleanliness. Keep them full.'],
+  ['nav.acts','Feed, bathe, play, do tricks or put '+nm+' to bed from here.'],
+  ['#mapBtn','Play story quests to earn Kindness Stars and meet new pets.'],
+  ['#funBtn','Mini-games, dress-up and a daily treat live in the Fun Zone.'],
+  ['#talkBtn','Tap Talk, say something, and '+nm+' repeats it back.'],
+  ['#menuBtn',guest?'Sign in from the menu to keep your progress.':'Real pet care and these tips again are in the menu.']
+ ];
+}
+function tipRect(sel){
+ if(sel==='pet'){const r=stage.getBoundingClientRect(),dk=$('nav.acts').getBoundingClientRect(),bot=Math.min(r.bottom,dk.top+18);
+  const s=Math.min(r.width,(bot-r.top)/1.07)*.84,w=Math.min(r.width-150,s*.78),hh=Math.min(s*.95,bot-r.top-140);
+  return{left:r.left+(r.width-w)/2,top:bot-hh-6,width:w,height:hh}}
+ const e=$(sel);if(!e)return null;const b=e.getBoundingClientRect();return{left:b.left,top:b.top,width:b.width,height:b.height}
+}
+let TIP=null;
+function startTips(){
+ if(TIP)return;hideHint();closeTricks();$('#feedTray').hidden=true;
+ const steps=tipSteps(),box=document.createElement('div');box.id='tips';box.setAttribute('role','dialog');box.setAttribute('aria-modal','true');box.setAttribute('aria-label','Quick tips');
+ box.innerHTML='<div class="hole"></div><div class="card" aria-live="polite"><p></p><div class="row"><span class="n"></span><button class="btn ghost" data-t="skip">Skip</button><button class="btn red" data-t="next">Next</button></div></div>';
+ document.body.appendChild(box);window.__tipsOn=true;TIP={i:0,steps,box,last:document.activeElement};
+ const show=()=>{
+  const[sel,tx]=TIP.steps[TIP.i],r=tipRect(sel)||{left:innerWidth/2,top:innerHeight/2,width:0,height:0},pad=sel==='pet'?0:8;
+  const hole=$('.hole',box),card=$('.card',box),last=TIP.i===TIP.steps.length-1;
+  Object.assign(hole.style,{left:(r.left-pad)+'px',top:(r.top-pad)+'px',width:(r.width+pad*2)+'px',height:(r.height+pad*2)+'px',borderRadius:sel==='nav.acts'||sel==='pet'?'26px':'999px'});
+  $('p',card).textContent=tx;$('.n',card).textContent=(TIP.i+1)+' of '+TIP.steps.length;
+  const nx=$('[data-t=next]',card);nx.textContent=last?"Let's play!":'Next';$('[data-t=skip]',card).hidden=last;
+  card.style.animation='none';void card.offsetWidth;card.style.animation='';
+  const below=r.top+r.height/2<innerHeight*.5,ch=card.offsetHeight||130;
+  card.style.top=(below?Math.min(innerHeight-ch-12,r.top+r.height+pad+16):Math.max(12,r.top-pad-ch-16))+'px';
+  nx.focus({preventScroll:true});
+ };
+ box.addEventListener('click',e=>{const t=e.target.closest('[data-t]');ac();if(t&&t.dataset.t==='skip')return endTips();if(!e.target.closest('.card')||t)nextTip()});
+ box.addEventListener('pointerdown',e=>e.stopPropagation());
+ TIP.show=show;show();
+}
+function nextTip(){if(!TIP)return;if(TIP.i>=TIP.steps.length-1)return endTips();TIP.i++;TIP.show()}
+function endTips(){
+ if(!TIP)return;TIP.box.remove();const l=TIP.last;TIP=null;window.__tipsOn=false;tipsDone();lastTouch=now();
+ if(l&&l.isConnected&&l.focus)l.focus({preventScroll:true});
+}
+addEventListener('resize',()=>TIP&&TIP.show());
+document.addEventListener('keydown',e=>{if(!TIP)return;if(e.key==='Escape'){e.stopPropagation();endTips()}else if(e.key==='ArrowRight'){nextTip()}},true);
+function openGuide(){startTips()}
+function maybeGuide(){if(guideSeen())return;const go=()=>{if(guideSeen()||TIP)return;if(!pet||!S.starter||anyModal()||!inRoom()){setTimeout(go,1200);return}startTips()};setTimeout(go,900)}
+$('#helpBtn').onclick=()=>{ac();$('#menuM').hidden=true;setTimeout(startTips,120)};
+$('#acctB').onclick=goSignIn;
 window.addEventListener('pagehide',()=>{if(ACCT.signedIn)pushNow(true)});
 
 /* ---------- starter choice ---------- */
@@ -6661,7 +6754,7 @@ function openStarter(){
 }
 $('#starters').addEventListener('click',e=>{const b=e.target.closest('[data-st]');if(!b)return;ac();S.starter=b.dataset.st;if(!S.unl.includes(S.starter))S.unl.push(S.starter);S.active=S.starter;save();mountPet();$('#starterM').hidden=true;
  setTimeout(()=>{voice(0);voice(.25,true);A.wagUntil=now()+2200;hearts(5);say('Hi! I am '+pet.name+'. Let\'s go!',2200)},200);
- setTimeout(()=>guideSeen()?toast('Tap Quests to start the story'):openGuide(),2600)});
+ setTimeout(()=>guideSeen()?toast('Tap Quests to start the story'):maybeGuide(),2600)});
 
 /* ---------- story map ---------- */
 const avail=id=>testOn('testQuests')||id===1||S.done.includes(id)||S.done.includes(id-1);
@@ -7206,7 +7299,7 @@ const WISHES=[
 ];
 const WISH_MS=20000;
 let W=null,wNext=now()+14000,wLast='';
-function wishOK(){return pet&&S.starter&&!asleep()&&!busy&&!BATH&&!BALL&&inRoom()&&!document.hidden&&!anyModal()&&$('#feedTray').hidden&&$('#trickTray').hidden&&!talking&&now()-lastTouch>2500}
+function wishOK(){return pet&&S.starter&&!asleep()&&!busy&&!BATH&&!BALL&&inRoom()&&!document.hidden&&!anyModal()&&!window.__tipsOn&&$('#feedTray').hidden&&$('#trickTray').hidden&&!talking&&now()-lastTouch>2500}
 function pickWish(){
  const m=M();
  const pool=WISHES.filter(w=>w.t!==wLast).map(w=>{let wt=1;if(w.m){const v=m[w.m];wt=v<45?5:v<70?1.2:v<88?.4:0}if(w.k==='ball'||w.k==='trick')wt=1.1;return[w,wt]}).filter(x=>x[1]>0);
@@ -7216,7 +7309,7 @@ function wishPos(){
  const el=$('#wish');if(!el||el.hidden||!P)return;const r=stage.getBoundingClientRect();
  let[x,y]=sp(200+AR.hrx*.62,AR.hy-AR.hry*.95);
  const w=el.offsetWidth||170,h=el.offsetHeight||56;
- x=clamp(x,8,r.width-w-8);y=clamp(y-h-6,54,Math.max(54,r.height-h-120));
+ const hb=Math.max(54,(($('#hud')||stage).getBoundingClientRect().bottom||0)-r.top+10);x=clamp(x,72,Math.max(72,r.width-w-74));y=clamp(y-h-6,hb,Math.max(hb,r.height-h-120));
  el.style.left=x+'px';el.style.top=y+'px';
 }
 function showWish(){
@@ -7468,17 +7561,17 @@ function funBoot(){
  if(ALL_PETS_OPEN){
   const hp=$('#petHp');if(hp)hp.textContent='Every friend is open to play right now. Pick anyone!';
   const st=$('#stP');if(st)st.textContent='Pick who you start the story with. Every other friend is open to play too.';
-  const hu=$('#helpUnl');if(hu)hu.textContent='All 11 animals are open to play right now. Tap Switch Pet to meet them.';
+  const hu=$('#helpUnl');if(hu)hu.textContent='All 11 animals are open to play right now. Tap the pet name at the top to meet them.';
  }
  renderFunDot();
  let tries=0;const t=setInterval(()=>{tries++;if(!(ACCT.checked||tries>24))return;clearInterval(t);funLater()},500);
 }
 function funLater(){
  funNorm();funMount();renderFunDot();const f=S.fun;
- const ready=()=>S.starter&&inRoom()&&!anyModal();
+ const ready=()=>S.starter&&inRoom()&&!anyModal()&&!window.__tipsOn;
  const go=()=>{
-  if(!ready()){setTimeout(go,4000);return}
-  if(ALL_PETS_OPEN&&!f.allNote){f.allNote=1;save();toast('All 11 pets are open to play right now! Tap Switch Pet to meet them.',4200);const s=$('#switchBtn');s.classList.add('pulse');setTimeout(()=>s.classList.remove('pulse'),6200);setTimeout(go,4600);return}
+  if(!ready()||!guideSeen()){setTimeout(go,4000);return}
+  if(ALL_PETS_OPEN&&!f.allNote){f.allNote=1;save();toast('All 11 pets are open to play right now! Tap the pet name at the top to meet them.',4200);const s=$('#switchBtn');s.classList.add('pulse');setTimeout(()=>s.classList.remove('pulse'),6200);setTimeout(go,4600);return}
   if(!streak().got&&guideSeen())openDaily();
  };
  setTimeout(go,1200);
