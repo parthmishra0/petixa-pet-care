@@ -359,7 +359,8 @@ nav.acts{grid-template-columns:repeat(6,minmax(0,1fr));padding-left:4px;padding-
 nav.acts button{font-size:12.5px}
 @media(max-width:370px){nav.acts button{font-size:11.5px}nav.acts .ic{width:36px;height:36px}nav.acts .ic svg{width:24px;height:24px}}
 .stage .funpill{position:absolute;right:10px;top:10px;z-index:5;display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 13px 0 10px;border-radius:99px;background:var(--red);color:#fff;font-weight:900;font-size:13.5px;box-shadow:0 6px 16px rgba(229,37,33,.32)}
-.stage .funpill svg{width:18px;height:18px}
+.stage .funpill svg{position:static;flex:none;width:18px;height:18px}
+.stage .wish svg.ico{position:static}
 .stage .funpill .dot{position:absolute;right:-2px;top:-2px;width:13px;height:13px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px var(--red);animation:fdot 1.6s ease-in-out infinite}
 .stage .funpill .dot[hidden]{display:none}
 @keyframes fdot{50%{transform:scale(.7)}}
@@ -407,8 +408,7 @@ nav.acts button{font-size:12.5px}
 .days .dy{border:2px solid var(--line);border-radius:14px;padding:6px 2px;text-align:center;font-size:11px;font-weight:800;color:var(--mute);display:flex;flex-direction:column;align-items:center;gap:3px}
 .days .dy b{font-size:16px;color:var(--ink)}
 .days .dy svg{width:18px;height:18px}
-.days .dy.got{background:var(--soft);border-color:var(--soft)}
-.days .dy.got svg path{fill:var(--mute)}
+.days .dy.got{border-color:var(--red);color:var(--red);opacity:.75}
 .days .dy.now{border-color:var(--red);background:var(--red);color:#fff;animation:dnow 1.4s ease-in-out infinite}
 .days .dy.now b{color:#fff}
 @keyframes dnow{50%{transform:translateY(-3px)}}
@@ -7216,13 +7216,14 @@ function wishPos(){
 function showWish(){
  const w=pickWish(),el=$('#wish');W={w,t0:now()};wLast=w.t;
  el.innerHTML=`<span class="wi"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${WI[w.ic]}</svg><svg class="wr" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22"/></svg></span><span class="wt">${esc(w.t)}<small>${w.act?'Tap me':'Wish: +2 stars'}</small></span>`;
- el.setAttribute('aria-label',pet.name+' wishes: '+w.t+'. '+w.h+'.');
+ el.setAttribute('aria-label',pet.name+' wishes: '+w.t+' '+w.h+'.');
  el.className='wish';el.hidden=false;el.style.setProperty('--wt',WISH_MS/1000+'s');void el.offsetWidth;el.classList.add('run');wishPos();
  sfx('click',{v:.3})||tone(990,.09,{v:.12});voice(.05,true);expr('happy',900);A.wagUntil=now()+900;
 }
 function hideWish(cls){const el=$('#wish');if(!W)return;W=null;el.classList.add(cls);setTimeout(()=>{if(!W)el.hidden=true},520);wNext=now()+rnd(22000,40000)}
 function wishTick(){
  renderFunDot();
+ if(W&&(anyModal()||!inRoom()||asleep())){hideWish('gone');return}
  if(W){if(now()-W.t0>WISH_MS){const w=W.w;hideWish('gone');if(!asleep()&&inRoom()){expr('sad',1200);say(w.k==='feed'?'My tummy is still rumbling...':'Oh well, maybe later.',1500)}}else wishPos();return}
  if(now()>wNext&&wishOK())showWish();
 }
