@@ -21,7 +21,7 @@ export default async function Bengaluru() {
   const wa = whatsappLink(general.whatsapp);
   const guides = posts.filter(p => p.category === 'Bengaluru Pet Care');
   return (
-    <main className="container-page py-12 md:py-16">
+    <div className="container-page py-12 md:py-16">
       <JsonLd data={{ '@context': 'https://schema.org', '@type': 'CollectionPage',
         name: 'Pet care in Bengaluru', url: SITE_URL + '/bengaluru',
         about: options.map(([serviceType]) => ({ '@type': 'Service', serviceType,
@@ -52,6 +52,6 @@ export default async function Bengaluru() {
         ))}</div>
       </section>}
       <div className="mt-10 flex flex-wrap gap-4"><Link href="/" className="btn">Request a service</Link><Link className="btn-outline" href="/how-it-works">How Petixa works</Link></div>
-    </main>
+    </div>
   );
 }
