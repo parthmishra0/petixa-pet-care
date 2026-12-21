@@ -29,7 +29,7 @@ export default async function Blog({ searchParams }: { searchParams: Promise<{ c
         <div className="container-page py-12 md:py-16">
           <Eyebrow>Blog</Eyebrow>
           <h1 className="mt-2 text-4xl font-extrabold tracking-tight sm:text-5xl">Pet care, explained</h1>
-          <p className="mt-3 max-w-2xl text-lg text-gray-600">Advice, stories and updates from the Petixa team.</p>
+          <p className="mt-3 max-w-2xl text-lg text-gray-600">Planning a walk or a sitter visit in Bangalore? <Link href="/bengaluru" className="font-semibold text-brand underline">Explore Bengaluru pet care and neighbourhood guides</Link>.</p>
           {categories.length > 1 && (
             <div className="mt-6 flex flex-wrap gap-2">
               <Link href="/blog" className={`rounded-[var(--r-btn)] border px-3.5 py-2 text-sm font-medium transition-colors duration-150 ${!cat ? 'border-brand bg-brand text-white' : 'border-[#F6E6E2] bg-white hover:border-brand/40'}`}>All</Link>
