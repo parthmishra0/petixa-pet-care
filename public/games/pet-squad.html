@@ -7593,7 +7593,7 @@ const MG_SNACK=Object.assign(Object.create(ENG_BASE),{
    The rules live in FlappySim (public/games/flappy-sim.js). On petixa.in the server replays each run from its taps
    with the same file before a score goes on the board, so only the steps where the player tapped are sent. */
 const FB={
- avail:null,board:null,_k:null,
+ avail:SITE?null:false,board:null,_k:null,
  key(){let k=null;try{k=localStorage.getItem('petixa.flappy.key')}catch(e){}
   if(!k||!/^[0-9a-f]{64}$/.test(k)){const a=new Uint8Array(32);(window.crypto||{}).getRandomValues?crypto.getRandomValues(a):a.forEach((_,i)=>a[i]=Math.random()*256|0);k=[...a].map(b=>b.toString(16).padStart(2,'0')).join('');try{localStorage.setItem('petixa.flappy.key',k)}catch(e){}}
   return this._k||(this._k=k)},
