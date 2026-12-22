@@ -8,6 +8,8 @@ import { pageMeta } from '@/lib/seo';
 import { MatcherSection, ProvidersTeaser, Services, Rescues, Testimonials, Faq, Cta } from '@/components/sections';
 import HomeTabs from '@/components/HomeTabs';
 import { BOOKINGS_OPEN } from '@/lib/launch';
+import Words from '@/components/Words';
+import GoogleReviews from '@/components/GoogleReviews';
 
 export function generateMetadata() {
   return pageMeta({ title: 'How Petixa works', description: 'Pet sitting, dog walking and on-call vets, how the Petixa team arranges care, how partners are vetted, Aasra Ghar and answers to common questions.', path: '/how-it-works' });
@@ -53,10 +55,11 @@ export default async function HowItWorks() {
   return (
     <>
       <div className="container-page pb-10 pt-10 sm:pt-16">
-        <h1 className="display text-5xl sm:text-7xl">How Petixa works</h1>
+        <h1 className="display text-5xl sm:text-7xl"><Words text="How Petixa works" /></h1>
         <p className="mt-4 max-w-xl text-lg leading-relaxed text-ink/70">Our services, how we check every partner, and answers to the questions pet parents ask most.</p>
       </div>
       <HomeTabs panels={panels} />
+      <GoogleReviews />
     </>
   );
 }

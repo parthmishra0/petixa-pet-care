@@ -133,3 +133,23 @@ svg.lucide { stroke-width: 1.75; }
 @media (display-mode: standalone) {
   .hide-in-app { display: none !important; }
 }
+
+/* ---------- Motion added in the redesign. All of it is off for visitors who ask for reduced motion. ---------- */
+.word-wrap { display: inline-block; overflow: hidden; padding-bottom: 0.08em; margin-bottom: -0.08em; vertical-align: bottom; }
+.word { display: inline-block; }
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes word-in { from { transform: translateY(105%); } to { transform: none; } }
+  .word { animation: word-in .7s cubic-bezier(.2,.75,.2,1) both; animation-delay: calc(80ms + var(--i, 0) * 70ms); }
+  html.anim-ready [data-anim] { opacity: 0; transform: translateY(12px); transition: opacity .55s cubic-bezier(.2,.7,.2,1), transform .55s cubic-bezier(.2,.7,.2,1); }
+  html.anim-ready [data-anim].anim-in { opacity: 1; transform: none; }
+  /* Things you can press give way slightly under your finger, so every tap feels answered. */
+  .btn, .chip, .press { transition-property: color, background-color, border-color, transform; transition-duration: 150ms; }
+  .btn:active, .chip:active, .press:active { transform: scale(.97); }
+  .review-card { transition: transform .25s ease, border-color .25s ease; }
+  .review-card:hover { transform: translateY(-3px); border-color: rgb(var(--ink) / 0.25); }
+  .tile-lift { transition: transform .25s cubic-bezier(.2,.7,.2,1), box-shadow .25s ease; }
+  .tile-lift:hover { transform: translateY(-4px); }
+  .tile-lift:active { transform: translateY(-1px) scale(.98); }
+  .step-dot { transition: transform .25s cubic-bezier(.2,.7,.2,1); }
+  li:hover > .step-dot { transform: scale(1.12); }
+}

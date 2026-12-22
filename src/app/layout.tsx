@@ -5,6 +5,7 @@ import Nav from '@/components/Nav';
 import Footer from '@/components/Footer';
 import Announcement from '@/components/Announcement';
 import WhatsAppButton from '@/components/WhatsAppButton';
+import AnimateText from '@/components/AnimateText';
 import { PawBackdrop } from '@/components/art';
 import { getSiteSettings, themeCss, SITE_URL, whatsappLink, DEFAULT_SEO_TITLE, LOGO_RED } from '@/lib/theme';
 import { defaultDescription } from '@/lib/seo';
@@ -54,6 +55,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <Nav />
         <main className="flex-1">{children}</main>
         <Footer />
+        <AnimateText />
         {general.whatsapp_button_on && wa && <WhatsAppButton href={`${wa}?text=${encodeURIComponent('Hi Petixa, I have a question.')}`} />}
       </body>
     </html>

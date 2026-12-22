@@ -5,6 +5,8 @@ import { Field, Flash } from '@/components/ui';
 import { DogSilhouette, CatSilhouette, TrailLayer } from '@/components/art';
 import GoogleButton from '@/components/GoogleButton';
 import GameBanner from '@/components/GameBanner';
+import GoogleReviews from '@/components/GoogleReviews';
+import Words from '@/components/Words';
 
 const SERVICES = [
   { label: 'Pet sitting', note: 'A trained sitter at your home', href: '/find/pet-sitting', Icon: HomeIcon, tone: 'bg-sit-soft text-sit' },
@@ -36,7 +38,7 @@ export default function Welcome({ error, message }: { error?: string; message?: 
         {/* Headline */}
         <div className="lg:col-start-1 lg:row-start-1">
           <h1 className="display max-w-[11ch] text-[3.25rem] text-ink sm:text-7xl lg:text-[5.75rem]">
-            Trusted pet care in your neighbourhood.
+            <Words text="Trusted pet care in your neighbourhood." />
           </h1>
           <p className="mt-6 max-w-[34rem] text-lg leading-relaxed text-ink/70">
             Ask for a vetted sitter, walker or on-call vet near your home, or foster a rescued pet. The Petixa team then reaches out to arrange care.
@@ -113,7 +115,7 @@ export default function Welcome({ error, message }: { error?: string; message?: 
             <span aria-hidden className="absolute left-0 right-0 top-[1.1rem] hidden h-px bg-white/15 lg:block" />
             {VETTING.map(({ title, text }, n) => (
               <li key={title} className="relative flex gap-4 lg:block">
-                <span className={`relative grid h-9 w-9 shrink-0 place-items-center rounded-full text-sm font-bold ${n === VETTING.length - 1 ? 'bg-brand text-white' : 'bg-white text-graphite'}`}>{n + 1}</span>
+                <span className={`step-dot relative grid h-9 w-9 shrink-0 place-items-center rounded-full text-sm font-bold ${n === VETTING.length - 1 ? 'bg-brand text-white' : 'bg-white text-graphite'}`}>{n + 1}</span>
                 <span className="block lg:mt-4">
                   <span className="display-sm block text-xl">{title}</span>
                   <span className="mt-1.5 block text-sm leading-relaxed text-white/60">{text}</span>
@@ -123,6 +125,8 @@ export default function Welcome({ error, message }: { error?: string; message?: 
           </ol>
         </div>
       </div>
+
+      <GoogleReviews />
 
       {/* How it works: a short sequence, so it is numbered. */}
       <div className="container-page relative pb-6 pt-16 sm:pt-20">
