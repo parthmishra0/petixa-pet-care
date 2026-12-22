@@ -9,7 +9,8 @@ import { PawBackdrop } from '@/components/art';
 import { getSiteSettings, themeCss, SITE_URL, whatsappLink, DEFAULT_SEO_TITLE, LOGO_RED } from '@/lib/theme';
 import { defaultDescription } from '@/lib/seo';
 
-const display = Bricolage_Grotesque({ subsets: ['latin'], variable: '--font-bricolage', display: 'swap' });
+// The width axis lets headlines run condensed, like a neighbourhood shop sign.
+const display = Bricolage_Grotesque({ subsets: ['latin'], variable: '--font-bricolage', display: 'swap', axes: ['wdth', 'opsz'] });
 const body = Figtree({ subsets: ['latin'], variable: '--font-figtree', display: 'swap' });
 
 export async function generateMetadata(): Promise<Metadata> {

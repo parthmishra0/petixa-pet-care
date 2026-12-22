@@ -28,10 +28,10 @@ const TONES = ['tone-walk', 'tone-sit', 'tone-groom', 'tone-aasra', 'tone-brand'
 const TYPE_ICONS: Record<ProviderType, typeof Footprints> = { pet_sitter: HomeIcon, dog_walker: Footprints, groomer: Scissors, vet: Stethoscope };
 
 export function Eyebrow({ children, light = false }: { children: React.ReactNode; light?: boolean }) {
-  return children ? <p className={`eyebrow ${light ? '!bg-white/10 !text-white/70' : ''}`}>{children}</p> : null;
+  return children ? <p className={`eyebrow ${light ? '!text-white/75' : ''}`}>{children}</p> : null;
 }
 
-const H2 = 'mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl';
+const H2 = 'display mt-3 text-4xl sm:text-5xl';
 
 function Buttons({ c, light = false, center = false }: { c: C; light?: boolean; center?: boolean }) {
   return (
@@ -92,7 +92,7 @@ export function Hero({ c, layout, stats }: { c: C; layout: HeroKey; stats: Publi
         <div className="absolute inset-0 -z-10"><Photo src={img} alt={s(c, 'headline')} sizes="100vw" priority /></div>
         <div className="absolute inset-0 -z-10 bg-black/60" />
         <div className="container-page py-24 md:py-32">
-          {s(c, 'eyebrow') && <p className="eyebrow !bg-white/10 !text-white/70">{s(c, 'eyebrow')}</p>}
+          {s(c, 'eyebrow') && <p className="eyebrow !text-white/75">{s(c, 'eyebrow')}</p>}
           <h1 className={`mt-4 max-w-3xl text-4xl sm:text-5xl lg:text-6xl ${h1}`}>{title}</h1>
           <p className="mt-5 max-w-xl text-lg leading-relaxed text-white/85">{s(c, 'subheadline')}</p>
           <Buttons c={c} light />
@@ -283,7 +283,7 @@ export function Rescues({ c, rescues }: { c: C; rescues: Row[] }) {
           </div>
         </div>
         <div>
-          <p className="eyebrow !bg-white/10 !text-white/70">Waiting for a safe place</p>
+          <p className="eyebrow !text-white/75">Waiting for a safe place</p>
           {rescues.length === 0 ? (
             <p className="mt-4 border-y border-white/10 py-8 text-sm text-white/60">No animals are listed right now. Partner NGOs can reach us any time through the Aasra Ghar page.</p>
           ) : (

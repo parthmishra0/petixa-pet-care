@@ -261,18 +261,7 @@ export function Sparkle({ className = '' }: { className?: string }) {
   );
 }
 
-/** Soft pink circles and sparkles drawn behind a section. The parent must be relative and clip overflow. */
-export function SoftDecor({ dense = false }: { dense?: boolean }) {
-  return (
-    <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
-      <span className="absolute -left-24 -top-24 h-72 w-72 rounded-full bg-[#FBDAD5] opacity-70 blur-[2px]" />
-      <span className="absolute -right-20 top-1/3 h-64 w-64 rounded-full bg-[#FDE7E2] opacity-80" />
-      {dense && <span className="absolute bottom-[-6rem] left-1/3 h-56 w-56 rounded-full bg-[#FBDAD5] opacity-50" />}
-      <Sparkle className="absolute left-[8%] top-[18%] h-4 w-4 text-brand/40" />
-      <Sparkle className="absolute right-[12%] top-[10%] h-6 w-6 text-brand/30" />
-      <Sparkle className="absolute right-[42%] top-[6%] h-3 w-3 text-brand/40" />
-      {dense && <Sparkle className="absolute bottom-[14%] left-[46%] h-5 w-5 text-brand/25" />}
-      {dense && <Sparkle className="absolute bottom-[22%] right-[6%] h-3 w-3 text-brand/40" />}
-    </div>
-  );
+/** Used to draw soft pink circles and sparkles behind a section. The redesign keeps pages clean, so it now draws nothing; kept so pages that use it need no change. */
+export function SoftDecor(_props: { dense?: boolean }) {
+  return null;
 }

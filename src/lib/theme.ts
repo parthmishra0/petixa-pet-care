@@ -13,7 +13,7 @@ export type FontKey = keyof typeof FONTS;
 export const ROUNDNESS = {
   sharp: { label: 'Sharp', btn: '0.25rem', card: '0.25rem', input: '0.25rem' },
   soft: { label: 'Soft', btn: '0.5rem', card: '0.5rem', input: '0.5rem' },
-  friendly: { label: 'Friendly', btn: '0.875rem', card: '1.375rem', input: '0.75rem' },
+  friendly: { label: 'Friendly', btn: '0.75rem', card: '1.25rem', input: '0.75rem' },
   pill: { label: 'Pill', btn: '9999px', card: '1.5rem', input: '1rem' },
 } as const;
 export type RoundKey = keyof typeof ROUNDNESS;
@@ -40,7 +40,7 @@ export const DEFAULT_LOGO = '/petixa-logo.png';
 /** The exact red of the Petixa logo mark. Used for the site header and the phone browser's top bar. */
 export const LOGO_RED = '#EA3829';
 export const DEFAULT_THEME: Theme = {
-  primary: '#CF2B1A', accent: '#1D1915', background: '#FDF9F6', text: '#1D1915',
+  primary: '#D02A1E', accent: '#1E2024', background: '#FFFFFF', text: '#1B1D21',
   font: 'friendly', roundness: 'friendly', hero: 'split',
   logo_url: DEFAULT_LOGO, logo_height: 40, favicon_url: '', og_image_url: '',
 };

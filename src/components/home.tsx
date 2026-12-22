@@ -12,7 +12,7 @@ import type { Row } from '@/lib/utils';
 import { getSection } from '@/lib/content';
 import type { PublicStats } from '@/lib/stats';
 
-const H2 = 'mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl';
+const H2 = 'display mt-3 text-4xl sm:text-5xl';
 
 export function SectionHead({ eyebrow, title, text, center = false }: { eyebrow: string; title: string; text?: string; center?: boolean }) {
   return (

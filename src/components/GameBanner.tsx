@@ -8,7 +8,7 @@ export default function GameBanner({ compact = false }: { compact?: boolean }) {
   return (
     <a
       href="/game"
-      className={`press group relative flex items-center gap-4 overflow-hidden bg-brand text-white shadow-[0_14px_32px_-16px_rgb(180,30,25,0.7)] transition-transform duration-150 hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 ${compact ? 'rounded-[1.5rem] p-3.5' : 'rounded-[1.75rem] p-4 sm:p-6'}`}
+      className={`press group relative flex items-center gap-4 overflow-hidden bg-brand text-white transition-colors duration-150 hover:bg-brand-dark focus:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 ${compact ? 'rounded-[1.25rem] p-3.5' : 'rounded-[1.5rem] p-4 sm:p-6'}`}
     >
       <svg aria-hidden viewBox="0 0 24 24" className="pointer-events-none absolute -bottom-8 -right-4 h-36 w-36 rotate-[-18deg] text-white opacity-[0.12]" fill="currentColor">
         <path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 20.9l1.6-7L2 9.2l7.1-.6z" />
@@ -17,10 +17,10 @@ export default function GameBanner({ compact = false }: { compact?: boolean }) {
         <Gamepad2 className={compact ? 'h-6 w-6' : 'h-8 w-8 sm:h-10 sm:w-10'} strokeWidth={1.75} aria-hidden />
       </span>
       <span className="relative min-w-0 flex-1">
-        <span className="inline-flex items-center gap-1 rounded-full bg-white/20 px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide">
-          <Star className="h-3 w-3 fill-current" aria-hidden />New · Free to play
+        <span className="inline-flex items-center gap-1 rounded-full bg-white/20 px-2 py-0.5 text-xs font-semibold">
+          <Star className="h-3 w-3 fill-current" aria-hidden />New and free to play
         </span>
-        <span className={`mt-1 block font-display font-bold leading-tight ${compact ? 'text-base' : 'text-xl sm:text-2xl'}`}>
+        <span className={`display-sm mt-1 block ${compact ? 'text-lg' : 'text-2xl sm:text-3xl'}`}>
           Play Petixa Pet Squad
         </span>
         <span className={`mt-0.5 block leading-snug text-white/85 ${compact ? 'text-xs' : 'text-xs sm:text-sm'}`}>
