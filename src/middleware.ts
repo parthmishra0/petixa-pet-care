@@ -36,7 +36,9 @@ export async function middleware(request: NextRequest) {
     },
   );
 
-  const { data: { user } } = await supabase.auth.getUser();
+  // The token is checked here with Supabase's public signing key, so a page load no longer waits on Supabase Auth.
+  const { data: claimData } = await supabase.auth.getClaims();
+  const user = claimData?.claims?.sub ? { id: String(claimData.claims.sub) } : null;
   const path = request.nextUrl.pathname;
   const isAuthPage = AUTH_PAGES.includes(path);
 

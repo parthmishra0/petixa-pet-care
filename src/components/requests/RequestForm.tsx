@@ -34,9 +34,12 @@ export default function RequestForm({ service, title, tone, pets, defaults, help
   const [sent, setSent] = useState(false);
   const [left, setLeft] = useState(BLOG_DELAY);
   const [pending, start] = useTransition();
+  // People whose area is already on file skip the "Where are you?" question; it shows as one line they can change.
+  const savedWhere = PIN.test(defaults.pincode) && defaults.locality.trim().length >= 2 && defaults.city.trim().length >= 2;
+  const [editWhere, setEditWhere] = useState(!savedWhere);
 
   const species: Species = petChoice && petChoice !== 'new' ? toSpecies(pets.find((p) => p.id === petChoice)?.species) : petSpecies;
-  const steps = visibleSteps(service, answers);
+  const steps = visibleSteps(service, answers).filter((s) => s.kind !== 'where' || editWhere);
   const i = Math.min(idx, steps.length - 1);
   const step = steps[i]!;
   const last = i === steps.length - 1;
@@ -152,7 +155,7 @@ export default function RequestForm({ service, title, tone, pets, defaults, help
           {step.kind === 'pet' && (
             <>
               {pets.map((p) => (
-                <button key={p.id} type="button" onClick={() => setPetChoice(p.id)} className={choiceBtn(petChoice === p.id)} aria-pressed={petChoice === p.id}>
+                <button key={p.id} type="button" onClick={() => { setPetChoice(p.id); if (!last) setTimeout(() => setIdx((n) => n + 1), 220); }} className={choiceBtn(petChoice === p.id)} aria-pressed={petChoice === p.id}>
                   <span className="flex items-center gap-3">
                     <span className="grid h-11 w-11 shrink-0 place-items-center overflow-hidden rounded-xl bg-sunken text-ink">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -278,6 +281,12 @@ export default function RequestForm({ service, title, tone, pets, defaults, help
 
           {step.kind === 'contact' && (
             <div className="space-y-3">
+              {!editWhere && (
+                <div className="flex items-center justify-between gap-3 rounded-2xl bg-sunken px-4 py-3 text-sm">
+                  <span><span className="block text-xs text-muted">Care at</span><span className="font-semibold">{where.locality}, {where.city} {where.pincode}</span></span>
+                  <button type="button" className="press shrink-0 rounded-lg px-2 py-1 font-semibold text-brand hover:bg-white" onClick={() => { setEditWhere(true); }}>Change</button>
+                </div>
+              )}
               <div>
                 <label htmlFor="rq-name" className="label">Your name</label>
                 <input id="rq-name" maxLength={80} className="input" value={contact.name} onChange={(e) => setContact({ ...contact, name: e.target.value })} />

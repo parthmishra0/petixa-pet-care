@@ -1,3 +1,4 @@
+import { cache } from 'react';
 import { redirect } from 'next/navigation';
 import { headers } from 'next/headers';
 import { createClient } from '@/lib/supabase/server';
@@ -46,13 +47,22 @@ export async function siteUrl() {
   return `${proto}://${host}`;
 }
 
-export async function getSessionProfile() {
+export type SessionUser = { id: string; email: string; user_metadata: Record<string, unknown> };
+
+/**
+ * The signed-in person and their profile. The sign-in token is checked on the server itself (Supabase signs it
+ * with an ES256 key), so this no longer waits on a round trip to Supabase Auth, and it runs once per page load
+ * however many parts of the page ask for it.
+ */
+export const getSessionProfile = cache(async () => {
   const supabase = await createClient();
-  const { data: { user } } = await supabase.auth.getUser();
-  if (!user) return { supabase, user: null, profile: null as Row | null };
+  const { data } = await supabase.auth.getClaims();
+  const c = data?.claims;
+  if (!c?.sub) return { supabase, user: null as SessionUser | null, profile: null as Row | null };
+  const user: SessionUser = { id: String(c.sub), email: typeof c.email === 'string' ? c.email : '', user_metadata: (c.user_metadata ?? {}) as Record<string, unknown> };
   const { data: profile } = await supabase.from('profiles').select(PROFILE_COLS).eq('id', user.id).maybeSingle();
-  return { supabase, user, profile: profile as Row | null };
-}
+  return { supabase, user: user as SessionUser | null, profile: profile as Row | null };
+});
 
 export async function requireUser(next = '/dashboard') {
   const s = await getSessionProfile();
