@@ -37,6 +37,8 @@ export type General = {
 };
 
 export const DEFAULT_LOGO = '/petixa-logo.png';
+/** The exact red of the Petixa logo mark. Used for the site header and the phone browser's top bar. */
+export const LOGO_RED = '#EA3829';
 export const DEFAULT_THEME: Theme = {
   primary: '#CF2B1A', accent: '#1D1915', background: '#FDF9F6', text: '#1D1915',
   font: 'friendly', roundness: 'friendly', hero: 'split',

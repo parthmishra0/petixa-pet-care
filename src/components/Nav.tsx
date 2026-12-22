@@ -66,7 +66,7 @@ export default async function Nav() {
   return (
     <>
     <NavClient
-      logo={<Logo />} drawerLogo={<span className="flex items-center gap-2.5"><Logo showName={false} height={32} /><span className="text-base font-semibold tracking-tight">{general.site_name}</span></span>}
+      logo={<Logo light height={34} />} drawerLogo={<span className="flex items-center gap-2.5"><Logo showName={false} height={32} /><span className="text-base font-semibold tracking-tight">{general.site_name}</span></span>}
       links={links} account={account} role={role} hasPet={hasPet} isPartner={isPartner} signedIn={!!uid} name={name} unread={unread}
       wa={wa} tel={tel} instagram={general.instagram} signOutAction={signOut}
     />

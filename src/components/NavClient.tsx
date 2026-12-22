@@ -64,29 +64,29 @@ export default function NavClient({ logo, drawerLogo, links, account, role, hasP
 
   return (
     <>
-      <header className="sticky top-0 z-50 h-16 border-b border-[#F6E6E2] bg-page/85 backdrop-blur-md">
+      <header className="sticky top-0 z-50 h-16 bg-[#EA3829] text-white shadow-[0_6px_18px_-12px_rgb(120,20,10,0.6)]">
         <div className="container-page flex h-full items-center justify-between gap-4">
-          <Link href="/" aria-label="Petixa home" className="-ml-1 flex min-h-11 items-center rounded-md px-1">{logo}</Link>
+          <Link href="/" aria-label="Petixa home" className="-ml-1 flex min-h-11 items-center rounded-md px-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-white">{logo}</Link>
 
 
 
           <div className="flex items-center gap-1">
             {signedIn && (
-              <Link href="/notifications" className="relative grid h-11 w-11 place-items-center rounded-md text-ink hover:bg-gray-100" aria-label={`Notifications${unread ? `, ${unread} unread` : ''}`}>
+              <Link href="/notifications" className="relative grid h-11 w-11 place-items-center rounded-md text-white hover:bg-white/15 focus:outline-none focus-visible:ring-2 focus-visible:ring-white" aria-label={`Notifications${unread ? `, ${unread} unread` : ''}`}>
                 <Bell className="h-5 w-5" />
-                {unread > 0 && <span className="absolute right-1.5 top-1.5 grid h-4 min-w-4 place-items-center rounded-full bg-brand px-1 text-[10px] font-semibold text-white">{unread > 9 ? '9+' : unread}</span>}
+                {unread > 0 && <span className="absolute right-1.5 top-1.5 grid h-4 min-w-4 place-items-center rounded-full bg-white px-1 text-[10px] font-bold text-[#C8251A] ring-2 ring-[#EA3829]">{unread > 9 ? '9+' : unread}</span>}
               </Link>
             )}
             {!signedIn && (
               <>
-                {path !== '/how-it-works' && <Link href="/how-it-works" className="btn-ghost btn-sm hidden sm:inline-flex">How it works</Link>}
-                {path !== '/blog' && <Link href="/blog" className="btn-ghost btn-sm">Blog</Link>}
-                {path !== '/login' && path !== '/' && <Link href="/login" className="btn-ghost btn-sm">Log in</Link>}
-                {path !== '/signup' && <Link href="/signup" className="btn-primary btn-sm">Sign up</Link>}
+                {path !== '/how-it-works' && <Link href="/how-it-works" className="btn btn-sm hidden font-semibold text-white hover:bg-white/15 sm:inline-flex">How it works</Link>}
+                {path !== '/blog' && <Link href="/blog" className="btn btn-sm font-semibold text-white hover:bg-white/15">Blog</Link>}
+                {path !== '/login' && path !== '/' && <Link href="/login" className="btn btn-sm font-semibold text-white hover:bg-white/15">Log in</Link>}
+                {path !== '/signup' && <Link href="/signup" className="btn btn-sm bg-white font-semibold text-[#C8251A] hover:bg-[#FFF1EF]">Sign up</Link>}
               </>
             )}
             {signedIn && <button ref={btn} type="button" onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-controls="mobile-menu" aria-label={open ? 'Close menu' : 'Open menu'}
-              className="relative grid h-11 w-11 place-items-center rounded-md text-ink transition-colors duration-150 hover:bg-gray-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand">
+              className="relative grid h-11 w-11 place-items-center rounded-md text-white transition-colors duration-150 hover:bg-white/15 focus:outline-none focus-visible:ring-2 focus-visible:ring-white">
               <Menu className={`absolute h-6 w-6 transition-all duration-200 ${open ? 'rotate-90 opacity-0' : 'rotate-0 opacity-100'}`} />
               <X className={`absolute h-6 w-6 transition-all duration-200 ${open ? 'rotate-0 opacity-100' : '-rotate-90 opacity-0'}`} />
             </button>}

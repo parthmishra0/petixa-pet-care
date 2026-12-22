@@ -33,7 +33,7 @@ svg.lucide { stroke-width: 1.75; }
   .btn-ghost { @apply btn text-ink hover:bg-sunken; }
   .btn-sm { @apply px-3 py-1.5 text-xs; }
   .btn-lg { @apply px-6 py-3 text-[15px]; }
-  .input { @apply w-full rounded-[var(--r-input)] border border-line bg-white px-3 py-2.5 text-sm text-ink transition-colors duration-150 placeholder:text-gray-400 hover:border-[#F0CFC9] focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20; }
+  .input { @apply w-full rounded-[var(--r-input)] border border-line-strong bg-white px-3 py-2.5 text-sm text-ink transition-colors duration-150 placeholder:text-gray-500 hover:border-ink/60 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand focus:ring-offset-2; }
   .label { @apply mb-1.5 block text-sm font-medium text-ink; }
   .eyebrow { @apply inline-flex w-fit items-center rounded-full bg-brand-soft px-3 py-1 text-[11px] font-bold uppercase tracking-[0.14em] text-brand; }
   .card { @apply rounded-[var(--r-card)] border border-[#F6E6E2] bg-white shadow-[0_22px_50px_-28px_rgb(120,40,30,0.30)]; }
@@ -44,7 +44,7 @@ svg.lucide { stroke-width: 1.75; }
   .tone-groom { @apply bg-groom-soft text-groom; }
   .tone-aasra { @apply bg-aasra-soft text-aasra; }
   .tone-brand { @apply bg-brand-soft text-brand-dark; }
-  .chip { @apply inline-flex shrink-0 items-center gap-1.5 rounded-full border border-[#F6E6E2] bg-white px-3.5 py-2 text-sm font-semibold text-ink shadow-[0_8px_20px_-14px_rgb(120,40,30,0.4)] transition-colors duration-150 hover:border-brand/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand; }
+  .chip { @apply inline-flex shrink-0 items-center gap-1.5 rounded-full border border-line-strong bg-white px-3.5 py-2 text-sm font-semibold text-ink shadow-[0_8px_20px_-14px_rgb(120,40,30,0.4)] transition-colors duration-150 hover:border-brand focus:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2; }
   .th { @apply px-3 py-2 text-left text-xs font-medium uppercase tracking-wide text-gray-500; }
   .td { @apply px-3 py-3 text-sm align-top; }
   .container-page { @apply mx-auto w-full max-w-6xl px-4 sm:px-6; }

@@ -6,7 +6,7 @@ import Footer from '@/components/Footer';
 import Announcement from '@/components/Announcement';
 import WhatsAppButton from '@/components/WhatsAppButton';
 import { PawBackdrop } from '@/components/art';
-import { getSiteSettings, themeCss, SITE_URL, whatsappLink, DEFAULT_SEO_TITLE } from '@/lib/theme';
+import { getSiteSettings, themeCss, SITE_URL, whatsappLink, DEFAULT_SEO_TITLE, LOGO_RED } from '@/lib/theme';
 import { defaultDescription } from '@/lib/seo';
 
 const display = Bricolage_Grotesque({ subsets: ['latin'], variable: '--font-bricolage', display: 'swap' });
@@ -29,8 +29,14 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export async function generateViewport(): Promise<Viewport> {
-  const { theme } = await getSiteSettings();
-  return { themeColor: theme.primary, width: 'device-width', initialScale: 1 };
+  // Phone browsers paint their top bar in the logo red, in light and dark mode, to match the red header.
+  return {
+    themeColor: [
+      { media: '(prefers-color-scheme: light)', color: LOGO_RED },
+      { media: '(prefers-color-scheme: dark)', color: LOGO_RED },
+    ],
+    width: 'device-width', initialScale: 1,
+  };
 }
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
