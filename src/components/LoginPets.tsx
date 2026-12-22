@@ -48,8 +48,8 @@ export default function LoginPets() {
 
   const px = look.x * 1.5, py = look.y * 1.7;
   return (
-    <div ref={ref} aria-hidden className="pointer-events-none absolute -top-[3.4rem] right-7 flex items-end gap-0.5">
-      <svg viewBox="0 0 84 86" className="art h-12 w-auto" fill="#F1B2A9">
+    <div ref={ref} aria-hidden className="pointer-events-none absolute -top-[4.6rem] right-7 flex items-end gap-0.5">
+      <svg viewBox="0 0 84 86" className="art h-16 w-auto" fill="#F1B2A9">
         <path d="M14 86C10 66 16 48 27 41c-5-6-5-14-1-21L24 4c-.2-1.4 1.4-2.2 2.5-1.3L38 12c3-.8 7-.8 10 0L59.5 2.7c1.1-.9 2.7-.1 2.5 1.3l-2 16c4 7 4 15-1 21 11 7 17 25 13 45z" />
         <path d="M58 82c18 2 24-14 14-26" fill="none" stroke="#F1B2A9" strokeWidth="5" strokeLinecap="round" />
         {[36, 50].map((cx) => (
@@ -64,7 +64,7 @@ export default function LoginPets() {
           <ellipse cx="51" cy="28" rx="6.5" ry="5" fill="#E58F84" />
         </g>
       </svg>
-      <svg viewBox="0 0 110 92" className="art h-[3.75rem] w-auto text-brand" fill="currentColor">
+      <svg viewBox="0 0 110 92" className="art h-[5rem] w-auto text-brand" fill="currentColor">
         <path className="wag" style={{ ['--wag-x' as string]: '20px', ['--wag-y' as string]: '82px' }} d="M20 82C6 82 0 68 5 54" fill="none" stroke="currentColor" strokeWidth="6" strokeLinecap="round" />
         <path d="M18 92C12 74 18 58 32 52c4-8 6-18 12-24 0-8 2-16 8-20 6-4 14-3 18 2l6 5c6 2 14 6 20 12 3 3 2 8-2 9l-14 3c-1 6-3 12-4 18 4 14 3 26 5 35z" />
         <path d="M52 14c-7-2-13 3-12 12 1 9 4 16 9 17 6 0 8-9 7-17-.4-6-1.7-10-4-12z" fill="#fff" opacity=".16" />
