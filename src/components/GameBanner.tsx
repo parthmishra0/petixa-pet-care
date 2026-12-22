@@ -10,11 +10,11 @@ export default function GameBanner({ compact = false }: { compact?: boolean }) {
       href="/game"
       className={`press group relative flex items-center gap-4 overflow-hidden bg-brand text-white transition-colors duration-150 hover:bg-brand-dark focus:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 ${compact ? 'rounded-[1.25rem] p-3.5' : 'rounded-[1.5rem] p-4 sm:p-6'}`}
     >
-      <svg aria-hidden viewBox="0 0 24 24" className="pointer-events-none absolute -bottom-8 -right-4 h-36 w-36 rotate-[-18deg] text-white opacity-[0.12]" fill="currentColor">
+      <svg aria-hidden viewBox="0 0 24 24" className="pointer-events-none absolute -bottom-8 -right-4 h-36 w-36 rotate-[-18deg] text-white opacity-[0.12] transition-transform duration-700 group-hover:rotate-[54deg] group-hover:scale-110" fill="currentColor">
         <path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 20.9l1.6-7L2 9.2l7.1-.6z" />
       </svg>
       <span className={`relative grid shrink-0 place-items-center rounded-2xl bg-white text-brand shadow-sm ${compact ? 'h-12 w-12' : 'h-16 w-16 sm:h-20 sm:w-20'}`}>
-        <Gamepad2 className={compact ? 'h-6 w-6' : 'h-8 w-8 sm:h-10 sm:w-10'} strokeWidth={1.75} aria-hidden />
+        <Gamepad2 className={`transition-transform duration-300 group-hover:-rotate-12 group-hover:scale-110 ${compact ? 'h-6 w-6' : 'h-8 w-8 sm:h-10 sm:w-10'}`} strokeWidth={1.75} aria-hidden />
       </span>
       <span className="relative min-w-0 flex-1">
         <span className="inline-flex items-center gap-1 rounded-full bg-white/20 px-2 py-0.5 text-xs font-semibold">

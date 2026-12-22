@@ -5,6 +5,7 @@ import { TrailLayer, WagTail, CatTail, Paw } from '@/components/art';
 import { BOOKINGS_OPEN } from '@/lib/launch';
 import GameBanner from '@/components/GameBanner';
 import Words from '@/components/Words';
+import Tilt from '@/components/Tilt';
 
 const ICON: Record<TileKey, typeof HomeIcon> = {
   'pet-sitting': HomeIcon,
@@ -29,6 +30,7 @@ export default function ServiceTiles({ name }: { name?: string | null }) {
               <li key={t.key} className="relative">
                 {t.key === 'dog-walking' && <WagTail className="absolute -right-2 -top-9 h-14 w-auto" />}
                 {t.key === 'pet-sitting' && <CatTail className="absolute -top-12 left-6 h-16 w-auto" tone="text-sit" />}
+                <Tilt className="h-full rounded-[1.5rem]">
                 <Link href={t.href} className={`tile-lift group relative flex aspect-[4/5] flex-col justify-between overflow-hidden rounded-[1.5rem] p-4 ring-1 ring-inset ring-black/5 transition-[box-shadow] duration-200 hover:ring-black/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand sm:aspect-square sm:p-6 ${t.tile}`}>
                   <svg aria-hidden viewBox="0 0 24 24" className="art pointer-events-none absolute -bottom-6 -right-6 h-32 w-32 rotate-[-24deg] opacity-[0.12]" fill="currentColor"><Paw kind={t.key === 'pet-sitting' ? 'cat' : 'dog'} x={12} y={12} size={24} /></svg>
                   <span className="relative grid h-14 w-14 place-items-center rounded-2xl bg-white sm:h-16 sm:w-16">
@@ -41,7 +43,9 @@ export default function ServiceTiles({ name }: { name?: string | null }) {
                     </span>
                     <span className="mt-1 block text-xs leading-snug text-ink/70 sm:text-sm">{t.blurb}</span>
                   </span>
+                  <span aria-hidden className="tilt-glare" />
                 </Link>
+                </Tilt>
               </li>
             );
           })}

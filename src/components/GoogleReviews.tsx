@@ -1,5 +1,6 @@
 import { Star, ArrowUpRight } from 'lucide-react';
 import { GOOGLE_REVIEWS, GOOGLE_RATING, GOOGLE_LISTING_URL } from '@/lib/reviews';
+import Tilt from '@/components/Tilt';
 
 function Stars({ n, className = 'h-4 w-4' }: { n: number; className?: string }) {
   return (
@@ -26,6 +27,7 @@ export default function GoogleReviews() {
       <ul className="no-scrollbar -mx-4 mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-2 sm:mx-0 sm:grid sm:snap-none sm:grid-cols-2 sm:overflow-visible sm:px-0 lg:grid-cols-3">
         {GOOGLE_REVIEWS.map((r) => (
           <li key={r.name} className="w-[85%] shrink-0 snap-start sm:w-auto">
+            <Tilt className="h-full rounded-[1.25rem]" max={5}>
             <figure className="review-card flex h-full flex-col rounded-[1.25rem] border border-line bg-white p-6">
               <Stars n={r.stars} />
               <blockquote className="mt-4 flex-1 text-[15px] leading-relaxed text-ink/80">“{r.text}”</blockquote>
@@ -37,6 +39,7 @@ export default function GoogleReviews() {
                 </span>
               </figcaption>
             </figure>
+            </Tilt>
           </li>
         ))}
       </ul>

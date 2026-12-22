@@ -2,17 +2,19 @@ import Link from 'next/link';
 import { Home as HomeIcon, Footprints, Stethoscope, HeartHandshake, Briefcase, ArrowUpRight, ArrowRight, Smartphone } from 'lucide-react';
 import { login } from '@/app/actions/auth';
 import { Field, Flash } from '@/components/ui';
-import { DogSilhouette, CatSilhouette, TrailLayer } from '@/components/art';
+import { TrailLayer } from '@/components/art';
+import LoginPets from '@/components/LoginPets';
+import VettingSteps from '@/components/VettingSteps';
 import GoogleButton from '@/components/GoogleButton';
 import GameBanner from '@/components/GameBanner';
 import GoogleReviews from '@/components/GoogleReviews';
 import Words from '@/components/Words';
 
 const SERVICES = [
-  { label: 'Pet sitting', note: 'A trained sitter at your home', href: '/find/pet-sitting', Icon: HomeIcon, tone: 'bg-sit-soft text-sit' },
-  { label: 'Dog walking', note: 'Daily walks with someone nearby', href: '/find/dog-walking', Icon: Footprints, tone: 'bg-walk-soft text-walk' },
-  { label: 'On-call vet', note: 'A vet visit at your home', href: '/find/on-call-vet', Icon: Stethoscope, tone: 'bg-groom-soft text-groom' },
-  { label: 'Aasra Ghar', note: 'Foster a rescued pet', href: '/aasra-ghar', Icon: HeartHandshake, tone: 'bg-aasra-soft text-aasra' },
+  { label: 'Pet sitting', note: 'A trained sitter at your home', href: '/find/pet-sitting', Icon: HomeIcon, tone: 'bg-sit-soft text-sit', fill: 'hover:bg-sit-soft/60 focus-visible:bg-sit-soft/60' },
+  { label: 'Dog walking', note: 'Daily walks with someone nearby', href: '/find/dog-walking', Icon: Footprints, tone: 'bg-walk-soft text-walk', fill: 'hover:bg-walk-soft/60 focus-visible:bg-walk-soft/60' },
+  { label: 'On-call vet', note: 'A vet visit at your home', href: '/find/on-call-vet', Icon: Stethoscope, tone: 'bg-groom-soft text-groom', fill: 'hover:bg-groom-soft/60 focus-visible:bg-groom-soft/60' },
+  { label: 'Aasra Ghar', note: 'Foster a rescued pet', href: '/aasra-ghar', Icon: HeartHandshake, tone: 'bg-aasra-soft text-aasra', fill: 'hover:bg-aasra-soft/60 focus-visible:bg-aasra-soft/60' },
 ] as const;
 
 /* Petixa's own vetting process, in order. It is what people most want to know before trusting someone at home. */
@@ -47,11 +49,8 @@ export default function Welcome({ error, message }: { error?: string; message?: 
 
         {/* Log in. On phones it comes straight after the headline, so nobody has to scroll to sign in. */}
         <div className="w-full max-w-md justify-self-center lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-center lg:justify-self-end">
-          <div className="card-raised relative p-6 sm:p-8">
-            <div aria-hidden className="pointer-events-none absolute -top-[3.1rem] right-7 flex items-end gap-0.5">
-              <CatSilhouette className="h-11 w-auto text-[#F1B2A9]" eyes />
-              <DogSilhouette className="h-14 w-auto text-brand" eyes />
-            </div>
+          <div data-login className="card-raised relative p-6 sm:p-8">
+            <LoginPets />
             <h2 className="display-sm text-3xl">Log in to Petixa</h2>
             <p className="mt-1.5 text-sm text-muted">New here? Making an account takes a minute.</p>
             <div className="mt-5"><Flash error={error} message={message} /></div>
@@ -84,15 +83,15 @@ export default function Welcome({ error, message }: { error?: string; message?: 
         {/* Services, as a list you can scan */}
         <div className="lg:col-start-1 lg:row-start-2">
           <ul className="max-w-xl border-t border-line">
-            {SERVICES.map(({ label, note, href, Icon, tone }) => (
+            {SERVICES.map(({ label, note, href, Icon, tone, fill }) => (
               <li key={label} className="border-b border-line">
-                <Link href={href} className="group flex items-center gap-4 rounded-lg py-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-4">
-                  <span className={`grid h-12 w-12 shrink-0 place-items-center rounded-xl ${tone}`}><Icon className="h-6 w-6" aria-hidden /></span>
+                <Link href={href} className={`service-row group -mx-3 flex items-center gap-4 rounded-2xl px-3 py-4 transition-[background-color,padding] duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand sm:hover:pl-5 ${fill}`}>
+                  <span className={`grid h-12 w-12 shrink-0 place-items-center rounded-xl transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110 ${tone}`}><Icon className="h-6 w-6" aria-hidden /></span>
                   <span className="min-w-0 flex-1">
                     <span className="display-sm block text-2xl">{label}</span>
                     <span className="block text-sm text-muted">{note}</span>
                   </span>
-                  <ArrowUpRight className="h-5 w-5 shrink-0 text-ink/35 transition-[color,transform] duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-brand" aria-hidden />
+                  <ArrowUpRight className="h-5 w-5 shrink-0 text-ink/35 transition-[color,transform] duration-200 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-brand" aria-hidden />
                 </Link>
               </li>
             ))}
@@ -111,18 +110,7 @@ export default function Welcome({ error, message }: { error?: string; message?: 
               Before anyone looks after your pet, they go through these five steps with the Petixa team. We say yes only when every step is done.
             </p>
           </div>
-          <ol className="relative mt-10 grid gap-6 sm:grid-cols-2 sm:gap-8 lg:mt-12 lg:grid-cols-5 lg:gap-6">
-            <span aria-hidden className="absolute left-0 right-0 top-[1.1rem] hidden h-px bg-white/15 lg:block" />
-            {VETTING.map(({ title, text }, n) => (
-              <li key={title} className="relative flex gap-4 lg:block">
-                <span className={`step-dot relative grid h-9 w-9 shrink-0 place-items-center rounded-full text-sm font-bold ${n === VETTING.length - 1 ? 'bg-brand text-white' : 'bg-white text-graphite'}`}>{n + 1}</span>
-                <span className="block lg:mt-4">
-                  <span className="display-sm block text-xl">{title}</span>
-                  <span className="mt-1.5 block text-sm leading-relaxed text-white/60">{text}</span>
-                </span>
-              </li>
-            ))}
-          </ol>
+          <VettingSteps steps={VETTING} />
         </div>
       </div>
 

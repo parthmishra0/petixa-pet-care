@@ -145,11 +145,28 @@ svg.lucide { stroke-width: 1.75; }
   /* Things you can press give way slightly under your finger, so every tap feels answered. */
   .btn, .chip, .press { transition-property: color, background-color, border-color, transform; transition-duration: 150ms; }
   .btn:active, .chip:active, .press:active { transform: scale(.97); }
-  .review-card { transition: transform .25s ease, border-color .25s ease; }
-  .review-card:hover { transform: translateY(-3px); border-color: rgb(var(--ink) / 0.25); }
+  .review-card { transition: border-color .25s ease; }
+  .review-card:hover { border-color: rgb(var(--ink) / 0.25); }
   .tile-lift { transition: transform .25s cubic-bezier(.2,.7,.2,1), box-shadow .25s ease; }
   .tile-lift:hover { transform: translateY(-4px); }
   .tile-lift:active { transform: translateY(-1px) scale(.98); }
   .step-dot { transition: transform .25s cubic-bezier(.2,.7,.2,1); }
   li:hover > .step-dot { transform: scale(1.12); }
+}
+
+/* Interactive pieces: pets that react on the log-in box, step switching, tilting cards, paw stamps. */
+.pet-eye { transition: cx .18s ease-out, cy .18s ease-out; }
+.pet-paws { transition: transform .35s cubic-bezier(.2,.8,.2,1.2), opacity .2s ease; transform-box: fill-box; }
+.tilt { transition: transform .2s ease-out; transform-style: preserve-3d; will-change: transform; }
+.tilt-glare { pointer-events: none; position: absolute; inset: 0; border-radius: inherit; opacity: 0; transition: opacity .3s ease; background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgb(255 255 255 / .45), transparent 55%); }
+.tilt:hover .tilt-glare { opacity: 1; }
+.paw-stamp { position: fixed; z-index: 60; width: 30px; height: 30px; margin: -15px 0 0 -15px; color: rgb(var(--brand) / .55); pointer-events: none; animation: paw-stamp 1.1s cubic-bezier(.2,.8,.2,1) forwards; }
+.paw-stamp svg { width: 100%; height: 100%; }
+@keyframes paw-stamp { 0% { opacity: 0; transform: scale(.3) rotate(var(--r)); } 18% { opacity: 1; transform: scale(1.15) rotate(var(--r)); } 35% { transform: scale(1) rotate(var(--r)); } 100% { opacity: 0; transform: scale(1) translateY(-12px) rotate(var(--r)); } }
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes vet-swap { from { opacity: 0; transform: translateX(16px); } to { opacity: 1; transform: none; } }
+  .vet-swap { animation: vet-swap .4s cubic-bezier(.2,.75,.2,1) both; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pet-eye, .pet-paws, .tilt { transition: none; }
 }
