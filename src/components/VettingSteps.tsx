@@ -32,8 +32,8 @@ export default function VettingSteps({ steps }: { steps: readonly Step[] }) {
   return (
     <div ref={ref} className="mt-10 lg:mt-12">
       <div role="tablist" aria-label="Vetting steps" className="relative grid grid-cols-5 gap-2 sm:gap-4">
-        <span aria-hidden className="absolute left-[10%] right-[10%] top-[1.15rem] h-px bg-white/15" />
-        <span aria-hidden className="absolute left-[10%] top-[1.15rem] h-px bg-brand transition-[width] duration-500 ease-out" style={{ width: `${(active / last) * 80}%` }} />
+        <span aria-hidden className="absolute left-[10%] right-[10%] top-[1.05rem] h-[3px] rounded-full bg-white/15" />
+        <span aria-hidden className="absolute left-[10%] top-[1.05rem] h-[3px] rounded-full bg-brand transition-[width] duration-500 ease-out" style={{ width: `${(active / last) * 80}%` }} />
         {steps.map((s, i) => {
           const on = i === active;
           const done = i < active;
