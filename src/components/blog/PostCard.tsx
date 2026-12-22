@@ -18,8 +18,8 @@ export default function PostCard({ post, level = 3, priority = false, showTopic 
       <div className="flex flex-1 flex-col p-5">
         {showTopic && <span className={`badge mb-3 self-start ${t.tone}`}>{t.heading}</span>}
         <H className="text-lg font-semibold leading-snug group-hover:text-brand">{post.title}</H>
-        {post.excerpt && <p className="mt-2 line-clamp-3 flex-1 text-sm leading-relaxed text-muted">{post.excerpt}</p>}
-        <p className="mt-4 text-xs text-muted">{post.minutes} min read · {fmtDate(post.published_at)}</p>
+        {post.excerpt && <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-muted">{post.excerpt}</p>}
+        <p className="mt-auto pt-4 text-xs text-muted">{post.minutes} min read · {fmtDate(post.published_at)}</p>
       </div>
     </Link>
   );
