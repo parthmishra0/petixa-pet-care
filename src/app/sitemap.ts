@@ -1,6 +1,7 @@
 import type { MetadataRoute } from 'next';
 import { publicClient } from '@/lib/supabase/public';
 import { SITE_URL } from '@/lib/theme';
+import { groupByTopic, topicHref } from '@/lib/blog-topics';
 
 export const revalidate = 300;
 
@@ -10,11 +11,15 @@ const STATIC: Array<[string, MetadataRoute.Sitemap[number]['changeFrequency'], n
 ];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const { data: posts, error } = await publicClient().from('blog_posts').select('slug, updated_at, published_at').eq('status', 'published').limit(5000);
+  const { data: posts, error } = await publicClient().from('blog_posts').select('slug, category, cover_url, updated_at, published_at').eq('status', 'published').limit(5000);
   if (error) throw error;
   const now = new Date();
+  const when = (p: { updated_at: string | null; published_at: string | null }) => new Date(p.updated_at ?? p.published_at ?? now);
+  const newest = (list: Array<{ updated_at: string | null; published_at: string | null }>) => list.length ? new Date(Math.max(...list.map((p) => when(p).getTime()))) : undefined;
   return [
-    ...STATIC.map(([p, changeFrequency, priority]) => ({ url: `${SITE_URL}${p === '/' ? '' : p}`, changeFrequency, priority })),
-    ...(posts ?? []).map((p) => ({ url: `${SITE_URL}/blog/${p.slug}`, lastModified: new Date(p.updated_at ?? p.published_at ?? now), changeFrequency: 'monthly' as const, priority: 0.7 })),
+    ...STATIC.map(([p, changeFrequency, priority]) => ({ url: `${SITE_URL}${p === '/' ? '' : p}`, changeFrequency, priority, ...(p === '/blog' ? { lastModified: newest(posts ?? []) } : {}) })),
+    // A topic page with one post is thin, so it waits until there are two.
+    ...groupByTopic(posts ?? []).filter((g) => g.posts.length > 1).map((g) => ({ url: SITE_URL + topicHref(g.topic), lastModified: newest(g.posts), changeFrequency: 'weekly' as const, priority: 0.8 })),
+    ...(posts ?? []).map((p) => ({ url: `${SITE_URL}/blog/${p.slug}`, lastModified: when(p), ...(p.cover_url?.startsWith('https://') ? { images: [p.cover_url.replace(/&/g, '&amp;')] } : {}), changeFrequency: 'monthly' as const, priority: 0.7 })),
   ];
 }

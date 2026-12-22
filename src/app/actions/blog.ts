@@ -21,6 +21,8 @@ const postSchema = z.object({
 function refresh(slug?: string) {
   revalidateTag('blog');
   revalidatePath('/blog');
+  revalidatePath('/blog/topic/[topic]', 'page');
+  revalidatePath('/sitemap.xml');
   if (slug) revalidatePath(`/blog/${slug}`);
 }
 

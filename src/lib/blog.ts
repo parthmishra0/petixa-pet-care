@@ -11,17 +11,19 @@ export const readingMinutes = (text: string) => Math.max(1, Math.round(text.trim
 export const slugify = (s: string) =>
   s.toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 100);
 
-const CARD = 'id, slug, title, category, excerpt, cover_url, published_at, content';
+const CARD = 'id, slug, title, category, excerpt, cover_url, published_at, updated_at, content';
 
 export const listPosts = unstable_cache(
   async () => {
     const { data, error } = await publicClient().from('blog_posts').select(CARD).eq('status', 'published').order('published_at', { ascending: false }).order('slug').limit(100);
     if (error) throw error;
-    return (data ?? []).map((p) => ({ ...p, minutes: readingMinutes(p.content), content: undefined })) as unknown as Array<Pick<Post, 'id' | 'slug' | 'title' | 'category' | 'excerpt' | 'cover_url' | 'published_at'> & { minutes: number }>;
+    return (data ?? []).map((p) => ({ ...p, minutes: readingMinutes(p.content), content: undefined })) as unknown as Array<Pick<Post, 'id' | 'slug' | 'title' | 'category' | 'excerpt' | 'cover_url' | 'published_at' | 'updated_at'> & { minutes: number }>;
   },
-  ['blog-list'],
+  ['blog-list-v2'],
   { revalidate: 60, tags: ['blog'] },
 );
+
+export type PostCard = Awaited<ReturnType<typeof listPosts>>[number];
 
 export const getPost = unstable_cache(
   async (slug: string) => {

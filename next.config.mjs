@@ -9,6 +9,8 @@ const nextConfig = {
     return [
       // The old vercel.app address sends visitors to petixa.in, so Google lists one site.
       { source: '/:path*', has: [{ type: 'host', value: 'petixa-pet-care.vercel.app' }], destination: 'https://petixa.in/:path*', permanent: true },
+      // Blog topics used to be filters on /blog. Each one now has its own page.
+      { source: '/blog', has: [{ type: 'query', key: 'category', value: 'Bengaluru Pet Care' }], destination: '/blog/topic/bengaluru', permanent: true },
       { source: '/handler', destination: '/partner', permanent: false },
       { source: '/handler/:path*', destination: '/partner/:path*', permanent: false },
     ];
