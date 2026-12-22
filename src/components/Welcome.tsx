@@ -15,10 +15,10 @@ const SERVICES = [
 
 /* Petixa's own vetting process, in order. It is what people most want to know before trusting someone at home. */
 const VETTING = [
-  { title: 'Application', text: 'A written application about their experience with animals.' },
-  { title: 'ID check', text: 'We verify their identity before going any further.' },
-  { title: '1-on-1 interview', text: 'A conversation with our team, one person at a time.' },
-  { title: 'Petixa training', text: 'Required training on handling, safety and care.' },
+  { title: 'Screening application', text: 'Scenario questions on leash safety and emergencies, plus written safety commitments.' },
+  { title: 'Team review and ID check', text: 'Our team reads every form and verifies government ID.' },
+  { title: '1-on-1 interview', text: 'Every shortlisted partner is interviewed by a Petixa coordinator.' },
+  { title: 'Petixa training', text: 'Safe handling, leash control, pet behaviour and emergency response.' },
   { title: 'Approved', text: 'Only then can they look after pets near you.' },
 ] as const;
 
@@ -109,13 +109,15 @@ export default function Welcome({ error, message }: { error?: string; message?: 
               Before anyone looks after your pet, they go through these five steps with the Petixa team. We say yes only when every step is done.
             </p>
           </div>
-          <ol className="relative mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-5 lg:gap-6">
+          <ol className="relative mt-10 grid gap-6 sm:grid-cols-2 sm:gap-8 lg:mt-12 lg:grid-cols-5 lg:gap-6">
             <span aria-hidden className="absolute left-0 right-0 top-[1.1rem] hidden h-px bg-white/15 lg:block" />
             {VETTING.map(({ title, text }, n) => (
-              <li key={title} className="relative">
-                <span className={`relative grid h-9 w-9 place-items-center rounded-full text-sm font-bold ${n === VETTING.length - 1 ? 'bg-brand text-white' : 'bg-white text-graphite'}`}>{n + 1}</span>
-                <p className="display-sm mt-4 text-xl">{title}</p>
-                <p className="mt-1.5 text-sm leading-relaxed text-white/60">{text}</p>
+              <li key={title} className="relative flex gap-4 lg:block">
+                <span className={`relative grid h-9 w-9 shrink-0 place-items-center rounded-full text-sm font-bold ${n === VETTING.length - 1 ? 'bg-brand text-white' : 'bg-white text-graphite'}`}>{n + 1}</span>
+                <span className="block lg:mt-4">
+                  <span className="display-sm block text-xl">{title}</span>
+                  <span className="mt-1.5 block text-sm leading-relaxed text-white/60">{text}</span>
+                </span>
               </li>
             ))}
           </ol>
@@ -130,10 +132,12 @@ export default function Welcome({ error, message }: { error?: string; message?: 
         </div>
         <ol className="mt-10 grid gap-x-10 gap-y-8 border-t border-line pt-8 sm:grid-cols-3">
           {STEPS.map(({ title, text }, n) => (
-            <li key={title}>
-              <span className="display block text-6xl text-brand">{n + 1}</span>
-              <p className="mt-3 text-lg font-bold">{title}</p>
-              <p className="mt-1.5 max-w-xs text-[15px] leading-relaxed text-muted">{text}</p>
+            <li key={title} className="flex gap-5 sm:block">
+              <span className="display block w-8 shrink-0 text-6xl text-brand">{n + 1}</span>
+              <span className="block pt-1 sm:pt-0">
+                <span className="block text-lg font-bold sm:mt-3">{title}</span>
+                <span className="mt-1.5 block max-w-xs text-[15px] leading-relaxed text-muted">{text}</span>
+              </span>
             </li>
           ))}
         </ol>

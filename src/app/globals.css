@@ -26,8 +26,8 @@ h1, h2, h3, h4 { font-family: var(--font-head); letter-spacing: -0.02em; }
 svg.lucide { stroke-width: 1.75; }
 ::selection { background: #FBD3CE; }
 /* Display headlines: Bricolage run condensed and tight, like a painted shop sign. */
-.display { font-family: var(--font-head); font-weight: 800; font-stretch: 78%; line-height: 0.94; letter-spacing: -0.028em; text-wrap: balance; }
-.display-sm { font-family: var(--font-head); font-weight: 800; font-stretch: 84%; line-height: 1.02; letter-spacing: -0.022em; text-wrap: balance; }
+.display { font-family: var(--font-head); font-weight: 800; font-stretch: 82%; line-height: 0.95; letter-spacing: -0.018em; text-wrap: balance; }
+.display-sm { font-family: var(--font-head); font-weight: 750; font-stretch: 88%; line-height: 1.05; letter-spacing: -0.012em; text-wrap: balance; }
 
 @layer components {
   .btn { @apply inline-flex items-center justify-center gap-2 rounded-[var(--r-btn)] px-4 py-2.5 text-sm font-semibold transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50; }
