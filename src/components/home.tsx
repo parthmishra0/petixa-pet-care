@@ -1,26 +1,22 @@
 import Link from 'next/link';
 import { BOOKINGS_OPEN, FIND_HREF, FIND_LABEL, FOSTER_HOMES_SHOWN } from '@/lib/launch';
 import {
-  ShieldCheck, UserCheck, HeartHandshake, ArrowRight, Handshake,
-  PawPrint, MapPin, CheckCircle2,
+  UserCheck, Handshake, MapPin, CheckCircle2,
 } from 'lucide-react';
 import StepList from '@/components/StepList';
 import Photo from '@/components/Photo';
 import { LeashIcon, VetPawIcon, PhotoPawIcon, HomeHeartIcon } from '@/components/art';
 import Calculator from '@/components/Calculator';
-import CountUp from '@/components/CountUp';
-import type { Row } from '@/lib/utils';
 import { getSection } from '@/lib/content';
 import type { PublicStats } from '@/lib/stats';
 
-const H2 = 'mt-2 text-4xl leading-none sm:text-5xl';
+const H2 = 'text-4xl leading-none sm:text-6xl';
 
-export function SectionHead({ eyebrow, title, text, center = false }: { eyebrow: string; title: string; text?: string; center?: boolean }) {
+export function SectionHead({ title, text }: { title: string; text?: string }) {
   return (
-    <div className={center ? 'mx-auto max-w-2xl text-center' : 'max-w-2xl'}>
-      <p className="eyebrow">{eyebrow}</p>
+    <div className="max-w-3xl">
       <h2 className={H2}>{title}</h2>
-      {text && <p className="mt-4 text-muted">{text}</p>}
+      {text && <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted">{text}</p>}
     </div>
   );
 }
@@ -75,8 +71,8 @@ export function NgoStrip() {
   return (
     <section className="bg-sunken relative isolate overflow-hidden" aria-label="Rescue partners">
       <div className="container-page relative flex flex-col gap-5 py-7 md:flex-row md:items-center md:justify-between">
-        <p className="max-w-xl leading-relaxed text-ink md:text-base">Working with local rescuers and NGOs across neighbourhoods to give rescued dogs and cats a safe place to stay.</p>
-        <Link href="/contact?topic=rescue" className="inline-flex items-center gap-1 text-sm font-medium text-ink underline-offset-4 hover:underline">Rescuer or NGO? Partner with us <ArrowRight className="h-4 w-4" /></Link>
+        <p className="max-w-2xl text-lg font-bold leading-snug text-ink md:text-xl">Working with local rescuers and NGOs across neighbourhoods to give rescued dogs and cats a safe place to stay.</p>
+        <Link href="/contact?topic=rescue" className="inline-flex items-center gap-1 text-lg font-bold text-brand underline underline-offset-4 hover:text-brand-dark">Rescuer or NGO? Partner with us</Link>
       </div>
     </section>
   );
@@ -88,7 +84,7 @@ export function VettingRoadmap({ c }: { c: Record<string, unknown> }) {
   if (!items.length) return null;
   return (
     <section className="container-page section">
-      <SectionHead eyebrow={String(c.eyebrow ?? '')} title={String(c.title ?? '')} text={String(c.text ?? '')} />
+      <SectionHead title={String(c.title ?? '')} text={String(c.text ?? '')} />
       <StepList steps={items.map((s) => [String(s.title), String(s.text ?? '')] as const)} />
     </section>
   );
@@ -105,7 +101,7 @@ export function Guarantees() {
   return (
     <section className="bg-sunken relative isolate overflow-hidden">
       <div className="container-page section">
-        <SectionHead eyebrow="What every partner commits to" title="Standards we hold every partner to" />
+        <SectionHead title="Standards we hold every partner to" />
         <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {GUAR.map((g) => (
             <div key={g.title}>
@@ -123,21 +119,18 @@ export function Guarantees() {
 /* ---------- Impact ---------- */
 export function Impact({ stats }: { stats: PublicStats }) {
   const tiles = [
-    { v: stats.handlers, l: 'Approved partners', icon: ShieldCheck },
-    { v: Math.max(stats.fosters, FOSTER_HOMES_SHOWN), l: 'Verified foster homes', icon: HeartHandshake },
-    { v: stats.visits, l: 'Visits completed', icon: PawPrint },
+    { v: stats.handlers, l: 'Approved partners' },
+    { v: Math.max(stats.fosters, FOSTER_HOMES_SHOWN), l: 'Verified foster homes' },
+    { v: stats.visits, l: 'Visits completed' },
   ].filter((t) => t.v > 0);
   if (!tiles.length) return null;
-  const cols = tiles.length === 1 ? 'max-w-xs grid-cols-1' : tiles.length === 2 ? 'max-w-2xl grid-cols-2' : 'grid-cols-2 lg:grid-cols-3';
   return (
-    <section className="container-page section">
-      <SectionHead eyebrow="Where we are today" title="Real numbers, updated as we grow" />
-      <dl className={`mt-10 grid gap-px overflow-hidden rounded-[var(--r-card)] border border-line bg-sunken ${cols}`}>
+    <section className="bg-sit text-white">
+      <dl className="container-page flex flex-wrap gap-x-20 gap-y-10 py-12 md:py-20">
         {tiles.map((t) => (
-          <div key={t.l} className="bg-white p-6 sm:p-8">
-            <t.icon className="h-5 w-5 text-slate-400" aria-hidden />
-            <dd className="mt-4 text-4xl font-semibold tracking-[-0.03em] sm:text-5xl"><CountUp value={t.v} /></dd>
-            <dt className="mt-1 text-sm text-muted">{t.l}</dt>
+          <div key={t.l} className="flex flex-col-reverse">
+            <dt className="mt-2 text-2xl font-bold">{t.l}</dt>
+            <dd className="font-display text-8xl font-extrabold leading-none [font-stretch:118%] sm:text-9xl">{t.v}</dd>
           </div>
         ))}
       </dl>
@@ -189,10 +182,9 @@ export async function MeetGreet({ variant = 'full' }: { variant?: 'full' | 'comp
       <div className="container-page section">
         <div className="grid gap-10 lg:grid-cols-[1fr_1.6fr] lg:gap-16">
           <div>
-            <p className="eyebrow">{String(c.eyebrow ?? '')}</p>
             <h2 className={H2}>{String(c.title ?? '')}</h2>
-            {c.subtitle && <p className="mt-4 text-muted">{String(c.subtitle)}</p>}
-            <Link href={FIND_HREF} className="btn-primary mt-6">{BOOKINGS_OPEN ? 'Find a partner near you' : FIND_LABEL} <ArrowRight className="h-4 w-4" /></Link>
+            {c.subtitle && <p className="mt-5 text-lg leading-relaxed text-muted">{String(c.subtitle)}</p>}
+            <Link href={FIND_HREF} className="btn-primary btn-lg mt-7">{BOOKINGS_OPEN ? 'Find a partner near you' : FIND_LABEL}</Link>
           </div>
           <ol className="grid gap-x-8 gap-y-10 sm:grid-cols-2">
             {list.map((it, i) => (

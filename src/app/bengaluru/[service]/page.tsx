@@ -8,6 +8,7 @@ import { WhatsAppIcon } from '@/components/SocialIcons';
 import PageHero from '@/components/PageHero';
 import PostCard from '@/components/blog/PostCard';
 import { listPosts } from '@/lib/blog';
+import { getPrices } from '@/lib/prices';
 import { pageMeta } from '@/lib/seo';
 import { SERVICE_PAGES, serviceHref, servicePage } from '@/lib/service-pages';
 import { getSiteSettings, SITE_URL, whatsappLink } from '@/lib/theme';
@@ -31,7 +32,8 @@ const STEPS = [
 export default async function ServiceInBengaluru({ params }: Params) {
   const s = servicePage((await params).service);
   if (!s) notFound();
-  const [{ general }, posts] = await Promise.all([getSiteSettings(), listPosts()]);
+  const [{ general }, posts, all] = await Promise.all([getSiteSettings(), listPosts(), getPrices()]);
+  const prices = all[s.slug] ?? [];
   const wa = whatsappLink(general.whatsapp);
   const ask = wa ? `${wa}?text=${encodeURIComponent(`Hi Petixa, I need ${s.ask} in Bengaluru. My area is `)}` : '/contact';
   const url = SITE_URL + serviceHref(s.slug);
@@ -63,6 +65,21 @@ export default async function ServiceInBengaluru({ params }: Params) {
           <ul className="mt-4 space-y-3">{s.goodFor.map((i) => <li key={i} className="flex gap-3 leading-relaxed"><Check className="mt-1 h-4 w-4 shrink-0 text-brand" aria-hidden />{i}</li>)}</ul>
         </section>
       </div>
+
+      {prices.length > 0 && (
+        <section className="mt-14">
+          <h2 className="text-3xl font-bold tracking-tight">What it costs</h2>
+          <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {prices.map((p) => (
+              <li key={p.title} style={{ backgroundColor: SOLID[s.slug] }} className="rounded-3xl p-6 text-white">
+                <p className="font-display text-5xl font-extrabold leading-none [font-stretch:112%]">₹{p.price.toLocaleString('en-IN')}</p>
+                <p className="mt-3 text-xl font-bold leading-snug">{p.title}</p>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted">These are starting prices. Your area, dates and pet can change the total, and we confirm it with you before you book.</p>
+        </section>
+      )}
 
       <section className="mt-14">
         <h2 className="text-3xl font-bold tracking-tight">How it works</h2>

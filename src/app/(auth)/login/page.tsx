@@ -22,7 +22,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
           <div className="mt-3 text-right">
             <Link href="/forgot-password" className="font-medium text-brand hover:underline">Forgot password?</Link>
           </div>
-          <div className="my-5 flex items-center gap-3 text-xs text-gray-400">
+          <div className="my-5 flex items-center gap-3 text-base text-muted">
             <span className="h-px flex-1 bg-line" /> or <span className="h-px flex-1 bg-line" />
           </div>
           <form action={magicLink} className="space-y-3">

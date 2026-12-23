@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { BOOKINGS_OPEN, FIND_HREF, FIND_LABEL } from '@/lib/launch';
 import {
   ShieldCheck, GraduationCap, Camera, HeartHandshake, Footprints, Home as HomeIcon, Scissors,
-  MapPin, ArrowRight, PawPrint, CheckCircle2, Search, Heart, UserCheck, Stethoscope,
+  MapPin, ArrowRight, PawPrint, Search, Heart, UserCheck, Stethoscope,
 } from 'lucide-react';
 import StepList from '@/components/StepList';
 import Photo from '@/components/Photo';
@@ -32,7 +32,7 @@ export function Eyebrow({ children, light = false }: { children: React.ReactNode
   return children ? <p className={`eyebrow ${light ? '!bg-white/10 !text-white/85' : ''}`}>{children}</p> : null;
 }
 
-const H2 = 'mt-2 text-4xl leading-none sm:text-5xl';
+const H2 = 'text-4xl leading-none sm:text-6xl';
 
 function Buttons({ c, light = false, center = false }: { c: C; light?: boolean; center?: boolean }) {
   return (
@@ -203,21 +203,20 @@ export function Services({ c, services, rateHints }: { c: C; services: Row[]; ra
   const tabs: Tab[] = items(c).slice(0, 3).map((it, n) => {
     const type = ORDER[n];
     const rates = rateHints[type] > 0 ? [Number(rateHints[type])] : [];
-    const base = services.filter((x) => x.category === FALLBACK_CAT[type]).map((x) => Number(x.base_price_inr)).filter((x) => x > 0);
+    const base = services.filter((x) => x.category === FALLBACK_CAT[type] && !/resort/i.test(String(x.title))).map((x) => Number(x.base_price_inr)).filter((x) => x > 0);
     const min = rates.length ? Math.min(...rates) : base.length ? Math.min(...base) : null;
-    return { type, title: it.title || TYPE_META[type].plural, blurb: it.blurb ?? '', inclusions: lines(it.inclusions), vetting: lines(it.vetting), rate: min === null ? null : inr(min) };
+    return { type, title: it.title || TYPE_META[type].plural, blurb: it.blurb ?? '', inclusions: lines(it.inclusions), vetting: lines(it.vetting), rate: min === null ? null : inr(min) + (!rates.length && type === 'pet_sitter' ? ' a night for home stays' : '') };
   });
   const events = services.filter((x) => x.category === 'event' && x.event_starts_at && new Date(x.event_starts_at) > new Date());
   return (
     <section id="services" className="container-page section scroll-mt-20">
-      <div className="max-w-2xl">
-        <Eyebrow>{s(c, 'eyebrow')}</Eyebrow>
+      <div className="max-w-3xl">
         <h2 className={H2}>{s(c, 'title')}</h2>
       </div>
       {tabs.length > 0 && <ServiceTabs tabs={tabs} />}
       {events.length > 0 && (
         <div className="mt-14">
-          <p className="eyebrow">Coming up</p>
+          <h3 className="text-2xl">Coming up</h3>
           <div className="mt-4 divide-y divide-line border-y border-line">
             {events.map((e) => (
               <div key={e.id} className="flex items-center justify-between gap-4 py-4">
@@ -257,28 +256,26 @@ export function Rescues({ c, rescues }: { c: C; rescues: Row[] }) {
   ];
   return (
     <section className="bg-aasra text-white">
-      <div className="container-page section grid gap-14 md:grid-cols-2 md:gap-20">
+      <div className="container-page section grid gap-14 md:grid-cols-2 md:gap-16">
         <div>
-          <Eyebrow light>{s(c, 'eyebrow')}</Eyebrow>
-          <h2 className="mt-3 text-4xl leading-none sm:text-5xl">{s(c, 'title')}</h2>
-          <p className="mt-4 text-white/85">{s(c, 'subtitle')}</p>
-          <ol className="mt-10 divide-y divide-white/10 border-y border-white/10">
+          <h2 className="text-4xl leading-none sm:text-6xl">{s(c, 'title')}</h2>
+          <p className="mt-5 text-xl leading-relaxed">{s(c, 'subtitle')}</p>
+          <ol className="mt-10 space-y-7">
             {steps.map(([t, d], i) => (
-              <li key={t} className="grid grid-cols-[2.5rem_1fr] gap-3 py-4">
-                <span className="text-sm font-medium tabular-nums text-white/85">{i + 1}</span>
-                <div><p className="font-medium">{t}</p><p className="mt-0.5 text-sm text-white/85">{d}</p></div>
+              <li key={t} className="grid grid-cols-[3.5rem_1fr] gap-3">
+                <span className="font-display text-6xl font-extrabold leading-[.85] [font-stretch:120%]" aria-hidden>{i + 1}</span>
+                <div><p className="text-2xl font-bold leading-tight">{t}</p><p className="mt-1 text-lg leading-snug">{d}</p></div>
               </li>
             ))}
           </ol>
           <div className="mt-8 flex flex-wrap gap-3">
-            <Link href="/aasra-ghar/apply" className="btn btn-lg bg-white text-ink hover:bg-white/90 focus-visible:ring-white">Join as a foster home</Link>
-            {s(c, 'cta_text') && <Link href="/aasra-ghar" className="btn btn-lg border border-white/25 text-white hover:border-white">{s(c, 'cta_text')}</Link>}
+            <Link href="/aasra-ghar" className="btn btn-lg bg-white text-aasra hover:bg-white/90 focus-visible:ring-white">See how fostering works</Link>
           </div>
         </div>
         <div>
-          <p className="eyebrow !text-white">Waiting for a safe place</p>
+          <h3 className="text-2xl">Waiting for a safe place</h3>
           {rescues.length === 0 ? (
-            <p className="mt-4 border-y border-white/10 py-8 text-sm text-white/85">No animals are listed right now. Partner NGOs can reach us any time through the Aasra Ghar page.</p>
+            <p className="mt-4 border-y border-white/10 py-8 text-lg leading-relaxed">No animals are listed right now. Partner NGOs can reach us any time through the Aasra Ghar page.</p>
           ) : (
             <ul className="mt-4 divide-y divide-white/10 border-y border-white/10">
               {rescues.map((r) => (
@@ -286,13 +283,13 @@ export function Rescues({ c, rescues }: { c: C; rescues: Row[] }) {
                   <Link href={`/aasra-ghar/${r.id}`} className="group block py-5 transition-colors duration-150 hover:bg-white/[0.04] md:px-3">
                     <div className="flex items-start justify-between gap-3">
                       <div>
-                        <p className="text-lg font-semibold">{r.animal_name}</p>
-                        <p className="text-sm text-white/85">{label(r.species)} · {r.breed_mix ?? 'Mixed'} · {r.age_estimate}</p>
+                        <p className="text-2xl font-bold">{r.animal_name}</p>
+                        <p className="text-lg">{label(r.species)} · {r.breed_mix ?? 'Mixed'} · {r.age_estimate}</p>
                       </div>
                       <StatusBadge status={r.foster_status} />
                     </div>
-                    <p className="mt-3 line-clamp-2 leading-relaxed text-white/85">{r.story}</p>
-                    <p className="mt-3 flex items-center gap-1 text-xs text-white/85"><MapPin className="h-3.5 w-3.5" />{r.city}</p>
+                    <p className="mt-3 line-clamp-2 text-lg leading-snug">{r.story}</p>
+                    <p className="mt-3 flex items-center gap-1 text-base"><MapPin className="h-3.5 w-3.5" />{r.city}</p>
                   </Link>
                 </li>
               ))}
@@ -309,7 +306,6 @@ export function Testimonials({ c }: { c: C }) {
   return (
     <section className="bg-sunken relative isolate overflow-hidden">
       <div className="container-page section">
-        <Eyebrow>{s(c, 'eyebrow')}</Eyebrow>
         <h2 className={H2}>{s(c, 'title')}</h2>
         {list.length ? (
           <TestimonialCarousel items={list} />
@@ -336,7 +332,6 @@ export function Faq({ c }: { c: C }) {
       <JsonLd data={{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: list.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }} />
       <div className="grid gap-10 md:grid-cols-[1fr_1.6fr] md:gap-16">
         <div>
-          <Eyebrow>{s(c, 'eyebrow')}</Eyebrow>
           <h2 className={H2}>{s(c, 'title')}</h2>
         </div>
         <FaqAccordion items={list} />
@@ -347,13 +342,13 @@ export function Faq({ c }: { c: C }) {
 
 export function Cta({ c }: { c: C }) {
   return (
-    <section className="container-page pb-4">
-      <div className="flex flex-col items-start justify-between gap-6 rounded-[var(--r-card)] bg-brand-soft px-6 py-10 sm:flex-row sm:items-center sm:px-10">
+    <section className="container-page">
+      <div className="flex flex-col items-start justify-between gap-6 rounded-[1.75rem] bg-brand px-6 py-10 text-white sm:flex-row sm:items-center sm:px-12 sm:py-14">
         <div className="max-w-xl">
-          <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">{s(c, 'title')}</h2>
-          <p className="mt-2 text-muted">{s(c, 'text')}</p>
+          <h2 className="text-4xl leading-none sm:text-5xl">{s(c, 'title')}</h2>
+          <p className="mt-4 text-xl leading-snug">{s(c, 'text')}</p>
         </div>
-        {s(c, 'button_text') && <Link href={s(c, 'button_href') || '/signup'} className="btn-primary btn-lg shrink-0">{s(c, 'button_text')} <ArrowRight className="h-4 w-4" /></Link>}
+        {s(c, 'button_text') && <Link href={s(c, 'button_href') || '/signup'} className="btn btn-lg shrink-0 bg-white text-brand hover:bg-white/90 focus-visible:ring-white">{s(c, 'button_text')}</Link>}
       </div>
     </section>
   );

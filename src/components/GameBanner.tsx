@@ -7,7 +7,7 @@ const PETS = ['barf', 'billu', 'sheru', 'laddoo', 'simha'];
  */
 export default function GameBanner({ compact = false }: { compact?: boolean }) {
   return (
-    <a href="/game" className={`group relative flex h-full flex-col justify-between overflow-hidden rounded-[1.75rem] bg-logo text-white focus:outline-none focus-visible:ring-4 focus-visible:ring-brand focus-visible:ring-offset-2 ${compact ? 'p-5' : 'p-7 sm:p-10'}`}>
+    <a href="/game" className={`group relative flex h-full flex-col justify-between overflow-hidden rounded-[1.75rem] bg-[#CF2B1A] text-white focus:outline-none focus-visible:ring-4 focus-visible:ring-brand focus-visible:ring-offset-2 ${compact ? 'p-5' : 'p-7 sm:p-10'}`}>
       <span className="relative">
         <span className={`block font-display font-extrabold leading-none [font-stretch:115%] ${compact ? 'text-2xl' : 'text-4xl'}`}>Play Petixa Pet Squad</span>
         <span className={`mt-3 block max-w-md font-bold leading-snug ${compact ? '' : 'text-[1.2rem]'}`}>Care for a pet, solve quests and earn Kindness Stars. Free to play.</span>

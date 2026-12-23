@@ -114,7 +114,7 @@ export function Field({
         autoComplete={autoComplete}
         className="input"
       />
-      {hint && <p className="mt-1 text-xs text-muted">{hint}</p>}
+      {hint && <p className="mt-1 text-base text-muted">{hint}</p>}
     </div>
   );
 }

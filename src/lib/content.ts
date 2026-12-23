@@ -118,6 +118,12 @@ export const SECTIONS: SectionDef[] = [
     defaults: { eyebrow: 'Aasra Ghar', title: 'A few days in a safe home can change everything for a rescued animal', subtitle: 'Aasra Ghar is Petixa’s temporary foster network. Partner NGOs and rescuers place a dog or cat with a verified foster family for a few days. If the family gets attached, they can adopt.', cta_text: 'See animals needing a home' },
   },
   {
+    page: 'home', key: 'people', title: 'Meet your partners', description: 'Real Petixa partners, with their permission. The section stays hidden until you add a name and a photo.',
+    fields: [t('title', 'Title'), ta('text', 'Text under the title')],
+    list: { label: 'Partner', max: 8, fields: [t('name', 'First name'), im('photo_url', 'Photo'), t('role', 'What they do and where', 'For example: Dog walker, HSR Layout'), t('line', 'One line about them (optional)')] },
+    defaults: { title: 'The people who come to your door', text: 'Each one is ID-checked, interviewed and trained by our team.', items: [] },
+  },
+  {
     page: 'home', key: 'testimonials', title: 'Testimonials', description: 'Add real quotes from pet parents. The section stays hidden until you add one.',
     fields: [t('eyebrow', 'Small label'), t('title', 'Title')],
     list: { label: 'Testimonial', max: 6, fields: [ta('quote', 'Quote'), t('name', 'Name'), t('role', 'Pet or city (optional)')] },

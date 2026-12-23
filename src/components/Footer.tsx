@@ -52,7 +52,7 @@ export default async function Footer() {
           <p className="mt-3">© {new Date().getFullYear()} {general.site_name}. All rights reserved.</p>
           {c.legal_note ? <p className="mt-1">{String(c.legal_note)}</p> : null}
         </div>
-        <LogoArt tile className="mb-12 block w-32 !rounded-3xl sm:w-40" />
+        <LogoArt tile className="mb-12 hidden w-32 sm:block !rounded-3xl sm:w-40" />
       </div>
     </footer>
   );

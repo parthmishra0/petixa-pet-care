@@ -86,10 +86,10 @@ export default function NavClient({ logo, drawerLogo, links, account, role, hasP
                 <nav aria-label="Main" className="mr-2 hidden items-center lg:flex">
                   {TOP_LINKS.map((l) => (
                     <Link key={l.href} href={l.href} aria-current={active(l.href) ? 'page' : undefined}
-                      className={`flex min-h-11 items-center rounded-full px-4 text-lg font-bold decoration-[3px] underline-offset-8 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-white ${active(l.href) ? 'underline' : ''}`}>{l.label}</Link>
+                      className={`flex min-h-11 items-center rounded-full px-4 text-[1.2rem] font-bold decoration-[3px] underline-offset-8 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-white ${active(l.href) ? 'underline' : ''}`}>{l.label}</Link>
                   ))}
                 </nav>
-                {path !== '/login' && <Link href="/login" className="btn text-lg text-white hover:bg-white/15 focus-visible:ring-white max-sm:hidden">Log in</Link>}
+                {path !== '/login' && <Link href="/login" className="btn text-[1.2rem] text-white hover:bg-white/15 focus-visible:ring-white max-sm:hidden">Log in</Link>}
                 {path !== '/signup' && <Link href="/signup" className="btn bg-white text-lg text-brand-dark hover:bg-white/90 focus-visible:ring-white">Sign up</Link>}
               </>
             )}

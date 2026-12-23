@@ -16,10 +16,10 @@ export default function VettingWrap({ logo, title, text, items }: { logo: React.
       <div>
         <h2 className="max-w-[16ch] text-4xl leading-none sm:text-6xl">{title}</h2>
         <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted">{text}</p>
-        <ol ref={list} className="mt-4 lg:mt-10">
+        <ol ref={list} className="mt-3 lg:mt-10">
           {items.map((s, i) => (
             <li key={s.title} className="border-t-2 border-ink/10 first:border-0">
-              <button type="button" onClick={() => setOn(i)} aria-pressed={on === i} className={`grid w-full grid-cols-[3.5rem_1fr] gap-3 rounded-xl py-7 text-left transition-colors duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand sm:grid-cols-[5.5rem_1fr] lg:py-9 ${on >= i ? 'text-ink' : 'text-ink/60'}`}>
+              <button type="button" onClick={() => setOn(i)} aria-pressed={on === i} className={`grid w-full grid-cols-[3.5rem_1fr] gap-3 rounded-xl py-4 text-left transition-colors duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand sm:grid-cols-[5.5rem_1fr] sm:py-7 lg:py-9 ${on >= i ? 'text-ink' : 'text-ink/60'}`}>
                 <span className={`font-display text-5xl font-extrabold leading-[.85] transition-colors duration-300 [font-stretch:120%] sm:text-7xl ${on >= i ? 'text-logo' : 'text-ink/20'}`} aria-hidden>{i + 1}</span>
                 <span><span className="block text-2xl font-bold leading-tight">{s.title}</span><span className="mt-1.5 block max-w-lg text-lg leading-snug">{s.text}</span></span>
               </button>

@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { Anek_Devanagari, Anek_Latin } from 'next/font/google';
+import localFont from 'next/font/local';
 import './globals.css';
 import Nav from '@/components/Nav';
 import Footer from '@/components/Footer';
@@ -8,9 +8,11 @@ import WhatsAppButton from '@/components/WhatsAppButton';
 import { getSiteSettings, themeCss, SITE_URL, whatsappLink, DEFAULT_SEO_TITLE, LOGO_RED } from '@/lib/theme';
 import { defaultDescription } from '@/lib/seo';
 
-// One Indian type family for everything: wide and heavy for headings, regular for reading. The Devanagari cut is for Aasra Ghar.
-const anek = Anek_Latin({ subsets: ['latin'], axes: ['wdth'], variable: '--font-anek', display: 'swap' });
-const deva = Anek_Devanagari({ subsets: ['devanagari'], axes: ['wdth'], variable: '--font-deva', display: 'swap', preload: false });
+// One Indian type family for everything: wide and heavy for headings, regular for reading.
+// Both files are cut down from Google Fonts' Anek (licence in src/fonts/OFL.txt) to keep phones fast. The Latin one includes the rupee sign.
+// The Devanagari one holds only the letters of "आसरा घर": use font-deva for those two words and nothing else.
+const anek = localFont({ src: '../fonts/anek-latin.woff2', weight: '400 800', declarations: [{ prop: 'font-stretch', value: '100% 125%' }], variable: '--font-anek', display: 'swap' });
+const deva = localFont({ src: '../fonts/aasra-ghar.woff2', weight: '800', variable: '--font-deva', display: 'swap', preload: false });
 
 export async function generateMetadata(): Promise<Metadata> {
   const { theme, general } = await getSiteSettings();

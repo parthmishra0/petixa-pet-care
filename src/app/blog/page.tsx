@@ -33,7 +33,7 @@ export default async function Blog() {
         </div>
       </PageHero>
 
-      <div className="container-page space-y-16 pb-16 pt-14 md:space-y-20">
+      <div className="container-page space-y-12 pb-12 pt-12 md:space-y-20">
         {posts.length === 0 && (
           <div className="card px-6 py-14 text-center"><p className="text-lg font-semibold">No posts yet</p><p className="mt-1 text-sm text-muted">Check back soon for pet care advice from the Petixa team.</p><Link href="/" className="btn-primary mt-5">Back to home</Link></div>
         )}
@@ -55,7 +55,7 @@ export default async function Blog() {
                 </div>
                 <Link href={topicHref(t)} className="inline-flex items-center gap-1.5 py-1 font-semibold text-brand hover:underline">All {ps.length} {t.heading.toLowerCase().replace('bengaluru', 'Bengaluru')}{/guides$/.test(t.heading) ? '' : ' guides'} <ArrowRight className="h-4 w-4" /></Link>
               </div>
-              <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">{shown.map((p) => <PostCard key={p.id} post={p} />)}</div>
+              <div className="no-scrollbar -mx-4 mt-6 flex snap-x scroll-px-4 gap-4 overflow-x-auto px-4 sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-6 sm:px-0 lg:grid-cols-3">{shown.map((p) => <div key={p.id} className="w-[78%] shrink-0 snap-start sm:w-auto"><PostCard post={p} /></div>)}</div>
             </section>
           );
         })}
