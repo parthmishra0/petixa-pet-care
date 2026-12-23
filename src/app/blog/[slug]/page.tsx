@@ -28,10 +28,13 @@ export default async function Post({ params }: { params: Promise<{ slug: string 
   if (!post) notFound();
   const [{ theme, general }, all] = await Promise.all([getSiteSettings(), listPosts()]);
   const topic = topicFor(post.category);
-  const { answer, body, notes } = splitPost(post.content);
+  // A link to a scheduled post shows as plain text until that post is out.
+  const live = new Set(all.map((p) => p.slug));
+  const content = post.content.replace(/\[([^\]]+)\]\(\/blog\/([a-z0-9-]+)\)/g, (link, text, slug) => (live.has(slug) ? link : text));
+  const { answer, body, notes } = splitPost(content);
   const care = serviceForTopic(post.category);
   const contents = contentsOf(body);
-  const faq = faqOf(post.content);
+  const faq = faqOf(content);
   const url = `${SITE_URL}/blog/${post.slug}`;
 
   // Next in this topic's reading order, wrapping round, then the start of other topics if there are fewer than three.
