@@ -1,0 +1,16 @@
+Pet voices for the Petixa Pet Squad game. All sources are public domain or CC0 1.0. Cut, cleaned and re-pitched for the game.
+
+Dogs and cats (CC0 1.0, Freesound, via the ESC-50 collection's per-clip licence list):
+sheru    "A dog barking (close recording)" by felix.blume, freesound.org/s/199261
+laddoo   "Buddy Bark.wav" by InDaHouse20, freesound.org/s/114587
+veer     "Dog Barks.wav" by UnderlinedDesigns, freesound.org/s/191687
+kiki     "MABEL 1.aif" by Bobby Beck, freesound.org/s/32318
+barf     "Toupie1.mp3" by Pierre Grandjean, freesound.org/s/203128
+raja     "Blaffende hond2.wav" by zeshoog, freesound.org/s/59513
+bruno    "DogBARKING.wav" by ahill86, freesound.org/s/207124
+billu    "Cat meowing x5" by peridactyloptrix, freesound.org/s/214759
+chiku    "Cat meow" by philsapphire (256452), "cat meow" and "cat meow II" by tuberatanka (110011, 110010), "02 Cat Miauing" by aminut (177614)
+
+howl, howls, dwhn, dwhs   "Wolf howls.ogg", U.S. Fish and Wildlife Service, Wikimedia Commons, public domain
+lion*, leo*, dgrl         "Lion raring-sound1TamilNadu178.ogg" by Info-farmer, Wikimedia Commons, public domain
+                          (leo* is the leopard's voice, shaped from this lion recording)
