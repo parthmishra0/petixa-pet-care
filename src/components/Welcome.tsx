@@ -38,6 +38,7 @@ export default async function Welcome({ error, message }: { error?: string; mess
       {(error || message) && <div className="container-page pt-3"><Flash error={error} message={message} /></div>}
       <HeroStage panels={panels} photo={String(on('hero')?.image_url || panels[0].photo)} photoAlt={on('hero')?.image_url ? 'A pet care scene' : panels[0].photoAlt} />
 
+      <section id="play" className="container-page scroll-mt-24 pt-7 sm:pt-10" aria-label="Play Petixa Pet Squad"><GameBanner /></section>
       <section id="services" className="container-page scroll-mt-24 py-12 sm:py-16">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div><h2 className={H2}>Care for every kind of day</h2><p className="mt-2 text-lg text-muted">Choose the care that fits your pet’s routine.</p></div>
@@ -100,7 +101,7 @@ export default async function Welcome({ error, message }: { error?: string; mess
         </ul>
       </section>
 
-      <section className="container-page grid gap-4 lg:grid-cols-2">
+      <section className="container-page">
         <div className="flex flex-col justify-between gap-6 rounded-[1.75rem] bg-walk-soft p-7 text-ink sm:p-10">
           <div>
             <h2 className="max-w-[14ch] text-4xl leading-none">Get paid to care for pets near your home</h2>
@@ -108,7 +109,6 @@ export default async function Welcome({ error, message }: { error?: string; mess
           </div>
           <Link href="/become-a-partner" className="btn-primary btn-lg self-start">Become a partner</Link>
         </div>
-        <GameBanner />
       </section>
 
       {guides.length > 0 && (

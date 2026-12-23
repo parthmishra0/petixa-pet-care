@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import { WhatsAppIcon, InstagramIcon } from '@/components/SocialIcons';
-import { Menu, X, Bell, MessageCircle, Phone, ArrowRight, ShieldCheck, User, Briefcase } from 'lucide-react';
+import { Menu, X, Bell, MessageCircle, Phone, ArrowRight, ShieldCheck, User, Briefcase, Gamepad2 } from 'lucide-react';
 
 /* Phone tab bar for partners: their own app, like a delivery partner app. */
 const PARTNER_TABS = [
@@ -86,8 +86,9 @@ export default function NavClient({ logo, drawerLogo, links, account, role, hasP
                 <nav aria-label="Main" className="mr-2 hidden items-center lg:flex">
                   {TOP_LINKS.map((l) => (
                     <Link key={l.href} href={l.href} aria-current={active(l.href) ? 'page' : undefined}
-                      className={`flex min-h-11 items-center rounded-full px-4 text-[1.2rem] font-bold decoration-[3px] underline-offset-8 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-white ${active(l.href) ? 'underline' : ''}`}>{l.label}</Link>
+                      className={`flex min-h-11 items-center rounded-full px-2.5 xl:px-4 text-lg font-bold decoration-[3px] underline-offset-8 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-white ${active(l.href) ? 'underline' : ''}`}>{l.label}</Link>
                   ))}
+                  <a href="/game" className="ml-1 inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full border border-white/55 px-3 font-bold text-white hover:bg-white/15 focus-visible:ring-2 focus-visible:ring-white"><Gamepad2 className="h-5 w-5" aria-hidden/> Play</a>
                 </nav>
                 {path !== '/login' && <Link href="/login" className="btn text-[1.2rem] text-white hover:bg-white/15 focus-visible:ring-white max-sm:hidden">Log in</Link>}
                 {path !== '/request-care' ? <Link href="/request-care" className="btn bg-white text-base text-brand-dark hover:bg-white/90 focus-visible:ring-white sm:text-lg">Find care</Link> : <Link href="/#services" className="btn bg-white text-brand-dark hover:bg-white/90 focus-visible:ring-white">Services</Link>}

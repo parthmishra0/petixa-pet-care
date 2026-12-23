@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useState } from 'react';
-import { ArrowRight, MapPin, ShieldCheck, HeartHandshake, Camera } from 'lucide-react';
+import { ArrowRight, MapPin, ShieldCheck, HeartHandshake, Camera, Gamepad2 } from 'lucide-react';
 import Photo from '@/components/Photo';
 import type { Panel } from './ServicePanels';
 
@@ -36,6 +36,7 @@ export default function HeroStage({ panels, photo, photoAlt }: { panels: Panel[]
           <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2">
             <Link href="#services" className="font-bold text-brand underline underline-offset-4">Explore services</Link>
             <Link href="/how-it-works" className="font-semibold text-ink hover:underline">How Petixa works</Link>
+            <a href="/game" className="inline-flex min-h-10 items-center gap-1.5 font-bold text-[#0B6652] hover:underline"><Gamepad2 className="h-5 w-5" aria-hidden/> Play Pet Squad</a>
           </div>
         </div>
         <div className="relative min-w-0">
