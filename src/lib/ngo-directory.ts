@@ -7,7 +7,7 @@ import { NGOS, ngoHref } from '@/lib/ngos';
  * clinic or ambulance; small = volunteers, feeding or foster homes. Blank = the group does not say.
  */
 export type Size = 'big' | 'medium' | 'small' | '';
-export type DirectoryItem = { name: string; cities: string[]; size: Size; note: string; phones: string[]; href?: string; page?: string };
+export type DirectoryItem = { name: string; cities: string[]; size: Size; note: string; phones: Array<{ number: string; label?: string }>; href?: string; page?: string };
 
 /** city | name | size (b, m, s or -) | phones, comma separated | website | note */
 const CONTACTS = `
@@ -173,11 +173,11 @@ const SIZE: Record<string, Size> = { b: 'big', m: 'medium', s: 'small', '-': '' 
 export const DIRECTORY: DirectoryItem[] = [
   ...NGOS.map((n) => {
     const [cities, size] = FEATURED[n.slug] ?? [[n.city], '' as Size];
-    return { name: n.name, cities, size, note: n.summary, phones: n.phones.slice(0, 2).map((p) => p.number), href: n.site, page: ngoHref(n.slug) };
+    return { name: n.name, cities, size, note: n.summary, phones: n.phones.map((p) => ({ number: p.number, label: p.label })), href: n.site, page: ngoHref(n.slug) };
   }),
   ...CONTACTS.trim().split('\n').map((l) => {
     const [city, name, size, phones, href, note] = l.split('|').map((x) => x.trim());
-    return { name, cities: city.split(', '), size: SIZE[size], note, phones: phones ? phones.split(', ') : [], href: href || undefined };
+    return { name, cities: city.split(', '), size: SIZE[size], note, phones: phones ? phones.split(', ').map((number) => ({ number })) : [], href: href || undefined };
   }),
 ];
 

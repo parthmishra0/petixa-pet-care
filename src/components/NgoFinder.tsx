@@ -9,6 +9,12 @@ const SIZES = { big: 'Big', medium: 'Medium', small: 'Small' } as const;
 const POPULAR = ['Bengaluru', 'Mumbai', 'Delhi', 'Chennai', 'Hyderabad', 'Pune', 'Kolkata', 'Ahmedabad', 'Jaipur', 'Lucknow'];
 const tel = (n: string) => `tel:${n.replace(/[^\d+]/g, '')}`;
 
+/** A group with a separate line for each city shows the line for the chosen city, never another city's. */
+function phonesFor(d: DirectoryItem, city: string) {
+  if (d.cities.length < 4) return d.phones.slice(0, 3);
+  return city ? d.phones.filter((p) => p.label?.toLowerCase().includes(city.toLowerCase())) : [];
+}
+
 /** Every group is in the page from the start, so it can be read and indexed without the filters. */
 export default function NgoFinder({ items, recognised, cities }: { items: DirectoryItem[]; recognised: Recognised[]; cities: string[] }) {
   const [city, setCity] = useState('');
@@ -70,7 +76,8 @@ export default function NgoFinder({ items, recognised, cities }: { items: Direct
               <h3 className="mt-3 text-lg font-bold leading-snug">{d.page ? <Link href={d.page} className="hover:text-brand">{d.name}</Link> : d.name}</h3>
               <p className="mb-4 mt-1 leading-relaxed text-gray-600">{d.note}</p>
               <div className="mt-auto space-y-1">
-                {d.phones.map((p) => <a key={p} href={tel(p)} className="block py-0.5 font-semibold hover:underline">{p}</a>)}
+                {phonesFor(d, city).map((p) => <a key={p.number + p.label} href={tel(p.number)} className="block py-0.5 font-semibold hover:underline">{p.number}{p.label && <span className="block text-sm font-normal text-muted">{p.label}</span>}</a>)}
+                {d.cities.length > 3 && phonesFor(d, city).length === 0 && <p className="text-sm text-muted">Each city has its own number. Read more to see them all.</p>}
                 <p className="flex flex-wrap gap-x-4 gap-y-1 text-sm">
                   {d.page && <Link href={d.page} className="py-1 font-semibold text-brand hover:underline">Read more</Link>}
                   {d.href && <a href={d.href} target="_blank" rel="noopener noreferrer" className="py-1 font-semibold text-brand hover:underline">{/facebook\.com/.test(d.href) ? 'Facebook page' : /instagram\.com/.test(d.href) ? 'Instagram page' : 'Website'}</a>}
