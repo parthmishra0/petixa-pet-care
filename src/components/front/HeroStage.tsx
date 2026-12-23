@@ -1,52 +1,57 @@
 'use client';
+
 import Link from 'next/link';
 import { useState } from 'react';
+import { ArrowRight, MapPin, ShieldCheck, HeartHandshake, Camera } from 'lucide-react';
+import Photo from '@/components/Photo';
+import type { Panel } from './ServicePanels';
 
-const PICKS = [
-  { key: 'walk', label: 'Dog walking', color: '#0E7468', text: 'Daily, weekday or one-off walks from your door. One dog at a time, always on a leash.', cta: 'See dog walking', href: '/bengaluru/dog-walking' },
-  { key: 'sit', label: 'Pet sitting', color: '#0060A6', text: 'Drop-in visits or overnight stays at your place, so your pet keeps their own bed and routine.', cta: 'See pet sitting', href: '/bengaluru/pet-sitting' },
-  { key: 'vet', label: 'Vet at home', color: '#7B3A93', text: 'Vaccinations, check-ups and follow-ups at home. Good for nervous pets and seniors.', cta: 'See home vet visits', href: '/bengaluru/home-vet-visit' },
-  { key: 'aasra', label: 'Foster a rescue', color: '#1C7F3E', text: 'Give a rescued dog or cat a safe corner for a few days through Aasra Ghar, our foster network.', cta: 'See Aasra Ghar', href: '/aasra-ghar' },
-] as const;
-
-/** Opening scene: pick what your pet needs, next to the log-in card with the logo. */
-export default function HeroStage({ logo, prices, children }: { logo: React.ReactNode; prices: Record<string, string | null>; children: React.ReactNode }) {
-  const [n, setN] = useState(0);
-  const p = PICKS[n];
-  const price = prices[p.href.split('/').pop() ?? ''];
+export default function HeroStage({ panels, photo, photoAlt }: { panels: Panel[]; photo: string; photoAlt: string }) {
+  const [service, setService] = useState(panels[0]?.slug ?? 'dog-walking');
+  const selected = panels.find(p => p.slug === service);
   return (
-    <section id="welcome" className="relative isolate overflow-hidden bg-logo text-white">
-      <div className="container-page grid gap-x-12 gap-y-7 pb-10 pt-8 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:pb-16 lg:pt-8">
-        <div className="self-center">
-          <h1 className="max-w-[12ch] text-[clamp(2.9rem,6vw,5.3rem)] leading-[.94]">We meet them first. Then your pet does.</h1>
-          <p className="mt-5 max-w-[34rem] text-[1.2rem] font-bold leading-snug sm:text-2xl sm:font-medium">Dog walkers, pet sitters and vets near your home. Every one is ID-checked, interviewed and trained by the Petixa team.</p>
-
-          <fieldset className="mt-6">
-            <legend className="text-[1.2rem] font-bold">What does your pet need?</legend>
-            <div className="mt-3 flex flex-wrap gap-2.5">
-              {PICKS.map((x, i) => (
-                <label key={x.key} className="cursor-pointer">
-                  <input type="radio" name="need" className="peer sr-only" checked={n === i} onChange={() => setN(i)} />
-                  <span style={{ ['--pick' as string]: x.color }} className="flex min-h-12 items-center rounded-full border-2 border-white px-4 text-[1.2rem] font-bold transition-colors sm:px-5 duration-150 hover:bg-white/15 peer-checked:bg-white peer-checked:text-[var(--pick)] peer-focus-visible:ring-4 peer-focus-visible:ring-white/60">{x.label}</span>
-                </label>
-              ))}
+    <section id="welcome" className="bg-[#FFF8F3]">
+      <div className="container-page grid items-center gap-8 py-8 sm:py-12 lg:grid-cols-[1.05fr_1fr] lg:gap-14 lg:py-16">
+        <div className="min-w-0">
+          <p className="mb-4 inline-flex items-center gap-2 rounded-full bg-white px-3.5 py-2 text-sm font-semibold text-walk"><MapPin className="h-4 w-4" aria-hidden /> Pet care across 30 cities in India</p>
+          <h1 className="max-w-[14ch] text-[clamp(2.8rem,5.4vw,5rem)] leading-[.99]">We meet them first. <span className="text-brand">Then your pet does.</span></h1>
+          <p className="mt-5 max-w-xl text-xl leading-snug text-muted sm:text-2xl">Thoughtful care near your home, from people Petixa has ID-checked, interviewed and trained.</p>
+          <form action="/request-care" method="get" className="mt-7 rounded-3xl border border-line bg-white p-4 shadow-sm sm:p-6">
+            <div className="grid gap-3 sm:grid-cols-[1.3fr_1fr]">
+              <div>
+                <label htmlFor="hero-service" className="label">What does your pet need?</label>
+                <select id="hero-service" name="service" className="input !min-h-12" value={service} onChange={e => setService(e.target.value)}>
+                  {panels.map(p => <option key={p.slug} value={p.slug}>{p.name}</option>)}
+                </select>
+              </div>
+              <div>
+                <label htmlFor="hero-pin" className="label">Your PIN code</label>
+                <input id="hero-pin" name="pin" className="input !min-h-12" inputMode="numeric" autoComplete="postal-code" placeholder="560001" pattern="[1-9][0-9]{5}" maxLength={6} required />
+              </div>
             </div>
-          </fieldset>
-          <div className="mt-4 max-w-[38rem] rounded-3xl p-5 transition-colors duration-500" style={{ backgroundColor: p.color }}>
-            <p aria-live="polite" className="min-h-[2.75em] text-lg leading-snug">{p.text}{price && <strong className="block text-2xl">{price}</strong>}</p>
-            <div className="mt-4 flex flex-wrap gap-3">
-              <Link href={p.href} prefetch={false} className="btn btn-lg bg-white text-ink hover:bg-white/90 focus-visible:ring-white">{p.cta}</Link>
-              <Link href="/signup" className="btn btn-lg border-2 border-white/70 text-white hover:bg-white/15 focus-visible:ring-white">Create an account</Link>
-            </div>
+            <div aria-live="polite" className="mt-3 text-sm text-muted">{selected?.price ?? 'Price on request'} · Final pricing confirmed before care begins.</div>
+            <button className="btn-primary btn-lg mt-4 w-full">Check availability <ArrowRight className="h-5 w-5" aria-hidden /></button>
+            <p className="mt-2 text-center text-sm text-muted">No account or payment needed to ask.</p>
+          </form>
+          <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2">
+            <Link href="#services" className="font-bold text-brand underline underline-offset-4">Explore services</Link>
+            <Link href="/how-it-works" className="font-semibold text-ink hover:underline">How Petixa works</Link>
           </div>
         </div>
-
-        <div className="mx-auto w-full max-w-[25rem] lg:mr-0">
-          <div className="rounded-[1.75rem] bg-white p-6 text-ink sm:p-7">
-            <div className="mx-auto mb-5 hidden w-36 sm:block">{logo}</div>
-            {children}
+        <div className="relative min-w-0">
+          <div className="relative aspect-[4/3] overflow-hidden rounded-[2rem] bg-walk-soft lg:aspect-[4/4.1]">
+            <Photo src={photo} alt={photoAlt} sizes="(min-width: 1024px) 48vw, 100vw" priority />
+          </div>
+          <div className="relative -mt-12 mx-4 flex items-center gap-3 rounded-2xl border border-line bg-white p-4 shadow-sm sm:mx-6 sm:p-5">
+            <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-walk-soft text-walk"><HeartHandshake className="h-6 w-6" aria-hidden /></span>
+            <div><p className="font-bold leading-tight">Meet first. Feel at ease.</p><p className="mt-1 text-sm text-muted">Move ahead only when it feels right for you and your pet.</p></div>
           </div>
         </div>
+      </div>
+      <div className="border-y border-line bg-white">
+        <ul className="container-page grid grid-cols-1 gap-4 py-5 sm:grid-cols-3 sm:gap-6">
+          {[{Icon:ShieldCheck,label:'Vetted and trained partners'},{Icon:HeartHandshake,label:'Compatibility meet-and-greet'},{Icon:Camera,label:'Photo and visit updates'}].map(({Icon,label}) => <li key={label} className="flex items-center gap-3 text-base font-bold text-ink"><Icon className="h-6 w-6 shrink-0 text-walk" aria-hidden />{label}</li>)}
+        </ul>
       </div>
     </section>
   );

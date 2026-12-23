@@ -34,6 +34,7 @@ export default async function Nav() {
   const partnerApp = isPartner && role !== 'admin';
   // Visitors only see pages they can open without signing in.
   const links: NavLink[] = !uid ? [
+    { label: 'Request care', href: '/request-care' },
     { label: 'Services', href: '/bengaluru' },
     { label: 'Cities', href: '/cities' },
     { label: 'How it works', href: '/how-it-works' },
