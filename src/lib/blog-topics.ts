@@ -1,5 +1,5 @@
 import type { ComponentType } from 'react';
-import { Bone, Cat, HeartHandshake, MapPin, PawPrint, Home as HomeIcon } from 'lucide-react';
+import { Bone, Building2, Cat, HeartHandshake, MapPin, PawPrint, Home as HomeIcon } from 'lucide-react';
 import { slugify } from '@/lib/blog';
 
 export type Topic = {
@@ -30,7 +30,7 @@ export const TOPICS: Topic[] = [
     description: 'Bite and heatstroke first aid, calming pets during fireworks, pet rules in Indian apartments, and how short-term fostering helps rescued animals.',
     intro: 'What to do in an emergency, and how you can help an animal that needs a safe place to stay.',
     Icon: HeartHandshake, tone: 'bg-aasra-soft text-aasra',
-    order: ['dog-cat-bite-first-aid-india', 'dog-heatstroke-signs-first-aid-india', 'keep-dogs-cats-calm-fireworks-india', 'pet-rules-apartments-societies-india', 'what-is-short-term-pet-fostering-aasra-ghar-india'],
+    order: ['dog-cat-bite-first-aid-india', 'help-injured-street-dog-india', 'dog-heatstroke-signs-first-aid-india', 'keep-dogs-cats-calm-fireworks-india', 'pet-rules-apartments-societies-india', 'what-is-short-term-pet-fostering-aasra-ghar-india'],
   },
   {
     category: 'Pet Sitting & Walking', slug: 'pet-sitting-walking', heading: 'Sitting and walking', metaTitle: 'Pet Sitting and Dog Walking Advice',
@@ -38,6 +38,13 @@ export const TOPICS: Topic[] = [
     intro: 'Choose the right person, ask the right questions and leave your pet in good hands.',
     Icon: HomeIcon, tone: 'bg-sit-soft text-sit',
     order: ['questions-before-hiring-dog-walker-pet-sitter-india', 'pet-sitter-prep-checklist-traveling-without-pet'],
+  },
+  {
+    category: 'City Guides', slug: 'city-guides', heading: 'City guides', metaTitle: 'City Pet Guides: Dog Licences, Rules and Local Care',
+    description: 'Dog licence rules in Mumbai, Delhi NCR, Chennai, Hyderabad and Pune, plus winter smog care and moving to a new city with a pet.',
+    intro: 'Licence rules, local weather and moving home, explained city by city.',
+    Icon: Building2, tone: 'bg-sit-soft text-sit',
+    order: ['dog-licence-india-city-wise', 'delhi-smog-pets-winter-care', 'dog-licence-delhi-gurugram-noida', 'dog-licence-mumbai-bmc', 'dog-licence-chennai-gcc', 'dog-licence-hyderabad-ghmc', 'dog-licence-pune-pmc', 'moving-city-with-pet-india'],
   },
   {
     category: 'Bengaluru Pet Care', slug: 'bengaluru', heading: 'Bengaluru guides', metaTitle: 'Bengaluru Pet Care Guides by Neighbourhood',

@@ -79,6 +79,7 @@ export default function NavClient({ logo, drawerLogo, links, account, role, hasP
             )}
             {!signedIn && (
               <>
+                {path !== '/cities' && <Link href="/cities" className="btn btn-sm hidden font-semibold text-white hover:bg-white/15 sm:inline-flex">Cities</Link>}
                 {path !== '/bengaluru' && <Link href="/bengaluru" className="btn btn-sm hidden font-semibold text-white hover:bg-white/15 sm:inline-flex">Services</Link>}
                 {path !== '/how-it-works' && <Link href="/how-it-works" className="btn btn-sm hidden font-semibold text-white hover:bg-white/15 sm:inline-flex">How it works</Link>}
                 {path !== '/blog' && <Link href="/blog" className="btn btn-sm font-semibold text-white hover:bg-white/15">Blog</Link>}

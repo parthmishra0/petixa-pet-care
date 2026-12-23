@@ -48,6 +48,10 @@ export default async function Footer() {
               {SERVICE_PAGES.map((s) => <li key={s.slug}><Link href={serviceHref(s.slug)} className="hover:text-white">{s.name}</Link></li>)}
               <li><Link href="/become-a-partner" className="hover:text-white">Become a partner</Link></li>
             </ul>
+            <p className="mt-6 text-sm font-semibold text-white">Across India</p>
+            <ul className="mt-2 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+              {([['mumbai', 'Mumbai'], ['delhi', 'Delhi'], ['chennai', 'Chennai'], ['hyderabad', 'Hyderabad'], ['pune', 'Pune'], ['kolkata', 'Kolkata'], ['cities', 'All cities'], ['animal-ngos', 'Animal rescue NGOs']] as const).map(([h, n]) => <li key={h}><Link href={`/${h}`} className="hover:text-white">{n}</Link></li>)}
+            </ul>
           </nav>
         </div>
       </div>

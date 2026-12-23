@@ -11,6 +11,8 @@ const nextConfig = {
       { source: '/:path*', has: [{ type: 'host', value: 'petixa-pet-care.vercel.app' }], destination: 'https://petixa.in/:path*', permanent: true },
       // Blog topics used to be filters on /blog. Each one now has its own page.
       { source: '/blog', has: [{ type: 'query', key: 'category', value: 'Bengaluru Pet Care' }], destination: '/blog/topic/bengaluru', permanent: true },
+      // Other names people type for a city, so short links work on Instagram and posters.
+      ...Object.entries({ bangalore: 'bengaluru', bombay: 'mumbai', thane: 'thane-navi-mumbai', 'navi-mumbai': 'thane-navi-mumbai', 'new-delhi': 'delhi', gurgaon: 'gurugram', noida: 'noida-ghaziabad', ghaziabad: 'noida-ghaziabad', madras: 'chennai', calcutta: 'kolkata', mohali: 'chandigarh', panchkula: 'chandigarh', cochin: 'kochi', trivandrum: 'thiruvananthapuram', mysore: 'mysuru', vizag: 'visakhapatnam', baroda: 'vadodara', raipur: 'raipur-bhilai', bhilai: 'raipur-bhilai', ngos: 'animal-ngos' }).map(([a, b]) => ({ source: '/' + a, destination: '/' + b, permanent: true })),
       { source: '/handler', destination: '/partner', permanent: false },
       { source: '/handler/:path*', destination: '/partner/:path*', permanent: false },
     ];
