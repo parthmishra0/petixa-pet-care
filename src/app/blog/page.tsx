@@ -1,9 +1,8 @@
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
-import { SoftDecor } from '@/components/art';
 import JsonLd from '@/components/JsonLd';
 import BlogSearch from '@/components/blog/BlogSearch';
-import Breadcrumbs from '@/components/blog/Breadcrumbs';
+import PageHero from '@/components/PageHero';
 import PostCard from '@/components/blog/PostCard';
 import { listPosts } from '@/lib/blog';
 import { START_HERE, groupByTopic, topicHref, topicFor } from '@/lib/blog-topics';
@@ -22,11 +21,9 @@ export default async function Blog() {
   return (
     <div>
       <JsonLd data={{ '@context': 'https://schema.org', '@type': 'Blog', '@id': `${SITE_URL}/blog#blog`, name: TITLE, description: DESC, url: `${SITE_URL}/blog`, inLanguage: 'en-IN', publisher: { '@type': 'Organization', name: 'Petixa Pet Care', url: SITE_URL } }} />
-      <section className="relative isolate overflow-hidden"><SoftDecor />
-        <div className="container-page pb-10 pt-6 md:pb-14">
-          <Breadcrumbs items={[{ name: 'Home', href: '/' }, { name: 'Blog', href: '/blog' }]} />
-          <h1 className="mt-6 max-w-3xl text-4xl font-extrabold tracking-tight sm:text-5xl">Pet care guides for dog and cat parents</h1>
-          <p className="mb-7 mt-4 max-w-2xl text-lg text-muted">Vaccination dates, feeding, safety and everyday care, written for homes in India.</p>
+      <PageHero title="Pet care guides for dog and cat parents" color="#4A0E14" crumbs={[{ name: 'Home', href: '/' }, { name: 'Blog', href: '/blog' }]}
+        text="Vaccination dates, feeding, safety and everyday care, written for homes in India.">
+        <div className="mt-8 text-ink">
           {posts.length > 0 && <BlogSearch items={posts.map((p) => ({ slug: p.slug, title: p.title, excerpt: p.excerpt, topic: topicFor(p.category).heading }))} />}
           <nav aria-label="Blog topics" className="mt-7 flex flex-wrap gap-2.5">
             {groups.map(({ topic: t, posts: ps }) => (
@@ -34,9 +31,9 @@ export default async function Blog() {
             ))}
           </nav>
         </div>
-      </section>
+      </PageHero>
 
-      <div className="container-page space-y-16 pb-16 pt-4 md:space-y-20">
+      <div className="container-page space-y-16 pb-16 pt-14 md:space-y-20">
         {posts.length === 0 && (
           <div className="card px-6 py-14 text-center"><p className="text-lg font-semibold">No posts yet</p><p className="mt-1 text-sm text-muted">Check back soon for pet care advice from the Petixa team.</p><Link href="/" className="btn-primary mt-5">Back to home</Link></div>
         )}

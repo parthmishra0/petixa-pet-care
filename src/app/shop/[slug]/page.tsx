@@ -38,13 +38,13 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
           <h1 className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">{p.name}</h1>
           <p className="mt-4">
             <span className="text-3xl font-semibold">{inr(p.price_inr)}</span>
-            {off > 0 && <><span className="ml-3 text-lg text-gray-500 line-through">{inr(p.mrp_inr)}</span><span className="ml-2 text-sm font-semibold text-brand">{off}% off</span></>}
+            {off > 0 && <><span className="ml-3 text-lg text-muted line-through">{inr(p.mrp_inr)}</span><span className="ml-2 text-sm font-semibold text-brand">{off}% off</span></>}
           </p>
-          <p className="mt-1 text-xs text-gray-500">Inclusive of all taxes</p>
+          <p className="mt-1 text-xs text-muted">Inclusive of all taxes</p>
           <div className="mt-6">
             <AddToCart product={{ id: p.id, slug: p.slug, name: p.name, price_inr: p.price_inr, image_url: p.image_url, stock: p.stock }} />
           </div>
-          <ul className="mt-6 space-y-2 text-sm text-gray-700">
+          <ul className="mt-6 space-y-2 text-sm text-ink">
             <li className="flex items-center gap-2"><Truck className="h-4 w-4 text-brand" aria-hidden />Delivered to your door across India</li>
             <li className="flex items-center gap-2"><ShieldCheck className="h-4 w-4 text-brand" aria-hidden />Secure payment by card, UPI or netbanking</li>
           </ul>

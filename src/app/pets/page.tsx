@@ -33,8 +33,8 @@ export default async function PetsPage({ searchParams }: { searchParams: Promise
               </div>
               <div className="p-5">
                 <p className="text-lg font-semibold">{p.name}</p>
-                <p className="text-sm text-gray-600">{label(p.species)}{p.breed ? ` · ${p.breed}` : ''}</p>
-                <p className="mt-3 flex items-center gap-1.5 text-xs font-medium text-gray-600">
+                <p className="text-sm text-muted">{label(p.species)}{p.breed ? ` · ${p.breed}` : ''}</p>
+                <p className="mt-3 flex items-center gap-1.5 text-xs font-medium text-muted">
                   <Syringe className="h-3.5 w-3.5 text-brand" />Vaccinations: {label(p.vaccination_status)}
                 </p>
               </div>

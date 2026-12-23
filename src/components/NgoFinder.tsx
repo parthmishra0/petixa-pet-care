@@ -74,7 +74,7 @@ export default function NgoFinder({ items, recognised, cities }: { items: Direct
             <li key={d.cities[0] + d.name} className="flex flex-col rounded-3xl border border-line bg-white p-5">
               <p className="flex flex-wrap gap-2"><span className="badge bg-aasra-soft text-aasra">{d.cities.length > 3 ? `${d.cities.length} cities` : d.cities.join(', ')}</span>{d.size && <span className="badge bg-sunken text-ink">{SIZES[d.size]}</span>}</p>
               <h3 className="mt-3 text-lg font-bold leading-snug">{d.page ? <Link href={d.page} className="hover:text-brand">{d.name}</Link> : d.name}</h3>
-              <p className="mb-4 mt-1 leading-relaxed text-gray-600">{d.note}</p>
+              <p className="mb-4 mt-1 leading-relaxed text-muted">{d.note}</p>
               <div className="mt-auto space-y-1">
                 {phonesFor(d, city).map((p) => <a key={p.number + p.label} href={tel(p.number)} className="block py-0.5 font-semibold hover:underline">{p.number}{p.label && <span className="block text-sm font-normal text-muted">{p.label}</span>}</a>)}
                 {d.cities.length > 3 && phonesFor(d, city).length === 0 && <p className="text-sm text-muted">Each city has its own number. Read more to see them all.</p>}
@@ -87,14 +87,14 @@ export default function NgoFinder({ items, recognised, cities }: { items: Direct
           ))}
         </ul>
       )}
-      {shown.length === 0 && listed.length === 0 && <div className="mt-4 rounded-3xl border border-line bg-white p-8 text-center"><p className="font-semibold">No group matches these filters</p><p className="mt-1 text-gray-600">Try a nearby city, or clear the filters to see every group.</p><button type="button" onClick={clear} className="btn-primary mt-5">Clear filters</button></div>}
+      {shown.length === 0 && listed.length === 0 && <div className="mt-4 rounded-3xl border border-line bg-white p-8 text-center"><p className="font-semibold">No group matches these filters</p><p className="mt-1 text-muted">Try a nearby city, or clear the filters to see every group.</p><button type="button" onClick={clear} className="btn-primary mt-5">Clear filters</button></div>}
 
       {listed.length > 0 && (
         <section className="mt-12" aria-labelledby="recognised">
           <h2 id="recognised" className="text-3xl font-bold tracking-tight">More groups on the government list</h2>
-          <p className="mt-2 max-w-3xl leading-relaxed text-gray-600">These names are on the Animal Welfare Board of India list. We do not have a checked phone number for them, and some may no longer be active. Ask your local government vet hospital, or search the name with your city.</p>
+          <p className="mt-2 max-w-3xl leading-relaxed text-muted">These names are on the Animal Welfare Board of India list. We do not have a checked phone number for them, and some may no longer be active. Ask your local government vet hospital, or search the name with your city.</p>
           <div className="mt-5 grid gap-x-8 gap-y-6 md:grid-cols-2 lg:grid-cols-3">
-            {states.map((s) => <div key={s}><h3 className="font-bold">{s}</h3><ul className="mt-1.5 space-y-1 text-gray-600">{listed.filter((r) => r.state === s).map((r) => <li key={r.name + r.city}>{r.name}, {r.city}</li>)}</ul></div>)}
+            {states.map((s) => <div key={s}><h3 className="font-bold">{s}</h3><ul className="mt-1.5 space-y-1 text-muted">{listed.filter((r) => r.state === s).map((r) => <li key={r.name + r.city}>{r.name}, {r.city}</li>)}</ul></div>)}
           </div>
         </section>
       )}

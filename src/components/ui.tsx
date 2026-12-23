@@ -15,10 +15,10 @@ export async function Logo({ light = false, height, showName = true }: { light?:
     <img src={theme.logo_url} alt="" style={{ height: h, width: 'auto' }} />
   );
   return (
-    <span className="inline-flex items-center gap-2.5 font-semibold tracking-tight">
-      <span className={light ? 'rounded-[var(--r-input)] bg-white p-1.5' : ''}>{mark}</span>
-      {showName && <span className={cx('hidden text-lg sm:inline', light ? 'text-white' : 'text-ink')}>{general.site_name}</span>}
-      <span className="sr-only sm:hidden">{general.site_name}</span>
+    <span className="inline-flex items-center gap-2.5 font-display font-extrabold [font-stretch:112%]">
+      <span className={light ? 'rounded-xl bg-white px-1.5 py-1' : ''}>{mark}</span>
+      {showName && <span className={cx('text-xl', light ? 'text-white' : 'text-ink')}>{general.site_name.split(' ')[0]}<span className="max-sm:sr-only"> {general.site_name.split(' ').slice(1).join(' ')}</span></span>}
+      {!showName && <span className="sr-only">{general.site_name}</span>}
     </span>
   );
 }
@@ -40,15 +40,15 @@ export function Flash({ error, message }: { error?: string; message?: string }) 
 }
 
 export function StatusBadge({ status }: { status: string }) {
-  return <span className={cx('badge', STATUS_STYLE[status] ?? 'bg-gray-100 text-gray-700')}>{label(status)}</span>;
+  return <span className={cx('badge', STATUS_STYLE[status] ?? 'bg-sunken text-ink')}>{label(status)}</span>;
 }
 
 export function PageHeader({ title, subtitle, action }: { title: string; subtitle?: string; action?: React.ReactNode }) {
   return (
     <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
       <div>
-        <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">{title}</h1>
-        {subtitle && <p className="mt-1 text-sm text-gray-600">{subtitle}</p>}
+        <h1 className="text-3xl sm:text-4xl">{title}</h1>
+        {subtitle && <p className="mt-1 text-lg text-muted">{subtitle}</p>}
       </div>
       {action}
     </div>
@@ -60,7 +60,7 @@ export function Empty({ title, hint, href, cta }: { title: string; hint?: string
     <div className="card flex flex-col items-center gap-2 px-6 py-12 text-center">
       <PawPrint className="h-8 w-8 text-brand" aria-hidden />
       <p className="font-semibold">{title}</p>
-      {hint && <p className="max-w-md text-sm text-gray-600">{hint}</p>}
+      {hint && <p className="max-w-md text-sm text-muted">{hint}</p>}
       {href && cta && (
         <Link href={href} className="btn-primary mt-2">
           {cta}
@@ -73,9 +73,9 @@ export function Empty({ title, hint, href, cta }: { title: string; hint?: string
 export function Stat({ title, value, hint }: { title: string; value: string | number; hint?: string }) {
   return (
     <div className="card p-5">
-      <p className="text-xs font-semibold uppercase tracking-wide text-gray-500">{title}</p>
-      <p className="mt-2 text-3xl font-semibold tracking-tight">{value}</p>
-      {hint && <p className="mt-1 text-xs text-gray-500">{hint}</p>}
+      <p className="font-semibold text-muted">{title}</p>
+      <p className="mt-2 font-display text-5xl font-extrabold leading-none">{value}</p>
+      {hint && <p className="mt-1 text-xs text-muted">{hint}</p>}
     </div>
   );
 }
@@ -114,7 +114,7 @@ export function Field({
         autoComplete={autoComplete}
         className="input"
       />
-      {hint && <p className="mt-1 text-xs text-gray-500">{hint}</p>}
+      {hint && <p className="mt-1 text-xs text-muted">{hint}</p>}
     </div>
   );
 }

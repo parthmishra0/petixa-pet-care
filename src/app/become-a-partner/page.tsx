@@ -1,10 +1,9 @@
 import Link from 'next/link';
 import FaqAccordion from '@/components/FaqAccordion';
 import JsonLd from '@/components/JsonLd';
-import Photo from '@/components/Photo';
 import StepList from '@/components/StepList';
 import { WhatsAppIcon } from '@/components/SocialIcons';
-import Breadcrumbs from '@/components/blog/Breadcrumbs';
+import PageHero from '@/components/PageHero';
 import { pageMeta } from '@/lib/seo';
 import { getSiteSettings, whatsappLink } from '@/lib/theme';
 
@@ -42,24 +41,19 @@ const FAQS = [
 export default async function BecomeAPartner() {
   const { general } = await getSiteSettings();
   const wa = whatsappLink(general.whatsapp);
-  const buttons = (
+  const buttons = (light = false) => (
     <div className="mt-7 flex flex-wrap gap-3">
-      <Link href="/providers/apply" prefetch={false} className="btn-primary btn-lg">Start your application</Link>
-      {wa && <a href={`${wa}?text=${encodeURIComponent('Hi Petixa, I would like to join as a partner. I live in ')}`} target="_blank" rel="noopener noreferrer" className="btn-outline btn-lg"><WhatsAppIcon className="h-5 w-5" />Ask us first</a>}
+      <Link href="/providers/apply" prefetch={false} className={light ? 'btn btn-lg bg-white text-ink hover:bg-white/90 focus-visible:ring-white' : 'btn-primary btn-lg'}>Start your application</Link>
+      {wa && <a href={`${wa}?text=${encodeURIComponent('Hi Petixa, I would like to join as a partner. I live in ')}`} target="_blank" rel="noopener noreferrer" className={light ? 'btn btn-lg border-2 border-white/70 text-white hover:bg-white/15 focus-visible:ring-white' : 'btn-outline btn-lg'}><WhatsAppIcon className="h-5 w-5" />Ask us first</a>}
     </div>
   );
   return (
-    <div className="container-page pb-16 pt-6">
+    <>
       <JsonLd data={{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: FAQS.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }} />
-      <Breadcrumbs items={[{ name: 'Home', href: '/' }, { name: 'Become a partner', href: '/become-a-partner' }]} />
-      <header className="mt-6 grid items-center gap-8 lg:grid-cols-2 lg:gap-14">
-        <div>
-          <h1 className="text-balance text-4xl font-extrabold leading-[1.08] tracking-tight sm:text-5xl">Get paid to care for pets near your home</h1>
-          <p className="mt-5 max-w-xl text-lg leading-relaxed text-gray-600">Petixa is looking for dog walkers, pet sitters, groomers, trainers and vets in Bengaluru. You choose your hours and your area. We train you before your first visit.</p>
-          {buttons}
-        </div>
-        <div className="relative aspect-[4/3] overflow-hidden rounded-[2rem]"><Photo src={PHOTO} alt="A smiling woman holding a small brown dog" sizes="(min-width: 1024px) 560px, 100vw" priority /></div>
-      </header>
+      <PageHero title="Get paid to care for pets near your home" color="#0060A6" photo={PHOTO} photoAlt="A smiling woman holding a small brown dog"
+        text="Petixa is looking for dog walkers, pet sitters, groomers, trainers and vets in Bengaluru. You choose your hours and your area. We train you before your first visit."
+        crumbs={[{ name: 'Home', href: '/' }, { name: 'Become a partner', href: '/become-a-partner' }]}>{buttons(true)}</PageHero>
+      <div className="container-page">
       <section className="mt-14">
         <h2 className="text-3xl font-bold tracking-tight">Ways to work with us</h2>
         <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -82,8 +76,9 @@ export default async function BecomeAPartner() {
       <section className="mt-14 rounded-[2rem] bg-brand-soft p-6 sm:p-10">
         <h2 className="text-3xl font-bold tracking-tight">Ready to apply?</h2>
         <p className="mt-2 max-w-xl leading-relaxed">Keep a photo ID and a few clear photos of yourself, ideally with pets, close by.</p>
-        {buttons}
+        {buttons()}
       </section>
-    </div>
+      </div>
+    </>
   );
 }

@@ -34,7 +34,7 @@ export default function ServiceTabs({ tabs }: { tabs: Tab[] }) {
         <div key={t.type} role="tabpanel" id={`panel-${t.type}`} aria-labelledby={`tab-${t.type}`} hidden={i !== n} className={`mt-8 gap-10 md:grid-cols-5 md:gap-14 ${i === n ? 'panel-in grid' : 'hidden'}`}>
           <div className="md:col-span-3">
             <h3 className="text-2xl font-semibold tracking-tight">{t.title}</h3>
-            <p className="mt-2 text-gray-600">{t.blurb}</p>
+            <p className="mt-2 text-muted">{t.blurb}</p>
             <p className="eyebrow mt-6">What is included</p>
             <ul className="mt-3 grid gap-2 sm:grid-cols-2">
               {t.inclusions.map((x) => <li key={x} className="flex items-start gap-2 text-sm"><Check className={`mt-0.5 h-4 w-4 shrink-0 ${TYPE_TONE[t.type].text}`} aria-hidden />{x}</li>)}
@@ -42,9 +42,9 @@ export default function ServiceTabs({ tabs }: { tabs: Tab[] }) {
           </div>
           <div className={`rounded-[var(--r-card)] p-5 md:col-span-2 ${TYPE_TONE[t.type].soft}`}>
             <p className="flex items-center gap-2 text-sm font-semibold text-ink"><ShieldCheck className={`h-4 w-4 ${TYPE_TONE[t.type].text}`} aria-hidden />How we vet them</p>
-            <ul className="mt-3 space-y-2 text-sm text-gray-800">{t.vetting.map((x) => <li key={x} className="flex items-start gap-2"><span className={`mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full ${TYPE_TONE[t.type].text} bg-current`} />{x}</li>)}</ul>
+            <ul className="mt-3 space-y-2 text-sm text-ink">{t.vetting.map((x) => <li key={x} className="flex items-start gap-2"><span className={`mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full ${TYPE_TONE[t.type].text} bg-current`} />{x}</li>)}</ul>
             <div className="mt-5 border-t border-black/10 pt-4">
-              {t.rate ? <p className="text-sm"><span className="text-gray-600">Starting from</span> <span className="text-2xl font-semibold">{t.rate}</span></p> : <p className="text-sm text-gray-600">Rates appear here as partners are approved.</p>}
+              {t.rate ? <p className="text-sm"><span className="text-muted">Starting from</span> <span className="text-2xl font-semibold">{t.rate}</span></p> : <p className="text-sm text-muted">Rates appear here as partners are approved.</p>}
               <Link href={BOOKINGS_OPEN ? `/providers?type=${t.type}` : FIND_HREF} className="btn-primary mt-3 w-full">{BOOKINGS_OPEN ? `See ${t.title.toLowerCase()}` : FIND_LABEL} <ArrowRight className="h-4 w-4" /></Link>
             </div>
           </div>

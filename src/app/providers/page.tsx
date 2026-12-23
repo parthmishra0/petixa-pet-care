@@ -43,7 +43,7 @@ function Header({ title, text }: { title: string; text: string }) {
       <div className="container-page relative py-12 md:py-16">
         <p className="eyebrow">Pet care service in your neighbourhood</p>
         <h1 className="mt-2 max-w-2xl text-4xl font-semibold tracking-tight sm:text-5xl">{title}</h1>
-        <p className="mt-3 max-w-2xl text-lg text-gray-600">{text}</p>
+        <p className="mt-3 max-w-2xl text-lg text-muted">{text}</p>
       </div>
     </section>
   );
@@ -58,9 +58,9 @@ function StepRail({ done, steps }: { done: number; steps: string[] }) {
       {STEPS.map((s, i) => {
         const isDone = i < done;
         return (
-          <li key={s.t} className={`rounded-[var(--r-card)] border p-4 ${isDone ? 'border-gray-200 bg-surface' : i === done ? 'border-brand bg-white' : 'border-gray-100 bg-white'}`} aria-current={i === done ? 'step' : undefined}>
+          <li key={s.t} className={`rounded-[var(--r-card)] border p-4 ${isDone ? 'border-line bg-surface' : i === done ? 'border-brand bg-white' : 'border-line bg-white'}`} aria-current={i === done ? 'step' : undefined}>
             <div className="flex items-center gap-3">
-              <span className={`grid h-8 w-8 shrink-0 place-items-center rounded-full text-xs font-semibold tabular-nums ${isDone ? 'bg-ink text-white' : i === done ? 'bg-brand text-white' : 'bg-gray-100 text-gray-500'}`}>{String(i + 1).padStart(2, '0')}</span>
+              <span className={`grid h-8 w-8 shrink-0 place-items-center rounded-full text-xs font-semibold tabular-nums ${isDone ? 'bg-ink text-white' : i === done ? 'bg-brand text-white' : 'bg-sunken text-muted'}`}>{String(i + 1).padStart(2, '0')}</span>
               <s.icon className={`h-4 w-4 ${i === done ? 'text-brand' : 'text-slate-400'}`} aria-hidden />
             </div>
             <p className="mt-3 text-sm font-medium leading-snug">{s.t}</p>
@@ -97,7 +97,7 @@ export default async function Providers({ searchParams }: { searchParams: Promis
               <Link href={`/signup?next=${next}`} className="btn-primary btn-lg"><UserPlus className="h-4 w-4" aria-hidden />{txt('cta_text', 'Sign up to find care')} <ArrowRight className="h-4 w-4" aria-hidden /></Link>
               <Link href={`/login?next=${next}`} className="btn-outline btn-lg">{txt('login_text', 'I already have an account')}</Link>
             </div>
-            <p className="mt-4 text-xs text-slate-500">Your exact location is never shown to other users. Partners see only what you choose to send in an inquiry.</p>
+            <p className="mt-4 text-xs text-muted">Your exact location is never shown to other users. Partners see only what you choose to send in an inquiry.</p>
           </section>
           <div className="mt-6"><Accordion items={[{ id: 'meet', title: 'Meet and Greet before you commit', node: <MeetGreet variant="compact" /> }]} /></div>
           <div className="mt-10 flex flex-wrap items-center justify-between gap-4 rounded-[var(--r-card)] bg-accent p-6 text-white">
@@ -131,7 +131,7 @@ export default async function Providers({ searchParams }: { searchParams: Promis
           {!hasLocation && <LocationSync signedIn hasLocation={false} variant="card" />}
           <section className="card p-6 sm:p-8" aria-labelledby="pet-h">
             <h2 id="pet-h" className="text-2xl font-semibold tracking-tight">{txt('pet_title', 'One quick step: list your pet to unlock nearby care partners')}</h2>
-            <p className="mt-2 text-sm text-slate-600">{txt('pet_text', 'Providers are matched to your pet, and you can add more pets any time.')}</p>
+            <p className="mt-2 text-sm text-muted">{txt('pet_text', 'Providers are matched to your pet, and you can add more pets any time.')}</p>
             <div className="mt-6"><PetQuickForm back={href({ type: sp.type, pet: sp.pet })} /></div>
           </section>
         </div>
@@ -168,7 +168,7 @@ export default async function Providers({ searchParams }: { searchParams: Promis
       <Header title="Care partners near your home" text={needsLocation ? 'Share your neighbourhood location to see who is nearby.' : `Vetted by Petixa and shown nearest first${gps ? `, within ${radius} km of your location` : ' in your area'}.`} />
       <div className="container-page space-y-6 py-10">
         <Flash error={sp.error} message={sp.message} />
-        {isAdmin && <p className="rounded-[var(--r-input)] border border-gray-200 bg-surface px-4 py-3 text-sm text-slate-700">Admin preview. You can always open this page; customers must sign up and list a pet first.</p>}
+        {isAdmin && <p className="rounded-[var(--r-input)] border border-line bg-surface px-4 py-3 text-sm text-ink">Admin preview. You can always open this page; customers must sign up and list a pet first.</p>}
         {needsLocation ? (
           <LocationSync signedIn hasLocation={false} variant="card" />
         ) : (
@@ -184,7 +184,7 @@ export default async function Providers({ searchParams }: { searchParams: Promis
             </div>
             {gps && (
               <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Distance">
-                <span className="flex items-center gap-1.5 text-sm font-medium text-slate-600"><MapPin className="h-4 w-4 text-brand" aria-hidden />Within</span>
+                <span className="flex items-center gap-1.5 text-sm font-medium text-muted"><MapPin className="h-4 w-4 text-brand" aria-hidden />Within</span>
                 {RADII.map((r) => <Link key={r} href={href({ ...f, radius: r })} className={`${chip(radius === r)} !px-3 !py-1.5`} aria-pressed={radius === r}>{r} km</Link>)}
               </div>
             )}
@@ -193,7 +193,7 @@ export default async function Providers({ searchParams }: { searchParams: Promis
                 {activeChips.map(([l, next]) => (
                   <Link key={l} href={href(next)} className="inline-flex items-center gap-1.5 rounded-[var(--r-btn)] border border-line bg-white px-3 py-1 text-sm font-medium transition-colors duration-150 hover:border-ink" aria-label={`Remove filter ${l}`}>{l}<X className="h-3.5 w-3.5" aria-hidden /></Link>
                 ))}
-                <Link href={href({ radius })} className="inline-flex items-center gap-1 text-sm font-medium text-gray-600 underline"><RotateCcw className="h-3.5 w-3.5" aria-hidden />Clear</Link>
+                <Link href={href({ radius })} className="inline-flex items-center gap-1 text-sm font-medium text-muted underline"><RotateCcw className="h-3.5 w-3.5" aria-hidden />Clear</Link>
               </div>
             )}
           </>
@@ -205,11 +205,11 @@ export default async function Providers({ searchParams }: { searchParams: Promis
           <details className="card group">
             <summary className="flex cursor-pointer list-none items-center justify-between gap-3 p-4 text-sm font-semibold [&::-webkit-details-marker]:hidden">
               <span className="flex items-center gap-2"><PawPrint className="h-4 w-4 text-brand" aria-hidden />Manage my pets ({petList.length})</span>
-              <span className="text-xs font-medium text-slate-500 group-open:hidden">Show</span>
+              <span className="text-xs font-medium text-muted group-open:hidden">Show</span>
             </summary>
-            <div className="border-t border-gray-100 p-4">
-              <ul className="divide-y divide-gray-100">
-                {petList.map((p) => <li key={p.id} className="flex items-center justify-between gap-3 py-2.5 text-sm"><span><span className="font-semibold">{p.name}</span> <span className="text-slate-600">· {p.species}{p.breed ? `, ${p.breed}` : ''}</span></span><Link href={`/pets/${p.id}`} className="font-medium text-brand underline">Edit</Link></li>)}
+            <div className="border-t border-line p-4">
+              <ul className="divide-y divide-line">
+                {petList.map((p) => <li key={p.id} className="flex items-center justify-between gap-3 py-2.5 text-sm"><span><span className="font-semibold">{p.name}</span> <span className="text-muted">· {p.species}{p.breed ? `, ${p.breed}` : ''}</span></span><Link href={`/pets/${p.id}`} className="font-medium text-brand underline">Edit</Link></li>)}
               </ul>
               <Link href="/pets/new" className="btn-outline btn-sm mt-3"><PawPrint className="h-3.5 w-3.5" aria-hidden />Add another pet</Link>
             </div>
@@ -218,12 +218,12 @@ export default async function Providers({ searchParams }: { searchParams: Promis
 
         {!needsLocation && (
           <>
-            <p className="text-sm text-gray-600" aria-live="polite">{list.length} provider{list.length === 1 ? '' : 's'} near you</p>
+            <p className="text-sm text-muted" aria-live="polite">{list.length} provider{list.length === 1 ? '' : 's'} near you</p>
             {list.length === 0 ? (
               <div className="card flex flex-col items-center gap-3 px-6 py-12 text-center">
                 <PetPair className="scale-90" />
                 <p className="text-lg font-semibold">No approved partners near your home yet</p>
-                <p className="max-w-md text-sm text-gray-600">We add partners neighbourhood by neighbourhood. Request a Petixa-appointed partner and our team will find, vet and appoint one for you.</p>
+                <p className="max-w-md text-sm text-muted">We add partners neighbourhood by neighbourhood. Request a Petixa-appointed partner and our team will find, vet and appoint one for you.</p>
                 <a href="#appoint" className="btn-primary">Request a Petixa-Appointed Partner near your home</a>
               </div>
             ) : <ProviderGrid providers={list} />}

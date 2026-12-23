@@ -25,7 +25,7 @@ export default function PetForm({ action, pet, submitLabel }: { action: (f: Form
         <div>
           <label htmlFor="date_of_birth" className="label">Date of birth</label>
           <input id="date_of_birth" name="date_of_birth" type="date" required max={new Date().toISOString().slice(0, 10)} defaultValue={pet?.date_of_birth ?? ''} className="input" />
-          <p className="mt-1 text-xs text-gray-500">If you are not sure, pick your best guess.</p>
+          <p className="mt-1 text-xs text-muted">If you are not sure, pick your best guess.</p>
         </div>
         <Field name="weight_kg" label="Weight in kg" type="number" defaultValue={pet?.weight_kg} />
       </div>
@@ -38,9 +38,9 @@ export default function PetForm({ action, pet, submitLabel }: { action: (f: Form
       <TextArea name="medical_notes" label="Medical notes" defaultValue={pet?.medical_notes} placeholder="Conditions, medication, things your partner must know…" />
       <div>
         <label htmlFor="photo" className="label">Photo</label>
-        {pet?.photo_url && <p className="mb-2 text-xs text-gray-500">A photo is already saved. Choose a new one only to replace it.</p>}
+        {pet?.photo_url && <p className="mb-2 text-xs text-muted">A photo is already saved. Choose a new one only to replace it.</p>}
         <PhotoInput id="photo" name="photo" required={!pet?.photo_url} className="block w-full text-sm file:mr-4 file:rounded-lg file:border-0 file:bg-brand-soft file:px-4 file:py-2 file:text-sm file:font-semibold file:text-brand" />
-        <p className="mt-1 text-xs text-gray-500">JPG, PNG or WebP. Big phone photos are made smaller for you.</p>
+        <p className="mt-1 text-xs text-muted">JPG, PNG or WebP. Big phone photos are made smaller for you.</p>
       </div>
       <button className="btn-primary">{submitLabel}</button>
     </form>

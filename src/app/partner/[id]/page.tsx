@@ -35,9 +35,9 @@ export default async function HandlerSession({ params }: { params: Promise<{ id:
       <Link href="/partner" className="text-sm font-medium text-brand hover:underline">← Back to workspace</Link>
       <div className="mb-6 mt-3 flex flex-wrap items-start justify-between gap-3">
         <div>
-          <p className="font-mono text-sm text-gray-500">{b.booking_code}</p>
+          <p className="font-mono text-sm text-muted">{b.booking_code}</p>
           <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">{b.services?.title}</h1>
-          <p className="text-sm text-gray-600">{fmtDateTime(b.scheduled_at)} · {b.city}</p>
+          <p className="text-sm text-muted">{fmtDateTime(b.scheduled_at)} · {b.city}</p>
         </div>
         <StatusBadge status={b.status} />
       </div>
@@ -47,20 +47,20 @@ export default async function HandlerSession({ params }: { params: Promise<{ id:
           {mine || b.handler_id === null ? (
             <HandlerActions bookingId={id} status={b.status} />
           ) : (
-            <div className="card p-5 text-sm text-gray-600">This session is assigned to another partner.</div>
+            <div className="card p-5 text-sm text-muted">This session is assigned to another partner.</div>
           )}
 
           <section className="card p-6">
             <h2 className="text-lg font-semibold">Session log</h2>
             {!logs?.length ? (
-              <p className="mt-2 text-sm text-gray-600">Nothing logged yet.</p>
+              <p className="mt-2 text-sm text-muted">Nothing logged yet.</p>
             ) : (
               <ol className="mt-5 space-y-6 border-l-2 border-line pl-6">
                 {logs.map((l: Row) => (
                   <li key={l.id} className="relative">
                     <span className="absolute -left-[31px] top-1 h-3 w-3 rounded-full border-2 border-white bg-brand" />
-                    <p className="text-sm font-semibold">{label(l.event_type)} <span className="font-normal text-gray-500">· {fmtDateTime(l.logged_at)}</span></p>
-                    {l.note && <p className="mt-1 text-sm text-gray-700">{l.note}</p>}
+                    <p className="text-sm font-semibold">{label(l.event_type)} <span className="font-normal text-muted">· {fmtDateTime(l.logged_at)}</span></p>
+                    {l.note && <p className="mt-1 text-sm text-ink">{l.note}</p>}
                     {l.proof_photo_url && signed[l.proof_photo_url] && (
                       // eslint-disable-next-line @next/next/no-img-element
                       <img src={signed[l.proof_photo_url]} alt="Proof" className="mt-3 h-36 w-36 rounded-lg border border-line object-cover" />
@@ -78,7 +78,7 @@ export default async function HandlerSession({ params }: { params: Promise<{ id:
             {pet ? (
               <>
                 <p className="text-lg font-semibold">{pet.name}</p>
-                <p className="text-gray-600">{label(pet.species)}{pet.breed ? ` · ${pet.breed}` : ''}{pet.age_months != null ? ` · ${pet.age_months} months` : ''}{pet.weight_kg ? ` · ${pet.weight_kg} kg` : ''}</p>
+                <p className="text-muted">{label(pet.species)}{pet.breed ? ` · ${pet.breed}` : ''}{pet.age_months != null ? ` · ${pet.age_months} months` : ''}{pet.weight_kg ? ` · ${pet.weight_kg} kg` : ''}</p>
                 <p className="flex gap-2"><Syringe className="mt-0.5 h-4 w-4 shrink-0 text-brand" />Vaccinations: {label(pet.vaccination_status)}</p>
                 {pet.temperament && <p className="flex gap-2"><Smile className="mt-0.5 h-4 w-4 shrink-0 text-brand" />{pet.temperament}</p>}
                 {pet.dietary_notes && <p className="flex gap-2"><Utensils className="mt-0.5 h-4 w-4 shrink-0 text-brand" />{pet.dietary_notes}</p>}
@@ -87,7 +87,7 @@ export default async function HandlerSession({ params }: { params: Promise<{ id:
                 )}
               </>
             ) : (
-              <p className="text-gray-600">No pet details available.</p>
+              <p className="text-muted">No pet details available.</p>
             )}
           </section>
           <section className="card space-y-3 p-5 text-sm">
@@ -95,7 +95,7 @@ export default async function HandlerSession({ params }: { params: Promise<{ id:
             <p className="font-semibold">{parent?.full_name}</p>
             {parent?.phone && <a href={`tel:${parent.phone}`} className="flex items-center gap-2 text-brand"><Phone className="h-4 w-4" />{parent.phone}</a>}
             <p className="flex gap-2"><MapPin className="mt-0.5 h-4 w-4 shrink-0 text-brand" />{b.address}</p>
-            {b.special_instructions && <p className="text-gray-700"><span className="font-semibold">Instructions:</span> {b.special_instructions}</p>}
+            {b.special_instructions && <p className="text-ink"><span className="font-semibold">Instructions:</span> {b.special_instructions}</p>}
           </section>
         </aside>
       </div>

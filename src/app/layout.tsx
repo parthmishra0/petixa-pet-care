@@ -1,16 +1,16 @@
 import type { Metadata, Viewport } from 'next';
-import { Bricolage_Grotesque, Figtree } from 'next/font/google';
+import { Anek_Devanagari, Anek_Latin } from 'next/font/google';
 import './globals.css';
 import Nav from '@/components/Nav';
 import Footer from '@/components/Footer';
 import Announcement from '@/components/Announcement';
 import WhatsAppButton from '@/components/WhatsAppButton';
-import { PawBackdrop } from '@/components/art';
 import { getSiteSettings, themeCss, SITE_URL, whatsappLink, DEFAULT_SEO_TITLE, LOGO_RED } from '@/lib/theme';
 import { defaultDescription } from '@/lib/seo';
 
-const display = Bricolage_Grotesque({ subsets: ['latin'], variable: '--font-bricolage', display: 'swap' });
-const body = Figtree({ subsets: ['latin'], variable: '--font-figtree', display: 'swap' });
+// One Indian type family for everything: wide and heavy for headings, regular for reading. The Devanagari cut is for Aasra Ghar.
+const anek = Anek_Latin({ subsets: ['latin'], axes: ['wdth'], variable: '--font-anek', display: 'swap' });
+const deva = Anek_Devanagari({ subsets: ['devanagari'], axes: ['wdth'], variable: '--font-deva', display: 'swap', preload: false });
 
 export async function generateMetadata(): Promise<Metadata> {
   const { theme, general } = await getSiteSettings();
@@ -43,12 +43,11 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const { theme, general } = await getSiteSettings();
   const wa = whatsappLink(general.whatsapp);
   return (
-    <html lang="en" className={`${display.variable} ${body.variable}`}>
+    <html lang="en" className={`${anek.variable} ${deva.variable}`}>
       <head>
         <style dangerouslySetInnerHTML={{ __html: themeCss(theme) }} />
       </head>
       <body className="flex min-h-screen flex-col font-sans">
-        <PawBackdrop />
         <Announcement />
         <Nav />
         <main className="flex-1">{children}</main>

@@ -4,7 +4,7 @@ export const generateMetadata = () => pageMeta({ title: 'Terms of service', desc
 const S = ({ t, children }: { t: string; children: React.ReactNode }) => (
   <section className="mt-8">
     <h2 className="text-xl font-semibold">{t}</h2>
-    <div className="mt-2 space-y-3 leading-relaxed text-gray-700">{children}</div>
+    <div className="mt-2 space-y-3 leading-relaxed text-ink">{children}</div>
   </section>
 );
 
@@ -12,8 +12,8 @@ export default function Terms() {
   return (
     <div className="container-page max-w-3xl py-14">
       <h1 className="text-4xl font-semibold tracking-tight">Terms of service</h1>
-      <p className="mt-2 text-sm text-gray-500">Last updated: 9 December 2026</p>
-      <p className="mt-6 leading-relaxed text-gray-700">By creating an account or booking a service you agree to these terms.</p>
+      <p className="mt-2 text-sm text-muted">Last updated: 9 December 2026</p>
+      <p className="mt-6 leading-relaxed text-ink">By creating an account or booking a service you agree to these terms.</p>
       <S t="The service">
         <p>Petixa connects pet parents with partners who have been vetted and trained by Petixa, and organises community pet events and the Aasra Ghar foster programme. Services are offered neighbourhood by neighbourhood, wherever approved partners are available near the pet parent’s home.</p>
       </S>

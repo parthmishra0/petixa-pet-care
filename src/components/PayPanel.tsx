@@ -105,7 +105,7 @@ export default function PayPanel({
   return (
     <div className="card p-5">
       <h2 className="text-lg font-semibold">Pay {amountLabel}</h2>
-      <p className="text-sm text-gray-600">Your booking is confirmed once the payment is received.</p>
+      <p className="text-sm text-muted">Your booking is confirmed once the payment is received.</p>
       <div role="tablist" className="mt-4 grid grid-cols-3 gap-2">
         {tabs.map(([m, t, I]) => (
           <button
@@ -129,13 +129,13 @@ export default function PayPanel({
               // eslint-disable-next-line @next/next/no-img-element
               <img src={qr} alt={`UPI QR code to pay ${amountLabel}`} className="h-48 w-48" />
             ) : (
-              <p className="text-sm text-gray-600">QR unavailable</p>
+              <p className="text-sm text-muted">QR unavailable</p>
             )}
-            <p className="mt-2 text-xs text-gray-500">UPI ID: <span className="font-mono">{upiId}</span></p>
+            <p className="mt-2 text-xs text-muted">UPI ID: <span className="font-mono">{upiId}</span></p>
           </div>
           <form action={submitUpi} className="space-y-3">
             <input type="hidden" name="booking_id" value={bookingId} />
-            <ol className="list-decimal space-y-1 pl-5 text-sm text-gray-700">
+            <ol className="list-decimal space-y-1 pl-5 text-sm text-ink">
               <li>Scan the QR in any UPI app and pay {amountLabel}.</li>
               <li>Enter the UPI reference number (UTR) from the receipt.</li>
               <li>We confirm it and your booking is locked in.</li>
@@ -149,7 +149,7 @@ export default function PayPanel({
       {method === 'razorpay' && (
         <div className="mt-5 space-y-3">
           {sandbox && (
-            <p className="rounded-lg border border-line bg-surface px-3 py-2 text-xs text-gray-600">
+            <p className="rounded-lg border border-line bg-surface px-3 py-2 text-xs text-muted">
               Razorpay is in sandbox mode. No real money moves, and the payment is recorded as paid so you can test the whole flow.
             </p>
           )}
@@ -164,7 +164,7 @@ export default function PayPanel({
       {method === 'cash' && (
         <form action={chooseCash} className="mt-5 space-y-3">
           <input type="hidden" name="booking_id" value={bookingId} />
-          <p className="text-sm text-gray-700">Pay {amountLabel} in cash to your partner at the visit. Our team will confirm it once collected.</p>
+          <p className="text-sm text-ink">Pay {amountLabel} in cash to your partner at the visit. Our team will confirm it once collected.</p>
           <button className="btn-outline w-full">Pay by cash</button>
         </form>
       )}

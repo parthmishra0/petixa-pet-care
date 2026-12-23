@@ -20,13 +20,13 @@ export default async function RescuerRequest({ searchParams }: { searchParams: P
     <div className="container-page max-w-3xl py-16 md:py-20">
       <p className="eyebrow">Aasra Ghar · NGOs and rescuers</p>
       <h1 className="mt-2 text-4xl font-semibold tracking-tight">Request foster help</h1>
-      <p className="mt-3 max-w-2xl text-slate-600">Tell us about the animal and how many days you need. Petixa finds a verified foster home near you. You stay in charge of the animal’s care plan and take the animal back when you are ready.</p>
+      <p className="mt-3 max-w-2xl text-muted">Tell us about the animal and how many days you need. Petixa finds a verified foster home near you. You stay in charge of the animal’s care plan and take the animal back when you are ready.</p>
 
       {!user ? (
         <div className="card mt-8 p-6 sm:p-8">
           <HeartHandshake className="h-6 w-6 text-brand" aria-hidden />
           <h2 className="mt-3 text-xl font-semibold tracking-tight">Sign in to register your NGO or rescue</h2>
-          <p className="mt-2 text-sm text-slate-600">Your account keeps every request in one place, so you can follow its status on your dashboard. It takes about a minute, and you come straight back here.</p>
+          <p className="mt-2 text-sm text-muted">Your account keeps every request in one place, so you can follow its status on your dashboard. It takes about a minute, and you come straight back here.</p>
           <div className="mt-5 flex flex-col gap-3 sm:flex-row">
             <Link href={`/signup?next=${back}`} className="btn-primary btn-lg">Create an account</Link>
             <Link href={`/login?next=${back}`} className="btn-outline btn-lg">I already have an account</Link>
@@ -59,7 +59,7 @@ export default async function RescuerRequest({ searchParams }: { searchParams: P
               <TextArea name="details" label="About the animal" rows={4} required placeholder="Age, health, temperament, vaccinations, anything a foster should know." />
             </section>
             <button className="btn-primary btn-lg w-full">Send request</button>
-            <p className="flex items-start justify-center gap-2 text-center text-xs text-slate-500"><ShieldCheck className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />Your contact details are seen only by the Aasra Ghar team and are never shown publicly.</p>
+            <p className="flex items-start justify-center gap-2 text-center text-xs text-muted"><ShieldCheck className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />Your contact details are seen only by the Aasra Ghar team and are never shown publicly.</p>
           </form>
         </>
       )}

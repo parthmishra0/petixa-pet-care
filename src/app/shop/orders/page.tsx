@@ -15,7 +15,7 @@ export default async function MyOrders() {
           {data.map((o: Row) => (
             <Link key={o.id} href={`/shop/orders/${o.id}`} className="flex flex-wrap items-center gap-3 p-4 hover:bg-surface">
               <span className="font-mono text-sm font-semibold text-brand">{o.order_code}</span>
-              <span className="text-sm text-gray-600">{fmtDateTime(o.created_at)} · {(o.items as Row[]).reduce((s, i) => s + i.qty, 0)} items</span>
+              <span className="text-sm text-muted">{fmtDateTime(o.created_at)} · {(o.items as Row[]).reduce((s, i) => s + i.qty, 0)} items</span>
               <span className="ml-auto font-semibold">{inr(o.total_inr)}</span>
               <StatusBadge status={o.status} />
             </Link>

@@ -125,7 +125,7 @@ export default function LocationFields({ defaults, localityName = 'area', locali
               <Check className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden /><span className="min-w-0">Location detected: {placeLabel(place)}. Check the details below and edit if needed.</span>
             </p>
           ) : (
-            <p className="mt-1.5 text-xs text-slate-500" aria-live="polite">
+            <p className="mt-1.5 text-xs text-muted" aria-live="polite">
               {gpsState === 'asking' ? 'Finding your address…'
                 : gpsState === 'ok' && geoFailed ? 'We found you but could not work out the address. Please enter your PIN code below.'
                 : gpsState === 'denied' ? 'Location is blocked or unavailable. No problem, enter your PIN code below instead.'
@@ -138,7 +138,7 @@ export default function LocationFields({ defaults, localityName = 'area', locali
         <label htmlFor={`${id}-pin`} className="label">PIN code</label>
         <input id={`${id}-pin`} name="pincode" inputMode="numeric" autoComplete="postal-code" maxLength={6} pattern="[1-9][0-9]{5}" required={!(gps && pinOptionalWithGps && !!fix)}
           value={pin} onChange={(e) => setPin(e.target.value.replace(/\D/g, '').slice(0, 6))} placeholder="560001" className="input max-w-[12rem] tabular-nums" aria-describedby={`${id}-note`} />
-        <p id={`${id}-note`} className={`mt-1.5 text-xs ${status === 'unavailable' || status === 'notfound' ? 'text-slate-700' : 'text-slate-500'}`} aria-live="polite">{note(status)}</p>
+        <p id={`${id}-note`} className={`mt-1.5 text-xs ${status === 'unavailable' || status === 'notfound' ? 'text-ink' : 'text-muted'}`} aria-live="polite">{note(status)}</p>
       </div>
       <div>
         <label htmlFor={`${id}-state`} className="label">State</label>

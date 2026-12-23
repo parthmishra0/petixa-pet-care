@@ -19,7 +19,7 @@ const OWN_ID = new Set(['services', 'faq']);
 export default function HomeTabs({ panels }: { panels: TabPanel[] }) {
   return (
     <>
-      <nav aria-label="Jump to a section" className="container-page -mt-6 relative z-10">
+      <nav aria-label="Jump to a section" className="container-page pt-6">
         <ul className="no-scrollbar -mx-4 flex gap-2.5 overflow-x-auto px-4 py-2 sm:mx-0 sm:flex-wrap sm:px-0">
           {panels.map((p) => {
             const l = LOOK[p.id] ?? LOOK.partners;

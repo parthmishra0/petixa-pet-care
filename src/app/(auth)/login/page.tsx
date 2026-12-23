@@ -1,3 +1,4 @@
+import AuthShell from '@/components/AuthShell';
 import Link from 'next/link';
 import { login, magicLink } from '@/app/actions/auth';
 import { Field, Flash } from '@/components/ui';
@@ -8,20 +9,17 @@ export const metadata = { title: 'Sign in' };
 export default async function LoginPage({ searchParams }: { searchParams: Promise<{ error?: string; message?: string; next?: string }> }) {
   const sp = await searchParams;
   return (
-    <div className="container-page grid min-h-[70vh] place-items-center py-12">
-      <div className="w-full max-w-md">
-        <h1 className="text-3xl font-semibold tracking-tight">Welcome back</h1>
-        <p className="mt-1 text-sm text-gray-600">Sign in to manage your pets, bookings and updates.</p>
-        <div className="card mt-6 p-6">
+    <AuthShell title="Welcome back" text="Sign in to manage your pets, bookings and updates.">
+        <div>
           <Flash error={sp.error} message={sp.message} />
           <GoogleButton next={sp.next ?? ''} from={`/login${sp.next ? `?next=${encodeURIComponent(sp.next)}` : ''}`} />
           <form action={login} className="space-y-4">
             <input type="hidden" name="next" value={sp.next ?? ''} />
             <Field name="email" label="Email" type="email" required autoComplete="email" />
             <Field name="password" label="Password" type="password" required autoComplete="current-password" />
-            <button className="btn-primary w-full">Sign in</button>
+            <button className="btn-primary btn-lg w-full">Sign in</button>
           </form>
-          <div className="mt-3 text-right text-sm">
+          <div className="mt-3 text-right">
             <Link href="/forgot-password" className="font-medium text-brand hover:underline">Forgot password?</Link>
           </div>
           <div className="my-5 flex items-center gap-3 text-xs text-gray-400">
@@ -32,10 +30,9 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
             <button className="btn-outline w-full">Send magic link</button>
           </form>
         </div>
-        <p className="mt-5 text-center text-sm text-gray-600">
+        <p className="mt-5 text-center text-muted">
           New to Petixa? <Link href={`/signup${sp.next ? `?next=${encodeURIComponent(sp.next)}` : ''}`} className="font-semibold text-brand hover:underline">Create an account</Link>
         </p>
-      </div>
-    </div>
+    </AuthShell>
   );
 }
