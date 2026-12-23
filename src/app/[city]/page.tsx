@@ -10,7 +10,7 @@ import Breadcrumbs from '@/components/blog/Breadcrumbs';
 import PostCard from '@/components/blog/PostCard';
 import { listPosts } from '@/lib/blog';
 import { CITIES, cityBySlug } from '@/lib/cities';
-import { ngoBySlug, ngoHref } from '@/lib/ngos';
+import { ngoBySlug, ngoHref, ngosForCity } from '@/lib/ngos';
 import { pageMeta } from '@/lib/seo';
 import { SERVICE_PAGES } from '@/lib/service-pages';
 import { getSiteSettings, SITE_URL, whatsappLink } from '@/lib/theme';
@@ -27,7 +27,7 @@ const PHOTOS: Array<[string, string]> = [
 ];
 const COAST: [string, string] = ['photo-1709653009396-51aeac91fc7f', 'Two dogs on a sandy beach with palm trees behind them'];
 const COASTAL = ['goa', 'visakhapatnam', 'thiruvananthapuram', 'kochi'];
-const photoFor = (slug: string) => (COASTAL.includes(slug) ? COAST : PHOTOS[CITIES.findIndex((c) => c.slug === slug) % PHOTOS.length]);
+const photoFor = (slug: string) => (COASTAL.includes(slug) ? COAST : slug === 'pune' ? PHOTOS[2] : PHOTOS[CITIES.findIndex((c) => c.slug === slug) % PHOTOS.length]);
 
 export async function generateMetadata({ params }: Params) {
   const c = cityBySlug((await params).city);
@@ -54,7 +54,8 @@ export default async function CityPage({ params }: Params) {
   const msg = (text: string) => (wa ? `${wa}?text=${encodeURIComponent(text)}` : '/contact');
   const [photo, alt] = photoFor(c.slug);
   const guides = c.guides.map((g) => posts.find((p) => p.slug === g)).filter((p) => !!p);
-  const ngos = c.ngos.map(ngoBySlug).filter((n) => !!n);
+  // The groups chosen for this city first, then any other group that says it works here.
+  const ngos = [...new Set([...c.ngos, ...ngosForCity(c.slug).map((n) => n.slug)])].map(ngoBySlug).filter((n) => !!n);
   const near = CITIES.filter((x) => x.region === c.region && x.slug !== c.slug).slice(0, 6);
   const faqs = [
     { q: `Is Petixa available in ${c.name}?`, a: `You can send a request from ${c.name} today. We started in Bengaluru and are adding partners city by city, so we check your area first and tell you plainly if we cannot help yet.` },
