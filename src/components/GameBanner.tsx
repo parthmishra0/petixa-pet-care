@@ -23,7 +23,7 @@ export default function GameBanner({ compact = false }: { compact?: boolean }) {
           </button>
         </div>
         <div>
-          <p className="mb-2 inline-flex items-center gap-1.5 text-sm font-bold text-[#0B6652]"><Sparkles className="h-4 w-4" aria-hidden/> Free to play · no signup</p>
+          <p className="mb-2 inline-flex items-center gap-1.5 text-sm font-bold text-[#0B6652]"><Sparkles className="h-4 w-4" aria-hidden/> Free to play with a Petixa account</p>
           <h2 className="font-display text-3xl font-extrabold leading-none text-[#173E58] sm:text-4xl">Take a little pet break.</h2>
           <p className="mt-2 max-w-lg font-medium leading-snug text-[#355B70]">Meet eleven animal friends, solve rescue adventures and challenge the Flappy Billu leaderboard.</p>
           <div className="mt-4 flex flex-wrap gap-2">

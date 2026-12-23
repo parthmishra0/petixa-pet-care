@@ -139,7 +139,7 @@ export const SECTIONS: SectionDef[] = [
         { q: 'Who actually looks after my pet?', a: 'Only partners who work with Petixa. Each one is interviewed, verified and trained by our team before taking a first booking. We do not list freelancers.' },
         { q: 'How will I know my pet is okay during a visit?', a: 'Your partner checks in when they arrive, posts a note and a photo during the visit, and checks out when they finish. You see all of it on your booking page as it happens.' },
         { q: 'How do I pay?', a: 'Pay by UPI QR or in cash. Card payments are coming soon. Your booking is confirmed once we see the payment. You get a printable receipt for every booking.' },
-        { q: 'Where do you operate?', a: 'Petixa covers 30 cities across India. Availability depends on your service, area and dates. Share your PIN code and what your pet needs. You do not need an account. We look for a vetted partner near your home and tell you honestly if we cannot find one yet.' },
+        { q: 'Where do you operate?', a: 'Petixa covers 30 cities across India. Availability depends on your service, area and dates. Share your PIN code and what your pet needs. Sign in to send your request. We look for a vetted partner near your home and tell you honestly if we cannot find one yet.' },
         { q: 'What if my pet has a medical condition or special diet?', a: 'Add it to your pet profile once. Your partner sees the temperament, diet and medical notes before every visit.' },
         { q: 'Can I cancel a booking?', a: 'Yes. You can cancel any booking that has not started from its page. If you have already paid, our team will contact you about the refund.' },
         { q: 'What is Aasra Ghar?', a: 'Aasra Ghar is our temporary foster home network. Anyone with a small safe space at home can join. Partner NGOs and rescuers reach us when a dog or cat needs a few days of safety, and we place the animal with a verified foster. The animal goes back to the NGO when ready, or the family can choose to adopt.' },
@@ -149,7 +149,7 @@ export const SECTIONS: SectionDef[] = [
   {
     page: 'home', key: 'cta', title: 'Closing call to action',
     fields: [t('title', 'Title'), ta('text', 'Text'), t('button_text', 'Button text'), ln('button_href', 'Button link')],
-    defaults: { title: 'Ready for a first visit?', text: 'Tell us what your pet needs. You do not need an account, and you pay nothing to ask.', button_text: 'Request care', button_href: '/request-care' },
+    defaults: { title: 'Ready for a first visit?', text: 'Tell us what your pet needs. Sign in to send your request. You pay nothing to ask.', button_text: 'Request care', button_href: '/request-care' },
   },
   // ABOUT
   {
@@ -182,7 +182,7 @@ export const SECTIONS: SectionDef[] = [
   {
     page: 'about', key: 'cta', title: 'Call to action',
     fields: [t('title', 'Title'), ta('text', 'Text'), t('button_text', 'Button text'), ln('button_href', 'Button link')],
-    defaults: { title: 'Ready to meet your partner?', text: 'Tell us what your pet needs. You do not need an account, and you pay nothing to ask.', button_text: 'Request care', button_href: '/request-care' },
+    defaults: { title: 'Ready to meet your partner?', text: 'Tell us what your pet needs. Sign in to send your request. You pay nothing to ask.', button_text: 'Request care', button_href: '/request-care' },
   },
   // CONTACT
   {

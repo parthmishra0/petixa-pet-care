@@ -3,7 +3,7 @@ import { createClient } from '@/lib/supabase/server';
 
 /**
  * Saved progress for the Petixa Pet Squad game at /game.
- * Guests get { signedIn: false } and play without saving. Signed-in players read and write their own row only (RLS).
+ * Visitors get { signedIn: false } and the game asks them to sign in before they play. Signed-in players read and write their own row only (RLS).
  * Test mode (testPets, testQuests) is for the Petixa admin only: isAdmin tells the game whether to show it, and the
  * flags are dropped from everyone else's saves here and again by a trigger on game_progress.
  */

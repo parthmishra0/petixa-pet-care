@@ -5358,9 +5358,11 @@ const ALL_PETS_OPEN=true;
 const isUnl=b=>ALL_PETS_OPEN||testOn('testPets')||S.unl.includes(b.id);
 const lvOf=xp=>Math.floor(Math.sqrt(xp/50))+1, xpFor=l=>50*(l-1)**2;
 const otherStarter=()=>S.starter==='billu'?'sheru':'billu';
-/* ---------- saving: guests keep progress in this browser, signed-in players save to their account ---------- */
+/* ---------- saving: signed-in players save to their account. On petixa.in visitors see the cover and must sign in to play;
+   GKEY holds progress in this browser when the account cannot be reached, and is merged into the account later ---------- */
 const GKEY='petixa.squad.guest',SITE=!!window.PETIXA_SITE;
-const ACCT={signedIn:false,admin:false,checked:false,db:null,doc:null,busy:false,again:false,t:0};
+/* member: this visitor has a Petixa account session. signedIn: their saved progress has loaded too. */
+const ACCT={member:false,signedIn:false,admin:false,checked:false,db:null,doc:null,busy:false,again:false,t:0};
 function guestRead(){let a=null,b=null;try{a=JSON.parse(localStorage.getItem(GKEY)||'null')}catch(e){}try{b=JSON.parse(sessionStorage.getItem(GKEY)||'null')}catch(e){}return a&&b?((+a.t||0)>=(+b.t||0)?a:b):a||b}
 function guestWrite(){const j=JSON.stringify(S);try{localStorage.setItem(GKEY,j);sessionStorage.removeItem(GKEY)}catch(e){try{sessionStorage.setItem(GKEY,j)}catch(_){}}}
 function legacyRead(){try{return JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){return null}}
@@ -5381,7 +5383,7 @@ async function pushNow(keep){
  const js=JSON.stringify({...S,t:0});if(js===ACCT.last)return;
  if(ACCT.busy){ACCT.again=true;return}ACCT.busy=true;
  try{
-  if(SITE){const r=await fetch('/api/game-progress',{method:'POST',credentials:'same-origin',keepalive:!!keep,headers:{'content-type':'application/json'},body:JSON.stringify({data:S})});if(r.status===401){ACCT.signedIn=false;renderAcct()}else if(r.ok)ACCT.last=js}
+  if(SITE){const r=await fetch('/api/game-progress',{method:'POST',credentials:'same-origin',keepalive:!!keep,headers:{'content-type':'application/json'},body:JSON.stringify({data:S})});if(r.status===401){ACCT.member=ACCT.signedIn=false;guestWrite();renderAcct()}else if(r.ok)ACCT.last=js}
   else if(ACCT.doc){await ACCT.doc.set({data:JSON.stringify(S),t:S.t});ACCT.last=js}
  }catch(e){}
  ACCT.busy=false;if(ACCT.again){ACCT.again=false;pushNow(false)}
@@ -5418,12 +5420,12 @@ function applySave(o){
  if(!$('#cover').hidden)CV.fill();
 }
 async function acctInit(){
- let data=null,ok=false;
+ let data=null,ok=false;ACCT.failed=false;
  try{
   if(SITE){
    const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),10000);
    const r=await fetch('/api/game-progress',{credentials:'same-origin',cache:'no-store',signal:ctl.signal});clearTimeout(to);
-   if(r.ok){const j=await r.json();if(j&&j.signedIn){ok=true;data=j.data||null;ACCT.admin=j.isAdmin===true}}
+   const j=await r.json();ACCT.member=!!(j&&j.signedIn);if(r.ok&&ACCT.member){ok=true;data=j.data||null;ACCT.admin=j.isAdmin===true}
   }else if(window.claude&&window.claude.use){
    const db=await window.claude.use('db');
    if(db){const u=await window.claude.use('user');const id=u&&await u.id();
@@ -5431,7 +5433,7 @@ async function acctInit(){
      const snap=await Promise.race([ACCT.doc.get(),new Promise((_,j)=>setTimeout(()=>j(new Error('timeout')),10000))]);
      ok=true;if(snap.exists){try{data=JSON.parse(snap.data().data)}catch(e){data=null}}}}
   }
- }catch(e){ok=false}
+ }catch(e){ok=false;ACCT.failed=true}
  ACCT.checked=true;
  if(ok){
   const local=hasProg(S)?JSON.parse(JSON.stringify(S)):null;
@@ -5449,12 +5451,16 @@ function renderAcct(){
  const box=$('#acct');if(!box)return;
  if(ACCT.signedIn){box.hidden=true}
  else if(ACCT.checked){box.hidden=false;
-  $('#acctT').textContent=SITE?'Playing as a guest. Sign in to use your progress on any device.':'Playing as a guest. Progress is saved on this device.';
-  $('#acctB').hidden=!SITE}
- const h=$('#helpSave');if(h)h.textContent=ACCT.signedIn?'You are signed in, so your progress saves to your account by itself.':SITE?'You can play without signing in. Guest progress is saved in this browser on this device. Sign in to keep your stars, quests and pets safe, and carry on from any device.':'You can play right away. Progress is saved in this browser.';
- const hb=$('#menuDot');if(hb)hb.hidden=!(SITE&&!ACCT.signedIn&&ACCT.checked);const ok=$('#acctOk');if(ok)ok.hidden=!ACCT.signedIn;
+  $('#acctT').textContent=SITE?ACCT.member?'We could not reach your saved progress, so this visit is kept on this device for now.':'You are signed out. Sign in to keep your progress.':'Playing as a guest. Progress is saved on this device.';
+  $('#acctB').hidden=!SITE||ACCT.member}
+ const h=$('#helpSave');if(h)h.textContent=ACCT.signedIn?'You are signed in, so your progress saves to your account by itself.':SITE?'Sign in to play. Your stars, quests and pets are saved to your account, so you can carry on from any device.':'You can play right away. Progress is saved in this browser.';
+ const hb=$('#menuDot');if(hb)hb.hidden=!(SITE&&!ACCT.member&&ACCT.checked);const ok=$('#acctOk');if(ok)ok.hidden=!ACCT.signedIn;
+ if(!$('#cover').hidden)CV.label();
 }
-function goSignIn(){guestWrite();location.href='/login?next='+encodeURIComponent('/game')}
+function goSignIn(){signInFor('/game')}
+function signInFor(next){guestWrite();location.href='/login?next='+encodeURIComponent(next)}
+/* true once we know nobody is signed in, so the cover can say so */
+const signedOut=()=>SITE&&ACCT.checked&&!ACCT.failed&&!ACCT.member;
 
 /* ---------- audio extras (base bank comes from the first version) ---------- */
 function roar(at=0,len=1.1,v=.55){if(len<.75)return grunt(at,v,pet&&pet.id==='bagheera'?125:105);return lionRoar(at,len*1.45,v)}
@@ -6013,7 +6019,7 @@ const TIPS_KEY='petixa.tips.v2';
 function guideSeen(){try{return localStorage.getItem(TIPS_KEY)==='1'}catch(e){return true}}
 function tipsDone(){try{localStorage.setItem(TIPS_KEY,'1')}catch(e){}}
 function tipSteps(){
- const nm=pet?pet.name:'your pet',guest=SITE&&ACCT.checked&&!ACCT.signedIn;
+ const nm=pet?pet.name:'your pet',guest=signedOut();
  return[
   ['pet','Tap, rub or hold '+nm+' anywhere and watch them react.'],
   ['nav.acts','Feed, bathe, play and teach tricks from here.'],
@@ -7240,10 +7246,21 @@ const CV={id:'sheru',was:null,touched:false,night:false,mt:0,
  set(id,dir){const b=BR[id],cv=$('#cover');this.id=id;cv.dataset.w=id;const im=$('#cvImg');im.src=petURL(b);im.classList.remove('in','hop');cv.classList.remove('live');
   if(dir){im.style.setProperty('--dx',dir*90+'px');void im.offsetWidth;im.classList.add('in')}
   $('#cvN').textContent=b.name;$('#cvB').textContent=b.trait;$('#cvTap').setAttribute('aria-label','Say hello to '+b.name);
-  const back=S.starter&&this.was===id;$('#cvGo').textContent=DARE.n?'Beat '+DARE.n+' in Flappy Billu':(back?'Continue with ':'Play with ')+b.name;
-  $('#cvAlt').textContent=DARE.n?'Play with '+b.name:'Flappy Billu';
+  this.label();
   $$('#cvRow button').forEach(x=>{const on=x.dataset.c===id;x.setAttribute('aria-pressed',on);if(on){const r=$('#cvRow');r.scrollTo({left:x.offsetLeft-r.offsetLeft-r.clientWidth/2+24,behavior:dir?'smooth':'auto'})}});
   clearTimeout(this.mt);this.mt=setTimeout(()=>{if(cv.hidden)return;if(pet.id!==id){S.active=id;mountPet()}this.live()},dir?420:0)},
+ label(){const b=BR[this.id],out=signedOut(),back=S.starter&&this.was===this.id,g=$('#cvGo');
+  g.textContent=out?(DARE.n?'Sign in to beat '+DARE.n:'Sign in to play'):DARE.n?'Beat '+DARE.n+' in Flappy Billu':(back?'Continue with ':'Play with ')+b.name;
+  $('#cvAlt').textContent=DARE.n?'Play with '+b.name:'Flappy Billu';
+  $('#cvFree').textContent=out?'Free to play with a Petixa account.':'Free to play, with no download.'},
+ /* playing needs an account: true if this visitor may start, otherwise they go to sign in and come back to the same choice */
+ async allow(flappy,quest){
+  if(!SITE||ACCT.member)return true;if(this.wait)return false;
+  this.wait=true;try{if(!ACCT.ready||ACCT.failed)ACCT.ready=acctInit();await ACCT.ready}finally{this.wait=false}
+  if(ACCT.member)return true;
+  if(ACCT.failed){toast('We could not check your account. Check your connection and try again.',3200);return false}
+  const q=new URLSearchParams(location.search);q.set('pet',this.id);if(flappy)q.set('mode','flappy');else if(quest)q.set('mode','quests');else q.delete('mode');
+  signInFor('/game?'+q);return false},
  /* swap the picture for the live 3D pet once it is built */
  live(){const cv=$('#cover'),E=window.PET3D&&PET3D.cur;if(cv.hidden||pet.id!==this.id)return;if(E&&E.ready&&E.id===this.id&&document.documentElement.classList.contains('p3on')){cv.classList.add('live');lastTouch=now()}else{clearTimeout(this.lt);this.lt=setTimeout(()=>this.live(),120)}},
  step(d){this.touched=true;const o=BREEDS_DATA.map(b=>b.id);this.set(o[(o.indexOf(this.id)+d+o.length)%o.length],d);ac();sfx('whoosh',{v:.2})||sfx('pop',{v:.25});vib(6)},
@@ -7255,7 +7272,7 @@ const CV={id:'sheru',was:null,touched:false,night:false,mt:0,
   if(DARE.n){$('#cover').classList.add('dare');const d=$('#cvDare');d.hidden=false;d.textContent=DARE.by+' scored '+DARE.n+'. Can you beat that?'}
   $('#cover').hidden=false;$('#cvBox').append(stage);this.fill();this.scene();syncPlayFocus()},
  close(){clearTimeout(this.mt);clearTimeout(this.lt);const c=$('#cover');c.hidden=true;c.classList.remove('live');$('#app').insertBefore(stage,$('.dock')||$('nav.acts'));syncPlayFocus()},
- go(flappy,quest=false){ac();const id=this.id,fresh=!S.starter;
+ async go(flappy,quest=false){ac();if(!await this.allow(flappy,quest)||$('#cover').hidden)return;const id=this.id,fresh=!S.starter;
   if(fresh){S.starter=BR[id].kind==='dog'?'sheru':'billu';if(!S.unl.includes(S.starter))S.unl.push(S.starter)}
   S.active=id;save();this.close();if(pet.id!==id)mountPet();
   if(ROOM&&this.night)ROOM.setTime(whenDate('n'));lastTouch=now();{const E=window.PET3D&&PET3D.cur;if(E){E.hello=performance.now()+1900;if(E.ready&&!CALM.matches)E.enterAt=performance.now()}}
@@ -7408,7 +7425,7 @@ function start(d){
  CV.open();
  bedTick();
  const entry=new URLSearchParams(location.search).get('mode');
- acctInit().then(()=>{if(!$('#cover').hidden&&(entry==='quests'||entry==='flappy')){if(entry==='flappy')CV.set('billu');CV.go(entry==='flappy',entry==='quests')}});
+ ACCT.ready=acctInit();ACCT.ready.then(()=>{if((!SITE||ACCT.member)&&!$('#cover').hidden&&(entry==='quests'||entry==='flappy')){if(entry==='flappy')CV.set('billu');CV.go(entry==='flappy',entry==='quests')}});
  funBoot();
 }
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});

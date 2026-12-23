@@ -25,10 +25,13 @@ const schema = z.object({
   consent: z.literal('yes', { errorMap: () => ({ message: 'Please confirm we may contact you about this request' }) }),
   website: z.string().max(250),
 });
-export type GuestCareResult = { ok: true } | { ok: false; error: string };
+export type CareResult = { ok: true } | { ok: false; error: string; signIn?: true };
 
-/** Anonymous requests use the existing public contact RPC, never a privileged database key. */
-export async function submitGuestCare(input: unknown): Promise<GuestCareResult> {
+/** The care request form at /request-care. Anyone can open the form; sending it needs an account. */
+export async function submitCareRequest(input: unknown): Promise<CareResult> {
+  const supabase = await createClient();
+  const { data: { user } } = await supabase.auth.getUser();
+  if (!user) return { ok: false, signIn: true, error: 'Please sign in to send your request.' };
   const result = schema.safeParse(input);
   if (!result.success) return { ok: false, error: firstError(result.error) };
   const d = result.data;
@@ -45,11 +48,11 @@ export async function submitGuestCare(input: unknown): Promise<GuestCareResult> 
     'Dates: ' + (d.start || 'Flexible') + (d.end ? ' to ' + d.end : ''),
     'Preferred contact: ' + d.preference,
     ...(d.notes ? ['Requirements: ' + d.notes] : []),
+    ...(user.email ? ['Petixa account: ' + user.email] : []),
   ].join('\n');
-  const supabase = await createClient();
-  const { error } = await supabase.rpc('submit_contact', { p: { name: d.name, phone: d.mobile, email: d.email, topic: 'booking', message, website: d.website } });
+  const { error } = await supabase.rpc('submit_contact', { p: { name: d.name, phone: d.mobile, email: d.email || user.email || '', topic: 'booking', message, website: d.website } });
   if (error) {
-    console.error('guest care request failed', error.code);
+    console.error('care request failed', error.code);
     return { ok: false, error: 'We could not send your request. Try again, or contact us on WhatsApp.' };
   }
   // Same team alerts as a signed-in request, sent after the reply so the pet parent is not kept waiting.
