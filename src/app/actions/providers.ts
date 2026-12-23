@@ -1,7 +1,6 @@
 'use server';
 
 import { revalidatePath, revalidateTag } from 'next/cache';
-import { createClient } from '@/lib/supabase/server';
 import { providerSchema, inquirySchema, appointSchema, firstError, DAYS } from '@/lib/schemas';
 import { done, fail, requireRole, requireUser } from '@/lib/utils';
 import { saveLocationFromForm } from '@/lib/location';
@@ -92,7 +91,7 @@ export async function sendInquiry(formData: FormData) {
     message: str(formData, 'message'),
   });
   if (!parsed.success) fail(`${back}#inquiry`, firstError(parsed.error));
-  const supabase = await createClient();
+  const { supabase } = await requireUser(back);
   const { error } = await supabase.rpc('submit_inquiry', { p: { ...parsed.data!, website: str(formData, 'website') } });
   if (error) fail(`${back}#inquiry`, 'Could not send your message. Please try again.');
   done(`${back}#inquiry`, 'Your message has been sent. The Petixa team will connect you with this provider shortly.');
@@ -162,7 +161,7 @@ export async function requestAppointed(formData: FormData) {
     preferred_date: str(formData, 'preferred_date'), end_date: str(formData, 'end_date'), message: str(formData, 'message'),
   });
   if (!parsed.success) fail(`${back}#appoint`, firstError(parsed.error));
-  const supabase = await createClient();
+  const { supabase } = await requireUser(back);
   const { error } = await supabase.rpc('submit_appoint_request', { p: { ...parsed.data!, website: str(formData, 'website') } });
   if (error) { console.error('submit_appoint_request failed', error.code, error.message); fail(`${back}#appoint`, 'We could not send your request. Please try again or message us on WhatsApp.'); }
   done(`${back}#appoint`, 'Request received. The Petixa team will find a vetted partner near your PIN code and contact you to arrange a meet-and-greet.');

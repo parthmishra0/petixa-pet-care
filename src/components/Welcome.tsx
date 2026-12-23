@@ -38,6 +38,7 @@ export default async function Welcome({ error, message }: { error?: string; mess
       {(error || message) && <div className="container-page pt-3"><Flash error={error} message={message} /></div>}
       <HeroStage panels={panels} photo={String(on('hero')?.image_url || panels[0].photo)} photoAlt={on('hero')?.image_url ? 'A pet care scene' : panels[0].photoAlt} />
 
+      <section id="play" className="container-page scroll-mt-24 pt-7 sm:pt-10" aria-label="Play Petixa Pet Squad"><GameBanner /></section>
       <section id="services" className="container-page scroll-mt-24 py-12 sm:py-16">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div><h2 className={H2}>Care for every kind of day</h2><p className="mt-2 text-lg text-muted">Choose the care that fits your pet’s routine.</p></div>
@@ -55,7 +56,7 @@ export default async function Welcome({ error, message }: { error?: string; mess
 
       <section className="container-page pb-12 sm:pb-16">
         <div className="grid gap-5 rounded-3xl border border-line bg-white p-6 sm:grid-cols-3 sm:p-9">
-          <div><p className="text-4xl font-display font-extrabold text-brand">{CITIES.length + 1}</p><p className="mt-1 font-bold">Cities covered</p><p className="text-sm text-muted">We confirm availability for your area and dates.</p></div>
+          <div><p className="text-4xl font-display font-extrabold text-brand">{CITIES.length + 1}</p><p className="mt-1 font-bold">Cities taking requests</p><p className="text-sm text-muted">We check for a partner near you before you book.</p></div>
           <div><p className="text-4xl font-display font-extrabold text-walk">{Math.max(stats.fosters, FOSTER_HOMES_SHOWN)}</p><p className="mt-1 font-bold">Verified foster homes</p><p className="text-sm text-muted">Supporting rescued pets through Aasra Ghar.</p></div>
           <div>{stats.visits > 0 ? <><p className="text-4xl font-display font-extrabold text-brand">{stats.visits.toLocaleString('en-IN')}</p><p className="mt-1 font-bold">Completed visits</p></> : <><ShieldCheck className="h-10 w-10 text-walk" aria-hidden /><p className="mt-1 font-bold">A team accountable for care</p><p className="text-sm text-muted">No paid booking before a meet-and-greet.</p></>}</div>
         </div>
@@ -64,7 +65,7 @@ export default async function Welcome({ error, message }: { error?: string; mess
       <People title={String(on('people')?.title ?? '')} text={String(on('people')?.text ?? '')} items={items('people')} />
       <Reviews title={String(on('testimonials')?.title ?? '')} items={items('testimonials')} />
 
-      <section className="container-page pb-12 sm:pb-16">
+      <section className="container-page pb-12 max-sm:hidden sm:pb-16">
         <div className="grid gap-6 rounded-[2rem] bg-[#FFF8F3] p-6 sm:p-10 lg:grid-cols-[1fr_1.15fr] lg:items-center">
           <div><h2 className="text-3xl leading-tight sm:text-4xl">Care with a purpose.</h2><p className="mt-3 text-lg text-muted">{String(about.find(s => s.key === 'story' && s.enabled)?.content.body ?? 'Petixa exists to make pet care more personal and accountable.').split(/\n\s*\n/)[0]}</p><Link href="/about" className="btn-outline mt-5">Our story <ArrowRight className="h-4 w-4" aria-hidden /></Link></div>
           <div className="space-y-3 text-lg">
@@ -92,15 +93,15 @@ export default async function Welcome({ error, message }: { error?: string; mess
 
       <section className="container-page py-12 sm:py-16">
         <div className="flex flex-wrap items-end justify-between gap-4">
-          <div><h2 className={H2}>Find your city</h2><p className="mt-2 max-w-2xl text-lg text-muted">Petixa covers {CITIES.length + 1} cities. Tell us your PIN code and dates to check which partners are available.</p></div>
+          <div><h2 className={H2}>Find your city</h2><p className="mt-2 max-w-2xl text-lg text-muted">Petixa serves {CITIES.length + 1} cities across India. Check availability for your service, area and dates.</p></div>
           <Link href="/cities" className="btn-outline">View all cities <ArrowRight className="h-4 w-4" aria-hidden /></Link>
         </div>
         <ul className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
-          {[{ slug: 'bengaluru', name: 'Bengaluru' }, ...CITIES.slice(0, 5)].map(c => <li key={c.slug}><Link href={'/' + c.slug} className="block h-full rounded-2xl border border-line bg-white p-4 hover:border-brand"><span className="block text-lg font-bold">{c.name}</span><span className="mt-1 block text-sm font-semibold text-walk">Coverage confirmed</span></Link></li>)}
+          {[{ slug: 'bengaluru', name: 'Bengaluru' }, ...CITIES.slice(0, 5)].map(c => <li key={c.slug}><Link href={'/' + c.slug} className="block h-full rounded-2xl border border-line bg-white p-4 hover:border-brand"><span className="block text-lg font-bold">{c.name}</span><span className="mt-1 block text-sm font-semibold text-walk">Covered city</span></Link></li>)}
         </ul>
       </section>
 
-      <section className="container-page grid gap-4 lg:grid-cols-2">
+      <section className="container-page">
         <div className="flex flex-col justify-between gap-6 rounded-[1.75rem] bg-walk-soft p-7 text-ink sm:p-10">
           <div>
             <h2 className="max-w-[14ch] text-4xl leading-none">Get paid to care for pets near your home</h2>
@@ -108,7 +109,6 @@ export default async function Welcome({ error, message }: { error?: string; mess
           </div>
           <Link href="/become-a-partner" className="btn-primary btn-lg self-start">Become a partner</Link>
         </div>
-        <GameBanner />
       </section>
 
       {guides.length > 0 && (

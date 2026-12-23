@@ -139,7 +139,7 @@ export const SECTIONS: SectionDef[] = [
         { q: 'Who actually looks after my pet?', a: 'Only partners who work with Petixa. Each one is interviewed, verified and trained by our team before taking a first booking. We do not list freelancers.' },
         { q: 'How will I know my pet is okay during a visit?', a: 'Your partner checks in when they arrive, posts a note and a photo during the visit, and checks out when they finish. You see all of it on your booking page as it happens.' },
         { q: 'How do I pay?', a: 'Pay by UPI QR or in cash. Card payments are coming soon. Your booking is confirmed once we see the payment. You get a printable receipt for every booking.' },
-        { q: 'Where do you operate?', a: 'Petixa works neighbourhood by neighbourhood. Sign up, share your location or PIN code, add your pet and send a request. The Petixa team then finds and appoints a vetted partner near your home.' },
+        { q: 'Where do you operate?', a: 'Petixa covers 30 cities across India. Availability depends on your service, area and dates. Share your PIN code and what your pet needs. Sign in to send your request. We look for a vetted partner near your home and tell you honestly if we cannot find one yet.' },
         { q: 'What if my pet has a medical condition or special diet?', a: 'Add it to your pet profile once. Your partner sees the temperament, diet and medical notes before every visit.' },
         { q: 'Can I cancel a booking?', a: 'Yes. You can cancel any booking that has not started from its page. If you have already paid, our team will contact you about the refund.' },
         { q: 'What is Aasra Ghar?', a: 'Aasra Ghar is our temporary foster home network. Anyone with a small safe space at home can join. Partner NGOs and rescuers reach us when a dog or cat needs a few days of safety, and we place the animal with a verified foster. The animal goes back to the NGO when ready, or the family can choose to adopt.' },
@@ -149,7 +149,7 @@ export const SECTIONS: SectionDef[] = [
   {
     page: 'home', key: 'cta', title: 'Closing call to action',
     fields: [t('title', 'Title'), ta('text', 'Text'), t('button_text', 'Button text'), ln('button_href', 'Button link')],
-    defaults: { title: 'Ready for a first visit?', text: 'Add your pet’s profile once and send a request. We tell you who is assigned before the visit starts.', button_text: 'Create an account', button_href: '/signup' },
+    defaults: { title: 'Ready for a first visit?', text: 'Tell us what your pet needs. Sign in to send your request. You pay nothing to ask.', button_text: 'Request care', button_href: '/request-care' },
   },
   // ABOUT
   {
@@ -162,7 +162,7 @@ export const SECTIONS: SectionDef[] = [
     fields: [t('title', 'Title'), ta('body', 'Story')],
     defaults: {
       title: 'Why we built Petixa',
-      body: 'Handing your pet to someone should not feel like a gamble.\n\nWe vet every partner, train them ourselves and keep one team accountable for every visit. You get a check-in note and a photo, so you always know how your pet is doing.\n\nAasra Ghar, our rescue foster wing, treats and vaccinates rescued animals and places them with foster families until they are adopted.',
+      body: 'Handing your pet to someone should not feel like a gamble.\n\nWe vet every partner, train them ourselves and keep one team accountable for every visit. You get a check-in note and a photo, so you always know how your pet is doing.\n\nAasra Ghar, our rescue foster wing, places rescued dogs and cats with verified foster homes for a few days. They go back to the rescue team when it is ready, or the foster family can choose to adopt.',
     },
   },
   {
@@ -175,14 +175,14 @@ export const SECTIONS: SectionDef[] = [
         { title: 'Trained partners', text: 'Every partner is verified and trained by our team before a first booking.' },
         { title: 'Proof you can see', text: 'Check-in and check-out notes with photos on every visit.' },
         { title: 'Local teams', text: 'Partners and local hosts who live in the neighbourhoods they serve.' },
-        { title: 'Rescue at the core', text: 'Aasra Ghar treats, vaccinates and fosters rescued animals until they are adopted.' },
+        { title: 'Rescue at the core', text: 'Aasra Ghar gives rescued dogs and cats a few safe days in a verified foster home.' },
       ],
     },
   },
   {
     page: 'about', key: 'cta', title: 'Call to action',
     fields: [t('title', 'Title'), ta('text', 'Text'), t('button_text', 'Button text'), ln('button_href', 'Button link')],
-    defaults: { title: 'Ready to meet your partner?', text: 'Create your account, add your pet and request a first visit.', button_text: 'Get started', button_href: '/signup' },
+    defaults: { title: 'Ready to meet your partner?', text: 'Tell us what your pet needs. Sign in to send your request. You pay nothing to ask.', button_text: 'Request care', button_href: '/request-care' },
   },
   // CONTACT
   {

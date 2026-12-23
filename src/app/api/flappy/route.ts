@@ -7,8 +7,8 @@ import FlappySim from '../../../../public/games/flappy-sim.js';
 /**
  * Score board for Flappy Billu, the flappy-style mini-game in the Pet Squad game at /game.
  * POST { a: 'board' | 'start' | 'finish' | 'name', key?, run?, flaps?, name? }
- *  - Signed-in players are known by their account. Guests send `key`, a random code kept in their browser; only its
- *    hash is stored, so the code itself never leaves this route.
+ *  - Playing needs an account: 'start', 'finish' and 'name' answer 401 to anyone signed out. A signed-out visitor can only
+ *    read the board, using `key`, a random code kept in their browser; only its hash leaves this route.
  *  - 'start' gives a run id and the seed that lays out the posts. 'finish' takes the steps where the player tapped,
  *    plays the run again here with the same rules file as the game, and saves only the score that replay reaches.
  *    A run counts once, and it cannot finish faster than it could really be played.
@@ -40,6 +40,7 @@ export async function POST(req: Request) {
   if (user) playerKey = `u:${user.id}`;
   else if (typeof body.key === 'string' && /^[0-9a-f]{32,64}$/.test(body.key)) playerKey = `g:${createHash('sha256').update(body.key).digest('hex')}`;
   else return json({ ok: false, error: 'no_player' }, 400);
+  if (!user && body.a !== 'board') return json({ ok: false, error: 'sign_in' }, 401);
   const userId = user?.id ?? null;
   const signedIn = !!user;
 

@@ -9,8 +9,9 @@ export const metadata = { title: 'Create your account' };
 
 export default async function SignupPage({ searchParams }: { searchParams: Promise<{ error?: string; next?: string }> }) {
   const sp = await searchParams;
+  const partner = !!sp.next?.startsWith('/providers/apply');
   return (
-    <AuthShell title="Create your account" text="Five quick details. You can add your pet and full address after this.">
+    <AuthShell title={partner ? 'Become a Petixa partner' : 'Create your account'} text={partner ? 'First, create your account. Your application opens next.' : 'Five quick details. You can add your pet and full address after this.'}>
         <div>
           <Flash error={sp.error} />
           <GoogleButton label="Sign up with Google" next={sp.next ?? ''} from={`/signup${sp.next ? `?next=${encodeURIComponent(sp.next)}` : ''}`} />

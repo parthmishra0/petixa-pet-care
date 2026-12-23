@@ -8,8 +8,9 @@ export const metadata = { title: 'Sign in' };
 
 export default async function LoginPage({ searchParams }: { searchParams: Promise<{ error?: string; message?: string; next?: string }> }) {
   const sp = await searchParams;
+  const partner = !!sp.next?.startsWith('/providers/apply');
   return (
-    <AuthShell title="Welcome back" text="Sign in to manage your pets, bookings and updates.">
+    <AuthShell title={partner ? 'Continue your application' : 'Welcome back'} text={partner ? 'Sign in to apply as a Petixa partner.' : 'Sign in to manage your pets, bookings and updates.'}>
         <div>
           <Flash error={sp.error} message={sp.message} />
           <GoogleButton next={sp.next ?? ''} from={`/login${sp.next ? `?next=${encodeURIComponent(sp.next)}` : ''}`} />
@@ -26,6 +27,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
             <span className="h-px flex-1 bg-line" /> or <span className="h-px flex-1 bg-line" />
           </div>
           <form action={magicLink} className="space-y-3">
+            <input type="hidden" name="next" value={sp.next ?? ''} />
             <Field name="email" label="Email me a sign-in link" type="email" required placeholder="you@example.com" />
             <button className="btn-outline w-full">Send magic link</button>
           </form>

@@ -35,13 +35,12 @@ export default async function Nav() {
   // Visitors only see pages they can open without signing in.
   const links: NavLink[] = !uid ? [
     { label: 'Request care', href: '/request-care' },
-    { label: 'Services', href: '/bengaluru' },
+    { label: 'Play Pet Squad', href: '/game' },
+    { label: 'Services', href: '/#services' },
     { label: 'Cities', href: '/cities' },
     { label: 'How it works', href: '/how-it-works' },
     { label: 'Blog', href: '/blog' },
     { label: 'Animal rescue groups', href: '/animal-ngos' },
-    { label: 'Become a partner', href: '/become-a-partner' },
-    { label: 'Pet game', href: '/game' },
     { label: 'Contact', href: '/contact' },
   ] : partnerApp ? [
     { label: 'Jobs', href: '/jobs' },

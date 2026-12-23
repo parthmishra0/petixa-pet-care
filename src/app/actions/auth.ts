@@ -82,15 +82,17 @@ export async function googleSignIn(formData: FormData) {
 }
 
 export async function magicLink(formData: FormData) {
+  const next = safeNext(str(formData, 'next'), '');
+  const back = `/login${next ? `?next=${encodeURIComponent(next)}` : ''}`;
   const parsed = emailSchema.safeParse({ email: str(formData, 'email') });
-  if (!parsed.success) fail('/login', firstError(parsed.error));
+  if (!parsed.success) fail(back, firstError(parsed.error));
   const supabase = await createClient();
   const origin = await siteUrl();
   const { error } = await supabase.auth.signInWithOtp({
     email: parsed.data!.email,
-    options: { emailRedirectTo: `${origin}/auth/callback`, shouldCreateUser: false },
+    options: { emailRedirectTo: `${origin}/auth/callback${next ? `?next=${encodeURIComponent(next)}` : ''}`, shouldCreateUser: false },
   });
-  if (error) fail('/login', 'We could not find an account with that email. Sign up first.');
+  if (error) fail(back, 'We could not find an account with that email. Sign up first.');
   done('/login', 'Sign-in link sent. Check your email.');
 }
 
