@@ -168,5 +168,6 @@ export const serviceHref = (slug: string) => `/bengaluru/${slug}`;
 const FOR_TOPIC: Record<string, string> = { 'Dog Care': 'dog-walking', 'Cat Care': 'cat-sitting', 'Pet Sitting & Walking': 'pet-sitting' };
 export function serviceForTopic(category: string) {
   const s = servicePage(FOR_TOPIC[category] ?? '');
+  if (category === 'City Guides') return { href: '/cities', label: 'Find your city' };
   return s ? { href: serviceHref(s.slug), label: `${s.name} in Bengaluru` } : { href: '/bengaluru', label: 'Pet care in Bengaluru' };
 }

@@ -1,0 +1,2 @@
+/** Kept apart from the city text so the middleware stays small. Every city page is at /<slug>. Bengaluru has its own pages. */
+export const CITY_SLUGS = ['mumbai', 'thane-navi-mumbai', 'delhi', 'gurugram', 'noida-ghaziabad', 'chennai', 'hyderabad', 'pune', 'kolkata', 'ahmedabad', 'jaipur', 'lucknow', 'chandigarh', 'kochi', 'thiruvananthapuram', 'coimbatore', 'mysuru', 'visakhapatnam', 'goa', 'nagpur', 'indore', 'bhopal', 'surat', 'vadodara', 'raipur-bhilai', 'bhubaneswar', 'patna', 'guwahati', 'dehradun'] as const;

@@ -36,7 +36,7 @@ const FAQS = [
   { q: 'How much can I earn?', a: 'It depends on the service, the length of each visit and how many jobs you take. You see the details of a job before you say yes. We do not promise a fixed monthly income.' },
   { q: 'Is this a full-time job?', a: 'No. Petixa partners take up visits when they are free. It is not a salaried role.' },
   { q: 'Do I have to pay to join?', a: 'No. We do not charge you to apply. If anyone asks you for money to join Petixa, please message us on our official WhatsApp number.' },
-  { q: 'Which areas do you need people in?', a: 'We are starting with Bengaluru and need partners in every part of the city. You can apply from elsewhere in India too.' },
+  { q: 'Which areas do you need people in?', a: 'We are starting with Bengaluru and need partners in every part of the city. You can also apply from any other city in India, and we contact you when requests come in near you.' },
 ];
 
 export default async function BecomeAPartner() {

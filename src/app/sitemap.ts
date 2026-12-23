@@ -1,6 +1,8 @@
 import type { MetadataRoute } from 'next';
 import { publicClient } from '@/lib/supabase/public';
 import { SITE_URL } from '@/lib/theme';
+import { CITY_SLUGS } from '@/lib/city-slugs';
+import { NGOS, ngoHref } from '@/lib/ngos';
 import { SERVICE_PAGES, serviceHref } from '@/lib/service-pages';
 import { groupByTopic, topicHref } from '@/lib/blog-topics';
 
@@ -8,7 +10,7 @@ export const revalidate = 300;
 
 // Only the pages visitors can open without signing in: the welcome page, the blog, How Petixa works and the legal pages.
 const STATIC: Array<[string, MetadataRoute.Sitemap[number]['changeFrequency'], number]> = [
-  ['/', 'weekly', 1], ['/bengaluru', 'weekly', 0.9], ...SERVICE_PAGES.map((s): [string, 'monthly', number] => [serviceHref(s.slug), 'monthly', 0.9]), ['/become-a-partner', 'monthly', 0.7], ['/how-it-works', 'monthly', 0.8], ['/blog', 'weekly', 0.8], ['/about', 'monthly', 0.6], ['/contact', 'monthly', 0.6], ['/app', 'monthly', 0.5], ['/privacy', 'yearly', 0.2], ['/terms', 'yearly', 0.2], ['/delete-account', 'yearly', 0.2],
+  ['/', 'weekly', 1], ['/bengaluru', 'weekly', 0.9], ...SERVICE_PAGES.map((s): [string, 'monthly', number] => [serviceHref(s.slug), 'monthly', 0.9]), ['/become-a-partner', 'monthly', 0.7], ['/cities', 'monthly', 0.8], ...CITY_SLUGS.map((c): [string, 'monthly', number] => ['/' + c, 'monthly', 0.8]), ['/animal-ngos', 'monthly', 0.8], ...NGOS.map((n): [string, 'monthly', number] => [ngoHref(n.slug), 'monthly', 0.6]), ['/how-it-works', 'monthly', 0.8], ['/blog', 'weekly', 0.8], ['/about', 'monthly', 0.6], ['/contact', 'monthly', 0.6], ['/app', 'monthly', 0.5], ['/privacy', 'yearly', 0.2], ['/terms', 'yearly', 0.2], ['/delete-account', 'yearly', 0.2],
 ];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
