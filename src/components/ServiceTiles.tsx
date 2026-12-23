@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { Home as HomeIcon, Footprints, Stethoscope, HeartHandshake, ShoppingBag, ArrowRight } from 'lucide-react';
 import { TILES, type TileKey } from '@/lib/swipe';
-import Pagri from '@/components/pagri/Pagri';
+import LogoArt from '@/components/LogoArt';
 import { BOOKINGS_OPEN } from '@/lib/launch';
 import GameBanner from '@/components/GameBanner';
 
@@ -13,7 +13,7 @@ const LOOK: Record<TileKey, { Icon: typeof HomeIcon; color: string }> = {
   shop: { Icon: ShoppingBag, color: '#7B3A93' },
 };
 
-/** The first thing on the home screen: the Petixa dog peeks over the service tiles. */
+/** The first thing on the home screen: a greeting and the service tiles. */
 export default function ServiceTiles({ name }: { name?: string | null }) {
   return (
     <>
@@ -23,7 +23,7 @@ export default function ServiceTiles({ name }: { name?: string | null }) {
             {name && <p className="text-xl font-bold sm:text-2xl">Hi {name}</p>}
             <h1 className="mt-2 max-w-[11ch] text-[clamp(2.3rem,6.4vw,5.2rem)] leading-[.95]">What does your pet need today?</h1>
           </div>
-          <Pagri color="#4A0E14" className="-mb-10 w-32 shrink-0 sm:-mb-8 sm:w-64 lg:w-80" />
+          <LogoArt tile className="mb-20 hidden w-40 shrink-0 sm:block lg:mb-24 lg:w-48" />
         </div>
       </section>
       <div className="container-page relative -mt-10 pb-12 sm:-mt-14">

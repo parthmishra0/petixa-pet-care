@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { BOOKINGS_OPEN, FIND_HREF, FIND_LABEL } from '@/lib/launch';
 import { getPage } from '@/lib/content';
 import PageHero from '@/components/PageHero';
-import Pagri from '@/components/pagri/Pagri';
+import LogoArt from '@/components/LogoArt';
 import { Cta } from '@/components/sections';
 import { pageMeta, businessLd } from '@/lib/seo';
 import JsonLd from '@/components/JsonLd';
@@ -21,7 +21,7 @@ export default async function About() {
         const items = (c.items ?? []) as Array<Record<string, string>>;
         if (s.key === 'hero') {
           return <PageHero key={s.key} title={str('headline')} text={str('subheadline')} color="#4A0E14" photo={str('image_url') || undefined} photoAlt={str('headline')}
-            aside={<Pagri color="#EA3829" wraps={4} className="mx-auto w-56 lg:-mb-24 lg:w-80" />} />;
+            aside={<LogoArt tile className="block w-44 lg:mx-auto lg:w-72" />} />;
         }
         if (s.key === 'story') {
           return (

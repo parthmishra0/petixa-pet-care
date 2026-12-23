@@ -1,3 +1,4 @@
+import LogoArt from '@/components/LogoArt';
 import Link from 'next/link';
 import { login } from '@/app/actions/auth';
 import { Field, Flash } from '@/components/ui';
@@ -9,7 +10,6 @@ import PostCard from '@/components/blog/PostCard';
 import HeroStage from '@/components/front/HeroStage';
 import ServicePanels from '@/components/front/ServicePanels';
 import VettingWrap from '@/components/front/VettingWrap';
-import VisitReplay from '@/components/front/VisitReplay';
 import { listPosts } from '@/lib/blog';
 import { START_HERE } from '@/lib/blog-topics';
 import { CITIES } from '@/lib/cities';
@@ -33,7 +33,7 @@ export default async function Welcome({ error, message }: { error?: string; mess
 
   return (
     <>
-      <HeroStage>
+      <HeroStage logo={<LogoArt />}>
         <h2 className="pt-3 text-2xl">Log in to Petixa</h2>
         <div className="mt-4"><Flash error={error} message={message} /></div>
         <GoogleButton from="/" />
@@ -54,17 +54,9 @@ export default async function Welcome({ error, message }: { error?: string; mess
         <div className="mt-10"><ServicePanels panels={panels} /></div>
       </section>
 
-      <section className="container-page section !pt-0">
-        <div className="mb-10 grid items-end gap-5 lg:grid-cols-2">
-          <h2 className={`max-w-[16ch] ${H2}`}>Be at work and still know how your dog is</h2>
-          <p className="max-w-lg text-lg leading-relaxed text-muted lg:justify-self-end">Your partner checks in when they arrive, sends a note and a photo during the visit, and checks out when they leave.</p>
-        </div>
-        <VisitReplay />
-      </section>
-
       {vetting.length > 0 && (
         <section className="container-page section !pt-0">
-          <VettingWrap title={String(on('vetting')?.title ?? '')} text={String(on('vetting')?.text ?? '')} items={vetting} />
+          <VettingWrap logo={<LogoArt />} title={String(on('vetting')?.title ?? '')} text={String(on('vetting')?.text ?? '')} items={vetting} />
         </section>
       )}
 

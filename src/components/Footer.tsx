@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import Pagri from '@/components/pagri/Pagri';
+import LogoArt from '@/components/LogoArt';
 import { getSiteSettings, whatsappLink, phoneDisplay } from '@/lib/theme';
 import { getSection } from '@/lib/content';
 import { WhatsAppIcon, InstagramIcon, instagramHandle } from '@/components/SocialIcons';
@@ -52,7 +52,7 @@ export default async function Footer() {
           <p className="mt-3">© {new Date().getFullYear()} {general.site_name}. All rights reserved.</p>
           {c.legal_note ? <p className="mt-1">{String(c.legal_note)}</p> : null}
         </div>
-        <div className="-mb-px h-44 overflow-hidden sm:h-56"><Pagri className="block w-44 sm:w-56" /></div>
+        <LogoArt tile className="mb-12 block w-32 !rounded-3xl sm:w-40" />
       </div>
     </footer>
   );

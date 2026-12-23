@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { Download, ShieldCheck, Info } from 'lucide-react';
 import PageHero from '@/components/PageHero';
-import Pagri from '@/components/pagri/Pagri';
+import LogoArt from '@/components/LogoArt';
 import StepList from '@/components/StepList';
 import { pageMeta } from '@/lib/seo';
 import { ANDROID_APP } from '@/lib/app';
@@ -20,7 +20,7 @@ export default function AppPage() {
     <>
       <PageHero title="Petixa, right on your home screen" color="#CF2B1A"
         text="The same Petixa you use on the web, opening full screen like any other app. Ask for a sitter, walker or on-call vet, follow your requests and play Petixa Pet Squad."
-        aside={<Pagri color="#4A0E14" wraps={4} className="mx-auto hidden w-72 lg:-mb-24 lg:block" />}>
+        aside={<LogoArt tile className="mx-auto hidden w-64 lg:block" />}>
         <a href={ANDROID_APP.href} download="Petixa.apk" className="btn btn-lg bg-white text-ink hover:bg-white/90 focus-visible:ring-white mt-8"><Download className="h-5 w-5" aria-hidden />Download for Android</a>
         <p className="mt-4">Version {ANDROID_APP.version}, {ANDROID_APP.size}, for Android 5 or newer</p>
       </PageHero>

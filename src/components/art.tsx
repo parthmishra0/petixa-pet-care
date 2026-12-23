@@ -1,5 +1,4 @@
 import Reveal from '@/components/Reveal';
-import { BANDS } from '@/components/pagri/paths';
 
 /* Petixa pet artwork. Everything here is decorative: aria-hidden, non-interactive, inline SVG using
    the theme tokens (text-brand, text-sage, text-blush). No emoji, no yellow or gold. */
@@ -258,15 +257,6 @@ export function Sparkle({ className = '' }: { className?: string }) {
   return (
     <svg {...A} viewBox="0 0 24 24" className={`art ${className}`} fill="currentColor">
       <path d="M12 0c.9 6.200 2.800 8.100 12 12-9.200 3.900-11.100 5.800-12 12-.9-6.200-2.800-8.100-12-12 9.200-3.900 11.100-5.800 12-12z" />
-    </svg>
-  );
-}
-
-/** Two folds of the pagri swept across the corner of a page header. The parent must be relative and isolate. */
-export function SoftDecor() {
-  return (
-    <svg {...A} viewBox="0 0 1648 1200" className="art absolute -right-[18rem] -top-[14rem] -z-10 w-[62rem] !max-w-none text-brand-soft" fill="currentColor">
-      {BANDS.map((b, i) => <path key={i} d={b.d} />)}
     </svg>
   );
 }

@@ -1,9 +1,8 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
-import Pagri from '@/components/pagri/Pagri';
 
-/** Each vetting step ties one more band of the pagri. Follows the scroll, and each step can be pressed. */
-export default function VettingWrap({ title, text, items }: { title: string; text: string; items: Array<{ title: string; text: string }> }) {
+/** The vetting steps light up in order as you scroll, and each one can be pressed. */
+export default function VettingWrap({ logo, title, text, items }: { logo: React.ReactNode; title: string; text: string; items: Array<{ title: string; text: string }> }) {
   const [on, setOn] = useState(0);
   const list = useRef<HTMLOListElement>(null);
   useEffect(() => {
@@ -17,7 +16,6 @@ export default function VettingWrap({ title, text, items }: { title: string; tex
       <div>
         <h2 className="max-w-[16ch] text-4xl leading-none sm:text-6xl">{title}</h2>
         <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted">{text}</p>
-        <div className="sticky top-16 z-10 -mx-4 mt-6 flex justify-center bg-white/95 py-2 lg:hidden"><Pagri wraps={on + 1} className="w-32" still /></div>
         <ol ref={list} className="mt-4 lg:mt-10">
           {items.map((s, i) => (
             <li key={s.title} className="border-t-2 border-ink/10 first:border-0">
@@ -29,7 +27,7 @@ export default function VettingWrap({ title, text, items }: { title: string; tex
           ))}
         </ol>
       </div>
-      <div className="hidden lg:block"><div className="sticky top-28"><Pagri wraps={on + 1} className="mx-auto w-full max-w-[27rem] cursor-pointer" /></div></div>
+      <div className="hidden lg:block"><div className="sticky top-28"><div className="mx-auto w-full max-w-[22rem]">{logo}</div></div></div>
     </div>
   );
 }

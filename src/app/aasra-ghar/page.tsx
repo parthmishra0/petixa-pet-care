@@ -1,6 +1,6 @@
 import { pageMeta } from '@/lib/seo';
 import PageHero from '@/components/PageHero';
-import Pagri from '@/components/pagri/Pagri';
+import LogoArt from '@/components/LogoArt';
 import StepList from '@/components/StepList';
 import Link from 'next/link';
 import Photo from '@/components/Photo';
@@ -30,7 +30,7 @@ export default async function AasraGhar({ searchParams }: { searchParams: Promis
     <div>
       <PageHero title={<><span lang="hi" className="mb-3 block font-deva text-[1.15em]">आसरा घर</span>A safe place for a few days can change what happens next.</>} color="#197037"
         text="Aasra Ghar is Petixa’s temporary foster home network. If you have even a small, safe space at home, you can give a rescued dog or cat somewhere to rest while the rescue team plans the next step."
-        aside={<Pagri color="#EA3829" wraps={4} className="mx-auto hidden w-80 lg:-mb-24 lg:block" />}>
+        aside={<LogoArt tile className="mx-auto hidden w-64 lg:block" />}>
         <div className="mt-8 flex flex-wrap gap-3">
           <Link href="/aasra-ghar/apply" className="btn btn-lg bg-white text-ink hover:bg-white/90 focus-visible:ring-white">Join as a foster home</Link>
           <Link href="/aasra-ghar/request" className="btn btn-lg border-2 border-white/70 text-white hover:bg-white/15 focus-visible:ring-white">Request foster help for an animal</Link>

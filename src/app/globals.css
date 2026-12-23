@@ -66,29 +66,6 @@ svg.lucide { stroke-width: 1.75; }
   body:has(#welcome) .wa-float { display: none; }
 }
 
-/* The Petixa dog: pagri cloth, eyes and blink. */
-.pagri { overflow: visible; }
-.pagri-pupil { transform: translate(var(--look-x, 10px), var(--look-y, 0px)); }
-.pagri-band { opacity: 0; clip-path: inset(0 100% 0 0); }
-.pagri-band[data-on] { opacity: 1; clip-path: inset(0); }
-@media (prefers-reduced-motion: no-preference) {
-  .pagri-pupil { transition: transform .12s ease-out; }
-  .pagri-band { transition: clip-path .7s cubic-bezier(.3,.7,.2,1), opacity .15s; }
-  @keyframes pagri-wind { from { stroke-dasharray: 0 2; } to { stroke-dasharray: 1.02 2; } }
-  .pagri-wind { animation: pagri-wind .8s cubic-bezier(.4,.1,.2,1) both; }
-  @keyframes pagri-blink { 0%, 100% { transform: none; } 45%, 55% { transform: scaleY(.08); } }
-  .pagri-blink { transform-box: fill-box; transform-origin: center; animation: pagri-blink .32s ease both; }
-}
-
-/* The sample walk slider: a thick track with a big thumb for fingers. */
-.walk-range { -webkit-appearance: none; appearance: none; height: 2.75rem; background: transparent; cursor: grab; }
-.walk-range:active { cursor: grabbing; }
-.walk-range::-webkit-slider-runnable-track { height: .75rem; border-radius: 99px; background: linear-gradient(to right, #1F5A54 var(--done), #DDF0EE var(--done)); }
-.walk-range::-moz-range-track { height: .75rem; border-radius: 99px; background: linear-gradient(to right, #1F5A54 var(--done), #DDF0EE var(--done)); }
-.walk-range::-webkit-slider-thumb { -webkit-appearance: none; width: 2.5rem; height: 2.5rem; margin-top: -.875rem; border-radius: 50%; background: #EA3829; border: 5px solid #fff; box-shadow: 0 2px 8px rgb(43 13 16 / .35); }
-.walk-range::-moz-range-thumb { width: 1.9rem; height: 1.9rem; border-radius: 50%; background: #EA3829; border: 5px solid #fff; box-shadow: 0 2px 8px rgb(43 13 16 / .35); }
-.walk-range:focus-visible { outline: 3px solid #CF2B1A; outline-offset: 2px; border-radius: 99px; }
-
 @media print {
   header, footer, .no-print { display: none !important; }
   body { background: #fff; }

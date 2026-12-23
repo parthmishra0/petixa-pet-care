@@ -8,7 +8,7 @@ import { pageMeta } from '@/lib/seo';
 import { MatcherSection, ProvidersTeaser, Services, Rescues, Testimonials, Faq, Cta } from '@/components/sections';
 import HomeTabs from '@/components/HomeTabs';
 import PageHero from '@/components/PageHero';
-import Pagri from '@/components/pagri/Pagri';
+import LogoArt from '@/components/LogoArt';
 import { BOOKINGS_OPEN } from '@/lib/launch';
 
 export function generateMetadata() {
@@ -55,7 +55,7 @@ export default async function HowItWorks() {
   return (
     <>
       <PageHero title="How Petixa works" color="#CF2B1A" text="Our services, how we check every partner, and answers to the questions pet parents ask most."
-        aside={<Pagri color="#4A0E14" wraps={4} className="mx-auto hidden w-72 lg:-mb-24 lg:block" />} />
+        aside={<LogoArt tile className="mx-auto hidden w-64 lg:block" />} />
       <HomeTabs panels={panels} />
     </>
   );
