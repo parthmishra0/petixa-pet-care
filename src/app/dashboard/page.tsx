@@ -49,7 +49,7 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
       {live && (
         <Link href={`/bookings/${live.id}`} className="mb-6 flex items-center justify-between rounded-[var(--r-input)] bg-brand p-5 text-white">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-wide text-red-100">Happening now</p>
+            <p className="text-xs font-semibold tracking-wide text-red-100">Happening now</p>
             <p className="text-lg font-semibold">{live.services?.title} with {live.pets?.name}</p>
           </div>
           <span className="btn bg-white text-brand">See live updates</span>
@@ -72,8 +72,8 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
               {upcoming.map((b: Row) => (
                 <Link key={b.id} href={`/bookings/${b.id}`} className="flex items-center justify-between gap-4 p-4 hover:bg-surface">
                   <div>
-                    <p className="font-semibold">{b.services?.title} <span className="font-normal text-gray-500">for {b.pets?.name ?? 'your pet'}</span></p>
-                    <p className="text-sm text-gray-600">{fmtDateTime(b.scheduled_at)} · {inr(b.total_amount_inr)}</p>
+                    <p className="font-semibold">{b.services?.title} <span className="font-normal text-muted">for {b.pets?.name ?? 'your pet'}</span></p>
+                    <p className="text-sm text-muted">{fmtDateTime(b.scheduled_at)} · {inr(b.total_amount_inr)}</p>
                   </div>
                   <StatusBadge status={b.status} />
                 </Link>
@@ -89,7 +89,7 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
                   <Link key={b.id} href={`/bookings/${b.id}`} className="flex items-center justify-between gap-4 p-4 hover:bg-surface">
                     <div>
                       <p className="font-semibold">{b.services?.title}</p>
-                      <p className="text-sm text-gray-600">{fmtDateTime(b.scheduled_at)}</p>
+                      <p className="text-sm text-muted">{fmtDateTime(b.scheduled_at)}</p>
                     </div>
                     <StatusBadge status={b.status} />
                   </Link>
@@ -102,19 +102,19 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
             <>
               <h2 className="mb-3 mt-8 flex items-center gap-2 text-lg font-semibold"><MapPin className="h-5 w-5 text-brand" />Care Partners near you</h2>
               <div className="card flex flex-wrap items-center justify-between gap-3 p-5 text-sm">
-                <p className="max-w-md text-gray-600">Find vetted Care Partners near your home and send an inquiry. Your pet’s profile is already unlocked.</p>
+                <p className="max-w-md text-muted">Find vetted Care Partners near your home and send an inquiry. Your pet’s profile is already unlocked.</p>
                 <Link href={FIND_HREF} className="btn-primary btn-sm">{FIND_LABEL}</Link>
               </div>
               <h2 className="mb-3 mt-8 text-lg font-semibold">My care inquiries</h2>
               {!inquiries?.length ? (
-                <div className="card p-5 text-sm text-gray-600">No inquiries yet. <Link href={FIND_HREF} className="font-semibold text-brand underline">{FIND_LABEL}</Link>.</div>
+                <div className="card p-5 text-sm text-muted">No inquiries yet. <Link href={FIND_HREF} className="font-semibold text-brand underline">{FIND_LABEL}</Link>.</div>
               ) : (
                 <div className="card divide-y divide-line">
                   {(inquiries as Row[]).map((i) => (
                     <div key={i.id} className="flex items-center justify-between gap-4 p-4">
                       <div>
                         <p className="font-semibold">{i.kind === 'appoint' ? 'Request for a Petixa-appointed Partner' : 'Inquiry to a Care Partner'}</p>
-                        <p className="text-sm text-gray-600">{i.service_needed ? `${label(i.service_needed)} · ` : ''}{fmtDateTime(i.created_at)}</p>
+                        <p className="text-sm text-muted">{i.service_needed ? `${label(i.service_needed)} · ` : ''}{fmtDateTime(i.created_at)}</p>
                       </div>
                       <StatusBadge status={i.status} />
                     </div>
@@ -130,8 +130,8 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
               <div className="card flex flex-wrap items-center justify-between gap-3 p-5">
                 <div>
                   <p className="font-semibold">{label(partnerApp.provider_type)}</p>
-                  <p className="text-sm text-gray-600">{partnerApp.location_updated_at ? `Location updated ${fmtDateTime(partnerApp.location_updated_at)}` : 'Location not set yet. Use the location bar at the top of the page.'}</p>
-                  {partnerApp.training_notes && <p className="mt-1 text-sm text-gray-600">Training: {partnerApp.training_notes}</p>}
+                  <p className="text-sm text-muted">{partnerApp.location_updated_at ? `Location updated ${fmtDateTime(partnerApp.location_updated_at)}` : 'Location not set yet. Use the location bar at the top of the page.'}</p>
+                  {partnerApp.training_notes && <p className="mt-1 text-sm text-muted">Training: {partnerApp.training_notes}</p>}
                 </div>
                 <StatusBadge status={partnerApp.status} />
               </div>
@@ -147,8 +147,8 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
                     <p className="p-4 pb-3 text-sm font-semibold">My foster home application</p>
                     {fosters.map((f) => (
                       <div key={f.id} className="flex items-center justify-between gap-4 p-4">
-                        <div><p className="font-semibold">{[f.area, f.city].filter(Boolean).join(', ')}</p><p className="text-sm text-gray-600">Applied {fmtDateTime(f.created_at)}</p></div>
-                        <span className="badge bg-gray-100 text-gray-700">{APP_STATUS[f.status as keyof typeof APP_STATUS] ?? label(f.status)}</span>
+                        <div><p className="font-semibold">{[f.area, f.city].filter(Boolean).join(', ')}</p><p className="text-sm text-muted">Applied {fmtDateTime(f.created_at)}</p></div>
+                        <span className="badge bg-sunken text-ink">{APP_STATUS[f.status as keyof typeof APP_STATUS] ?? label(f.status)}</span>
                       </div>
                     ))}
                   </div>
@@ -158,8 +158,8 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
                     <p className="p-4 pb-3 text-sm font-semibold">My foster help requests</p>
                     {requests.map((r) => (
                       <div key={r.id} className="flex items-center justify-between gap-4 p-4">
-                        <div><p className="font-semibold">{r.org_name}</p><p className="text-sm text-gray-600">{ORG_TYPES[r.org_type as keyof typeof ORG_TYPES]} · {r.animal_count} {label(r.animals)} · {r.days_needed} · {r.city}</p></div>
-                        <span className="badge bg-gray-100 text-gray-700">{RESCUER_STATUS[r.status as keyof typeof RESCUER_STATUS] ?? label(r.status)}</span>
+                        <div><p className="font-semibold">{r.org_name}</p><p className="text-sm text-muted">{ORG_TYPES[r.org_type as keyof typeof ORG_TYPES]} · {r.animal_count} {label(r.animals)} · {r.days_needed} · {r.city}</p></div>
+                        <span className="badge bg-sunken text-ink">{RESCUER_STATUS[r.status as keyof typeof RESCUER_STATUS] ?? label(r.status)}</span>
                       </div>
                     ))}
                   </div>
@@ -169,7 +169,7 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
                     <p className="p-4 pb-3 text-sm font-semibold">My foster and adoption applications</p>
                     {apps.map((a: Row) => (
                       <div key={a.id} className="flex items-center justify-between gap-4 p-4">
-                        <div><p className="font-semibold">{a.aasra_ghar_rescues?.animal_name}</p><p className="text-sm text-gray-600">{label(a.home_type)} · applied {fmtDateTime(a.created_at)}</p></div>
+                        <div><p className="font-semibold">{a.aasra_ghar_rescues?.animal_name}</p><p className="text-sm text-muted">{label(a.home_type)} · applied {fmtDateTime(a.created_at)}</p></div>
                         <StatusBadge status={a.status} />
                       </div>
                     ))}
@@ -187,7 +187,7 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
               <Link href="/pets" className="text-sm font-semibold text-brand">Manage</Link>
             </div>
             {!pets?.length ? (
-              <div className="card p-5 text-sm text-gray-600">No pets yet. <Link href="/pets/new" className="font-semibold text-brand underline">Add one</Link>.</div>
+              <div className="card p-5 text-sm text-muted">No pets yet. <Link href="/pets/new" className="font-semibold text-brand underline">Add one</Link>.</div>
             ) : (
               <div className="card divide-y divide-line">
                 {pets.map((p: Row) => (
@@ -196,7 +196,7 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       {p.photo_url ? <img src={p.photo_url} alt="" className="h-full w-full object-cover" /> : <PawPrint className="h-5 w-5" />}
                     </span>
-                    <span><span className="block font-semibold">{p.name}</span><span className="text-xs text-gray-600">{p.breed || label(p.species)}</span></span>
+                    <span><span className="block font-semibold">{p.name}</span><span className="text-xs text-muted">{p.breed || label(p.species)}</span></span>
                   </Link>
                 ))}
               </div>
@@ -209,11 +209,11 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
               <Link href="/notifications" className="text-sm font-semibold text-brand">All</Link>
             </div>
             <div className="card divide-y divide-line">
-              {!notes?.length && <p className="p-4 text-sm text-gray-600">Updates from your partner show up here.</p>}
+              {!notes?.length && <p className="p-4 text-sm text-muted">Updates from your partner show up here.</p>}
               {(notes ?? []).map((n: Row) => (
                 <Link key={n.id} href={n.link ?? '/notifications'} className="block p-3 hover:bg-surface">
                   <p className={`text-sm ${n.is_read ? '' : 'font-semibold'}`}>{n.title}</p>
-                  <p className="text-xs text-gray-500">{fmtDateTime(n.created_at)}</p>
+                  <p className="text-xs text-muted">{fmtDateTime(n.created_at)}</p>
                 </Link>
               ))}
             </div>

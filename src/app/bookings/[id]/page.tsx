@@ -78,9 +78,9 @@ export default async function BookingDetail({
       <Link href="/bookings" className="text-sm font-medium text-brand hover:underline">← Back to bookings</Link>
       <div className="mb-6 mt-3 flex flex-wrap items-start justify-between gap-3">
         <div>
-          <p className="font-mono text-sm text-gray-500">{b.booking_code}</p>
+          <p className="font-mono text-sm text-muted">{b.booking_code}</p>
           <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">{b.services?.title}</h1>
-          <p className="text-sm text-gray-600">For {b.pets?.name ?? 'your pet'} · {fmtDateTime(b.scheduled_at)}</p>
+          <p className="text-sm text-muted">For {b.pets?.name ?? 'your pet'} · {fmtDateTime(b.scheduled_at)}</p>
         </div>
         <StatusBadge status={b.status} />
       </div>
@@ -104,7 +104,7 @@ export default async function BookingDetail({
               <Clock className="mt-0.5 h-5 w-5 shrink-0 text-brand" />
               <div className="text-sm">
                 <p className="font-semibold">Waiting for payment confirmation</p>
-                <p className="text-gray-700">
+                <p className="text-ink">
                   {pending.method === 'cash' ? 'You chose to pay cash at the visit.' : `We received your ${label(pending.method)} details${pending.transaction_ref ? ` (ref ${pending.transaction_ref})` : ''}.`} Our team will confirm it shortly.
                 </p>
               </div>
@@ -113,13 +113,13 @@ export default async function BookingDetail({
 
           <section className="card p-6">
             <h2 className="text-lg font-semibold">Live updates</h2>
-            <p className="text-sm text-gray-600">Your partner’s check-ins and photos appear here as they happen.</p>
+            <p className="text-sm text-muted">Your partner’s check-ins and photos appear here as they happen.</p>
             <ol className="mt-5 space-y-6 border-l-2 border-line pl-6">
               {timeline.map((t, i) => (
                 <li key={i} className="relative">
                   <span className="absolute -left-[31px] top-1 h-3 w-3 rounded-full border-2 border-white bg-brand" />
-                  <p className="text-sm font-semibold">{t.title} <span className="font-normal text-gray-500">· {fmtDateTime(t.at)}</span></p>
-                  {t.note && <p className="mt-1 text-sm text-gray-700">{t.note}</p>}
+                  <p className="text-sm font-semibold">{t.title} <span className="font-normal text-muted">· {fmtDateTime(t.at)}</span></p>
+                  {t.note && <p className="mt-1 text-sm text-ink">{t.note}</p>}
                   {t.photo && (
                     <a href={t.photo} target="_blank" rel="noreferrer">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -138,23 +138,23 @@ export default async function BookingDetail({
             {partner ? (
               <div className="mt-3 space-y-2 text-sm">
                 <p className="flex items-center gap-2 font-semibold"><UserCheck className="h-4 w-4 text-brand" />{partner.full_name}{partner.is_verified && <span className="badge bg-green-100 text-green-800">Verified</span>}</p>
-                {partner.phone && <p className="flex items-center gap-2 text-gray-600"><Phone className="h-4 w-4" />{partner.phone}</p>}
+                {partner.phone && <p className="flex items-center gap-2 text-muted"><Phone className="h-4 w-4" />{partner.phone}</p>}
               </div>
             ) : (
-              <p className="mt-2 text-sm text-gray-600">A trained partner from {b.city} will be assigned soon. You will get a notification.</p>
+              <p className="mt-2 text-sm text-muted">A trained partner from {b.city} will be assigned soon. You will get a notification.</p>
             )}
           </section>
 
           <section className="card space-y-3 p-5 text-sm">
             <h2 className="font-semibold">Details</h2>
             <p className="flex gap-2"><MapPin className="mt-0.5 h-4 w-4 shrink-0 text-brand" />{b.address}</p>
-            {b.special_instructions && <p className="text-gray-600"><span className="font-semibold text-ink">Instructions:</span> {b.special_instructions}</p>}
+            {b.special_instructions && <p className="text-muted"><span className="font-semibold text-ink">Instructions:</span> {b.special_instructions}</p>}
             <div className="flex justify-between border-t border-line pt-3">
-              <span className="text-gray-500">Total</span>
+              <span className="text-muted">Total</span>
               <span className="font-semibold">{inr(b.total_amount_inr)}</span>
             </div>
             <div className="flex justify-between">
-              <span className="text-gray-500">Payment</span>
+              <span className="text-muted">Payment</span>
               {paid ? <StatusBadge status="paid" /> : <StatusBadge status="pending" />}
             </div>
           </section>

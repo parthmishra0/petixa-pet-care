@@ -1,16 +1,18 @@
 import type { Metadata, Viewport } from 'next';
-import { Bricolage_Grotesque, Figtree } from 'next/font/google';
+import localFont from 'next/font/local';
 import './globals.css';
 import Nav from '@/components/Nav';
 import Footer from '@/components/Footer';
 import Announcement from '@/components/Announcement';
 import WhatsAppButton from '@/components/WhatsAppButton';
-import { PawBackdrop } from '@/components/art';
 import { getSiteSettings, themeCss, SITE_URL, whatsappLink, DEFAULT_SEO_TITLE, LOGO_RED } from '@/lib/theme';
 import { defaultDescription } from '@/lib/seo';
 
-const display = Bricolage_Grotesque({ subsets: ['latin'], variable: '--font-bricolage', display: 'swap' });
-const body = Figtree({ subsets: ['latin'], variable: '--font-figtree', display: 'swap' });
+// One Indian type family for everything: wide and heavy for headings, regular for reading.
+// Both files are cut down from Google Fonts' Anek (licence in src/fonts/OFL.txt) to keep phones fast. The Latin one includes the rupee sign.
+// The Devanagari one holds only the letters of "आसरा घर": use font-deva for those two words and nothing else.
+const anek = localFont({ src: '../fonts/anek-latin.woff2', weight: '400 800', declarations: [{ prop: 'font-stretch', value: '100% 125%' }], variable: '--font-anek', display: 'swap' });
+const deva = localFont({ src: '../fonts/aasra-ghar.woff2', weight: '800', variable: '--font-deva', display: 'swap', preload: false });
 
 export async function generateMetadata(): Promise<Metadata> {
   const { theme, general } = await getSiteSettings();
@@ -43,12 +45,11 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const { theme, general } = await getSiteSettings();
   const wa = whatsappLink(general.whatsapp);
   return (
-    <html lang="en" className={`${display.variable} ${body.variable}`}>
+    <html lang="en" className={`${anek.variable} ${deva.variable}`}>
       <head>
         <style dangerouslySetInnerHTML={{ __html: themeCss(theme) }} />
       </head>
       <body className="flex min-h-screen flex-col font-sans">
-        <PawBackdrop />
         <Announcement />
         <Nav />
         <main className="flex-1">{children}</main>

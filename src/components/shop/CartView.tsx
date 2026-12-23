@@ -96,7 +96,7 @@ export default function CartView({ signedIn, live, prefill }: { signedIn: boolea
             </span>
             <div className="min-w-0 flex-1">
               <Link href={`/shop/${l.slug}`} className="line-clamp-2 font-semibold hover:text-brand">{l.name}</Link>
-              <p className="text-sm text-gray-600">{inr(l.price_inr)} each</p>
+              <p className="text-sm text-muted">{inr(l.price_inr)} each</p>
             </div>
             <div className="flex items-center rounded-lg border border-line">
               <button type="button" aria-label={`One less ${l.name}`} className="p-2 disabled:opacity-40" onClick={() => setQty(l.id, l.qty - 1)} disabled={l.qty <= 1 || busy}><Minus className="h-3.5 w-3.5" /></button>
@@ -104,7 +104,7 @@ export default function CartView({ signedIn, live, prefill }: { signedIn: boolea
               <button type="button" aria-label={`One more ${l.name}`} className="p-2 disabled:opacity-40" onClick={() => setQty(l.id, l.qty + 1)} disabled={busy || l.qty >= Math.min(20, l.stock || 20)}><Plus className="h-3.5 w-3.5" /></button>
             </div>
             <p className="hidden w-24 text-right font-semibold sm:block">{inr(l.price_inr * l.qty)}</p>
-            <button type="button" aria-label={`Remove ${l.name}`} className="p-2 text-gray-500 hover:text-brand" onClick={() => remove(l.id)} disabled={busy}><Trash2 className="h-4 w-4" /></button>
+            <button type="button" aria-label={`Remove ${l.name}`} className="p-2 text-muted hover:text-brand" onClick={() => remove(l.id)} disabled={busy}><Trash2 className="h-4 w-4" /></button>
           </div>
         ))}
       </div>
@@ -115,10 +115,10 @@ export default function CartView({ signedIn, live, prefill }: { signedIn: boolea
         <div className="mt-3 flex items-center justify-between border-t border-line pt-3 text-lg"><span className="font-semibold">Total</span><span className="font-semibold">{inr(total)}</span></div>
 
         {!live ? (
-          <p className="mt-5 rounded-lg border border-line bg-surface px-3 py-3 text-sm text-gray-700">Online payment is being set up and opens very soon. Your cart is saved on this device.</p>
+          <p className="mt-5 rounded-lg border border-line bg-surface px-3 py-3 text-sm text-ink">Online payment is being set up and opens very soon. Your cart is saved on this device.</p>
         ) : !signedIn ? (
           <div className="mt-5 space-y-2">
-            <p className="text-sm text-gray-600">Sign in so we can keep your order and send you updates.</p>
+            <p className="text-sm text-muted">Sign in so we can keep your order and send you updates.</p>
             <Link href="/login?next=/shop/cart" className="btn-primary w-full">Sign in to check out</Link>
             <Link href="/signup?next=/shop/cart" className="btn-outline w-full">Create an account</Link>
           </div>
@@ -138,7 +138,7 @@ export default function CartView({ signedIn, live, prefill }: { signedIn: boolea
             </div>
             {error && <p role="alert" className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-800">{error}</p>}
             <button className="btn-primary w-full" disabled={busy}>{busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <Lock className="h-4 w-4" />}Pay {inr(total)}</button>
-            <p className="text-center text-xs text-gray-500">Secure payment by Razorpay: card, UPI or netbanking</p>
+            <p className="text-center text-xs text-muted">Secure payment by Razorpay: card, UPI or netbanking</p>
           </form>
         )}
       </div>

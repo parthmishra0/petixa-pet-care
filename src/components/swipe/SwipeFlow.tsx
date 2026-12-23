@@ -205,7 +205,7 @@ export default function SwipeFlow({ service, cards, pets, demo, signedIn, help }
         <Link href="/" className="press grid h-10 w-10 place-items-center rounded-full bg-white shadow-sm ring-1 ring-black/5" aria-label="Back to all services"><ArrowLeft className="h-5 w-5" aria-hidden /></Link>
         <h1 className="flex items-center gap-1.5 font-display text-xl font-extrabold tracking-tight">
           <PawPrint className="h-5 w-5 text-brand" aria-hidden />
-          <span className="bg-gradient-to-r from-[#FF6F5E] to-brand bg-clip-text text-transparent">{service.title}</span>
+          {service.title}
         </h1>
         <button type="button" onClick={() => { setIntroStep(0); setIntro(true); }} className="press grid h-10 w-10 place-items-center rounded-full bg-white shadow-sm ring-1 ring-black/5" aria-label="How swiping works"><HelpCircle className="h-5 w-5" aria-hidden /></button>
       </div>
@@ -317,9 +317,9 @@ export default function SwipeFlow({ service, cards, pets, demo, signedIn, help }
                     {/* Stamps while dragging */}
                     {isTop && (
                       <>
-                        <span style={{ opacity: hint(drag.x) }} className="absolute left-5 top-12 z-20 inline-flex -rotate-[16deg] items-center gap-1.5 rounded-xl border-[5px] border-[#2BD07B] px-3 py-1 font-display text-3xl font-extrabold uppercase tracking-wider text-[#2BD07B]"><PawPrint className="h-7 w-7" strokeWidth={2.5} aria-hidden />Select</span>
-                        <span style={{ opacity: hint(-drag.x) }} className="absolute right-5 top-12 z-20 rotate-[16deg] rounded-xl border-[5px] border-[#FF4F5E] px-3 py-1 font-display text-3xl font-extrabold uppercase tracking-wider text-[#FF4F5E]">Skip</span>
-                        <span style={{ opacity: hint(-drag.y) }} className="absolute inset-x-0 bottom-44 z-20 mx-auto w-max -rotate-3 rounded-xl border-[5px] border-[#3BA4FF] px-3 py-1 font-display text-3xl font-extrabold uppercase tracking-wider text-[#3BA4FF]">Message</span>
+                        <span style={{ opacity: hint(drag.x) }} className="absolute left-5 top-12 z-20 inline-flex -rotate-[16deg] items-center gap-1.5 rounded-xl border-[5px] border-[#2BD07B] px-3 py-1 font-display text-3xl font-extrabold tracking-wider text-[#2BD07B]"><PawPrint className="h-7 w-7" strokeWidth={2.5} aria-hidden />Select</span>
+                        <span style={{ opacity: hint(-drag.x) }} className="absolute right-5 top-12 z-20 rotate-[16deg] rounded-xl border-[5px] border-[#FF4F5E] px-3 py-1 font-display text-3xl font-extrabold tracking-wider text-[#FF4F5E]">Skip</span>
+                        <span style={{ opacity: hint(-drag.y) }} className="absolute inset-x-0 bottom-44 z-20 mx-auto w-max -rotate-3 rounded-xl border-[5px] border-[#3BA4FF] px-3 py-1 font-display text-3xl font-extrabold tracking-wider text-[#3BA4FF]">Message</span>
                       </>
                     )}
 

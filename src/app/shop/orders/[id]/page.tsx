@@ -27,7 +27,7 @@ export default async function OrderPage({ params, searchParams }: { params: Prom
       </div>
       <div className="card mt-5 p-5 text-sm">
         <h2 className="font-semibold">Delivering to</h2>
-        <p className="mt-2 text-gray-700">{o.customer_name}, {o.phone}<br />{o.address_line}<br />{o.city}, {o.state} {o.pincode}</p>
+        <p className="mt-2 text-ink">{o.customer_name}, {o.phone}<br />{o.address_line}<br />{o.city}, {o.state} {o.pincode}</p>
       </div>
     </div>
   );

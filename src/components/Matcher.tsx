@@ -29,7 +29,7 @@ export default function Matcher({ eyebrow, title, subtitle }: Props) {
         <div className="md:pt-2">
           {eyebrow && <p className="eyebrow">{eyebrow}</p>}
           <h2 className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">{title}</h2>
-          {subtitle && <p className="mt-4 text-slate-600">{subtitle}</p>}
+          {subtitle && <p className="mt-4 text-muted">{subtitle}</p>}
         </div>
 
         <div className="card grid overflow-hidden md:grid-cols-5">
@@ -37,7 +37,7 @@ export default function Matcher({ eyebrow, title, subtitle }: Props) {
             <ol className="flex items-center gap-2 text-xs font-semibold" aria-label="Progress">
               {[1, 2, 3].map((n) => (
                 <li key={n} className="flex items-center gap-2" aria-current={step === n ? 'step' : undefined}>
-                  <span className={`grid h-6 w-6 place-items-center rounded-full ${step > n ? 'bg-ink text-white' : step === n ? 'bg-brand text-white' : 'bg-gray-100 text-gray-500'}`}>{step > n ? <Check className="h-3.5 w-3.5" /> : n}</span>
+                  <span className={`grid h-6 w-6 place-items-center rounded-full ${step > n ? 'bg-ink text-white' : step === n ? 'bg-brand text-white' : 'bg-sunken text-muted'}`}>{step > n ? <Check className="h-3.5 w-3.5" /> : n}</span>
                   <span className={step >= n ? 'text-ink' : 'text-gray-400'}>{['Pet', 'Service', 'Near you'][n - 1]}</span>
                   {n < 3 && <span className="mx-1 h-px w-6 bg-line" />}
                 </li>
@@ -65,7 +65,7 @@ export default function Matcher({ eyebrow, title, subtitle }: Props) {
                     return (
                       <button key={s.key} type="button" disabled={off} onClick={() => setService(s.key)} aria-pressed={service === s.key}
                         className={`press flex flex-col items-start gap-2 rounded-[var(--r-card)] border p-4 text-left text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-40 ${service === s.key ? 'border-brand bg-surface text-ink' : 'border-line hover:border-ink'}`}>
-                        <s.icon className="h-6 w-6" aria-hidden />{s.label}{off && <span className="text-xs font-normal text-gray-500">Dogs only</span>}
+                        <s.icon className="h-6 w-6" aria-hidden />{s.label}{off && <span className="text-xs font-normal text-muted">Dogs only</span>}
                       </button>
                     );
                   })}
@@ -80,20 +80,20 @@ export default function Matcher({ eyebrow, title, subtitle }: Props) {
               </div>
             )}
 
-            {pet && <button type="button" onClick={reset} className="mt-6 inline-flex items-center gap-1.5 text-sm font-medium text-gray-600 underline"><RotateCcw className="h-3.5 w-3.5" />Start again</button>}
+            {pet && <button type="button" onClick={reset} className="mt-6 inline-flex items-center gap-1.5 text-sm font-medium text-muted underline"><RotateCcw className="h-3.5 w-3.5" />Start again</button>}
           </div>
 
           <div className="border-t border-line bg-surface p-6 md:col-span-2 md:border-l md:border-t-0 md:p-8">
-            <p className="text-xs font-semibold uppercase tracking-wide text-gray-500">How you unlock partners</p>
+            <p className="text-xs font-semibold tracking-wide text-muted">How you unlock partners</p>
             <ol className="mt-4 space-y-4">
               {([[UserPlus, 'Sign up and share your neighbourhood location'], [PawPrint, 'Add your pet’s details'], [Unlock, 'See vetted partners near your home']] as const).map(([I, t], i) => (
                 <li key={t} className="flex items-start gap-3 text-sm">
-                  <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full border border-gray-200 bg-white"><I className="h-3.5 w-3.5 text-brand" aria-hidden /></span>
+                  <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full border border-line bg-white"><I className="h-3.5 w-3.5 text-brand" aria-hidden /></span>
                   <span className="pt-0.5"><span className="font-medium tabular-nums text-slate-400">{String(i + 1).padStart(2, '0')} </span>{t}</span>
                 </li>
               ))}
             </ol>
-            <p className="mt-5 text-xs text-slate-500">Partner profiles are shown only to registered pet parents, nearest first.</p>
+            <p className="mt-5 text-xs text-muted">Partner profiles are shown only to registered pet parents, nearest first.</p>
           </div>
         </div>
       </div>

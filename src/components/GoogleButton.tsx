@@ -19,7 +19,7 @@ export default async function GoogleButton({ next = '', from = '/login', label =
         {label}
       </button>
     </form>
-    <div className="my-5 flex items-center gap-3 text-xs text-gray-400"><span className="h-px flex-1 bg-line" /> or <span className="h-px flex-1 bg-line" /></div>
+    <div className="my-5 flex items-center gap-3 text-base text-muted"><span className="h-px flex-1 bg-line" /> or <span className="h-px flex-1 bg-line" /></div>
     </>
   );
 }

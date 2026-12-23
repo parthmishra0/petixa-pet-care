@@ -1,7 +1,6 @@
 import Link from 'next/link';
 import { BOOKINGS_OPEN, FIND_HREF, FIND_LABEL } from '@/lib/launch';
 import { Eyebrow } from '@/components/sections';
-import { PawDivider } from '@/components/art';
 import ProductCard from '@/components/shop/ProductCard';
 import CartLink from '@/components/shop/CartLink';
 import { listCategories, listProducts, type Product } from '@/lib/shop';
@@ -32,7 +31,7 @@ export default async function Shop({ searchParams }: { searchParams: Promise<{ c
             <div>
               <Eyebrow>Shop</Eyebrow>
               <h1 className="mt-2 text-4xl font-semibold tracking-tight sm:text-5xl">{current ? current.name : 'Pet essentials'}</h1>
-              <p className="mt-3 max-w-2xl text-lg text-gray-600">{current?.description || 'Everyday gear and care for your pet, picked by the people who look after pets every day.'}</p>
+              <p className="mt-3 max-w-2xl text-lg text-muted">{current?.description || 'Everyday gear and care for your pet, picked by the people who look after pets every day.'}</p>
             </div>
             <CartLink />
           </div>
@@ -45,9 +44,8 @@ export default async function Shop({ searchParams }: { searchParams: Promise<{ c
         </div>
       </section>
       <div className="container-page py-10">
-        <PawDivider className="mb-10" />
         {all.length === 0 ? (
-          <div className="card px-6 py-14 text-center"><p className="text-lg font-semibold">The shop opens soon</p><p className="mt-1 text-sm text-gray-600">We are stocking the shelves. Meanwhile, book trusted care for your pet.</p><Link href={FIND_HREF} className="btn-primary mt-5">{FIND_LABEL}</Link></div>
+          <div className="card px-6 py-14 text-center"><p className="text-lg font-semibold">The shop opens soon</p><p className="mt-1 text-sm text-muted">We are stocking the shelves. Meanwhile, book trusted care for your pet.</p><Link href={FIND_HREF} className="btn-primary mt-5">{FIND_LABEL}</Link></div>
         ) : current ? (
           <Grid items={bySlug.get(current.slug) ?? []} first />
         ) : (
@@ -59,7 +57,7 @@ export default async function Shop({ searchParams }: { searchParams: Promise<{ c
                   <div className="mb-5 flex items-end justify-between gap-4">
                     <div>
                       <h2 id={`cat-${c.slug}`} className="text-2xl font-semibold tracking-tight">{c.name}</h2>
-                      {c.description && <p className="mt-1 max-w-2xl text-sm text-gray-600">{c.description}</p>}
+                      {c.description && <p className="mt-1 max-w-2xl text-sm text-muted">{c.description}</p>}
                     </div>
                     {items.length > 8 && <Link href={`/shop?category=${c.slug}`} className="shrink-0 text-sm font-semibold text-brand hover:underline">See all {items.length}</Link>}
                   </div>

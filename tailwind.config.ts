@@ -7,12 +7,13 @@ const config: Config = {
     extend: {
       colors: {
         brand: { DEFAULT: 'rgb(var(--brand) / <alpha-value>)', dark: 'rgb(var(--brand-dark) / <alpha-value>)', soft: 'rgb(var(--brand-soft) / <alpha-value>)' },
+        logo: '#EA3829',
         accent: 'rgb(var(--accent) / <alpha-value>)',
         page: 'rgb(var(--bg) / <alpha-value>)',
         ink: 'rgb(var(--ink) / <alpha-value>)',
-        line: { DEFAULT: '#E9E5E2', strong: '#8E8884' },
-        sunken: '#F7F3EF',
-        muted: '#5C5753',
+        line: { DEFAULT: '#EDE1E0', strong: '#927C7F' },
+        sunken: '#FAF3F2',
+        muted: '#66494D',
         walk: { DEFAULT: '#1F5A54', soft: '#DDF0EE' },
         sit: { DEFAULT: '#0060A6', soft: '#E3EFFB' },
         groom: { DEFAULT: '#6E3483', soft: '#F2E8F6' },
@@ -25,6 +26,7 @@ const config: Config = {
       fontFamily: {
         sans: ['var(--font-body)'],
         display: ['var(--font-head)'],
+        deva: ['var(--font-deva)', 'var(--font-body)'],
       },
     },
   },

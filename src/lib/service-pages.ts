@@ -1,7 +1,7 @@
 /**
  * The public page for each service, at /bengaluru/<slug>. These are the pages Google can list for searches such as
  * "dog walker in Bangalore", so they stay open without signing in.
- * Say only what Petixa does today: no prices, partner numbers or reviews until they are real.
+ * Say only what Petixa does today: no partner numbers or reviews until they are real. Prices come from the services table (src/lib/prices.ts), never from here.
  */
 export type ServicePage = {
   slug: string; name: string; metaTitle: string; description: string; h1: string; intro: string;
@@ -20,7 +20,7 @@ export type ServicePage = {
 };
 
 const photo = (id: string) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=1200&h=900&q=75`;
-const PRICE = { q: 'How much does it cost?', a: 'The price depends on your area, the dates, the length of each visit and what your pet needs. We confirm the full price with you before you book, so you can say no at that point.' };
+const PRICE = { q: 'How much does it cost?', a: 'Where we have a starting price, it is on this page. The final price depends on your area, the dates, the length of each visit and what your pet needs. We confirm the full price with you before you book, so you can say no at that point.' };
 const AREAS = { q: 'Which parts of Bengaluru do you cover?', a: 'Send us your area or PIN code and we check who is available near you. We are adding partners across the city one neighbourhood at a time, so ask before you fix your plans.' };
 const SWAP = { q: 'What if my pet does not like the person?', a: 'Your pet meets the partner first, and you go ahead only if you are both comfortable. If it is not a good match, we look for someone else at no extra charge.' };
 

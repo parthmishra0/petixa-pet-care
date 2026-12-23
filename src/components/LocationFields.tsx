@@ -65,10 +65,12 @@ type Props = {
   postCoords?: boolean;
   /** With gps, the PIN code becomes optional once a location is captured. */
   pinOptionalWithGps?: boolean;
+  /** Ask for the PIN code only. City and state are filled in from it, and their boxes open when that fails or on "Change". */
+  compact?: boolean;
 };
 
 /** PIN code first, then state, city and locality. Auto-fills from the PIN; every field stays editable. */
-export default function LocationFields({ defaults, localityName = 'area', localityLabel = 'Locality or area', showLocality = true, required = true, gps = false, postCoords = true, pinOptionalWithGps = false }: Props) {
+export default function LocationFields({ defaults, localityName = 'area', localityLabel = 'Locality or area', showLocality = true, required = true, gps = false, postCoords = true, pinOptionalWithGps = false, compact = false }: Props) {
   const [fix, setFix] = useState<GpsFix | null>(null);
   const [gpsState, setGpsState] = useState<'idle' | 'asking' | 'ok' | 'denied'>('idle');
   const [place, setPlace] = useState<GeoPlace | null>(null);
@@ -97,6 +99,8 @@ export default function LocationFields({ defaults, localityName = 'area', locali
   const [area, setArea] = useState(defaults?.area ?? '');
   const touched = useRef({ state: !!defaults?.state, city: !!defaults?.city, area: !!defaults?.area });
   const { status, data } = usePinLookup(pin);
+  const [opened, setOpened] = useState(!compact);
+  const full = opened || status === 'notfound' || status === 'unavailable';
 
   useEffect(() => {
     if (status !== 'ok' || !data) return;
@@ -125,7 +129,7 @@ export default function LocationFields({ defaults, localityName = 'area', locali
               <Check className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden /><span className="min-w-0">Location detected: {placeLabel(place)}. Check the details below and edit if needed.</span>
             </p>
           ) : (
-            <p className="mt-1.5 text-xs text-slate-500" aria-live="polite">
+            <p className="mt-1.5 text-base text-muted" aria-live="polite">
               {gpsState === 'asking' ? 'Finding your address…'
                 : gpsState === 'ok' && geoFailed ? 'We found you but could not work out the address. Please enter your PIN code below.'
                 : gpsState === 'denied' ? 'Location is blocked or unavailable. No problem, enter your PIN code below instead.'
@@ -138,8 +142,10 @@ export default function LocationFields({ defaults, localityName = 'area', locali
         <label htmlFor={`${id}-pin`} className="label">PIN code</label>
         <input id={`${id}-pin`} name="pincode" inputMode="numeric" autoComplete="postal-code" maxLength={6} pattern="[1-9][0-9]{5}" required={!(gps && pinOptionalWithGps && !!fix)}
           value={pin} onChange={(e) => setPin(e.target.value.replace(/\D/g, '').slice(0, 6))} placeholder="560001" className="input max-w-[12rem] tabular-nums" aria-describedby={`${id}-note`} />
-        <p id={`${id}-note`} className={`mt-1.5 text-xs ${status === 'unavailable' || status === 'notfound' ? 'text-slate-700' : 'text-slate-500'}`} aria-live="polite">{note(status)}</p>
+        <p id={`${id}-note`} className={`mt-1.5 text-base ${status === 'unavailable' || status === 'notfound' ? 'text-ink' : 'text-muted'}`} aria-live="polite">{full || status !== 'ok' ? (compact && status === 'idle' ? 'So we can find a partner near you.' : note(status)) : <><strong className="text-ink">{[city, state].filter(Boolean).join(', ')}</strong> <button type="button" onClick={() => setOpened(true)} className="ml-1 font-semibold text-brand underline underline-offset-2">Change</button></>}</p>
       </div>
+      {!full && <><input type="hidden" name="state" value={state} /><input type="hidden" name="city" value={city} /></>}
+      {full && <>
       <div>
         <label htmlFor={`${id}-state`} className="label">State</label>
         <input id={`${id}-state`} name="state" list={`${id}-states`} value={state} onChange={(e) => { touched.current.state = true; setState(e.target.value); }} required={required} autoComplete="address-level1" className="input" />
@@ -157,6 +163,7 @@ export default function LocationFields({ defaults, localityName = 'area', locali
           <datalist id={`${id}-loc`}>{Array.from(new Set([...(place?.localities ?? []), ...(data?.localities ?? [])])).map((l) => <option key={l} value={l} />)}</datalist>
         </div>
       )}
+      </>}
     </div>
   );
 }

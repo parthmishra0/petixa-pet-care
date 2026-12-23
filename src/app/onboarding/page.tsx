@@ -21,7 +21,7 @@ export default async function OnboardingPage({ searchParams }: { searchParams: P
       <div className="mx-auto max-w-xl">
         <p className="text-sm font-semibold text-brand">One last step</p>
         <h1 className="mt-1 text-3xl font-semibold tracking-tight">{partner ? 'Let us get to know you' : 'Let us get to know you and your pet'}</h1>
-        <p className="mt-2 text-sm text-gray-600">This helps your partner arrive prepared. You can edit everything later.</p>
+        <p className="mt-2 text-sm text-muted">This helps your partner arrive prepared. You can edit everything later.</p>
         <form action={completeOnboarding} className="mt-6 space-y-6">
           <input type="hidden" name="next" value={sp.next ?? ''} />
           <Flash error={sp.error} />
@@ -48,7 +48,7 @@ export default async function OnboardingPage({ searchParams }: { searchParams: P
           <section className="card space-y-4 p-6">
             <div>
               <h2 className="font-semibold">Your pet</h2>
-              <p className="text-xs text-gray-500">Partners use these to recognise and care for your pet. All fields are needed.</p>
+              <p className="text-xs text-muted">Partners use these to recognise and care for your pet. All fields are needed.</p>
             </div>
             <div className="grid gap-4 sm:grid-cols-2">
               <Field name="pet_name" label="Pet name" required placeholder="Bruno" />
@@ -56,7 +56,7 @@ export default async function OnboardingPage({ searchParams }: { searchParams: P
               <div>
                 <label htmlFor="pet_dob" className="label">Date of birth</label>
                 <input id="pet_dob" name="pet_dob" type="date" required max={new Date().toISOString().slice(0, 10)} className="input" />
-                <p className="mt-1 text-xs text-gray-500">If you are not sure, pick your best guess.</p>
+                <p className="mt-1 text-xs text-muted">If you are not sure, pick your best guess.</p>
               </div>
               <Field name="pet_breed" label="Breed (optional)" placeholder="Labrador, Indie, Shih Tzu…" />
             </div>
@@ -67,7 +67,7 @@ export default async function OnboardingPage({ searchParams }: { searchParams: P
             <div>
               <label htmlFor="pet_photo" className="label">Photo of your pet</label>
               <PhotoInput id="pet_photo" name="pet_photo" required className="block w-full text-sm file:mr-4 file:rounded-full file:border-0 file:bg-brand-soft file:px-4 file:py-2 file:text-sm file:font-semibold file:text-brand" />
-              <p className="mt-1 text-xs text-gray-500">JPG, PNG or WebP. Big phone photos are made smaller for you.</p>
+              <p className="mt-1 text-xs text-muted">JPG, PNG or WebP. Big phone photos are made smaller for you.</p>
             </div>
           </section>
           )}

@@ -1,36 +1,21 @@
-import { Gamepad2, Star, ArrowRight } from 'lucide-react';
+/* eslint-disable @next/next/no-img-element */
+const PETS = ['barf', 'billu', 'sheru', 'laddoo', 'simha'];
 
 /**
- * Wide red card that sits with the four service tiles and opens the Petixa Pet Squad game.
+ * Red card with the game's own pets lined up along the bottom. Opens Petixa Pet Squad.
  * A plain <a> on purpose: /game is a static page, so it needs a full page load, not client routing.
  */
 export default function GameBanner({ compact = false }: { compact?: boolean }) {
   return (
-    <a
-      href="/game"
-      className={`press group relative flex items-center gap-4 overflow-hidden bg-brand text-white shadow-[0_14px_32px_-16px_rgb(180,30,25,0.7)] transition-transform duration-150 hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 ${compact ? 'rounded-[1.5rem] p-3.5' : 'rounded-[1.75rem] p-4 sm:p-6'}`}
-    >
-      <svg aria-hidden viewBox="0 0 24 24" className="pointer-events-none absolute -bottom-8 -right-4 h-36 w-36 rotate-[-18deg] text-white opacity-[0.12]" fill="currentColor">
-        <path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 20.9l1.6-7L2 9.2l7.1-.6z" />
-      </svg>
-      <span className={`relative grid shrink-0 place-items-center rounded-2xl bg-white text-brand shadow-sm ${compact ? 'h-12 w-12' : 'h-16 w-16 sm:h-20 sm:w-20'}`}>
-        <Gamepad2 className={compact ? 'h-6 w-6' : 'h-8 w-8 sm:h-10 sm:w-10'} strokeWidth={1.75} aria-hidden />
+    <a href="/game" className={`group relative flex h-full flex-col justify-between overflow-hidden rounded-[1.75rem] bg-[#CF2B1A] text-white focus:outline-none focus-visible:ring-4 focus-visible:ring-brand focus-visible:ring-offset-2 ${compact ? 'p-5' : 'p-7 sm:p-10'}`}>
+      <span className="relative">
+        <span className={`block font-display font-extrabold leading-none [font-stretch:115%] ${compact ? 'text-2xl' : 'text-4xl'}`}>Play Petixa Pet Squad</span>
+        <span className={`mt-3 block max-w-md font-bold leading-snug ${compact ? '' : 'text-[1.2rem]'}`}>Care for a pet, solve quests and earn Kindness Stars. Free to play.</span>
+        <span className="btn btn-lg mt-5 bg-white text-brand group-hover:bg-white/90">Play now</span>
       </span>
-      <span className="relative min-w-0 flex-1">
-        <span className="inline-flex items-center gap-1 rounded-full bg-white/20 px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide">
-          <Star className="h-3 w-3 fill-current" aria-hidden />New · Free to play
-        </span>
-        <span className={`mt-1 block font-display font-bold leading-tight ${compact ? 'text-base' : 'text-xl sm:text-2xl'}`}>
-          Play Petixa Pet Squad
-        </span>
-        <span className={`mt-0.5 block leading-snug text-white/85 ${compact ? 'text-xs' : 'text-xs sm:text-sm'}`}>
-          Care for a pet, solve quests and earn Kindness Stars.
-        </span>
+      <span aria-hidden className={`relative -mb-16 mt-4 flex justify-center ${compact ? 'max-h-28' : ''}`}>
+        {PETS.map((p, i) => <img key={p} src={`/games/pets/${p}.webp`} alt="" width={600} height={645} loading="lazy" className="-mx-[3%] w-[23%] object-contain object-top transition-transform duration-300 motion-safe:group-hover:-translate-y-3" style={{ transitionDelay: `${i * 45}ms` }} />)}
       </span>
-      <span className={`relative hidden shrink-0 items-center gap-1.5 rounded-full bg-white font-semibold text-brand sm:inline-flex ${compact ? 'px-3 py-1.5 text-xs' : 'px-4 py-2 text-sm'}`}>
-        Play now<ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden />
-      </span>
-      <ArrowRight className="relative h-5 w-5 shrink-0 sm:hidden" aria-hidden />
     </a>
   );
 }

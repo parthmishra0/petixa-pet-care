@@ -68,14 +68,14 @@ export default async function HandlerHome({ searchParams }: { searchParams: Prom
             <Link key={b.id} href={`/partner/${b.id}`} className="card p-5 transition hover:border-brand">
               <div className="flex items-start justify-between gap-3">
                 <div>
-                  <p className="font-mono text-xs text-gray-500">{b.booking_code}</p>
+                  <p className="font-mono text-xs text-muted">{b.booking_code}</p>
                   <p className="text-lg font-semibold">{b.services?.title}</p>
                 </div>
                 <StatusBadge status={b.status} />
               </div>
-              <p className="mt-2 text-sm text-gray-700">{b.pets?.name} {b.pets?.breed ? `(${b.pets.breed})` : ''}</p>
-              <p className="text-sm text-gray-600">{fmtDateTime(b.scheduled_at)}</p>
-              <p className="mt-1 line-clamp-1 text-sm text-gray-500">{b.address}</p>
+              <p className="mt-2 text-sm text-ink">{b.pets?.name} {b.pets?.breed ? `(${b.pets.breed})` : ''}</p>
+              <p className="text-sm text-muted">{fmtDateTime(b.scheduled_at)}</p>
+              <p className="mt-1 line-clamp-1 text-sm text-muted">{b.address}</p>
             </Link>
           ))}
         </div>
@@ -93,8 +93,8 @@ export default async function HandlerHome({ searchParams }: { searchParams: Prom
                 <tbody className="divide-y divide-line">
                   {cityQueue.map((b: Row) => (
                     <tr key={b.id}>
-                      <td className="td font-mono text-xs">{b.booking_code}<br /><span className="font-sans text-gray-500">{b.city}</span></td>
-                      <td className="td">{b.services?.title}<br /><span className="text-gray-500">{b.pets?.name}</span></td>
+                      <td className="td font-mono text-xs">{b.booking_code}<br /><span className="font-sans text-muted">{b.city}</span></td>
+                      <td className="td">{b.services?.title}<br /><span className="text-muted">{b.pets?.name}</span></td>
                       <td className="td whitespace-nowrap">{fmtDateTime(b.scheduled_at)}</td>
                       <td className="td"><StatusBadge status={b.status} /></td>
                       <td className="td">
@@ -130,7 +130,7 @@ export default async function HandlerHome({ searchParams }: { searchParams: Prom
                   <td className="td font-mono text-xs">{p.bookings?.booking_code}</td>
                   <td className="td">{p.bookings?.services?.title}</td>
                   <td className="td font-semibold">{inr(p.amount_inr)}</td>
-                  <td className="td"><span className={`badge ${p.status === 'paid' ? 'bg-green-100 text-green-800' : 'bg-gray-100 text-gray-700'}`}>{label(p.status)}{p.paid_at ? ` · ${fmtDateTime(p.paid_at)}` : ''}</span></td>
+                  <td className="td"><span className={`badge ${p.status === 'paid' ? 'bg-green-100 text-green-800' : 'bg-sunken text-ink'}`}>{label(p.status)}{p.paid_at ? ` · ${fmtDateTime(p.paid_at)}` : ''}</span></td>
                 </tr>
               ))}
             </tbody>
@@ -144,7 +144,7 @@ export default async function HandlerHome({ searchParams }: { searchParams: Prom
           <div className="card divide-y divide-line">
             {done.slice(0, 10).map((b: Row) => (
               <Link key={b.id} href={`/partner/${b.id}`} className="flex items-center justify-between p-4 hover:bg-surface">
-                <span><span className="font-semibold">{b.services?.title}</span> <span className="text-sm text-gray-500">· {b.pets?.name} · {fmtDateTime(b.scheduled_at)}</span></span>
+                <span><span className="font-semibold">{b.services?.title}</span> <span className="text-sm text-muted">· {b.pets?.name} · {fmtDateTime(b.scheduled_at)}</span></span>
                 <StatusBadge status="completed" />
               </Link>
             ))}

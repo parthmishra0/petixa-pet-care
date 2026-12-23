@@ -35,7 +35,7 @@ export default function HandlerActions({ bookingId, status }: { bookingId: strin
     );
   }
   if (status !== 'handler_assigned' && status !== 'in_progress') {
-    return <div className="card p-5 text-sm text-gray-600">This booking is not ready for check-in yet.</div>;
+    return <div className="card p-5 text-sm text-muted">This booking is not ready for check-in yet.</div>;
   }
 
   async function run(action: 'check_in' | 'update' | 'check_out') {
@@ -106,7 +106,7 @@ export default function HandlerActions({ bookingId, status }: { bookingId: strin
           </button>
         </div>
       )}
-      <p className="flex items-center gap-1.5 text-xs text-gray-500"><Camera className="h-3.5 w-3.5" />Check-in and check-out need a photo. Updates can be a note, a photo, or both.</p>
+      <p className="flex items-center gap-1.5 text-xs text-muted"><Camera className="h-3.5 w-3.5" />Check-in and check-out need a photo. Updates can be a note, a photo, or both.</p>
     </div>
   );
 }

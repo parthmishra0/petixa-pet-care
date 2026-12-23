@@ -1,109 +1,127 @@
+import LogoArt from '@/components/LogoArt';
 import Link from 'next/link';
-import { PawPrint, Home as HomeIcon, Footprints, Stethoscope, HeartHandshake, Briefcase, MessageSquareText, PhoneCall, Camera, ShieldCheck, ArrowRight, ArrowUpRight, Smartphone } from 'lucide-react';
 import { login } from '@/app/actions/auth';
 import { Field, Flash } from '@/components/ui';
-import { SoftDecor, Sparkle, DogSilhouette, CatSilhouette } from '@/components/art';
+import { HomeShelter } from '@/components/art';
+import FaqAccordion from '@/components/FaqAccordion';
 import GoogleButton from '@/components/GoogleButton';
 import GameBanner from '@/components/GameBanner';
+import PostCard from '@/components/blog/PostCard';
+import HeroStage from '@/components/front/HeroStage';
+import ServicePanels from '@/components/front/ServicePanels';
+import VettingWrap from '@/components/front/VettingWrap';
+import { People, Reviews } from '@/components/front/People';
+import PromiseStrip from '@/components/PromiseStrip';
+import { listPosts } from '@/lib/blog';
+import { START_HERE } from '@/lib/blog-topics';
+import { CITIES } from '@/lib/cities';
+import { getPage } from '@/lib/content';
+import { fromPrice, getPrices } from '@/lib/prices';
+import { FOSTER_HOMES_SHOWN } from '@/lib/launch';
+import { SERVICE_PAGES, serviceHref } from '@/lib/service-pages';
+import { SOLID } from '@/lib/tones';
 
-const SERVICES = [
-  { label: 'Pet sitting', note: 'At your home', href: '/bengaluru/pet-sitting', Icon: HomeIcon, tone: 'bg-sit-soft text-sit' },
-  { label: 'Dog walking', note: 'Daily walks', href: '/bengaluru/dog-walking', Icon: Footprints, tone: 'bg-walk-soft text-walk' },
-  { label: 'On-call vet', note: 'Visits at home', href: '/bengaluru/home-vet-visit', Icon: Stethoscope, tone: 'bg-groom-soft text-groom' },
-  { label: 'Aasra Ghar', note: 'Foster a rescue', href: '/aasra-ghar', Icon: HeartHandshake, tone: 'bg-brand-soft text-brand' },
-] as const;
+const H2 = 'text-4xl leading-none sm:text-6xl';
 
-const STEPS = [
-  { Icon: MessageSquareText, title: 'Tell us what your pet needs', text: 'Pick a service and share a few details about your pet and your home.', tone: 'bg-sit-soft text-sit' },
-  { Icon: PhoneCall, title: 'We appoint a vetted partner', text: 'The Petixa team calls you and appoints a trained partner near you.', tone: 'bg-walk-soft text-walk' },
-  { Icon: Camera, title: 'Meet first, then relax', text: 'Your pet meets the partner first. During care you get photo updates.', tone: 'bg-brand-soft text-brand' },
-] as const;
+/** The front page for visitors: what Petixa does, how partners are checked, and a log-in card in the first view. */
+export default async function Welcome({ error, message }: { error?: string; message?: string }) {
+  const [sections, posts, prices] = await Promise.all([getPage('home'), listPosts(), getPrices()]);
+  const on = (key: string) => sections.find((s) => s.key === key && s.enabled)?.content;
+  const items = (key: string) => (on(key)?.items ?? []) as Array<Record<string, string>>;
+  const vetting = items('vetting').filter((i) => i.title).slice(0, 4).map((i) => ({ title: i.title, text: i.text ?? '' }));
+  const faqs = items('faq').filter((i) => i.q).map((i) => ({ q: i.q, a: i.a ?? '' }));
+  const picked = START_HERE.map((s) => posts.find((p) => p.slug === s)).filter((p) => !!p);
+  const guides = [...picked, ...posts.filter((p) => !picked.includes(p))].slice(0, 3);
+  const panels = SERVICE_PAGES.map((s) => ({ slug: s.slug, name: s.name, card: s.card, photo: s.photo, photoAlt: s.photoAlt, href: serviceHref(s.slug), solid: SOLID[s.slug] ?? '#CF2B1A', price: fromPrice(prices[s.slug]) }));
 
-/** What visitors see before they sign in, like Facebook's front page: who we are, and a sign-in box. */
-export default function Welcome({ error, message }: { error?: string; message?: string }) {
   return (
-    <section id="welcome" className="relative isolate overflow-x-clip">
-      <SoftDecor dense />
-      <div className="container-page relative grid min-h-[calc(100dvh-4rem)] items-center gap-10 py-10 lg:grid-cols-2 lg:gap-16">
-        <div>
-          <p className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-sm font-semibold text-brand shadow-[0_8px_20px_-14px_rgb(120,40,30,0.45)]"><PawPrint className="h-4 w-4" aria-hidden />Petixa Pet Care</p>
-          <h1 className="mt-4 max-w-lg font-display text-4xl font-extrabold leading-[1.08] tracking-tight sm:text-[3.4rem]">
-            Trusted pet care in your{' '}
-            <span className="relative inline-block text-brand">neighbourhood.<Sparkle className="absolute -right-5 -top-3 h-5 w-5 text-brand/60" /></span>
-          </h1>
-          <p className="mt-4 max-w-md text-base leading-relaxed text-ink/70">Sign in to ask for a vetted sitter, walker or on-call vet near your home, or to foster a rescued pet. The Petixa team then reaches out to arrange care.</p>
-          <ul className="mt-7 grid max-w-md grid-cols-2 gap-3">
-            {SERVICES.map(({ label, note, href, Icon, tone }) => (
-              <li key={label}>
-                <Link href={href} className="lift group relative flex flex-col gap-3 rounded-[1.5rem] border border-[#F6E6E2] bg-white p-3.5 shadow-[0_18px_40px_-26px_rgb(120,40,30,0.45)]">
-                  <span className={`grid h-12 w-12 place-items-center rounded-2xl ${tone}`}><Icon className="h-6 w-6" aria-hidden /></span>
-                  <span className="absolute right-3 top-3 grid h-7 w-7 place-items-center rounded-full bg-page text-ink/50 transition-colors group-hover:bg-brand group-hover:text-white"><ArrowUpRight className="h-3.5 w-3.5" aria-hidden /></span>
-                  <span>
-                    <span className="block text-sm font-bold">{label}</span>
-                    <span className="block text-xs text-ink/55">{note}</span>
-                  </span>
-                </Link>
-              </li>
-            ))}
-            <li className="col-span-2"><GameBanner compact /></li>
+    <>
+      <HeroStage logo={<LogoArt />} prices={Object.fromEntries(panels.map((p) => [p.slug, p.price]))}>
+        <h2 className="text-2xl sm:pt-3">Log in to Petixa</h2>
+        <div className="mt-4"><Flash error={error} message={message} /></div>
+        <GoogleButton from="/" />
+        <form action={login} className="space-y-3.5">
+          <input type="hidden" name="next" value="" />
+          <Field name="email" label="Email" type="email" required autoComplete="email" />
+          <Field name="password" label="Password" type="password" required autoComplete="current-password" />
+          <button className="btn-primary btn-lg w-full">Log in</button>
+        </form>
+        <div className="mt-4 flex flex-wrap justify-between gap-x-4 gap-y-1 font-semibold text-brand">
+          <Link href="/forgot-password" className="py-1 hover:underline">Forgot password?</Link>
+          <Link href="/login" className="py-1 hover:underline">Email me a link</Link>
+        </div>
+      </HeroStage>
+
+      <section className="container-page section">
+        <h2 className={`max-w-[15ch] ${H2}`}>Help for every kind of day</h2>
+        <div className="mt-7 sm:mt-10"><ServicePanels panels={panels} /></div>
+        <PromiseStrip className="mt-10 lg:mt-14" />
+      </section>
+
+      {vetting.length > 0 && (
+        <section className="container-page section !pt-0">
+          <VettingWrap logo={<LogoArt />} title={String(on('vetting')?.title ?? '')} text={String(on('vetting')?.text ?? '')} items={vetting} />
+        </section>
+      )}
+
+      <People title={String(on('people')?.title ?? '')} text={String(on('people')?.text ?? '')} items={items('people')} />
+      <Reviews title={String(on('testimonials')?.title ?? '')} items={items('testimonials')} />
+
+      <section className="overflow-hidden bg-aasra text-white">
+        <div className="container-page grid items-center gap-12 py-12 md:py-24 lg:grid-cols-[1.3fr_1fr]">
+          <div>
+            <p lang="hi" className="font-deva whitespace-nowrap text-[clamp(4.3rem,11vw,9rem)] font-extrabold leading-[1.05]">आसरा घर</p>
+            <h2 className="mt-2 text-3xl leading-tight sm:text-4xl">Aasra Ghar means a sheltering home</h2>
+            <p className="mt-4 max-w-xl text-xl leading-relaxed">Rescued dogs and cats often need just a few safe days. {FOSTER_HOMES_SHOWN} verified foster homes give them a quiet corner until the rescue team is ready. If a family gets attached, they can adopt.</p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Link href="/aasra-ghar" prefetch={false} className="btn btn-lg bg-white text-aasra hover:bg-white/90 focus-visible:ring-white">See how fostering works</Link>
+              <Link href="/animal-ngos" className="btn btn-lg border-2 border-white/70 text-white hover:bg-white/15 focus-visible:ring-white">Find a rescue group</Link>
+            </div>
+          </div>
+          <div className="hidden rounded-[1.75rem] bg-white p-6 sm:block sm:p-10"><HomeShelter className="h-auto w-full" /></div>
+        </div>
+      </section>
+
+      <section className="container-page section">
+        <div className="grid gap-x-14 gap-y-8 lg:grid-cols-[1fr_1.9fr]">
+          <div>
+            <h2 className={H2}>Find your city</h2>
+            <p className="mt-5 max-w-md text-lg leading-relaxed text-muted">We started in Bengaluru and are adding partners city by city. Ask from yours, and we tell you plainly if we cannot help there yet.</p>
+          </div>
+          <ul className="flex flex-wrap gap-x-5 gap-y-1 text-2xl max-sm:[&>li:nth-child(n+9):not(:last-child)]:hidden sm:gap-y-1.5 font-bold leading-snug sm:text-3xl">
+            {[{ slug: 'bengaluru', name: 'Bengaluru' }, ...CITIES].map((c) => <li key={c.slug}><Link href={`/${c.slug}`} className="rounded-md decoration-logo decoration-4 underline-offset-[6px] hover:text-brand hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-brand">{c.name}</Link></li>)}
+            <li className="sm:hidden"><Link href="/cities" className="text-brand underline decoration-2 underline-offset-[6px]">All {CITIES.length + 1} cities</Link></li>
           </ul>
         </div>
+      </section>
 
-        <div className="w-full max-w-md justify-self-center lg:justify-self-end">
-          <div className="card relative rounded-[2rem] p-6 sm:p-7">
-            <div aria-hidden className="pointer-events-none absolute -top-12 right-6 flex items-end gap-0.5">
-              <CatSilhouette className="h-12 w-auto text-[#F4B3AA]" eyes />
-              <DogSilhouette className="h-14 w-auto text-brand" eyes />
-            </div>
-            <h2 className="text-xl font-bold tracking-tight">Log in to Petixa</h2>
-            <div className="mt-4"><Flash error={error} message={message} /></div>
-            <GoogleButton from="/" />
-            <form action={login} className="space-y-4">
-              <input type="hidden" name="next" value="" />
-              <Field name="email" label="Email" type="email" required autoComplete="email" />
-              <Field name="password" label="Password" type="password" required autoComplete="current-password" />
-              <button className="btn-primary btn-lg w-full">Log in</button>
-            </form>
-            <div className="mt-3 text-center text-sm">
-              <Link href="/forgot-password" className="font-medium text-brand hover:underline">Forgot password?</Link>
-              <span className="mx-2 text-gray-300">·</span>
-              <Link href="/login" className="font-medium text-brand hover:underline">Email me a sign-in link</Link>
-            </div>
-            <div className="my-5 h-px bg-line" />
-            <Link href="/signup" className="btn-outline btn-lg w-full">Create new account</Link>
+      <section className="container-page grid gap-4 lg:grid-cols-2">
+        <div className="flex flex-col justify-between gap-6 rounded-[1.75rem] bg-sit p-7 text-white sm:p-10">
+          <div>
+            <h2 className="max-w-[14ch] text-4xl leading-none">Get paid to care for pets near your home</h2>
+            <p className="mt-4 max-w-md text-lg leading-snug">Walk, sit, groom, train or treat. You choose your hours and area, and we train you before your first visit.</p>
           </div>
-          <p className="mt-4 flex items-center justify-center gap-1.5 text-center text-sm text-gray-600">
-            <Briefcase className="h-4 w-4" aria-hidden />Pet care professional?
-            <Link href="/become-a-partner" className="font-semibold text-brand hover:underline">Join as a partner</Link>
-          </p>
-          <p className="hide-in-app mt-2 flex items-center justify-center gap-1.5 text-center text-sm text-gray-600">
-            <Smartphone className="h-4 w-4" aria-hidden />On Android?
-            <Link href="/app" className="font-semibold text-brand hover:underline">Get the Petixa app</Link>
-          </p>
+          <Link href="/become-a-partner" className="btn btn-lg self-start bg-white text-sit hover:bg-white/90 focus-visible:ring-white">Become a partner</Link>
         </div>
-      </div>
+        <GameBanner />
+      </section>
 
-      <div className="container-page relative pb-14">
-        <div className="soft-band p-6 sm:p-9">
-          <Sparkle className="absolute right-8 top-7 h-5 w-5 text-brand/30" />
-          <p className="eyebrow !bg-white">3 simple steps</p>
-          <h2 className="mt-3 text-2xl font-extrabold tracking-tight sm:text-3xl">How Petixa works</h2>
-          <ol className="mt-6 grid gap-4 sm:grid-cols-3">
-            {STEPS.map(({ Icon, title, text, tone }, n) => (
-              <li key={title} className="relative rounded-[1.5rem] bg-white p-5 shadow-[0_18px_40px_-28px_rgb(120,40,30,0.45)]">
-                <span className="absolute right-4 top-4 font-display text-3xl font-extrabold text-brand/15">0{n + 1}</span>
-                <span className={`grid h-12 w-12 place-items-center rounded-2xl ${tone}`}><Icon className="h-6 w-6" aria-hidden /></span>
-                <p className="mt-4 font-bold">{title}</p>
-                <p className="mt-1 text-sm leading-relaxed text-ink/60">{text}</p>
-              </li>
-            ))}
-          </ol>
-          <div className="mt-6 flex flex-col gap-3 rounded-[1.25rem] bg-white/70 p-4 sm:flex-row sm:items-center sm:justify-between">
-            <p className="flex items-start gap-2 text-sm text-ink/75"><ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-brand" aria-hidden />Every partner passes a written application, ID verification and a 1-on-1 interview with our team.</p>
-            <Link href="/how-it-works" className="btn-primary btn-sm shrink-0">See how it works <ArrowRight className="h-4 w-4" aria-hidden /></Link>
+      {guides.length > 0 && (
+        <section className="container-page section">
+          <div className="flex flex-wrap items-end justify-between gap-5">
+            <h2 className={H2}>Good to know</h2>
+            <Link href="/blog" className="btn-outline btn-lg">Read all guides</Link>
           </div>
-        </div>
-      </div>
-    </section>
+          <div className="no-scrollbar -mx-4 mt-7 flex snap-x scroll-px-4 gap-4 overflow-x-auto px-4 sm:mx-0 sm:mt-10 sm:grid sm:grid-cols-2 sm:gap-6 sm:px-0 lg:grid-cols-3">{guides.map((p) => <div key={p.id} className="w-[78%] shrink-0 snap-start sm:w-auto"><PostCard post={p} /></div>)}</div>
+        </section>
+      )}
+
+      {faqs.length > 0 && (
+        <section className={`container-page grid gap-x-14 lg:grid-cols-[1fr_1.9fr] ${guides.length ? '' : 'section'}`}>
+          <h2 className={H2}>Before you ask</h2>
+          <div className="max-sm:[&_h3]:text-lg"><FaqAccordion items={faqs} /></div>
+        </section>
+      )}
+    </>
   );
 }

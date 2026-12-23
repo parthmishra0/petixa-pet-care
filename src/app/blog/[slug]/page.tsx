@@ -64,16 +64,16 @@ export default async function Post({ params }: { params: Promise<{ slug: string 
       <div className="mt-6 lg:grid lg:grid-cols-[minmax(0,45rem)_16rem] lg:justify-between lg:gap-12">
         <article>
           <header>
-            <h1 className="text-balance text-3xl font-extrabold leading-tight tracking-tight sm:text-[2.75rem]">{post.title}</h1>
-            <p className="mt-4 text-sm text-muted">
-              By the {general.site_name} team · <time dateTime={post.published_at ?? undefined}>{fmtDate(post.published_at)}</time>
-              {edited && <> · Updated <time dateTime={post.updated_at}>{fmtDate(post.updated_at)}</time></>} · {readingMinutes(post.content)} min read
+            <h1 className="text-balance text-[clamp(2.2rem,4.4vw,3.6rem)] leading-[1.02]">{post.title}</h1>
+            <p className="mt-5 text-muted">
+              By the {general.site_name} team, <time dateTime={post.published_at ?? undefined}>{fmtDate(post.published_at)}</time>
+              {edited && <>, Updated <time dateTime={post.updated_at}>{fmtDate(post.updated_at)}</time></>}. {readingMinutes(post.content)} min read
             </p>
             {post.cover_url && <div className="relative mt-6 aspect-[16/9] overflow-hidden rounded-[var(--r-card)]"><Photo src={post.cover_url} alt={post.title} sizes="(min-width: 1024px) 720px, 100vw" priority /></div>}
           </header>
           {answer && (
-            <section aria-labelledby="quick-answer" className="mt-7 rounded-[var(--r-card)] bg-brand-soft p-6">
-              <h2 id="quick-answer" className="text-lg font-bold text-brand-dark">Quick answer</h2>
+            <section aria-labelledby="quick-answer" className="mt-7 rounded-[var(--r-card)] bg-brand-soft p-6 sm:p-8">
+              <h2 id="quick-answer" className="text-2xl">Quick answer</h2>
               <PostMarkdown className="sm:prose-lg mt-2 !text-ink prose-p:my-0">{answer}</PostMarkdown>
             </section>
           )}
@@ -97,13 +97,13 @@ export default async function Post({ params }: { params: Promise<{ slug: string 
           <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">{related.map((p) => <PostCard key={p.id} post={p} showTopic={p.category !== post.category} />)}</div>
         </section>
       )}
-      <section className="relative mt-20 rounded-[var(--r-card)] bg-brand px-6 py-10 text-center text-white">
+      <section className="relative mt-20 rounded-[2rem] bg-brand px-6 py-12 text-white sm:px-12">
         <PeekingCat className="right-8" tone="text-brand" />
-        <h2 className="text-2xl font-semibold tracking-tight">Need someone you can trust with your pet?</h2>
-        <p className="mx-auto mt-2 max-w-lg text-white/90">Tell us what your pet needs, and the Petixa team appoints a vetted sitter, walker or vet near you.</p>
-        <div className="mt-5 flex flex-wrap justify-center gap-3">
-          <Link href={care.href} className="btn bg-white text-brand hover:bg-gray-100">{care.label}</Link>
-          <Link href={FIND_HREF} className="btn border border-white/70 text-white hover:bg-white/15">{FIND_LABEL}</Link>
+        <h2 className="max-w-[16ch] text-4xl leading-none sm:text-5xl">Need someone you can trust with your pet?</h2>
+        <p className="mt-4 max-w-xl text-xl leading-snug">Tell us what your pet needs, and the Petixa team appoints a vetted sitter, walker or vet near you.</p>
+        <div className="mt-7 flex flex-wrap gap-3">
+          <Link href={care.href} className="btn btn-lg bg-white text-ink hover:bg-white/90 focus-visible:ring-white">{care.label}</Link>
+          <Link href={FIND_HREF} className="btn btn-lg border-2 border-white/70 text-white hover:bg-white/15 focus-visible:ring-white">{FIND_LABEL}</Link>
         </div>
       </section>
     </div>

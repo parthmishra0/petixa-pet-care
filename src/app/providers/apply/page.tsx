@@ -1,5 +1,4 @@
 import { pageMeta } from '@/lib/seo';
-import { TrailLayer } from '@/components/art';
 import Link from 'next/link';
 import { applyProvider } from '@/app/actions/providers';
 import { Field, Flash, SelectField, TextArea } from '@/components/ui';
@@ -32,7 +31,7 @@ export default async function Apply({ searchParams }: { searchParams: Promise<{ 
       <div className="mx-auto max-w-xl px-4 py-24 text-center">
         <CheckCircle2 className="mx-auto h-10 w-10 text-brand" strokeWidth={1.5} />
         <h1 className="mt-5 text-3xl font-semibold tracking-tight">Application submitted</h1>
-        <p className="mt-3 text-slate-600">{sp.message}</p>
+        <p className="mt-3 text-muted">{sp.message}</p>
         <div className="mt-8 flex justify-center gap-3">
           <Link href="/dashboard" className="btn-primary">Go to my account</Link>
           <Link href="/" className="btn-outline">Back to home</Link>
@@ -44,19 +43,17 @@ export default async function Apply({ searchParams }: { searchParams: Promise<{ 
   if (profile.role !== 'admin' && (await getPartner(supabase, user.id))) redirect('/jobs/profile');
   return (
     <div className="relative overflow-x-clip">
-    <TrailLayer className="-right-24 top-2 hidden w-[26rem] rotate-90 lg:block" n={7} amp={18} height={80} width={400} />
-    <TrailLayer className="-left-24 top-[44rem] hidden w-[26rem] -rotate-90 lg:block" n={7} amp={18} height={80} width={400} flip />
     <div className="container-page relative max-w-3xl py-16 md:py-20">
       <p className="eyebrow">Work with Petixa</p>
       <h1 className="mt-2 text-4xl font-semibold tracking-tight">Apply to become a Petixa partner</h1>
-      <p className="mt-3 max-w-2xl text-slate-600">Petixa hires and vets trained partners. This is not an open marketplace: every profile is reviewed and every candidate is interviewed before anyone is approved. Your application is linked to your Petixa account, and we ask for your neighbourhood location so we can match you with pet parents nearby. Your exact location is never shown publicly.</p>
+      <p className="mt-3 max-w-2xl text-muted">Petixa hires and vets trained partners. This is not an open marketplace: every profile is reviewed and every candidate is interviewed before anyone is approved. Your application is linked to your Petixa account, and we ask for your neighbourhood location so we can match you with pet parents nearby. Your exact location is never shown publicly.</p>
 
       <ol className="mt-8 grid border-y border-line sm:grid-cols-4" aria-label="Vetting process">
         {STEPS.map(([t, d], i) => (
           <li key={t} className="border-b border-line py-4 last:border-b-0 sm:border-b-0 sm:border-r sm:px-5 sm:first:pl-0 sm:last:border-r-0 sm:last:pr-0">
             <span className="text-sm font-medium tabular-nums text-brand">{i + 1}.</span>
             <p className="mt-1 text-sm font-semibold">{t}</p>
-            <p className="mt-0.5 text-sm text-slate-600">{d}</p>
+            <p className="mt-0.5 text-sm text-muted">{d}</p>
           </li>
         ))}
       </ol>
@@ -84,7 +81,7 @@ export default async function Apply({ searchParams }: { searchParams: Promise<{ 
         <section className={sect}>
           <div>
             <h2 className="text-base font-semibold tracking-tight">Your photos</h2>
-            <p className="mt-1 text-sm text-slate-600">Add at least 4 clear photos of yourself, ideally with pets. Pet parents swipe through them on your card, so a smiling face in good light works best.</p>
+            <p className="mt-1 text-sm text-muted">Add at least 4 clear photos of yourself, ideally with pets. Pet parents swipe through them on your card, so a smiling face in good light works best.</p>
           </div>
           <PartnerPhotos userId={user.id} />
         </section>
@@ -92,7 +89,7 @@ export default async function Apply({ searchParams }: { searchParams: Promise<{ 
         <section className={sect}>
           <div>
             <h2 className="text-base font-semibold tracking-tight">Hands-on experience</h2>
-            <p className="mt-1 text-sm text-slate-600">Tick everything you have real, practical experience with.</p>
+            <p className="mt-1 text-sm text-muted">Tick everything you have real, practical experience with.</p>
           </div>
           <div className="grid gap-3 sm:grid-cols-2">
             {Object.entries(EXPERIENCE_WITH).map(([k, v]) => (
@@ -104,7 +101,7 @@ export default async function Apply({ searchParams }: { searchParams: Promise<{ 
         <section className={sect}>
           <div>
             <h2 className="text-base font-semibold tracking-tight">Scenario questions</h2>
-            <p className="mt-1 text-sm text-slate-600">Both are required. Be specific: we read these closely and discuss them in the interview.</p>
+            <p className="mt-1 text-sm text-muted">Both are required. Be specific: we read these closely and discuss them in the interview.</p>
           </div>
           <TextArea name="scenario_leash" label="What exact steps would you take if a dog slips its collar or reacts aggressively toward another dog during a walk?" rows={5} required />
           <TextArea name="scenario_sick" label="What would you do if a pet in your care suddenly vomits, gets injured, or refuses food?" rows={5} required />
@@ -128,7 +125,7 @@ export default async function Apply({ searchParams }: { searchParams: Promise<{ 
         <section className={sect}>
           <div>
             <h2 className="text-base font-semibold tracking-tight">Services and rates</h2>
-            <p className="mt-1 text-sm text-slate-600">Add up to three. Optional.</p>
+            <p className="mt-1 text-sm text-muted">Add up to three. Optional.</p>
           </div>
           {[0, 1, 2].map((i) => (
             <div key={i} className="grid gap-3 sm:grid-cols-[2fr_1fr_1fr]">
@@ -151,7 +148,7 @@ export default async function Apply({ searchParams }: { searchParams: Promise<{ 
         </section>
 
         <button className="btn-primary btn-lg w-full">Submit my application</button>
-        <p className="text-center text-xs text-slate-500">By applying you agree to our <Link href="/terms" className="underline">Terms</Link> and <Link href="/privacy" className="underline">Privacy Policy</Link>. Your phone, email and answers are seen only by the Petixa team.</p>
+        <p className="text-center text-xs text-muted">By applying you agree to our <Link href="/terms" className="underline">Terms</Link> and <Link href="/privacy" className="underline">Privacy Policy</Link>. Your phone, email and answers are seen only by the Petixa team.</p>
       </form>
     </div>
     </div>

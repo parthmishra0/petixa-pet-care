@@ -7,8 +7,8 @@ import { getSiteSettings, whatsappLink } from '@/lib/theme';
 import { pageMeta } from '@/lib/seo';
 import { MatcherSection, ProvidersTeaser, Services, Rescues, Testimonials, Faq, Cta } from '@/components/sections';
 import HomeTabs from '@/components/HomeTabs';
-import { PawPrint } from 'lucide-react';
-import { SoftDecor, Sparkle } from '@/components/art';
+import PageHero from '@/components/PageHero';
+import LogoArt from '@/components/LogoArt';
 import { BOOKINGS_OPEN } from '@/lib/launch';
 
 export function generateMetadata() {
@@ -54,14 +54,8 @@ export default async function HowItWorks() {
     .filter((p) => p.has).map(({ has, ...p }) => p);
   return (
     <>
-      <div className="relative isolate overflow-hidden">
-        <SoftDecor />
-        <div className="container-page relative pb-14 pt-10 sm:pt-14">
-          <p className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-sm font-semibold text-brand shadow-[0_8px_20px_-14px_rgb(120,40,30,0.45)]"><PawPrint className="h-4 w-4" aria-hidden />Petixa Pet Care</p>
-          <h1 className="mt-4 font-display text-4xl font-extrabold tracking-tight sm:text-6xl">How Petixa <span className="relative inline-block text-brand">works<Sparkle className="absolute -right-6 -top-2 h-5 w-5 text-brand/60" /></span></h1>
-          <p className="mt-3 max-w-xl text-base leading-relaxed text-ink/70">Our services, how we check every partner, and answers to the questions pet parents ask most.</p>
-        </div>
-      </div>
+      <PageHero title="How Petixa works" color="#CF2B1A" text="Our services, how we check every partner, and answers to the questions pet parents ask most."
+        aside={<LogoArt tile className="mx-auto hidden w-64 lg:block" />} />
       <HomeTabs panels={panels} />
     </>
   );
