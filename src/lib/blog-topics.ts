@@ -16,21 +16,21 @@ export const TOPICS: Topic[] = [
     description: 'Dog care guides for Indian homes: bringing a puppy home, vaccination dates, feeding by age, tick prevention and leaving your dog alone.',
     intro: 'Start with the first week at home, then use the vaccination and feeding charts as your puppy grows.',
     Icon: Bone, tone: 'bg-walk-soft text-walk',
-    order: ['bringing-puppy-home-first-week', 'puppy-vaccination-schedule-india', 'puppy-feeding-chart-by-age-india', 'ticks-on-dogs-monsoon-guide-india', 'how-long-can-dog-be-left-alone'],
+    order: ['bringing-puppy-home-first-week', 'puppy-vaccination-schedule-india', 'puppy-feeding-chart-by-age-india', 'deworming-schedule-puppies-kittens-india', 'puppy-toilet-training-flat-india', 'ticks-on-dogs-monsoon-guide-india', 'how-long-can-dog-be-left-alone', 'dog-travel-train-india'],
   },
   {
     category: 'Cat Care', slug: 'cat-care', heading: 'Cat care', metaTitle: 'Cat Care Guides: Kittens, Vaccines and Safe Homes',
     description: 'Cat care guides for Indian flats: settling a new kitten, Tricat and rabies vaccine dates, and making balconies and windows safe.',
     intro: 'Help a new kitten settle in, keep vaccines on track and make your flat safe for a curious cat.',
     Icon: Cat, tone: 'bg-groom-soft text-groom',
-    order: ['bringing-kitten-home-first-week', 'kitten-vaccination-schedule-india', 'cat-proof-balcony-windows-india'],
+    order: ['bringing-kitten-home-first-week', 'kitten-vaccination-schedule-india', 'kitten-litter-training-guide', 'cat-proof-balcony-windows-india'],
   },
   {
-    category: 'Pet Safety & Rescue', slug: 'pet-safety-rescue', heading: 'Safety and rescue', metaTitle: 'Pet Safety, Bite First Aid and Rescue Fostering',
-    description: 'What to do after a dog or cat bite in India, and how short-term fostering gives rescued animals a safe place to recover.',
+    category: 'Pet Safety & Rescue', slug: 'pet-safety-rescue', heading: 'Safety and rescue', metaTitle: 'Pet Safety, First Aid, Society Rules and Rescue',
+    description: 'Bite and heatstroke first aid, calming pets during fireworks, pet rules in Indian apartments, and how short-term fostering helps rescued animals.',
     intro: 'What to do in an emergency, and how you can help an animal that needs a safe place to stay.',
     Icon: HeartHandshake, tone: 'bg-aasra-soft text-aasra',
-    order: ['dog-cat-bite-first-aid-india', 'what-is-short-term-pet-fostering-aasra-ghar-india'],
+    order: ['dog-cat-bite-first-aid-india', 'dog-heatstroke-signs-first-aid-india', 'keep-dogs-cats-calm-fireworks-india', 'pet-rules-apartments-societies-india', 'what-is-short-term-pet-fostering-aasra-ghar-india'],
   },
   {
     category: 'Pet Sitting & Walking', slug: 'pet-sitting-walking', heading: 'Sitting and walking', metaTitle: 'Pet Sitting and Dog Walking Advice',
@@ -44,7 +44,7 @@ export const TOPICS: Topic[] = [
     description: 'Local pet care guides for Bengaluru: dog walking and pet sitting in HSR Layout, Koramangala, Whitefield and Sarjapur Road, plus monthly costs.',
     intro: 'Costs, comparisons and local advice for pet parents across the city.',
     Icon: MapPin, tone: 'bg-brand-soft text-brand-dark',
-    order: ['monthly-cost-of-dog-bangalore', 'dog-walker-pet-sitter-cost-bangalore', 'pet-sitting-vs-boarding-bangalore'],
+    order: ['dog-licence-bangalore', 'monthly-cost-of-dog-bangalore', 'dog-walker-pet-sitter-cost-bangalore', 'pet-sitting-vs-boarding-bangalore'],
   },
 ];
 

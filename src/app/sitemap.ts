@@ -1,13 +1,14 @@
 import type { MetadataRoute } from 'next';
 import { publicClient } from '@/lib/supabase/public';
 import { SITE_URL } from '@/lib/theme';
+import { SERVICE_PAGES, serviceHref } from '@/lib/service-pages';
 import { groupByTopic, topicHref } from '@/lib/blog-topics';
 
 export const revalidate = 300;
 
 // Only the pages visitors can open without signing in: the welcome page, the blog, How Petixa works and the legal pages.
 const STATIC: Array<[string, MetadataRoute.Sitemap[number]['changeFrequency'], number]> = [
-  ['/', 'weekly', 1], ['/bengaluru', 'weekly', 0.9], ['/how-it-works', 'monthly', 0.8], ['/blog', 'weekly', 0.8], ['/about', 'monthly', 0.6], ['/contact', 'monthly', 0.6], ['/app', 'monthly', 0.5], ['/privacy', 'yearly', 0.2], ['/terms', 'yearly', 0.2],
+  ['/', 'weekly', 1], ['/bengaluru', 'weekly', 0.9], ...SERVICE_PAGES.map((s): [string, 'monthly', number] => [serviceHref(s.slug), 'monthly', 0.9]), ['/become-a-partner', 'monthly', 0.7], ['/how-it-works', 'monthly', 0.8], ['/blog', 'weekly', 0.8], ['/about', 'monthly', 0.6], ['/contact', 'monthly', 0.6], ['/app', 'monthly', 0.5], ['/privacy', 'yearly', 0.2], ['/terms', 'yearly', 0.2],
 ];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {

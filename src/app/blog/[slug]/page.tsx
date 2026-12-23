@@ -11,6 +11,7 @@ import PostMarkdown from '@/components/blog/PostMarkdown';
 import { getPost, listPosts, readingMinutes } from '@/lib/blog';
 import { contentsOf, faqOf, plain, splitPost } from '@/lib/blog-content';
 import { groupByTopic, topicFor, topicHref } from '@/lib/blog-topics';
+import { serviceForTopic } from '@/lib/service-pages';
 import { abs, pageMeta } from '@/lib/seo';
 import { SITE_URL, getSiteSettings } from '@/lib/theme';
 import { fmtDate } from '@/lib/utils';
@@ -28,6 +29,7 @@ export default async function Post({ params }: { params: Promise<{ slug: string 
   const [{ theme, general }, all] = await Promise.all([getSiteSettings(), listPosts()]);
   const topic = topicFor(post.category);
   const { answer, body, notes } = splitPost(post.content);
+  const care = serviceForTopic(post.category);
   const contents = contentsOf(body);
   const faq = faqOf(post.content);
   const url = `${SITE_URL}/blog/${post.slug}`;
@@ -96,7 +98,10 @@ export default async function Post({ params }: { params: Promise<{ slug: string 
         <PeekingCat className="right-8" tone="text-brand" />
         <h2 className="text-2xl font-semibold tracking-tight">Need someone you can trust with your pet?</h2>
         <p className="mx-auto mt-2 max-w-lg text-white/90">Tell us what your pet needs, and the Petixa team appoints a vetted sitter, walker or vet near you.</p>
-        <Link href={FIND_HREF} className="btn mt-5 bg-white text-brand hover:bg-gray-100">{FIND_LABEL}</Link>
+        <div className="mt-5 flex flex-wrap justify-center gap-3">
+          <Link href={care.href} className="btn bg-white text-brand hover:bg-gray-100">{care.label}</Link>
+          <Link href={FIND_HREF} className="btn border border-white/70 text-white hover:bg-white/15">{FIND_LABEL}</Link>
+        </div>
       </section>
     </div>
   );

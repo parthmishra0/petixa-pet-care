@@ -7,9 +7,9 @@ import GoogleButton from '@/components/GoogleButton';
 import GameBanner from '@/components/GameBanner';
 
 const SERVICES = [
-  { label: 'Pet sitting', note: 'At your home', href: '/find/pet-sitting', Icon: HomeIcon, tone: 'bg-sit-soft text-sit' },
-  { label: 'Dog walking', note: 'Daily walks', href: '/find/dog-walking', Icon: Footprints, tone: 'bg-walk-soft text-walk' },
-  { label: 'On-call vet', note: 'Visits at home', href: '/find/on-call-vet', Icon: Stethoscope, tone: 'bg-groom-soft text-groom' },
+  { label: 'Pet sitting', note: 'At your home', href: '/bengaluru/pet-sitting', Icon: HomeIcon, tone: 'bg-sit-soft text-sit' },
+  { label: 'Dog walking', note: 'Daily walks', href: '/bengaluru/dog-walking', Icon: Footprints, tone: 'bg-walk-soft text-walk' },
+  { label: 'On-call vet', note: 'Visits at home', href: '/bengaluru/home-vet-visit', Icon: Stethoscope, tone: 'bg-groom-soft text-groom' },
   { label: 'Aasra Ghar', note: 'Foster a rescue', href: '/aasra-ghar', Icon: HeartHandshake, tone: 'bg-brand-soft text-brand' },
 ] as const;
 
@@ -74,7 +74,7 @@ export default function Welcome({ error, message }: { error?: string; message?: 
           </div>
           <p className="mt-4 flex items-center justify-center gap-1.5 text-center text-sm text-gray-600">
             <Briefcase className="h-4 w-4" aria-hidden />Pet care professional?
-            <Link href="/signup?next=%2Fproviders%2Fapply" className="font-semibold text-brand hover:underline">Join as a partner</Link>
+            <Link href="/become-a-partner" className="font-semibold text-brand hover:underline">Join as a partner</Link>
           </p>
           <p className="hide-in-app mt-2 flex items-center justify-center gap-1.5 text-center text-sm text-gray-600">
             <Smartphone className="h-4 w-4" aria-hidden />On Android?

@@ -5,6 +5,7 @@ import { getSiteSettings, whatsappLink, phoneDisplay } from '@/lib/theme';
 import { getSection } from '@/lib/content';
 import { WhatsAppIcon, InstagramIcon, instagramHandle } from '@/components/SocialIcons';
 import { Smartphone } from 'lucide-react';
+import { SERVICE_PAGES, serviceHref } from '@/lib/service-pages';
 
 export default async function Footer() {
   const [{ general }, section] = await Promise.all([getSiteSettings(), getSection('global', 'footer')]);
@@ -41,6 +42,13 @@ export default async function Footer() {
               {socials.map(([n, u]) => <li key={n}><a href={u} className="hover:text-white" rel="noopener noreferrer" target="_blank">{n}</a></li>)}
             </ul>
           )}
+          <nav aria-label="Services" className="mt-8">
+            <p className="text-sm font-semibold text-white">Pet care in Bengaluru</p>
+            <ul className="mt-2 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+              {SERVICE_PAGES.map((s) => <li key={s.slug}><Link href={serviceHref(s.slug)} className="hover:text-white">{s.name}</Link></li>)}
+              <li><Link href="/become-a-partner" className="hover:text-white">Become a partner</Link></li>
+            </ul>
+          </nav>
         </div>
       </div>
       <div className="border-t border-white/10 py-5 text-center text-xs text-gray-400">
