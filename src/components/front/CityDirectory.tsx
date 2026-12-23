@@ -24,7 +24,7 @@ export default function CityDirectory({ cities, regions }: { cities: City[]; reg
           <h2 className="text-3xl font-bold">{title}</h2>
           <ul className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {group.map(c=><li key={c.slug} className="rounded-3xl border border-line bg-white p-5 hover:border-brand">
-              <div className="flex items-start justify-between gap-3"><MapPin className="h-5 w-5 shrink-0 text-brand" aria-hidden/><span className="inline-flex items-center gap-1.5 rounded-full bg-walk-soft px-2.5 py-1 text-xs font-bold text-walk"><CheckCircle2 className="h-4 w-4" aria-hidden/>Taking requests</span></div>
+              <div className="flex items-start justify-between gap-3"><MapPin className="h-5 w-5 shrink-0 text-brand" aria-hidden/><span className="inline-flex items-center gap-1.5 rounded-full bg-walk-soft px-2.5 py-1 text-xs font-bold text-walk"><CheckCircle2 className="h-4 w-4" aria-hidden/>Covered city</span></div>
               <h3 className="mt-3 text-2xl font-bold leading-tight">{c.name}</h3>
               <p className="mt-1 text-sm text-muted">{c.areas.join(', ')} and more</p>
               <p className="mt-3 text-sm text-muted">We check for a partner near you, then tell you honestly.</p>

@@ -32,7 +32,7 @@ export default function GuestCareForm({ services, initialService, initialPin, in
         setLocalities(Array.isArray(r.localities) ? r.localities : []);
         const found = String(r.city ?? '').replace(/^Bangalore\b.*/i, 'Bengaluru');
         setCity(old => old.trim() ? old : found);
-        setLookup(found === 'Bengaluru' ? 'You are in Bengaluru, where we are starting. Please confirm your neighbourhood below.' : `We are starting with Bengaluru, so finding a partner in ${found || 'your area'} may take longer. Send your request and we will tell you honestly if we cannot help yet.`);
+        setLookup(`Please confirm your neighbourhood in ${found || 'your area'} below. Availability depends on the service, area and dates. Send your request so we can check.`);
       } else setLookup('Could not look up this PIN automatically. Enter your location below.');
     }).catch(() => { if (!abort.signal.aborted) setLookup('Enter your city and neighbourhood manually.'); });
     return () => abort.abort();
