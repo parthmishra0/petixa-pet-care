@@ -14,7 +14,7 @@ export default function GameBanner({ compact = false }: { compact?: boolean }) {
         <span className="btn btn-lg mt-5 bg-white text-brand group-hover:bg-white/90">Play now</span>
       </span>
       <span aria-hidden className={`relative -mb-16 mt-4 flex justify-center ${compact ? 'max-h-28' : ''}`}>
-        {PETS.map((p, i) => <img key={p} src={`/games/pet3d/${p}.webp`} alt="" width={600} height={645} loading="lazy" className="-mx-[3%] w-[23%] object-contain object-top transition-transform duration-300 motion-safe:group-hover:-translate-y-3" style={{ transitionDelay: `${i * 45}ms` }} />)}
+        {PETS.map((p, i) => <img key={p} src={`/games/pets/${p}.webp`} alt="" width={600} height={645} loading="lazy" className="-mx-[3%] w-[23%] object-contain object-top transition-transform duration-300 motion-safe:group-hover:-translate-y-3" style={{ transitionDelay: `${i * 45}ms` }} />)}
       </span>
     </a>
   );
