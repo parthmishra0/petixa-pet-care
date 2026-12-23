@@ -6211,7 +6211,7 @@ ENG.patrol=mk({
   this.speed=(1+q.id/140)*.79/this.dur;this.decay=4+q.id/20;
   this.traps=[{k:'pot',x:.3,s:'ready',t:0},{k:'light',x:.52,s:'ready',t:0},{k:'sheet',x:.68,s:'ready',t:0}];
   this.img=petImg(pet);this.bg=imgOf('night_'+q.s,sceneSVG(q.s,{night:true}));
-  this.hint(this.mode==='stealth'?`Tap the flowerpot, light switch or sheet when the ${q.c.who} walks under it`:this.mode==='roar'?`Tap to roar and wake the ${q.c.wake}!`:`Tap fast to bark and wake the ${q.c.wake}!`);
+  this.hint(this.mode==='stealth'?`Tap a trap when its label turns green, or press Space / Enter as the ${q.c.who} approaches.`:this.mode==='roar'?`Tap to roar and wake the ${q.c.wake}!`:`Tap fast to bark and wake the ${q.c.wake}!`);
   this.on(this.cv,'pointerdown',e=>{e.preventDefault();const r=this.cv.getBoundingClientRect();this.tap(e.clientX-r.left,e.clientY-r.top)});
   this.on(document,'keydown',e=>{if(this.over||!$('#gend').hidden||e.target?.closest('button,input,select,textarea,a'))return;if(e.key===' '||e.key==='Enter'){if(this.mode==='stealth'){const tr=this.traps.reduce((a,b)=>Math.abs(b.x-this.bx)<Math.abs(a.x-this.bx)?b:a);this.catTX=tr.x;this.trigger(tr)}else this.tap(this.W/2,this.H/2);e.preventDefault()}});
  },
@@ -6294,7 +6294,23 @@ ENG.patrol=mk({
    if(im.complete)c.drawImage(im,this.dogX-s*.5,H-s*1.04-b,s,s*1.075);
    const mx=this.dogX,my2=H-s*.62;for(const r of this.rings){const p=r.t/.9;c.strokeStyle=RED;c.globalAlpha=1-p;c.lineWidth=(r.big?8:5)*(1-p)+1;c.beginPath();c.arc(mx-s*.15,my2,s*.2+p*s*(r.big?1.6:1.15),Math.PI-1.1,Math.PI+1.1);c.stroke()}c.globalAlpha=1;
    const mw=Math.min(W*.6,360),mx0=W/2-mw/2,mh=18,my0=14;c.fillStyle='rgba(255,255,255,.18)';this.rr(mx0,my0,mw,mh,9);c.fill();c.fillStyle=RED;this.rr(mx0,my0,Math.max(mh,mw*this.meter/100),mh,9);c.fill();c.fillStyle='#fff';c.font='800 14px Nunito,Arial';c.textAlign='center';c.fillText(`Wake the ${q.c.wake}  ${Math.round(this.meter)}%`,W/2,my0+mh+6);
-  }else{const s=Math.min(H*.2,W*.2),x=this.catX*W;if(im.complete)c.drawImage(im,x-s*.5,ly-s*1.02,s,s*1.075);
+  }else{const s=Math.min(H*.16,W*.17,136),x=this.catX*W,perch=ly-H*.105;
+   // Keep the pet on an upper balcony so it never blocks any interactive trap.
+   c.fillStyle='#4a4b54';c.fillRect(x-s*.62,perch,s*1.24,Math.max(4,H*.007));
+   if(im.complete&&im.naturalWidth)c.drawImage(im,x-s*.5,perch-s*1.075,s,s*1.075);
+   // Label targets after the scene art, and show when their trigger window opens.
+   for(const tr of this.traps){
+    const label=tr.k==='pot'?'Pot':tr.k==='light'?'Light':'Sheet',delay=tr.k==='pot'?.5:tr.k==='sheet'?.55:0;
+    const ready=tr.s==='ready',nowReady=ready&&this.state==='play'&&Math.abs(this.bx+this.speed*delay-tr.x)<.046;
+    const tx=tr.x*W,ty=ly+H*.155,fs=Math.max(10,Math.min(14,W*.034)),word=nowReady?'Tap '+label:label;
+    c.save();c.font='800 '+fs+'px Nunito,Arial';c.textAlign='center';c.textBaseline='middle';
+    const tw=c.measureText(word).width+12,th=fs+10;
+    c.fillStyle=nowReady?'#C9F9DB':ready?'#292C34':'#41434A';this.rr(tx-tw/2,ty-th/2,tw,th,th/2);c.fill();
+    c.strokeStyle=nowReady?'#39D788':'#858895';c.lineWidth=nowReady?3:1.5;c.stroke();
+    c.fillStyle=nowReady?'#124A2A':ready?'#fff':'#C3C5C9';c.fillText(word,tx,ty);
+    if(nowReady){c.strokeStyle='#39D788';c.lineWidth=3;c.beginPath();c.arc(tx,tr.k==='light'?ly+H*.09:ly-H*.03,Math.max(25,W*.025),0,Math.PI*2);c.stroke()}
+    c.restore();
+   }
    c.fillStyle='#fff';c.font='800 14px Nunito,Arial';c.textAlign='center';c.fillText(`Scare the ${q.c.who}: ${this.hits} of ${this.need}`,W/2,14);
    for(let i=0;i<this.need;i++){c.fillStyle=i<this.hits?RED:'rgba(255,255,255,.25)';this.star(W/2-(this.need-1)*15+i*30,48,10);c.fill()}}
   for(const p of this.parts){c.fillStyle=p.c;c.globalAlpha=1-p.t/1.2;c.fillRect(p.x-3,p.y-3,6,6)}c.globalAlpha=1;
