@@ -30,8 +30,9 @@ export default function GuestCareForm({ services, initialService, initialPin, in
       if (abort.signal.aborted) return;
       if (r?.ok) {
         setLocalities(Array.isArray(r.localities) ? r.localities : []);
-        setCity(old => old.trim() ? old : String(r.city ?? ''));
-        setLookup('PIN located. Please confirm your city and neighbourhood below.');
+        const found = String(r.city ?? '').replace(/^Bangalore\b.*/i, 'Bengaluru');
+        setCity(old => old.trim() ? old : found);
+        setLookup(found === 'Bengaluru' ? 'You are in Bengaluru, where we are starting. Please confirm your neighbourhood below.' : `We are starting with Bengaluru, so finding a partner in ${found || 'your area'} may take longer. Send your request and we will tell you honestly if we cannot help yet.`);
       } else setLookup('Could not look up this PIN automatically. Enter your location below.');
     }).catch(() => { if (!abort.signal.aborted) setLookup('Enter your city and neighbourhood manually.'); });
     return () => abort.abort();
@@ -54,8 +55,11 @@ export default function GuestCareForm({ services, initialService, initialPin, in
       <h1 className="mt-4 text-3xl leading-tight sm:text-4xl">Your care request is in!</h1>
       <p className="mt-3 text-lg text-muted">Petixa’s team will review availability and contact you to discuss a suitable partner, timings and pricing.</p>
       <p className="mt-3 font-bold">No booking or payment has been made yet.</p>
+      <ol className="mx-auto mt-6 max-w-sm space-y-2 text-left text-muted">
+        <li>1. We look for a vetted partner near your home.</li><li>2. We contact you with what is possible and the full price.</li><li>3. Your pet meets the partner before you pay anything.</li>
+      </ol>
       <div className="mt-7 flex flex-wrap justify-center gap-3">
-        <Link href="/signup" className="btn-primary">Create an account</Link><Link href="/" className="btn-outline">Back to home</Link>
+        {wa && <a href={wa + '?text=' + encodeURIComponent('Hi Petixa, I just sent a care request on your website.')} target="_blank" rel="noopener noreferrer" className="btn-primary">Message us on WhatsApp</a>}<Link href="/" className="btn-outline">Back to home</Link>
       </div>
     </section>
   );
@@ -87,7 +91,7 @@ export default function GuestCareForm({ services, initialService, initialPin, in
           <legend className="mb-3 flex items-center gap-2 text-2xl font-bold"><UserRound className="h-6 w-6 text-brand" aria-hidden /> How can we reach you?</legend>
           <div className="grid gap-4 sm:grid-cols-2">
             <div><label htmlFor="care-name" className="label">Your name</label><input id="care-name" name="name" required minLength={2} maxLength={80} autoComplete="name" className="input"/></div>
-            <div><label htmlFor="care-mobile" className="label">Mobile number</label><input id="care-mobile" name="mobile" required type="tel" autoComplete="tel" maxLength={14} pattern="([+]91)?[ ]?[6-9][0-9]{9}" placeholder="9876543210" className="input"/></div>
+            <div><label htmlFor="care-mobile" className="label">Mobile number</label><input id="care-mobile" name="mobile" required type="tel" autoComplete="tel" maxLength={18} pattern="([+]?91[ \-]?|0)?[6-9]([ \-]?[0-9]){9}" title="A 10-digit Indian mobile number" placeholder="98765 43210" className="input"/></div>
           </div>
           <div><label htmlFor="care-email" className="label">Email (optional)</label><input id="care-email" name="email" type="email" autoComplete="email" maxLength={120} className="input"/></div>
           <div><label htmlFor="care-pref" className="label">Preferred contact method</label><select id="care-pref" name="preference" defaultValue="WhatsApp" className="input"><option>WhatsApp</option><option>Phone call</option><option>Either</option></select></div>

@@ -60,7 +60,7 @@ export default async function CityPage({ params }: Params) {
   const ngoCity = [c.name, c.name.split(' ')[0]].find((x) => DIRECTORY_CITIES.includes(x));
   const near = CITIES.filter((x) => x.region === c.region && x.slug !== c.slug).slice(0, 6);
   const faqs = [
-    { q: `Is Petixa available in ${c.name}?`, a: `You can send a request from ${c.name} today. Petixa covers this city, but actual partner availability depends on your neighbourhood, service and dates. We confirm that with you before you book.` },
+    { q: `Is Petixa available in ${c.name}?`, a: `You can send a request from ${c.name} today. We are starting with Bengaluru and still building our partner team, so it depends on your neighbourhood, service and dates. We tell you what is possible before you book, and asking is free.` },
     c.faq,
     { q: `How much does pet care cost in ${c.name}?`, a: 'It depends on the service, your area, the dates and what your pet needs. We confirm the full price with you before you book.' },
     { q: `Can I work with Petixa in ${c.name}?`, a: 'Yes, please apply. We need dog walkers, pet sitters, groomers, trainers and vets, and we train every partner before the first visit.' },
@@ -73,10 +73,10 @@ export default async function CityPage({ params }: Params) {
       }} />
       <JsonLd data={{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }} />
       <PageHero title={`Pet care in ${c.name}`} color={REGION_COLOR[c.region]} photo={img(photo)} photoAlt={alt}
-        text={<><p>{c.intro}</p><p className="mt-3">Coverage confirmed. We check partner availability for your neighbourhood and dates before you commit.</p></>}
+        text={<><p>{c.intro}</p><p className="mt-3">We are taking requests here while we build our partner team. We check for someone near you and tell you honestly if we cannot find a match.</p></>}
         crumbs={[{ name: 'Home', href: '/' }, { name: 'Cities', href: '/cities' }, { name: c.name, href: `/${c.slug}` }]}>
         <div className="mt-7 flex flex-wrap gap-3">
-          <Link href={'/request-care?city=' + encodeURIComponent(c.name)} className="btn btn-lg bg-white text-ink hover:bg-white/90 focus-visible:ring-white">Check availability</Link>
+          <Link href={'/request-care?city=' + encodeURIComponent(c.name)} className="btn btn-lg bg-white text-ink hover:bg-white/90 focus-visible:ring-white">Request care</Link>
           <a href={msg('Hi Petixa, I need pet care in ' + c.name + '. My area is ')} target="_blank" rel="noopener noreferrer" className="btn btn-lg border-2 border-white/70 text-white hover:bg-white/15 focus-visible:ring-white"><WhatsAppIcon className="h-5 w-5" />Ask on WhatsApp</a>
         </div>
       </PageHero>
@@ -86,7 +86,7 @@ export default async function CityPage({ params }: Params) {
         <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {SERVICE_PAGES.map((s) => (
             <li key={s.slug}><Link href={'/request-care?service=' + encodeURIComponent(s.slug) + '&city=' + encodeURIComponent(c.name)} className="group flex h-full flex-col rounded-3xl border border-line bg-white p-6 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 hover:border-brand">
-              <span className="font-display text-2xl font-extrabold leading-tight group-hover:underline">{s.name}</span><span className="mt-1 leading-relaxed text-muted">{s.card}</span><span className="mt-auto pt-3 text-sm font-bold text-brand">Check availability →</span>
+              <span className="font-display text-2xl font-extrabold leading-tight group-hover:underline">{s.name}</span><span className="mt-1 leading-relaxed text-muted">{s.card}</span><span className="mt-auto pt-3 text-sm font-bold text-brand">Request care →</span>
             </Link></li>
           ))}
         </ul>
@@ -94,7 +94,7 @@ export default async function CityPage({ params }: Params) {
 
       <section className="mt-14">
         <h2 className="text-3xl font-bold tracking-tight">Areas in {c.name}</h2>
-        <p className="mt-2 max-w-2xl leading-relaxed text-muted">Choose your area to check availability. If it is not here, ask anyway.</p>
+        <p className="mt-2 max-w-2xl leading-relaxed text-muted">Choose your area to send a request. If it is not here, ask anyway.</p>
         <div className="mt-6 space-y-6">
           {c.areas.map(([zone, list]) => (
             <div key={zone}>

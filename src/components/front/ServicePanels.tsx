@@ -10,9 +10,9 @@ export default function ServicePanels({ panels }: { panels: Panel[] }) {
     <ul className="grid grid-cols-1 gap-4 min-[420px]:grid-cols-2 lg:grid-cols-3 xl:gap-6">
       {panels.map(p => (
         <li key={p.slug} className="min-w-0">
-          <Link href={p.href} className="group flex h-full flex-col overflow-hidden rounded-3xl border border-line bg-white transition-shadow hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2">
-            <span className="relative block aspect-[16/10] w-full overflow-hidden bg-sunken"><Photo src={p.photo} alt={p.photoAlt} sizes="(min-width: 1024px) 33vw, (min-width: 420px) 50vw, 100vw" /></span>
-            <span className="flex flex-1 flex-col gap-2 p-4 sm:p-5">
+          <Link href={p.href} className="group flex h-full flex-row overflow-hidden min-[420px]:flex-col rounded-3xl border border-line bg-white transition-shadow hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2">
+            <span className="relative block w-28 shrink-0 self-stretch overflow-hidden min-[420px]:aspect-[16/10] min-[420px]:w-full bg-sunken"><Photo src={p.photo} alt={p.photoAlt} sizes="(min-width: 1024px) 33vw, (min-width: 420px) 50vw, 112px" /></span>
+            <span className="flex min-w-0 flex-1 flex-col gap-1 p-4 sm:gap-2 sm:p-5">
               <span className="flex items-start justify-between gap-2">
                 <span className="font-display text-xl font-extrabold leading-tight sm:text-2xl">{p.name}</span>
                 <ArrowUpRight className="mt-0.5 h-5 w-5 shrink-0 text-brand transition-transform motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5" aria-hidden />

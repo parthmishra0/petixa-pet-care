@@ -43,7 +43,7 @@ export default async function ServiceInBengaluru({ params }: Params) {
   const request = BOOKINGS_OPEN && s.requestHref ? s.requestHref : guestRequest;
   const buttons = (light = false) => (
     <div className="mt-7 flex flex-wrap gap-3">
-      <Link href={request} prefetch={false} className={light ? 'btn btn-lg bg-white text-ink hover:bg-white/90 focus-visible:ring-white' : 'btn-primary btn-lg'}>Check availability</Link>
+      <Link href={request} prefetch={false} className={light ? 'btn btn-lg bg-white text-ink hover:bg-white/90 focus-visible:ring-white' : 'btn-primary btn-lg'}>Request care</Link>
       <a href={ask} {...(wa ? { target: '_blank', rel: 'noopener noreferrer' } : {})} className={light ? 'btn btn-lg border-2 border-white/70 text-white hover:bg-white/15 focus-visible:ring-white' : 'btn-outline btn-lg'}><WhatsAppIcon className="h-5 w-5" />Ask on WhatsApp</a>
     </div>
   );

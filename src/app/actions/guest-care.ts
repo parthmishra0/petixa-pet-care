@@ -5,6 +5,8 @@ import { createClient } from '@/lib/supabase/server';
 import { firstError, phone, pincode } from '@/lib/schemas';
 import { SERVICE_PAGES } from '@/lib/service-pages';
 import { revalidatePath } from 'next/cache';
+import { after } from 'next/server';
+import { alertTeamEmail, alertTeamWhatsApp } from '@/lib/adapters';
 
 const date = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'Choose a valid date').or(z.literal(''));
 const schema = z.object({
@@ -50,6 +52,12 @@ export async function submitGuestCare(input: unknown): Promise<GuestCareResult> 
     console.error('guest care request failed', error.code);
     return { ok: false, error: 'We could not send your request. Try again, or contact us on WhatsApp.' };
   }
+  // Same team alerts as a signed-in request, sent after the reply so the pet parent is not kept waiting.
+  const lines = [...message.split('\n'), `From: ${d.name}, ${d.mobile}`, 'Open: Admin > Inquiries > Contact messages'];
+  after(() => Promise.all([
+    alertTeamWhatsApp(lines.join('\n')),
+    alertTeamEmail(`New care request: ${service?.name ?? 'Help choosing'}, ${d.area}`, lines),
+  ]));
   revalidatePath('/admin/inquiries');
   return { ok: true };
 }

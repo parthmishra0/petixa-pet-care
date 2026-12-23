@@ -9,15 +9,21 @@ const PUBLIC = ['/', '/request-care', '/bengaluru', '/become-a-partner', '/citie
 // The blog, the service, city and NGO pages and How Petixa works stay open so Google can list them. Aasra Ghar is open so people can read about fostering before they sign in; its forms and animal pages still need an account. The pet game at /game is open to guests too.
 const isPublic = (p: string) => PUBLIC.includes(p) || p === '/aasra-ghar' || p.startsWith('/auth/') || p.startsWith('/blog/') || p.startsWith('/bengaluru/') || p.startsWith('/animal-ngos/') || p.startsWith('/games/');
 
+/** First part of every address that needs an account. Add new private sections here. Anything unknown gets the "not found" page, not the sign-in page. */
+const PRIVATE = ['aasra-ghar', 'admin', 'bookings', 'chat', 'chats', 'dashboard', 'find', 'handler', 'jobs', 'notifications', 'onboarding', 'partner', 'pets', 'providers', 'requests', 'shop'];
+const exists = (p: string) => isPublic(p) || PRIVATE.includes(p.split('/')[1]);
+/** People applying as a partner are mostly new, so they start at sign-up. */
+const gate = (p: string) => (p.startsWith('/providers/apply') ? '/signup' : '/login');
+
 export async function middleware(request: NextRequest) {
   const p0 = request.nextUrl.pathname;
   const hasSession = request.cookies.getAll().some((c) => c.name.startsWith('sb-'));
   const isAdmin0 = p0 === '/admin' || p0.startsWith('/admin/');
   // No sign-in cookie at all: public pages load as they are, every other page goes to sign in.
   if (!hasSession && !isAdmin0) {
-    if (isPublic(p0)) return NextResponse.next();
+    if (isPublic(p0) || !exists(p0)) return NextResponse.next();
     const url = request.nextUrl.clone();
-    url.pathname = '/login';
+    url.pathname = gate(p0);
     url.search = `?next=${encodeURIComponent(p0 + request.nextUrl.search)}`;
     return NextResponse.redirect(url);
   }
@@ -67,7 +73,7 @@ export async function middleware(request: NextRequest) {
   }
 
   if (!user) {
-    if (!isPublic(path)) return redirect('/login', path + request.nextUrl.search);
+    if (!isPublic(path) && exists(path)) return redirect(gate(path), path + request.nextUrl.search);
     return response;
   }
 

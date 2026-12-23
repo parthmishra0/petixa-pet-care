@@ -7,8 +7,9 @@ const stateName = z.string().trim().max(60).optional().or(z.literal(''));
 
 export const phone = z
   .string()
-  .trim()
-  .regex(/^(\+91)?[\s-]?[6-9]\d{9}$/, 'Enter a valid 10-digit Indian mobile number');
+  // Accept spaces, dashes, a leading 0 and 91 with or without the plus. Saved as 9876543210 or +919876543210.
+  .transform((v) => v.replace(/[\s()-]/g, '').replace(/^0(?=[6-9]\d{9}$)/, '').replace(/^91(?=[6-9]\d{9}$)/, '+91'))
+  .pipe(z.string().regex(/^(\+91)?[6-9]\d{9}$/, 'Enter a valid 10-digit Indian mobile number'));
 
 export const loginSchema = z.object({
   email: z.string().trim().email('Enter a valid email'),

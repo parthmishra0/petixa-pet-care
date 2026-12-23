@@ -11,7 +11,7 @@ export default function NotFound() {
         <p className="mx-auto mt-3 max-w-md text-muted">The link may be old, or the page may have moved. Let us get you back to somewhere useful.</p>
         <div className="mt-6 flex justify-center gap-3">
           <Link href="/" className="btn-primary">Go to home</Link>
-          <Link href="/aasra-ghar" className="btn-outline">Meet Aasra Ghar animals</Link>
+          <Link href="/request-care" className="btn-outline">Request care</Link>
         </div>
       </div>
     </div>

@@ -13,7 +13,7 @@ export default function HeroStage({ panels, photo, photoAlt }: { panels: Panel[]
     <section id="welcome" className="bg-[#FFF8F3]">
       <div className="container-page grid items-center gap-8 py-8 sm:py-12 lg:grid-cols-[1.05fr_1fr] lg:gap-14 lg:py-16">
         <div className="min-w-0">
-          <p className="mb-4 inline-flex items-center gap-2 rounded-full bg-white px-3.5 py-2 text-sm font-semibold text-walk"><MapPin className="h-4 w-4" aria-hidden /> Pet care across 30 cities in India</p>
+          <p className="mb-4 inline-flex items-center gap-2 rounded-full bg-white px-3.5 py-2 text-sm font-semibold text-walk"><MapPin className="h-4 w-4" aria-hidden /> Taking requests in 30 cities across India</p>
           <h1 className="max-w-[14ch] text-[clamp(2.8rem,5.4vw,5rem)] leading-[.99]">We meet them first. <span className="text-brand">Then your pet does.</span></h1>
           <p className="mt-5 max-w-xl text-xl leading-snug text-muted sm:text-2xl">Thoughtful care near your home, from people Petixa has ID-checked, interviewed and trained.</p>
           <form action="/request-care" method="get" className="mt-7 rounded-3xl border border-line bg-white p-4 shadow-sm sm:p-6">
@@ -30,7 +30,7 @@ export default function HeroStage({ panels, photo, photoAlt }: { panels: Panel[]
               </div>
             </div>
             <div aria-live="polite" className="mt-3 text-sm text-muted">{selected?.price ?? 'Price on request'} · Final pricing confirmed before care begins.</div>
-            <button className="btn-primary btn-lg mt-4 w-full">Check availability <ArrowRight className="h-5 w-5" aria-hidden /></button>
+            <button className="btn-primary btn-lg mt-4 w-full">Request care <ArrowRight className="h-5 w-5" aria-hidden /></button>
             <p className="mt-2 text-center text-sm text-muted">No account or payment needed to ask.</p>
           </form>
           <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2">

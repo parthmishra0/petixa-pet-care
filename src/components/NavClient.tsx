@@ -14,7 +14,7 @@ const PARTNER_TABS = [
 ] as const;
 
 const TOP_LINKS: NavLink[] = [
-  { label: 'Services', href: '/bengaluru' },
+  { label: 'Services', href: '/#services' },
   { label: 'Cities', href: '/cities' },
   { label: 'How it works', href: '/how-it-works' },
   { label: 'Blog', href: '/blog' },
@@ -122,7 +122,7 @@ export default function NavClient({ logo, drawerLogo, links, account, role, hasP
                       {l.label}<ArrowRight className="h-4 w-4 text-ink/40" />
                     </a>
                   ) : (
-                  <Link href={l.href} aria-current={active(l.href) ? 'page' : undefined}
+                  <Link href={l.href} onClick={() => setOpen(false)} aria-current={active(l.href) ? 'page' : undefined}
                     className={`flex min-h-14 items-center justify-between text-xl font-bold transition-colors duration-150 ${active(l.href) ? 'text-brand' : 'text-ink'}`}>
                     {l.label}<ArrowRight className="h-4 w-4 text-ink/40" />
                   </Link>
@@ -143,7 +143,7 @@ export default function NavClient({ logo, drawerLogo, links, account, role, hasP
           <div className="shrink-0 space-y-3 border-t border-line bg-sunken px-4 pb-[max(1rem,env(safe-area-inset-bottom))] pt-4">
             {joinable && (
               <div className={`grid gap-2 ${provider ? 'grid-cols-2' : 'grid-cols-1'}`}>
-                {provider && <Link href="/providers/apply" className="btn-primary btn-lg w-full !px-3 text-center">Become a Partner</Link>}
+                {provider && <Link href="/become-a-partner" className="btn-primary btn-lg w-full !px-3 text-center">Become a partner</Link>}
                 <Link href="/aasra-ghar" className="btn-outline btn-lg w-full !px-3 text-center">Aasra Ghar</Link>
               </div>
             )}

@@ -23,7 +23,7 @@ export default async function Cities() {
     <>
       <JsonLd data={{ '@context': 'https://schema.org', '@type': 'ItemList', name: 'Cities where you can ask Petixa for pet care', itemListElement: all.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, url: `${SITE_URL}/${c.slug}` })) }} />
       <PageHero title="Pet care across India" color="#0E7468" crumbs={[{ name: 'Home', href: '/' }, { name: 'Cities', href: '/cities' }]}
-        text="Petixa covers 30 cities across India. Find yours and check availability for your neighbourhood and dates before you commit." />
+        text="You can send us a request from 30 cities. We are starting with Bengaluru, so finding a partner elsewhere may take longer. Asking is free." />
       <div className="container-page">
       <CityDirectory cities={all} regions={REGIONS} />
       <section className="mt-14 rounded-[2rem] bg-brand-soft p-6 sm:p-10">
