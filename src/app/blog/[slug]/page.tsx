@@ -1,61 +1,108 @@
 import Link from 'next/link';
-import { BOOKINGS_OPEN, FIND_HREF, FIND_LABEL } from '@/lib/launch';
-import { PawDivider, PeekingCat } from '@/components/art';
 import { notFound } from 'next/navigation';
-import ReactMarkdown from 'react-markdown';
-import remarkGfm from 'remark-gfm';
-import Photo from '@/components/Photo';
-import { getPost, readingMinutes } from '@/lib/blog';
-import { fmtDate } from '@/lib/utils';
-import { SITE_URL, getSiteSettings } from '@/lib/theme';
-import { pageMeta, abs } from '@/lib/seo';
+import { FIND_HREF, FIND_LABEL } from '@/lib/launch';
+import { PeekingCat } from '@/components/art';
 import JsonLd from '@/components/JsonLd';
+import Photo from '@/components/Photo';
+import Breadcrumbs from '@/components/blog/Breadcrumbs';
+import { ContentsPhone, ContentsSide } from '@/components/blog/Contents';
+import PostCard from '@/components/blog/PostCard';
+import PostMarkdown from '@/components/blog/PostMarkdown';
+import { getPost, listPosts, readingMinutes } from '@/lib/blog';
+import { contentsOf, faqOf, plain, splitPost } from '@/lib/blog-content';
+import { groupByTopic, topicFor, topicHref } from '@/lib/blog-topics';
+import { serviceForTopic } from '@/lib/service-pages';
+import { abs, pageMeta } from '@/lib/seo';
+import { SITE_URL, getSiteSettings } from '@/lib/theme';
+import { fmtDate } from '@/lib/utils';
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const p = await getPost((await params).slug);
   if (!p) return { title: 'Post not found', robots: { index: false } };
-  const desc = p.meta_description || p.excerpt || p.content.replace(/[#*_>`\[\]()!-]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 155);
+  const desc = p.meta_description || p.excerpt || plain(p.content.replace(/^#+\s+/gm, '')).slice(0, 155);
   return pageMeta({ title: p.title, description: desc, path: `/blog/${p.slug}`, image: p.cover_url, type: 'article', publishedTime: p.published_at, modifiedTime: p.updated_at });
 }
 
 export default async function Post({ params }: { params: Promise<{ slug: string }> }) {
   const post = await getPost((await params).slug);
   if (!post) notFound();
-  const { theme, general } = await getSiteSettings();
+  const [{ theme, general }, all] = await Promise.all([getSiteSettings(), listPosts()]);
+  const topic = topicFor(post.category);
+  const { answer, body, notes } = splitPost(post.content);
+  const care = serviceForTopic(post.category);
+  const contents = contentsOf(body);
+  const faq = faqOf(post.content);
   const url = `${SITE_URL}/blog/${post.slug}`;
+
+  // Next in this topic's reading order, wrapping round, then the start of other topics if there are fewer than three.
+  const groups = groupByTopic(all);
+  const same = groups.find((g) => g.topic.slug === topic.slug)?.posts ?? [];
+  const at = same.findIndex((p) => p.slug === post.slug);
+  const related = [...same.slice(at + 1), ...same.slice(0, Math.max(at, 0)), ...groups.filter((g) => g.topic.slug !== topic.slug).map((g) => g.posts[0])].slice(0, 3);
+
+  const edited = post.published_at && fmtDate(post.updated_at) !== fmtDate(post.published_at) && post.updated_at > post.published_at;
   const u = encodeURIComponent(url), t = encodeURIComponent(post.title);
   const shares: Array<[string, string]> = [
     ['WhatsApp', `https://wa.me/?text=${t}%20${u}`], ['X', `https://twitter.com/intent/tweet?text=${t}&url=${u}`],
     ['Facebook', `https://www.facebook.com/sharer/sharer.php?u=${u}`], ['LinkedIn', `https://www.linkedin.com/sharing/share-offsite/?url=${u}`],
   ];
   return (
-    <article className="container-page max-w-3xl py-10">
+    <div className="container-page pb-16 pt-6">
       <JsonLd data={{
-        '@context': 'https://schema.org', '@type': 'BlogPosting', headline: post.title, description: post.meta_description || post.excerpt || undefined,
-        image: abs(post.cover_url || theme.og_image_url || '/og-default.png'), datePublished: post.published_at, dateModified: post.updated_at,
-        mainEntityOfPage: { '@type': 'WebPage', '@id': url }, articleSection: post.category, url,
+        '@context': 'https://schema.org', '@type': 'BlogPosting', '@id': `${url}#post`, headline: post.title, description: post.meta_description || post.excerpt || undefined,
+        image: [abs(post.cover_url || theme.og_image_url || '/og-default.png')], datePublished: post.published_at, dateModified: post.updated_at, inLanguage: 'en-IN',
+        mainEntityOfPage: { '@type': 'WebPage', '@id': url }, isPartOf: { '@id': `${SITE_URL}/blog#blog` }, articleSection: topic.heading, wordCount: plain(post.content).split(' ').length, url,
         author: { '@type': 'Organization', name: general.site_name, url: SITE_URL },
-        publisher: { '@type': 'Organization', name: general.site_name, logo: { '@type': 'ImageObject', url: abs(theme.logo_url) } },
+        publisher: { '@type': 'Organization', name: general.site_name, url: SITE_URL, logo: { '@type': 'ImageObject', url: abs(theme.logo_url) } },
       }} />
-      <Link href="/blog" className="text-sm font-medium text-brand hover:underline">← All posts</Link>
-      {post.category && post.category !== 'General' && <span className="badge ml-3 bg-surface text-ink">{post.category}</span>}
-      <h1 className="mt-4 text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">{post.title}</h1>
-      <p className="mt-3 text-sm text-gray-500">{fmtDate(post.published_at)} · {readingMinutes(post.content)} min read</p>
-      {post.cover_url && <div className="relative mt-6 aspect-[16/9] overflow-hidden rounded-[var(--r-card)] border border-line"><Photo src={post.cover_url} alt={post.title} sizes="(min-width: 768px) 768px, 100vw" priority /></div>}
-      <div className="prose prose-lg prose-gray mt-8 max-w-none prose-a:text-brand prose-headings:tracking-tight">
-        <ReactMarkdown remarkPlugins={[remarkGfm]}>{post.content}</ReactMarkdown>
+      {faq.length > 0 && <JsonLd data={{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }} />}
+      <Breadcrumbs items={[{ name: 'Home', href: '/' }, { name: 'Blog', href: '/blog' }, { name: topic.heading, href: topicHref(topic) }, { name: post.title, href: `/blog/${post.slug}` }]} />
+
+      <div className="mt-6 lg:grid lg:grid-cols-[minmax(0,45rem)_16rem] lg:justify-between lg:gap-12">
+        <article>
+          <header>
+            <h1 className="text-balance text-3xl font-extrabold leading-tight tracking-tight sm:text-[2.75rem]">{post.title}</h1>
+            <p className="mt-4 text-sm text-muted">
+              By the {general.site_name} team · <time dateTime={post.published_at ?? undefined}>{fmtDate(post.published_at)}</time>
+              {edited && <> · Updated <time dateTime={post.updated_at}>{fmtDate(post.updated_at)}</time></>} · {readingMinutes(post.content)} min read
+            </p>
+            {post.cover_url && <div className="relative mt-6 aspect-[16/9] overflow-hidden rounded-[var(--r-card)]"><Photo src={post.cover_url} alt={post.title} sizes="(min-width: 1024px) 720px, 100vw" priority /></div>}
+          </header>
+          {answer && (
+            <section aria-labelledby="quick-answer" className="mt-7 rounded-[var(--r-card)] bg-brand-soft p-6">
+              <h2 id="quick-answer" className="text-lg font-bold text-brand-dark">Quick answer</h2>
+              <PostMarkdown className="sm:prose-lg mt-2 !text-ink prose-p:my-0">{answer}</PostMarkdown>
+            </section>
+          )}
+          {contents.length > 2 && <div className="mt-6"><ContentsPhone items={contents} /></div>}
+          <PostMarkdown className="sm:prose-lg mt-8">{body}</PostMarkdown>
+          {notes && <footer className="mt-10 border-t border-line pt-6"><PostMarkdown className="prose-sm text-muted">{notes}</PostMarkdown></footer>}
+          <div className="no-print mt-8 flex flex-wrap items-center gap-2">
+            <span className="mr-1 text-sm font-semibold">Share</span>
+            {shares.map(([n, h]) => <a key={n} href={h} target="_blank" rel="noopener noreferrer" className="btn-outline btn-sm !py-2">{n}</a>)}
+          </div>
+        </article>
+        <aside>{contents.length > 2 && <ContentsSide items={contents} />}</aside>
       </div>
-      <PawDivider className="mt-10" />
-      <div className="mt-6 flex flex-wrap items-center gap-2">
-        <span className="mr-1 text-sm font-semibold">Share</span>
-        {shares.map(([n, h]) => <a key={n} href={h} target="_blank" rel="noopener noreferrer" className="btn-outline btn-sm">{n}</a>)}
-      </div>
-      <div className="relative mt-16 rounded-[var(--r-card)] bg-brand px-6 py-10 text-center text-white">
+
+      {related.length > 0 && (
+        <section aria-labelledby="read-next" className="mt-16">
+          <div className="flex flex-wrap items-end justify-between gap-3">
+            <h2 id="read-next" className="text-2xl font-extrabold tracking-tight sm:text-3xl">Read next</h2>
+            <Link href={topicHref(topic)} className="py-1 font-semibold text-brand hover:underline">See all: {topic.heading}</Link>
+          </div>
+          <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">{related.map((p) => <PostCard key={p.id} post={p} showTopic={p.category !== post.category} />)}</div>
+        </section>
+      )}
+      <section className="relative mt-20 rounded-[var(--r-card)] bg-brand px-6 py-10 text-center text-white">
         <PeekingCat className="right-8" tone="text-brand" />
         <h2 className="text-2xl font-semibold tracking-tight">Need someone you can trust with your pet?</h2>
         <p className="mx-auto mt-2 max-w-lg text-white/90">Tell us what your pet needs, and the Petixa team appoints a vetted sitter, walker or vet near you.</p>
-        <Link href={FIND_HREF} className="btn mt-5 bg-white text-brand hover:bg-gray-100">{FIND_LABEL}</Link>
-      </div>
-    </article>
+        <div className="mt-5 flex flex-wrap justify-center gap-3">
+          <Link href={care.href} className="btn bg-white text-brand hover:bg-gray-100">{care.label}</Link>
+          <Link href={FIND_HREF} className="btn border border-white/70 text-white hover:bg-white/15">{FIND_LABEL}</Link>
+        </div>
+      </section>
+    </div>
   );
 }

@@ -4,9 +4,9 @@ import { NextResponse, type NextRequest } from 'next/server';
 const STAFF_HOME: Record<string, string> = { admin: '/admin', handler: '/partner', city_host: '/partner', pet_parent: '/dashboard' };
 const AUTH_PAGES = ['/login', '/signup', '/forgot-password'];
 /** Like Facebook: visitors see only these pages. Everything else opens after they sign in. */
-const PUBLIC = ['/', '/bengaluru', '/login', '/signup', '/forgot-password', '/reset-password', '/privacy', '/terms', '/delete-account', '/about', '/contact', '/how-it-works', '/blog', '/admin/login', '/game', '/app'];
-// The blog and How Petixa works stay open so Google can list them. The pet game at /game is open to guests too.
-const isPublic = (p: string) => PUBLIC.includes(p) || p.startsWith('/auth/') || p.startsWith('/blog/') || p.startsWith('/games/');
+const PUBLIC = ['/', '/bengaluru', '/become-a-partner', '/login', '/signup', '/forgot-password', '/reset-password', '/privacy', '/terms', '/delete-account', '/about', '/contact', '/how-it-works', '/blog', '/admin/login', '/game', '/app'];
+// The blog, the service pages and How Petixa works stay open so Google can list them. The pet game at /game is open to guests too.
+const isPublic = (p: string) => PUBLIC.includes(p) || p.startsWith('/auth/') || p.startsWith('/blog/') || p.startsWith('/bengaluru/') || p.startsWith('/games/');
 
 export async function middleware(request: NextRequest) {
   const p0 = request.nextUrl.pathname;
