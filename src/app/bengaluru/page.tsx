@@ -28,11 +28,11 @@ export default async function Bengaluru() {
       <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {SERVICE_PAGES.map((x) => (
           <Link key={x.slug} href={serviceHref(x.slug)} className={x.tone + ' group flex flex-col overflow-hidden rounded-3xl focus:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2'}>
-            <span className="relative block aspect-[16/10]"><Photo src={x.photo} alt="" /></span>
-            <span className="flex flex-1 flex-col p-6">
+            <div className="relative aspect-[16/10]"><Photo src={x.photo} alt="" /></div>
+            <div className="flex flex-1 flex-col p-6">
               <h2 className="text-2xl font-bold group-hover:underline">{x.name}</h2>
-              <span className="mt-2 leading-relaxed">{x.card}</span>
-            </span>
+              <p className="mt-2 leading-relaxed">{x.card}</p>
+            </div>
           </Link>
         ))}
         <a href={wa ? wa + '?text=' + encodeURIComponent('Hi Petixa, I need help with my pet in Bengaluru. My area is ') : '/contact'} className="flex flex-col justify-center rounded-3xl bg-brand p-6 text-white hover:bg-brand-dark focus:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2">

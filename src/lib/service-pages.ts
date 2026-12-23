@@ -39,7 +39,7 @@ export const SERVICE_PAGES: ServicePage[] = [
     faqs: [
       { q: 'Can I get the same dog walker every day?', a: 'Tell us you want one regular walker and we plan for that. We also agree with you what happens on days when that person is unwell or on leave.' },
       { q: 'Will my dog be walked with other dogs?', a: 'No. We arrange one-to-one walks, so the walker is watching only your dog.' },
-      { q: 'Can someone walk my dog while I am at work?', a: 'Yes. Many people ask for a midday walk. You agree on a safe way to hand over keys or entry after you have met the walker.' },
+      { q: 'Can someone walk my dog while I am at work?', a: 'Yes. You can ask for a midday walk on the days you need it. You agree on a safe way to hand over keys or entry after you have met the walker.' },
       PRICE, AREAS, SWAP,
     ],
     guides: ['dog-walker-pet-sitter-cost-bangalore', 'dog-walker-hsr-layout-haralur-bangalore', 'dog-walking-whitefield-brookefield-apartments', 'how-long-can-dog-be-left-alone'], related: ['pet-sitting', 'dog-training', 'pet-boarding'],
