@@ -6,7 +6,7 @@ const STAFF_HOME: Record<string, string> = { admin: '/admin', handler: '/partner
 const AUTH_PAGES = ['/login', '/signup', '/forgot-password'];
 /** Like Facebook: visitors see only these pages. Everything else opens after they sign in. */
 const PUBLIC = ['/', '/request-care', '/bengaluru', '/become-a-partner', '/cities', '/animal-ngos', ...CITY_SLUGS.map((c) => '/' + c), '/login', '/signup', '/forgot-password', '/reset-password', '/privacy', '/terms', '/about', '/contact', '/how-it-works', '/blog', '/admin/login', '/game', '/app'];
-// The blog, the service, city and NGO pages and How Petixa works stay open so Google can list them. Aasra Ghar is open so people can read about fostering before they sign in; its forms and animal pages still need an account. The pet game at /game is open to guests too.
+// The blog, the service, city and NGO pages and How Petixa works stay open so Google can list them. Aasra Ghar is open so people can read about fostering before they sign in; its forms and animal pages still need an account. Visitors can open the pet game at /game and the form at /request-care, but playing and sending both need an account (checked in the game and in the action).
 const isPublic = (p: string) => PUBLIC.includes(p) || p === '/aasra-ghar' || p.startsWith('/auth/') || p.startsWith('/blog/') || p.startsWith('/bengaluru/') || p.startsWith('/animal-ngos/') || p.startsWith('/games/');
 
 /** First part of every address that needs an account. Add new private sections here. Anything unknown gets the "not found" page, not the sign-in page. */

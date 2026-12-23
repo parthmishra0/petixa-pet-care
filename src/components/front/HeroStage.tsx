@@ -31,7 +31,7 @@ export default function HeroStage({ panels, photo, photoAlt }: { panels: Panel[]
             </div>
             <div aria-live="polite" className="mt-3 text-sm text-muted">{selected?.price ?? 'Price on request'} · Final pricing confirmed before care begins.</div>
             <button className="btn-primary btn-lg mt-4 w-full">Request care <ArrowRight className="h-5 w-5" aria-hidden /></button>
-            <p className="mt-2 text-center text-sm text-muted">No account or payment needed to ask.</p>
+            <p className="mt-2 text-center text-sm text-muted">Free to ask. Sign in to send your request.</p>
           </form>
           <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2">
             <Link href="#services" className="font-bold text-brand underline underline-offset-4">Explore services</Link>
