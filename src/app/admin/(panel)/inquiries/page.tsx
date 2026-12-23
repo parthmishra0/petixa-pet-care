@@ -109,7 +109,7 @@ async function ContactMessages({ sp, supabase, filter, pNew, cNew }: { sp: { err
   const back = `/admin/inquiries?tab=contact${filter ? `&status=${filter}` : ''}`;
   return (
     <div className="container-page py-10">
-      <PageHeader title="Inquiries" subtitle="Messages sent from the Contact page. Reply by phone or WhatsApp, then update the status." />
+      <PageHeader title="Inquiries" subtitle="Guest care requests and messages sent from the Contact page. Confirm availability and price, reply by phone or WhatsApp, then update the status." />
       <Tabs tab="contact" pNew={pNew} cNew={cNew} />
       <Flash error={sp.error} message={sp.message} />
       <div className="mb-5 flex flex-wrap gap-2">

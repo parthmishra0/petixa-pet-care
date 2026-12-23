@@ -90,7 +90,7 @@ export default function NavClient({ logo, drawerLogo, links, account, role, hasP
                   ))}
                 </nav>
                 {path !== '/login' && <Link href="/login" className="btn text-[1.2rem] text-white hover:bg-white/15 focus-visible:ring-white max-sm:hidden">Log in</Link>}
-                {path !== '/signup' && <Link href="/signup" className="btn bg-white text-lg text-brand-dark hover:bg-white/90 focus-visible:ring-white">Sign up</Link>}
+                {path !== '/request-care' ? <Link href="/request-care" className="btn bg-white text-base text-brand-dark hover:bg-white/90 focus-visible:ring-white sm:text-lg">Find care</Link> : <Link href="/#services" className="btn bg-white text-brand-dark hover:bg-white/90 focus-visible:ring-white">Services</Link>}
               </>
             )}
             <button ref={btn} type="button" onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-controls="mobile-menu" aria-label={open ? 'Close menu' : 'Open menu'}

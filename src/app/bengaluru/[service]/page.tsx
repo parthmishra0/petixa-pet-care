@@ -8,7 +8,8 @@ import { WhatsAppIcon } from '@/components/SocialIcons';
 import PageHero from '@/components/PageHero';
 import PostCard from '@/components/blog/PostCard';
 import { listPosts } from '@/lib/blog';
-import { getPrices } from '@/lib/prices';
+import { fromPrice, getPrices } from '@/lib/prices';
+import { BOOKINGS_OPEN } from '@/lib/launch';
 import { pageMeta } from '@/lib/seo';
 import { SERVICE_PAGES, serviceHref, servicePage } from '@/lib/service-pages';
 import { getSiteSettings, SITE_URL, whatsappLink } from '@/lib/theme';
@@ -38,10 +39,12 @@ export default async function ServiceInBengaluru({ params }: Params) {
   const ask = wa ? `${wa}?text=${encodeURIComponent(`Hi Petixa, I need ${s.ask} in Bengaluru. My area is `)}` : '/contact';
   const url = SITE_URL + serviceHref(s.slug);
   const guides = s.guides.map((g) => posts.find((p) => p.slug === g)).filter((p) => !!p).slice(0, 3);
+  const guestRequest = '/request-care?service=' + encodeURIComponent(s.slug) + '&city=Bengaluru';
+  const request = BOOKINGS_OPEN && s.requestHref ? s.requestHref : guestRequest;
   const buttons = (light = false) => (
     <div className="mt-7 flex flex-wrap gap-3">
-      <a href={ask} {...(wa ? { target: '_blank', rel: 'noopener noreferrer' } : {})} className={light ? 'btn btn-lg bg-white text-ink hover:bg-white/90 focus-visible:ring-white' : 'btn-primary btn-lg'}><WhatsAppIcon className="h-5 w-5" />Ask on WhatsApp</a>
-      {s.requestHref && <Link href={s.requestHref} prefetch={false} className={light ? 'btn btn-lg border-2 border-white/70 text-white hover:bg-white/15 focus-visible:ring-white' : 'btn-outline btn-lg'}>Send a request</Link>}
+      <Link href={request} prefetch={false} className={light ? 'btn btn-lg bg-white text-ink hover:bg-white/90 focus-visible:ring-white' : 'btn-primary btn-lg'}>Check availability</Link>
+      <a href={ask} {...(wa ? { target: '_blank', rel: 'noopener noreferrer' } : {})} className={light ? 'btn btn-lg border-2 border-white/70 text-white hover:bg-white/15 focus-visible:ring-white' : 'btn-outline btn-lg'}><WhatsAppIcon className="h-5 w-5" />Ask on WhatsApp</a>
     </div>
   );
   return (
@@ -53,7 +56,7 @@ export default async function ServiceInBengaluru({ params }: Params) {
       }} />
       <JsonLd data={{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: s.faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }} />
       <PageHero title={s.h1} text={s.intro} color={SOLID[s.slug]} photo={s.photo} photoAlt={s.photoAlt}
-        crumbs={[{ name: 'Home', href: '/' }, { name: 'Bengaluru', href: '/bengaluru' }, { name: s.name, href: serviceHref(s.slug) }]}>{buttons(true)}</PageHero>
+        crumbs={[{ name: 'Home', href: '/' }, { name: 'Bengaluru', href: '/bengaluru' }, { name: s.name, href: serviceHref(s.slug) }]}><p className="mt-4 text-lg font-bold">{fromPrice(prices) ?? 'Price on request'} · Confirmed before booking</p>{buttons(true)}<p className="mt-3 text-sm">No account or payment needed to ask.</p></PageHero>
       <div className="container-page">
       <div className="mt-14 grid gap-5 md:grid-cols-2">
         <section className={`${s.tone} rounded-3xl p-6 sm:p-8`}>

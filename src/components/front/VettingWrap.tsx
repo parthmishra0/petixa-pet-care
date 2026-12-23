@@ -1,33 +1,25 @@
-'use client';
-import { useEffect, useRef, useState } from 'react';
+import Link from 'next/link';
+import { ShieldCheck, ClipboardCheck, UserCheck, GraduationCap } from 'lucide-react';
 
-/** The vetting steps light up in order as you scroll, and each one can be pressed. */
-export default function VettingWrap({ logo, title, text, items }: { logo: React.ReactNode; title: string; text: string; items: Array<{ title: string; text: string }> }) {
-  const [on, setOn] = useState(0);
-  const list = useRef<HTMLOListElement>(null);
-  useEffect(() => {
-    const els = Array.from(list.current?.children ?? []);
-    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) setOn(els.indexOf(e.target)); }), { rootMargin: '-48% 0px -48% 0px' });
-    els.forEach((e) => io.observe(e));
-    return () => io.disconnect();
-  }, []);
+const ICONS = [ClipboardCheck, ShieldCheck, UserCheck, GraduationCap];
+
+/** Explain the complete vetting process without requiring interaction or scroll animation. */
+export default function VettingWrap({ title, text, items }: { logo?: React.ReactNode; title: string; text: string; items: Array<{ title: string; text: string }> }) {
   return (
-    <div className="grid gap-x-16 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
-      <div>
-        <h2 className="max-w-[16ch] text-4xl leading-none sm:text-6xl">{title}</h2>
-        <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted">{text}</p>
-        <ol ref={list} className="mt-3 lg:mt-10">
-          {items.map((s, i) => (
-            <li key={s.title} className="border-t-2 border-ink/10 first:border-0">
-              <button type="button" onClick={() => setOn(i)} aria-pressed={on === i} className={`grid w-full grid-cols-[3.5rem_1fr] gap-3 rounded-xl py-4 text-left transition-colors duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand sm:grid-cols-[5.5rem_1fr] sm:py-7 lg:py-9 ${on >= i ? 'text-ink' : 'text-ink/60'}`}>
-                <span className={`font-display text-5xl font-extrabold leading-[.85] transition-colors duration-300 [font-stretch:120%] sm:text-7xl ${on >= i ? 'text-logo' : 'text-ink/20'}`} aria-hidden>{i + 1}</span>
-                <span><span className="block text-2xl font-bold leading-tight">{s.title}</span><span className="mt-1.5 block max-w-lg text-lg leading-snug">{s.text}</span></span>
-              </button>
-            </li>
-          ))}
-        </ol>
+    <div className="rounded-[2rem] bg-[#FFF8F3] p-5 sm:p-8 lg:p-12">
+      <div className="flex flex-wrap items-end justify-between gap-5">
+        <div><h2 className="max-w-2xl text-3xl leading-tight sm:text-5xl">{title}</h2><p className="mt-3 max-w-2xl text-lg leading-relaxed text-muted">{text}</p></div>
+        <Link href="/how-it-works#standards" className="btn-outline">Our safety standards</Link>
       </div>
-      <div className="hidden lg:block"><div className="sticky top-28"><div className="mx-auto w-full max-w-[22rem]">{logo}</div></div></div>
+      <ol className="mt-7 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        {items.map((s,i) => {
+          const Icon = ICONS[i] ?? ShieldCheck;
+          return <li key={s.title} className="rounded-2xl border border-line bg-white p-5">
+            <span className="grid h-12 w-12 place-items-center rounded-xl bg-walk-soft text-walk"><Icon className="h-6 w-6" aria-hidden /></span>
+            <h3 className="mt-4 text-xl leading-tight">{s.title}</h3><p className="mt-2 text-base leading-relaxed text-muted">{s.text}</p>
+          </li>;
+        })}
+      </ol>
     </div>
   );
 }
