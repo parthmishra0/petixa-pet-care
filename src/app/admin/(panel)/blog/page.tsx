@@ -9,7 +9,7 @@ export default async function BlogAdmin({ searchParams }: { searchParams: Promis
   const sp = await searchParams;
   const { supabase } = await requireAdmin();
   const filter = ['draft', 'published'].includes(sp.status ?? '') ? sp.status! : '';
-  let q = supabase.from('blog_posts').select('id, slug, title, category, status, published_at, updated_at').order('updated_at', { ascending: false }).limit(200);
+  let q = supabase.from('blog_posts').select('id, slug, title, category, status, published_at, updated_at').order('updated_at', { ascending: false }).limit(1000);
   if (filter) q = q.eq('status', filter);
   const { data } = await q;
   return (

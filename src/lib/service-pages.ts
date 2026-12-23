@@ -165,7 +165,7 @@ export const servicePage = (slug: string) => SERVICE_PAGES.find((s) => s.slug ==
 export const serviceHref = (slug: string) => `/bengaluru/${slug}`;
 
 /** The service that best fits the readers of each blog topic. Others go to the Bengaluru page. */
-const FOR_TOPIC: Record<string, string> = { 'Dog Care': 'dog-walking', 'Cat Care': 'cat-sitting', 'Pet Sitting & Walking': 'pet-sitting' };
+const FOR_TOPIC: Record<string, string> = { 'Dog Care': 'dog-walking', 'Cat Care': 'cat-sitting', 'Pet Sitting & Walking': 'pet-sitting', 'Food & Treats': 'pet-sitting', 'Pet Health': 'home-vet-visit', Behaviour: 'dog-training', 'Breeds & Names': 'dog-walking' };
 export function serviceForTopic(category: string) {
   const s = servicePage(FOR_TOPIC[category] ?? '');
   if (category === 'City Guides') return { href: '/cities', label: 'Find your city' };

@@ -10,6 +10,7 @@ import Breadcrumbs from '@/components/blog/Breadcrumbs';
 import PostCard from '@/components/blog/PostCard';
 import { listPosts } from '@/lib/blog';
 import { CITIES, cityBySlug } from '@/lib/cities';
+import { DIRECTORY_CITIES } from '@/lib/ngo-directory';
 import { ngoBySlug, ngoHref, ngosForCity } from '@/lib/ngos';
 import { pageMeta } from '@/lib/seo';
 import { SERVICE_PAGES } from '@/lib/service-pages';
@@ -56,6 +57,7 @@ export default async function CityPage({ params }: Params) {
   const guides = c.guides.map((g) => posts.find((p) => p.slug === g)).filter((p) => !!p);
   // The groups chosen for this city first, then any other group that says it works here.
   const ngos = [...new Set([...c.ngos, ...ngosForCity(c.slug).map((n) => n.slug)])].map(ngoBySlug).filter((n) => !!n);
+  const ngoCity = [c.name, c.name.split(' ')[0]].find((x) => DIRECTORY_CITIES.includes(x));
   const near = CITIES.filter((x) => x.region === c.region && x.slug !== c.slug).slice(0, 6);
   const faqs = [
     { q: `Is Petixa available in ${c.name}?`, a: `You can send a request from ${c.name} today. We started in Bengaluru and are adding partners city by city, so we check your area first and tell you plainly if we cannot help yet.` },
@@ -135,7 +137,7 @@ export default async function CityPage({ params }: Params) {
           <ul className="mt-6 grid gap-4 sm:grid-cols-2">
             {ngos.map((n) => <li key={n.slug}><Link href={ngoHref(n.slug)} className="block h-full rounded-3xl border border-line bg-white p-5 hover:border-brand"><span className="text-lg font-bold">{n.name}</span><span className="mt-1 block leading-relaxed text-gray-600">{n.callFor}</span></Link></li>)}
           </ul>
-          <Link href="/animal-ngos" className="mt-4 inline-flex items-center gap-1 font-semibold text-brand hover:underline">See all animal rescue groups<ArrowRight className="h-4 w-4" aria-hidden /></Link>
+          <Link href={ngoCity ? `/animal-ngos?city=${encodeURIComponent(ngoCity)}#numbers` : '/animal-ngos'} className="mt-4 inline-flex items-center gap-1 font-semibold text-brand hover:underline">{ngoCity ? `See more animal groups in ${ngoCity}` : 'See all animal rescue groups'}<ArrowRight className="h-4 w-4" aria-hidden /></Link>
         </section>
       )}
 
