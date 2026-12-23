@@ -7316,7 +7316,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-paint]');i
 
 /* ---------- challenge in Flappy Billu ---------- */
 {const ev=MG_FLAP.onEv,go=MG_FLAP.begin;
- MG_FLAP.begin=function(){this.dared=false;return go.call(this)};
+ MG_FLAP.begin=function(...args){this.dared=false;return go.apply(this,args)};
  MG_FLAP.onEv=function(e){ev.call(this,e);if(DARE.n&&!this.dared&&this.sim.score>DARE.n){this.dared=true;this.say('You beat '+DARE.by+'!',2.2,1);sfx('win',{v:.35});vib([30,40,30,40])}}}
 const dareLine=sc=>!DARE.n?'':`<p class="fb-goal">${sc>DARE.n?'You beat '+esc(DARE.by)+'! Send it back.':sc===DARE.n?'You tied with '+esc(DARE.by)+'. One more try?':(DARE.n+1-sc)+' more to beat '+esc(DARE.by)}</p>`;
 
