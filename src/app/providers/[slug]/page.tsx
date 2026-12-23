@@ -58,27 +58,27 @@ export default async function ProviderProfile({ params, searchParams }: { params
               <div>
                 <span className="badge bg-surface text-ink">{meta?.label}</span>
                 <h1 className="mt-2 text-3xl font-semibold tracking-tight">{p.full_name}</h1>
-                {p.headline && <p className="mt-1 text-gray-700">{p.headline}</p>}
-                <div className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm font-medium text-gray-600">
+                {p.headline && <p className="mt-1 text-ink">{p.headline}</p>}
+                <div className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm font-medium text-muted">
                   <span className="flex items-center gap-1.5"><MapPin className="h-4 w-4 text-brand" />{p.area}, {p.city}{p.distance_km !== null && ` · ${p.distance_km} km away`}</span>
                   <span className="flex items-center gap-1.5"><Briefcase className="h-4 w-4 text-brand" />{p.experience_years} year{p.experience_years === 1 ? '' : 's'} of experience</span>
                 </div>
               </div>
             </div>
             <h2 className="mt-6 text-lg font-semibold">About</h2>
-            <p className="mt-2 whitespace-pre-line leading-relaxed text-gray-700">{p.bio}</p>
+            <p className="mt-2 whitespace-pre-line leading-relaxed text-ink">{p.bio}</p>
           </section>
 
           <section className="card p-6">
             <h2 className="text-lg font-semibold">Services and rates</h2>
             {services.length === 0 ? (
-              <p className="mt-2 text-sm text-gray-600">Starting from <strong>{inr(p.starting_rate_inr)}</strong>. Send an inquiry for a detailed quote.</p>
+              <p className="mt-2 text-sm text-muted">Starting from <strong>{inr(p.starting_rate_inr)}</strong>. Send an inquiry for a detailed quote.</p>
             ) : (
               <ul className="mt-3 divide-y divide-line">
                 {services.map((s, i) => (
                   <li key={i} className="flex items-center justify-between gap-4 py-3">
                     <span className="font-medium">{s.title}</span>
-                    <span className="text-right"><span className="text-lg font-semibold">{inr(s.price_inr)}</span> <span className="text-xs text-gray-500">{s.unit}</span></span>
+                    <span className="text-right"><span className="text-lg font-semibold">{inr(s.price_inr)}</span> <span className="text-xs text-muted">{s.unit}</span></span>
                   </li>
                 ))}
               </ul>
@@ -90,7 +90,7 @@ export default async function ProviderProfile({ params, searchParams }: { params
             <div className="mt-3 flex flex-wrap gap-2">
               {Object.entries(DAY_LABEL).map(([k, v]) => {
                 const on = p.available_days.includes(k);
-                return <span key={k} className={`rounded-lg px-3 py-1.5 text-sm font-semibold ${on ? 'bg-ink text-white' : 'bg-gray-100 text-gray-400 line-through'}`}>{v}</span>;
+                return <span key={k} className={`rounded-lg px-3 py-1.5 text-sm font-semibold ${on ? 'bg-ink text-white' : 'bg-sunken text-gray-400 line-through'}`}>{v}</span>;
               })}
             </div>
           </section>
@@ -98,9 +98,9 @@ export default async function ProviderProfile({ params, searchParams }: { params
 
         <aside id="inquiry" className="scroll-mt-24">
           <div className="card p-6 lg:sticky lg:top-24">
-            <p className="text-sm text-gray-500">Starting from</p>
+            <p className="text-sm text-muted">Starting from</p>
             <p className="text-3xl font-semibold">{inr(p.starting_rate_inr)}</p>
-            <p className="mt-1 flex items-center gap-1.5 text-xs text-gray-600"><ShieldCheck className="h-4 w-4 text-brand" />Reviewed by the Petixa team</p>
+            <p className="mt-1 flex items-center gap-1.5 text-xs text-muted"><ShieldCheck className="h-4 w-4 text-brand" />Reviewed by the Petixa team</p>
             <h2 className="mt-5 font-semibold">Send an inquiry</h2>
             <div className="mt-3"><Flash error={sp.error} message={sp.message} /></div>
             {approved ? (
@@ -119,16 +119,16 @@ export default async function ProviderProfile({ params, searchParams }: { params
                 </div>
                 <TextArea name="message" label="Message" rows={4} required placeholder="What do you need, and when?" />
                 <button className="btn-primary w-full">Send inquiry</button>
-                <p className="text-xs text-gray-500">The Petixa team receives your message and connects you with the provider. A meet-and-greet comes before any paid booking.</p>
+                <p className="text-xs text-muted">The Petixa team receives your message and connects you with the provider. A meet-and-greet comes before any paid booking.</p>
               </form>
             ) : (
-              <p className="text-sm text-gray-600">Inquiries open once this profile is approved.</p>
+              <p className="text-sm text-muted">Inquiries open once this profile is approved.</p>
             )}
           </div>
           <div className="mt-4 space-y-3">
             <MeetGreet variant="compact" />
-            <Link href={`/providers?type=${p.provider_type}&city=${encodeURIComponent(p.city)}#appoint`} className="block rounded-[var(--r-card)] border border-gray-100 p-4 text-sm transition-colors duration-150 hover:border-ink">
-              <span className="font-semibold">Not sure this is the right fit?</span> <span className="text-slate-600">Ask Petixa to appoint a partner for you instead.</span>
+            <Link href={`/providers?type=${p.provider_type}&city=${encodeURIComponent(p.city)}#appoint`} className="block rounded-[var(--r-card)] border border-line p-4 text-sm transition-colors duration-150 hover:border-ink">
+              <span className="font-semibold">Not sure this is the right fit?</span> <span className="text-muted">Ask Petixa to appoint a partner for you instead.</span>
             </Link>
           </div>
         </aside>

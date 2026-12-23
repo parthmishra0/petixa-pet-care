@@ -77,9 +77,9 @@ export default function LocationSync({ signedIn, hasLocation, variant = 'bar' }:
   if (!signedIn || (!show && !done)) return null;
   const card = variant === 'card';
   return (
-    <div role="region" aria-label="Neighbourhood location" className={card ? 'card p-6' : 'border-b border-gray-100 bg-surface'}>
+    <div role="region" aria-label="Neighbourhood location" className={card ? 'card p-6' : 'border-b border-line bg-surface'}>
       <div className={card ? '' : 'container-page flex flex-col gap-3 py-2.5 sm:flex-row sm:items-center sm:justify-between'}>
-        <p className={`flex items-start gap-2 text-sm ${card ? 'font-semibold' : 'text-slate-700'}`}>
+        <p className={`flex items-start gap-2 text-sm ${card ? 'font-semibold' : 'text-ink'}`}>
           {done ? <Check className="mt-0.5 h-4 w-4 shrink-0 text-brand" aria-hidden /> : <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-brand" aria-hidden />}
           <span>{done ? (detected ? `Location detected: ${detected}. Saved privately; only you and Petixa admins can see it.` : 'Location saved. Only you and Petixa admins can see it.') : card ? 'Share your neighbourhood location to see care partners near your home.' : 'Update your neighbourhood location so we can show care near your home.'}</span>
         </p>
@@ -95,7 +95,7 @@ export default function LocationSync({ signedIn, hasLocation, variant = 'bar' }:
           </div>
         )}
       </div>
-      {(blocked || err) && !done && <p role="alert" className={`text-xs text-slate-700 ${card ? 'mt-3' : 'container-page pb-2'}`}>{err || 'Your browser is blocking location access, so use your PIN code instead.'}</p>}
+      {(blocked || err) && !done && <p role="alert" className={`text-xs text-ink ${card ? 'mt-3' : 'container-page pb-2'}`}>{err || 'Your browser is blocking location access, so use your PIN code instead.'}</p>}
     </div>
   );
 }

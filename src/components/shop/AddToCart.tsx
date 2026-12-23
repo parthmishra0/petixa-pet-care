@@ -9,7 +9,7 @@ export default function AddToCart({ product }: { product: Omit<CartLine, 'qty'> 
   const [qty, setQty] = useState(1);
   const [added, setAdded] = useState(false);
   const max = Math.min(20, product.stock);
-  if (product.stock <= 0) return <p className="rounded-lg border border-line bg-surface px-4 py-3 text-sm font-semibold text-gray-600">Out of stock</p>;
+  if (product.stock <= 0) return <p className="rounded-lg border border-line bg-surface px-4 py-3 text-sm font-semibold text-muted">Out of stock</p>;
   return (
     <div className="space-y-3">
       <div className="flex flex-wrap items-center gap-3">
@@ -23,7 +23,7 @@ export default function AddToCart({ product }: { product: Omit<CartLine, 'qty'> 
         </button>
       </div>
       {added && <Link href="/shop/cart" className="inline-block text-sm font-semibold text-brand underline">Go to cart</Link>}
-      {product.stock <= 5 && <p className="text-xs font-medium text-gray-600">Only {product.stock} left</p>}
+      {product.stock <= 5 && <p className="text-xs font-medium text-muted">Only {product.stock} left</p>}
     </div>
   );
 }

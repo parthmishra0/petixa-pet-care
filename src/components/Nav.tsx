@@ -32,7 +32,17 @@ export default async function Nav() {
   }
 
   const partnerApp = isPartner && role !== 'admin';
-  const links: NavLink[] = partnerApp ? [
+  // Visitors only see pages they can open without signing in.
+  const links: NavLink[] = !uid ? [
+    { label: 'Services', href: '/bengaluru' },
+    { label: 'Cities', href: '/cities' },
+    { label: 'How it works', href: '/how-it-works' },
+    { label: 'Blog', href: '/blog' },
+    { label: 'Animal rescue groups', href: '/animal-ngos' },
+    { label: 'Become a partner', href: '/become-a-partner' },
+    { label: 'Pet game', href: '/game' },
+    { label: 'Contact', href: '/contact' },
+  ] : partnerApp ? [
     { label: 'Jobs', href: '/jobs' },
     { label: 'Chats', href: '/chats' },
     { label: 'Blog', href: '/blog' },
@@ -66,7 +76,7 @@ export default async function Nav() {
   return (
     <>
     <NavClient
-      logo={<Logo light height={34} />} drawerLogo={<span className="flex items-center gap-2.5"><Logo showName={false} height={32} /><span className="text-base font-semibold tracking-tight">{general.site_name}</span></span>}
+      logo={<Logo light height={36} />} drawerLogo={<span className="flex items-center gap-2.5"><Logo showName={false} height={32} /><span className="text-base font-semibold tracking-tight">{general.site_name}</span></span>}
       links={links} account={account} role={role} hasPet={hasPet} isPartner={isPartner} signedIn={!!uid} name={name} unread={unread}
       wa={wa} tel={tel} instagram={general.instagram} signOutAction={signOut}
     />

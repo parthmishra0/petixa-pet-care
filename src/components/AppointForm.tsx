@@ -13,16 +13,16 @@ export default function AppointForm({ back, pin = '', city = '', service = '', o
     <section id="appoint" className="card scroll-mt-24 overflow-hidden">
       <details open={open || !!error || !!message} className="group">
         <summary className="flex cursor-pointer list-none items-start gap-4 p-6 [&::-webkit-details-marker]:hidden">
-          <span className="grid h-11 w-11 shrink-0 place-items-center rounded-[var(--r-input)] border border-gray-200 bg-surface"><UserCheck className="h-5 w-5 text-brand" aria-hidden /></span>
+          <span className="grid h-11 w-11 shrink-0 place-items-center rounded-[var(--r-input)] border border-line bg-surface"><UserCheck className="h-5 w-5 text-brand" aria-hidden /></span>
           <span className="min-w-0 flex-1">
             <span className="block text-lg font-semibold tracking-tight">Request a Petixa-Appointed {noun} Near Your Home{place !== 'you' ? ` (${place})` : ''}</span>
-            <span className="mt-1 block text-sm text-slate-600">Tell us what you need. Our team finds, vets and appoints a partner for you, then arranges a meet-and-greet before any booking.</span>
+            <span className="mt-1 block text-sm text-muted">Tell us what you need. Our team finds, vets and appoints a partner for you, then arranges a meet-and-greet before any booking.</span>
           </span>
           <span className="btn-outline btn-sm shrink-0 group-open:hidden">Request</span>
         </summary>
-        <div className="border-t border-gray-100 p-6">
+        <div className="border-t border-line p-6">
           {error && <p role="alert" className="mb-4 rounded-[var(--r-input)] border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-800">{error}</p>}
-          {message && <p role="status" className="mb-4 rounded-[var(--r-input)] border border-gray-200 bg-surface px-3 py-2 text-sm text-ink">{message}</p>}
+          {message && <p role="status" className="mb-4 rounded-[var(--r-input)] border border-line bg-surface px-3 py-2 text-sm text-ink">{message}</p>}
           <form action={requestAppointed} className="space-y-4">
             <input type="hidden" name="back" value={back} />
             <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden className="hidden" />
@@ -65,7 +65,7 @@ export default function AppointForm({ back, pin = '', city = '', service = '', o
               </div>
             </div>
             <button className="btn-primary btn-lg w-full sm:w-auto">Request an appointed partner</button>
-            <p className="text-xs text-slate-500">Your phone number is seen only by the Petixa team.</p>
+            <p className="text-xs text-muted">Your phone number is seen only by the Petixa team.</p>
           </form>
         </div>
       </details>

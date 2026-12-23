@@ -150,12 +150,12 @@ export default function AasraApplyForm({ initialError, prefill = {} }: { initial
       <section className={sect} id="photos">
         <div>
           <h2 className="text-base font-semibold tracking-tight">Photos of your home</h2>
-          <p className="mt-1 text-sm text-slate-600">Add at least {PHOTO_MIN} and up to {PHOTO_MAX} clear photos of the space where an animal would stay: the room, the floor, the door or grille, and the building entrance. Only the Aasra Ghar team can see them.</p>
+          <p className="mt-1 text-sm text-muted">Add at least {PHOTO_MIN} and up to {PHOTO_MAX} clear photos of the space where an animal would stay: the room, the floor, the door or grille, and the building entrance. Only the Aasra Ghar team can see them.</p>
         </div>
         <div>
           <input ref={fileRef} id="photo_input" type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif,.heic,.heif" multiple onChange={(e) => void addFiles(e.target.files)} className="sr-only" />
           <label htmlFor="photo_input" className="inline-flex cursor-pointer items-center gap-2 rounded-[var(--r-btn)] border border-line bg-white px-4 py-2.5 text-sm font-medium transition-colors duration-150 hover:border-ink focus-within:ring-2 focus-within:ring-brand"><ImagePlus className="h-4 w-4" strokeWidth={1.75} />{working ? 'Preparing photos…' : 'Choose photos'}</label>
-          <span className={`ml-3 text-sm ${files.length >= PHOTO_MIN ? 'text-slate-600' : 'text-red-700'}`} aria-live="polite">{files.length} of {PHOTO_MIN} to {PHOTO_MAX} added</span>
+          <span className={`ml-3 text-sm ${files.length >= PHOTO_MIN ? 'text-muted' : 'text-red-700'}`} aria-live="polite">{files.length} of {PHOTO_MIN} to {PHOTO_MAX} added</span>
         </div>
         {files.length > 0 && (
           <ul className="grid grid-cols-3 gap-3 sm:grid-cols-6">
@@ -171,7 +171,7 @@ export default function AasraApplyForm({ initialError, prefill = {} }: { initial
       </section>
 
       <button disabled={busy || working} className="btn-primary btn-lg w-full">{busy ? 'Uploading and submitting…' : 'Submit my application'}</button>
-      <p className="text-center text-xs text-slate-500">Your phone number, address details and photos are seen only by the Aasra Ghar team and are never shown publicly.</p>
+      <p className="text-center text-xs text-muted">Your phone number, address details and photos are seen only by the Aasra Ghar team and are never shown publicly.</p>
     </form>
   );
 }

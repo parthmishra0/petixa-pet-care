@@ -1,12 +1,12 @@
-/** Numbered steps in a row of cards. */
+/** Steps in order, side by side on wide screens, with big numerals. */
 export default function StepList({ steps }: { steps: ReadonlyArray<readonly [string, string]> }) {
   return (
-    <ol className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+    <ol className={`mt-8 grid gap-x-8 gap-y-8 sm:grid-cols-2 ${steps.length % 3 === 0 ? 'lg:grid-cols-3' : 'lg:grid-cols-4'}`}>
       {steps.map(([title, text], n) => (
-        <li key={title} className="rounded-3xl border border-line bg-white p-5">
-          <span className="grid h-9 w-9 place-items-center rounded-full bg-brand-soft font-bold text-brand-dark" aria-hidden>{n + 1}</span>
-          <h3 className="mt-3 font-bold">{title}</h3>
-          <p className="mt-1 leading-relaxed text-gray-600">{text}</p>
+        <li key={title}>
+          <span className="font-display text-7xl font-extrabold leading-[.85] text-logo [font-stretch:120%]" aria-hidden>{n + 1}</span>
+          <h3 className="mt-4 text-2xl leading-tight">{title}</h3>
+          <p className="mt-2 text-lg leading-snug text-muted">{text}</p>
         </li>
       ))}
     </ol>

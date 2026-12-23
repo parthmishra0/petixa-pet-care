@@ -13,7 +13,7 @@ export default function BlogSearch({ items }: { items: Item[] }) {
   const found = words.length ? items.filter((i) => { const t = `${i.title} ${i.excerpt} ${i.topic}`.toLowerCase(); return words.every((w) => t.includes(w)); }) : [];
   return (
     <div role="search" className="max-w-xl">
-      <label htmlFor="blog-search" className="label">Search the guides</label>
+      <label htmlFor="blog-search" className="label !text-white">Search the guides</label>
       <div className="relative">
         <Search className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-muted" aria-hidden />
         <input id="blog-search" type="search" autoComplete="off" value={q} onChange={(e) => setQ(e.target.value)} placeholder="e.g. vaccination, kitten, ticks" className="input !py-3 !pl-12 !text-base" />

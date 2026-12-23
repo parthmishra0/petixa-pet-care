@@ -1,9 +1,10 @@
 import Link from 'next/link';
 import JsonLd from '@/components/JsonLd';
-import Photo from '@/components/Photo';
 import StepList from '@/components/StepList';
-import Breadcrumbs from '@/components/blog/Breadcrumbs';
-import { MORE_GROUPS, NGOS, NGOS_CHECKED, ngoHref, telHref } from '@/lib/ngos';
+import PageHero from '@/components/PageHero';
+import NgoFinder from '@/components/NgoFinder';
+import { AWBI_LIST, DIRECTORY, DIRECTORY_CITIES, RECOGNISED_GROUPS } from '@/lib/ngo-directory';
+import { NGOS, NGOS_CHECKED, ngoHref } from '@/lib/ngos';
 import { pageMeta } from '@/lib/seo';
 import { SITE_URL } from '@/lib/theme';
 
@@ -23,52 +24,22 @@ const FIRST = [
 
 export default function AnimalNgos() {
   return (
-    <div className="container-page pb-16 pt-6">
+    <>
       <JsonLd data={{ '@context': 'https://schema.org', '@type': 'ItemList', name: 'Animal rescue NGOs in India', itemListElement: NGOS.map((n, i) => ({ '@type': 'ListItem', position: i + 1, name: n.name, url: SITE_URL + ngoHref(n.slug) })) }} />
-      <Breadcrumbs items={[{ name: 'Home', href: '/' }, { name: 'Animal NGOs', href: '/animal-ngos' }]} />
-      <header className="mt-6 grid items-center gap-8 lg:grid-cols-2 lg:gap-14">
-        <div>
-          <h1 className="text-balance text-4xl font-extrabold leading-[1.08] tracking-tight sm:text-5xl">Animal rescue NGOs in India</h1>
-          <p className="mt-5 max-w-xl text-lg leading-relaxed text-gray-600">Find someone to call when an animal is hurt, and groups to adopt from, volunteer with or support.</p>
-          <a href="#numbers" className="btn-primary btn-lg mt-7">Find a number by city</a>
-        </div>
-        <div className="relative aspect-[4/3] overflow-hidden rounded-[2rem]"><Photo src={PHOTO} alt="A person gently touching the neck of a dark brindle dog" sizes="(min-width: 1024px) 560px, 100vw" priority /></div>
-      </header>
-
+      <PageHero title="Animal rescue NGOs in India" color="#197037" photo={PHOTO} photoAlt="A person gently touching the neck of a dark brindle dog"
+        text="Find someone to call when an animal is hurt, and groups to adopt from, volunteer with or support."
+        crumbs={[{ name: 'Home', href: '/' }, { name: 'Animal NGOs', href: '/animal-ngos' }]}><a href="#numbers" className="btn btn-lg bg-white text-ink hover:bg-white/90 focus-visible:ring-white mt-7">Find a number by city</a></PageHero>
+      <div className="container-page">
       <section className="mt-14"><h2 className="text-3xl font-bold tracking-tight">If an animal is hurt right now</h2><StepList steps={FIRST} />
         <p className="mt-5 max-w-3xl leading-relaxed">If you have been bitten or scratched, <Link href="/blog/dog-cat-bite-first-aid-india" className="font-semibold text-brand hover:underline">wash the wound for 15 minutes and see a doctor the same day</Link>. For the full steps, read <Link href="/blog/help-injured-street-dog-india" className="font-semibold text-brand hover:underline">how to help an injured street dog</Link>.</p>
       </section>
 
       <section id="numbers" className="mt-14 scroll-mt-24">
-        <h2 className="text-3xl font-bold tracking-tight">Groups with a full page</h2>
-        <p className="mt-2 max-w-3xl leading-relaxed text-gray-600">Each page says what the group does, which areas it covers and when not to call it.</p>
-        <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {[...NGOS].sort((a, b) => a.city.localeCompare(b.city)).map((n) => (
-            <li key={n.slug}><Link href={ngoHref(n.slug)} className="group block h-full rounded-3xl border border-line bg-white p-5 hover:border-brand focus:outline-none focus-visible:ring-2 focus-visible:ring-brand">
-              <span className="badge bg-aasra-soft text-aasra">{n.city}</span>
-              <h3 className="mt-3 text-lg font-bold group-hover:text-brand">{n.name}</h3>
-              <p className="mt-1 leading-relaxed text-gray-600">{n.summary}</p>
-            </Link></li>
-          ))}
-        </ul>
-      </section>
-
-      <section className="mt-14">
-        <h2 className="text-3xl font-bold tracking-tight">More numbers by city</h2>
-        <div className="mt-6 overflow-x-auto rounded-2xl border border-line bg-white" tabIndex={0} role="region" aria-label="More numbers by city">
-          <table className="w-full min-w-[40rem] text-left">
-            <thead className="bg-sunken"><tr>{['City', 'Group', 'Number', 'Good to know'].map((h) => <th key={h} scope="col" className="px-4 py-3 text-sm font-semibold">{h}</th>)}</tr></thead>
-            <tbody>{MORE_GROUPS.map((g) => (
-              <tr key={g.name} className="border-t border-line align-top">
-                <td className="px-4 py-3">{g.city}</td>
-                <td className="px-4 py-3"><a href={g.site} target="_blank" rel="noopener noreferrer" className="font-semibold text-brand hover:underline">{g.name}</a></td>
-                <td className="whitespace-nowrap px-4 py-3"><a href={telHref(g.number)} className="font-semibold hover:underline">{g.number}</a></td>
-                <td className="px-4 py-3 text-gray-600">{g.note}</td>
-              </tr>
-            ))}</tbody>
-          </table>
-        </div>
-        <p className="mt-4 max-w-3xl text-sm leading-relaxed text-muted">Numbers in this table come from the <a href="https://sniffsociety.in/animal-helpline" target="_blank" rel="noopener noreferrer" className="underline">SniffSociety helpline list</a>, which took them from each group’s own website or page in August 2026. We reviewed this page on {NGOS_CHECKED}. Numbers change, so if one does not work, check the group’s website.</p>
+        <h2 className="text-3xl font-bold tracking-tight">Find a group near you</h2>
+        <p className="mt-2 max-w-3xl leading-relaxed text-muted">Choose your city to see who to call. Big groups run a hospital or several centres. Medium groups run one shelter, clinic or ambulance. Small groups rely on volunteers or foster homes. Size says nothing about how good a group is.</p>
+        <p className="mt-2 max-w-3xl leading-relaxed text-muted">No group for your city? Try <a href="tel:1962" className="font-semibold text-brand hover:underline">1962</a>, the government animal ambulance line in many states.</p>
+        <NgoFinder items={DIRECTORY} recognised={RECOGNISED_GROUPS} cities={DIRECTORY_CITIES} />
+        <p className="mt-8 max-w-3xl text-sm leading-relaxed text-muted">Reviewed on {NGOS_CHECKED}. Many numbers come from public lists by <a href="https://sniffsociety.in/animal-helpline" target="_blank" rel="noopener noreferrer" className="underline">SniffSociety</a> (August 2026) and <a href="https://dogwithblog.in/animal-helpline-and-shelters-near-you/" target="_blank" rel="noopener noreferrer" className="underline">DogWithBlog</a>, and we have not rung each one. Recognised groups come from the <a href={AWBI_LIST} target="_blank" rel="noopener noreferrer" className="underline">Animal Welfare Board of India list of 31 May 2026</a>, which has over 3,600 entries, many of them cow shelters. Numbers change, so check the group’s website if one does not work.</p>
       </section>
 
       <section className="mt-14 rounded-[2rem] bg-aasra-soft p-6 sm:p-10">
@@ -76,6 +47,7 @@ export default function AnimalNgos() {
         <p className="mt-2 max-w-2xl leading-relaxed">These groups are independent. A listing here does not mean that they work with Petixa or that we have inspected them. Tell us if something should be corrected, added or removed.</p>
         <div className="mt-6 flex flex-wrap gap-3"><Link href="/contact" className="btn-primary btn-lg">Contact us</Link><Link href="/blog/what-is-short-term-pet-fostering-aasra-ghar-india" className="btn-outline btn-lg">Learn about fostering</Link></div>
       </section>
-    </div>
+      </div>
+    </>
   );
 }

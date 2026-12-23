@@ -49,9 +49,9 @@ export default async function Rescue({ params, searchParams }: { params: Promise
             <h1 className="text-4xl font-semibold tracking-tight">{r.animal_name}</h1>
             <StatusBadge status={r.foster_status} />
           </div>
-          <p className="mt-1 text-gray-600">{label(r.species)} · {r.breed_mix ?? 'Mixed'} · {r.age_estimate}</p>
+          <p className="mt-1 text-muted">{label(r.species)} · {r.breed_mix ?? 'Mixed'} · {r.age_estimate}</p>
           <p className="mt-2 flex items-center gap-1.5 text-sm font-medium"><MapPin className="h-4 w-4 text-brand" />{r.city}</p>
-          <p className="mt-5 leading-relaxed text-gray-800">{r.story}</p>
+          <p className="mt-5 leading-relaxed text-ink">{r.story}</p>
           {r.health_status && (
             <p className="mt-5 flex gap-2 rounded-lg border border-line bg-surface p-4 text-sm"><Stethoscope className="mt-0.5 h-4 w-4 shrink-0 text-brand" /><span><strong>Health:</strong> {r.health_status}</span></p>
           )}
@@ -62,11 +62,11 @@ export default async function Rescue({ params, searchParams }: { params: Promise
         <h2 className="text-xl font-semibold">Apply to foster or adopt {r.animal_name}</h2>
         <Flash error={sp.error} message={sp.message} />
         {r.foster_status === 'adopted' ? (
-          <p className="mt-3 text-sm text-gray-600">{r.animal_name} has found a family. <Link href="/aasra-ghar?status=needs_foster" className="font-semibold text-brand underline">See who still needs a home</Link>.</p>
+          <p className="mt-3 text-sm text-muted">{r.animal_name} has found a family. <Link href="/aasra-ghar?status=needs_foster" className="font-semibold text-brand underline">See who still needs a home</Link>.</p>
         ) : applied ? (
-          <p className="mt-3 text-sm text-gray-700">You have applied for {r.animal_name}. Track the status on <Link href="/dashboard" className="font-semibold text-brand underline">your dashboard</Link>.</p>
+          <p className="mt-3 text-sm text-ink">You have applied for {r.animal_name}. Track the status on <Link href="/dashboard" className="font-semibold text-brand underline">your dashboard</Link>.</p>
         ) : !user ? (
-          <p className="mt-3 text-sm text-gray-700">
+          <p className="mt-3 text-sm text-ink">
             <Link href={`/login?next=/aasra-ghar/${id}`} className="font-semibold text-brand underline">Sign in</Link> or <Link href="/signup" className="font-semibold text-brand underline">create an account</Link> to apply.
           </p>
         ) : (

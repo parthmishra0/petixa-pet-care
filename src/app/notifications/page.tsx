@@ -33,8 +33,8 @@ export default async function Notifications() {
               <div className="flex items-start justify-between gap-3">
                 <div>
                   <p className="font-semibold">{n.title}</p>
-                  {n.body && <p className="mt-0.5 text-sm text-gray-700">{n.body}</p>}
-                  <p className="mt-1 text-xs text-gray-500">{fmtDateTime(n.created_at)}</p>
+                  {n.body && <p className="mt-0.5 text-sm text-ink">{n.body}</p>}
+                  <p className="mt-1 text-xs text-muted">{fmtDateTime(n.created_at)}</p>
                 </div>
                 {n.link && <Link href={n.link} className="btn-outline btn-sm shrink-0">Open</Link>}
               </div>

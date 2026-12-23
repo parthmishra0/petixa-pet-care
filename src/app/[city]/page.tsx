@@ -3,17 +3,18 @@ import { notFound } from 'next/navigation';
 import { ArrowRight } from 'lucide-react';
 import FaqAccordion from '@/components/FaqAccordion';
 import JsonLd from '@/components/JsonLd';
-import Photo from '@/components/Photo';
 import StepList from '@/components/StepList';
 import { WhatsAppIcon } from '@/components/SocialIcons';
-import Breadcrumbs from '@/components/blog/Breadcrumbs';
+import PageHero from '@/components/PageHero';
 import PostCard from '@/components/blog/PostCard';
 import { listPosts } from '@/lib/blog';
 import { CITIES, cityBySlug } from '@/lib/cities';
+import { DIRECTORY_CITIES } from '@/lib/ngo-directory';
 import { ngoBySlug, ngoHref, ngosForCity } from '@/lib/ngos';
 import { pageMeta } from '@/lib/seo';
 import { SERVICE_PAGES } from '@/lib/service-pages';
 import { getSiteSettings, SITE_URL, whatsappLink } from '@/lib/theme';
+import { REGION_COLOR, SOLID } from '@/lib/tones';
 
 type Params = { params: Promise<{ city: string }> };
 export const dynamicParams = false;
@@ -56,6 +57,7 @@ export default async function CityPage({ params }: Params) {
   const guides = c.guides.map((g) => posts.find((p) => p.slug === g)).filter((p) => !!p);
   // The groups chosen for this city first, then any other group that says it works here.
   const ngos = [...new Set([...c.ngos, ...ngosForCity(c.slug).map((n) => n.slug)])].map(ngoBySlug).filter((n) => !!n);
+  const ngoCity = [c.name, c.name.split(' ')[0]].find((x) => DIRECTORY_CITIES.includes(x));
   const near = CITIES.filter((x) => x.region === c.region && x.slug !== c.slug).slice(0, 6);
   const faqs = [
     { q: `Is Petixa available in ${c.name}?`, a: `You can send a request from ${c.name} today. We started in Bengaluru and are adding partners city by city, so we check your area first and tell you plainly if we cannot help yet.` },
@@ -64,33 +66,27 @@ export default async function CityPage({ params }: Params) {
     { q: `Can I work with Petixa in ${c.name}?`, a: 'Yes, please apply. We need dog walkers, pet sitters, groomers, trainers and vets, and we train every partner before the first visit.' },
   ];
   return (
-    <div className="container-page pb-16 pt-6">
+    <>
       <JsonLd data={{
         '@context': 'https://schema.org', '@type': 'Service', '@id': `${SITE_URL}/${c.slug}#service`, name: `Pet care in ${c.name}`, serviceType: 'Pet care', url: `${SITE_URL}/${c.slug}`,
         areaServed: { '@type': 'City', name: c.name }, provider: { '@type': 'LocalBusiness', '@id': `${SITE_URL}/#business`, name: general.site_name, url: SITE_URL },
       }} />
       <JsonLd data={{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }} />
-      <Breadcrumbs items={[{ name: 'Home', href: '/' }, { name: 'Cities', href: '/cities' }, { name: c.name, href: `/${c.slug}` }]} />
-
-      <header className="mt-6 grid items-center gap-8 lg:grid-cols-2 lg:gap-14">
-        <div>
-          <h1 className="text-balance text-4xl font-extrabold leading-[1.08] tracking-tight sm:text-5xl">Pet care in {c.name}</h1>
-          <p className="mt-5 max-w-xl text-lg leading-relaxed text-gray-600">{c.intro}</p>
-          <p className="mt-3 max-w-xl leading-relaxed text-gray-600">Requests are open here, and we are now building our partner network in the city.</p>
-          <div className="mt-7 flex flex-wrap gap-3">
-            <a href={msg(`Hi Petixa, I need pet care in ${c.name}. My area is `)} target="_blank" rel="noopener noreferrer" className="btn-primary btn-lg"><WhatsAppIcon className="h-5 w-5" />Ask on WhatsApp</a>
-            <Link href="/become-a-partner" className="btn-outline btn-lg">Work with us</Link>
-          </div>
+      <PageHero title={`Pet care in ${c.name}`} color={REGION_COLOR[c.region]} photo={img(photo)} photoAlt={alt}
+        text={<><p>{c.intro}</p><p className="mt-3">Requests are open here, and we are now building our partner network in the city.</p></>}
+        crumbs={[{ name: 'Home', href: '/' }, { name: 'Cities', href: '/cities' }, { name: c.name, href: `/${c.slug}` }]}>
+        <div className="mt-7 flex flex-wrap gap-3">
+          <a href={msg(`Hi Petixa, I need pet care in ${c.name}. My area is `)} target="_blank" rel="noopener noreferrer" className="btn btn-lg bg-white text-ink hover:bg-white/90 focus-visible:ring-white"><WhatsAppIcon className="h-5 w-5" />Ask on WhatsApp</a>
+          <Link href="/become-a-partner" className="btn btn-lg border-2 border-white/70 text-white hover:bg-white/15 focus-visible:ring-white">Work with us</Link>
         </div>
-        <div className="relative aspect-[4/3] overflow-hidden rounded-[2rem]"><Photo src={img(photo)} alt={alt} sizes="(min-width: 1024px) 560px, 100vw" priority /></div>
-      </header>
-
+      </PageHero>
+      <div className="container-page">
       <section className="mt-14">
         <h2 className="text-3xl font-bold tracking-tight">What you can ask for in {c.name}</h2>
         <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {SERVICE_PAGES.map((s) => (
-            <li key={s.slug}><a href={msg(`Hi Petixa, I need ${s.ask} in ${c.name}. My area is `)} target="_blank" rel="noopener noreferrer" className={`${s.tone} group flex h-full flex-col rounded-3xl p-5 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2`}>
-              <span className="text-lg font-bold group-hover:underline">{s.name}</span><span className="mt-1 leading-relaxed">{s.card}</span>
+            <li key={s.slug}><a href={msg(`Hi Petixa, I need ${s.ask} in ${c.name}. My area is `)} target="_blank" rel="noopener noreferrer" style={{ backgroundColor: SOLID[s.slug] }} className={`group flex h-full flex-col rounded-3xl p-6 text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2`}>
+              <span className="font-display text-2xl font-extrabold leading-tight group-hover:underline [font-stretch:110%]">{s.name}</span><span className="mt-1 leading-relaxed">{s.card}</span>
             </a></li>
           ))}
         </ul>
@@ -98,13 +94,13 @@ export default async function CityPage({ params }: Params) {
 
       <section className="mt-14">
         <h2 className="text-3xl font-bold tracking-tight">Areas in {c.name}</h2>
-        <p className="mt-2 max-w-2xl leading-relaxed text-gray-600">Choose your area to message us. If it is not here, ask anyway.</p>
+        <p className="mt-2 max-w-2xl leading-relaxed text-muted">Choose your area to message us. If it is not here, ask anyway.</p>
         <div className="mt-6 space-y-6">
           {c.areas.map(([zone, list]) => (
             <div key={zone}>
               <h3 className="font-bold">{zone}</h3>
               <ul className="mt-2 flex flex-wrap gap-2">
-                {list.split(', ').map((a) => <li key={a}><a href={msg(`Hi Petixa, I need pet care in ${a}, ${c.name}. My pet is `)} target="_blank" rel="nofollow noopener noreferrer" className="inline-flex min-h-10 items-center rounded-full border border-line bg-white px-4 text-sm font-medium hover:border-brand hover:text-brand focus:outline-none focus-visible:ring-2 focus-visible:ring-brand">{a}</a></li>)}
+                {list.split(', ').map((a) => <li key={a}><a href={msg(`Hi Petixa, I need pet care in ${a}, ${c.name}. My pet is `)} target="_blank" rel="nofollow noopener noreferrer" className="inline-flex min-h-10 items-center rounded-full border-2 border-line bg-white px-4 font-semibold hover:border-brand hover:text-brand focus:outline-none focus-visible:ring-2 focus-visible:ring-brand">{a}</a></li>)}
               </ul>
             </div>
           ))}
@@ -114,7 +110,7 @@ export default async function CityPage({ params }: Params) {
       <section className="mt-14">
         <h2 className="text-3xl font-bold tracking-tight">Living with a pet in {c.name}</h2>
         <div className="mt-6 grid gap-4 md:grid-cols-3">
-          {c.local.map(([t, d]) => <div key={t} className="rounded-3xl border border-line bg-white p-6"><h3 className="text-xl font-bold">{t}</h3><p className="mt-2 leading-relaxed text-gray-600">{d}</p></div>)}
+          {c.local.map(([t, d]) => <div key={t} className="rounded-3xl border border-line bg-white p-6"><h3 className="text-xl font-bold">{t}</h3><p className="mt-2 leading-relaxed text-muted">{d}</p></div>)}
         </div>
         <div className="mt-4 rounded-3xl bg-sit-soft p-6">
           <h3 className="text-xl font-bold">Pet licence rules</h3>
@@ -131,11 +127,11 @@ export default async function CityPage({ params }: Params) {
       {ngos.length > 0 && (
         <section className="mt-14">
           <h2 className="text-3xl font-bold tracking-tight">Found an animal who needs help?</h2>
-          <p className="mt-2 max-w-2xl leading-relaxed text-gray-600">Petixa does not run a rescue service. These independent groups may be able to help or point you to someone who can.</p>
+          <p className="mt-2 max-w-2xl leading-relaxed text-muted">Petixa does not run a rescue service. These independent groups may be able to help or point you to someone who can.</p>
           <ul className="mt-6 grid gap-4 sm:grid-cols-2">
-            {ngos.map((n) => <li key={n.slug}><Link href={ngoHref(n.slug)} className="block h-full rounded-3xl border border-line bg-white p-5 hover:border-brand"><span className="text-lg font-bold">{n.name}</span><span className="mt-1 block leading-relaxed text-gray-600">{n.callFor}</span></Link></li>)}
+            {ngos.map((n) => <li key={n.slug}><Link href={ngoHref(n.slug)} className="block h-full rounded-3xl border border-line bg-white p-5 hover:border-brand"><span className="text-lg font-bold">{n.name}</span><span className="mt-1 block leading-relaxed text-muted">{n.callFor}</span></Link></li>)}
           </ul>
-          <Link href="/animal-ngos" className="mt-4 inline-flex items-center gap-1 font-semibold text-brand hover:underline">See all animal rescue groups<ArrowRight className="h-4 w-4" aria-hidden /></Link>
+          <Link href={ngoCity ? `/animal-ngos?city=${encodeURIComponent(ngoCity)}#numbers` : '/animal-ngos'} className="mt-4 inline-flex items-center gap-1 font-semibold text-brand hover:underline">{ngoCity ? `See more animal groups in ${ngoCity}` : 'See all animal rescue groups'}<ArrowRight className="h-4 w-4" aria-hidden /></Link>
         </section>
       )}
 
@@ -158,6 +154,7 @@ export default async function CityPage({ params }: Params) {
           <li><Link href="/cities" className="btn-outline btn-sm">All cities</Link></li>
         </ul>
       </nav>
-    </div>
+      </div>
+    </>
   );
 }

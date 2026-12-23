@@ -27,19 +27,19 @@ export default async function Receipt({ params }: { params: Promise<{ id: string
           <Logo />
           <div className="text-right">
             <p className="text-2xl font-semibold tracking-tight">Receipt</p>
-            <p className="font-mono text-sm text-gray-600">{b.booking_code}</p>
+            <p className="font-mono text-sm text-muted">{b.booking_code}</p>
           </div>
         </div>
         <dl className="grid gap-x-8 gap-y-4 py-6 text-sm sm:grid-cols-2">
-          <div><dt className="text-gray-500">Billed to</dt><dd className="font-semibold">{parent?.full_name}</dd><dd className="text-gray-600">{parent?.email}</dd><dd className="text-gray-600">{parent?.phone}</dd></div>
-          <div><dt className="text-gray-500">Date of service</dt><dd className="font-semibold">{fmtDateTime(b.scheduled_at)}</dd><dd className="text-gray-600">{b.city}</dd></div>
-          <div className="sm:col-span-2"><dt className="text-gray-500">Address</dt><dd>{b.address}</dd></div>
+          <div><dt className="text-muted">Billed to</dt><dd className="font-semibold">{parent?.full_name}</dd><dd className="text-muted">{parent?.email}</dd><dd className="text-muted">{parent?.phone}</dd></div>
+          <div><dt className="text-muted">Date of service</dt><dd className="font-semibold">{fmtDateTime(b.scheduled_at)}</dd><dd className="text-muted">{b.city}</dd></div>
+          <div className="sm:col-span-2"><dt className="text-muted">Address</dt><dd>{b.address}</dd></div>
         </dl>
         <table className="w-full border-y border-line text-sm">
           <thead><tr className="bg-surface"><th className="th">Description</th><th className="th text-right">Amount</th></tr></thead>
           <tbody>
             <tr>
-              <td className="td"><p className="font-semibold">{b.services?.title}</p><p className="text-gray-600">For {b.pets?.name ?? 'your pet'}{b.pets?.breed ? ` (${b.pets.breed})` : ''}</p></td>
+              <td className="td"><p className="font-semibold">{b.services?.title}</p><p className="text-muted">For {b.pets?.name ?? 'your pet'}{b.pets?.breed ? ` (${b.pets.breed})` : ''}</p></td>
               <td className="td text-right font-semibold">{inr(b.total_amount_inr)}</td>
             </tr>
           </tbody>
@@ -52,7 +52,7 @@ export default async function Receipt({ params }: { params: Promise<{ id: string
             <p><span className="font-semibold">Payment pending.</span> This receipt becomes final once payment is confirmed.</p>
           )}
         </div>
-        <p className="mt-8 text-center text-xs text-gray-500">Thank you for choosing Petixa Pet Care. Your pet was looked after by a trained Petixa partner.</p>
+        <p className="mt-8 text-center text-xs text-muted">Thank you for choosing Petixa Pet Care. Your pet was looked after by a trained Petixa partner.</p>
       </article>
     </div>
   );

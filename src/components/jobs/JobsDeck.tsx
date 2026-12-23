@@ -168,9 +168,9 @@ export default function JobsDeck({ jobs, demo, rate }: { jobs: JobCard[]; demo: 
                 {job.sample && <span className="absolute right-4 top-4 z-10 rounded-full bg-white/90 px-3 py-1 text-xs font-semibold text-muted">Sample</span>}
                 {isTop && (
                   <>
-                    <span style={{ opacity: hint(drag.x) }} className="absolute left-5 top-16 z-20 inline-flex -rotate-[16deg] items-center gap-1.5 rounded-xl border-[5px] border-[#2BD07B] px-3 py-1 font-display text-3xl font-extrabold uppercase tracking-wider text-[#2BD07B]"><PawPrint className="h-7 w-7" strokeWidth={2.5} aria-hidden />Take</span>
-                    <span style={{ opacity: hint(-drag.x) }} className="absolute right-5 top-16 z-20 rotate-[16deg] rounded-xl border-[5px] border-[#FF4F5E] px-3 py-1 font-display text-3xl font-extrabold uppercase tracking-wider text-[#FF4F5E]">Pass</span>
-                    <span style={{ opacity: hint(-drag.y) }} className="absolute inset-x-0 bottom-52 z-20 mx-auto w-max -rotate-3 rounded-xl border-[5px] border-[#3BA4FF] px-3 py-1 font-display text-3xl font-extrabold uppercase tracking-wider text-[#3BA4FF]">Details</span>
+                    <span style={{ opacity: hint(drag.x) }} className="absolute left-5 top-16 z-20 inline-flex -rotate-[16deg] items-center gap-1.5 rounded-xl border-[5px] border-[#2BD07B] px-3 py-1 font-display text-3xl font-extrabold tracking-wider text-[#2BD07B]"><PawPrint className="h-7 w-7" strokeWidth={2.5} aria-hidden />Take</span>
+                    <span style={{ opacity: hint(-drag.x) }} className="absolute right-5 top-16 z-20 rotate-[16deg] rounded-xl border-[5px] border-[#FF4F5E] px-3 py-1 font-display text-3xl font-extrabold tracking-wider text-[#FF4F5E]">Pass</span>
+                    <span style={{ opacity: hint(-drag.y) }} className="absolute inset-x-0 bottom-52 z-20 mx-auto w-max -rotate-3 rounded-xl border-[5px] border-[#3BA4FF] px-3 py-1 font-display text-3xl font-extrabold tracking-wider text-[#3BA4FF]">Details</span>
                   </>
                 )}
                 <div aria-hidden className="absolute inset-x-0 bottom-0 h-[66%] bg-gradient-to-t from-black/90 via-black/50 to-transparent" />

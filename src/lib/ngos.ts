@@ -176,33 +176,6 @@ export const NGOS: Ngo[] = [
     callFor: 'Policy, training or joining a network', notFor: 'Rescuing an injured animal. Call a local group for that.', help: ['Join a campaign', 'Register your group as a member', 'Donate'], cities: [] },
 ];
 
-/** Groups we list with a number but without a page of their own. Same source and date as `checked: 'listing'`. */
-export const MORE_GROUPS: Array<{ city: string; name: string; number: string; note: string; site: string }> = [
-  { city: 'Ahmedabad', name: 'Bezuban Charitable Trust', number: '+91 88664 21316', note: 'Emergency line, listed as 24 hours', site: 'https://www.bezubancharitabletrust.com/' },
-  { city: 'Bengaluru', name: 'PfA Wildlife Hospital', number: '+91 99000 25370', note: 'Wild animals and birds', site: 'https://www.pfawildlifehospital.org/' },
-  { city: 'Bengaluru', name: 'Karuna Animal Welfare Association', number: '+91 80 2341 1181', note: 'Accident cases and pick-ups', site: 'https://karunaanimalwelfare.org/' },
-  { city: 'Bengaluru', name: 'Sarvoham Animal Foundation', number: '1800 102 8032', note: 'Toll free', site: 'https://sarvoham.org/' },
-  { city: 'Bengaluru', name: 'ALAI Rescues', number: '+91 97392 88282', note: 'Rescue ambulances', site: 'https://alairescues.in/' },
-  { city: 'Chandigarh', name: 'MowgliAid', number: '+91 80549 11911', note: 'Includes large animals', site: 'https://mowgliaid.org/' },
-  { city: 'Chandigarh', name: 'The Bhau Project', number: '+91 88470 08090', note: 'Also on WhatsApp', site: 'https://thebhauproject.com/' },
-  { city: 'Chennai', name: 'Animal Care Trust', number: '+91 90031 50947', note: 'Shelter in New Washermenpet', site: 'https://animalrehab.org/' },
-  { city: 'Coimbatore', name: 'The Pawsome People Project', number: '+91 99408 54800', note: 'Injured street dogs', site: 'https://pawsomepeople.org/' },
-  { city: 'Delhi', name: 'Delhi Stray Animal Care Foundation', number: '+91 99997 75775', note: 'Emergency rescue', site: 'https://desac.org/' },
-  { city: 'Delhi', name: 'Pet Animal Welfare Society (PAWS)', number: '+91 98100 36255', note: 'Low-cost clinic', site: 'https://www.pawsindia.org/' },
-  { city: 'Gurugram', name: 'Umeed For Animals Foundation', number: '+91 99999 56541', note: '10 am to 4 pm', site: 'https://umeedforanimals.org/' },
-  { city: 'Jaipur', name: 'Dakash Animal Welfare Foundation', number: '+91 96944 71194', note: 'Rescue line, listed as 24 hours', site: 'https://www.dakashanimalwelfarefoundation.com/' },
-  { city: 'Kolkata', name: 'Love N Care For Animals', number: '+91 94330 75715', note: 'Dogs, cattle, horses and birds', site: 'https://www.lovencareforanimals.co.in/' },
-  { city: 'Kolkata', name: 'PRCA Chhaya Animal Hospital', number: '+91 98302 11138', note: 'Free hospital and shelter', site: 'https://prca-chhaya.in/' },
-  { city: 'Lucknow', name: 'Jeev Aashraya', number: '+91 80093 92222', note: 'Cattle and dogs', site: 'https://www.jeevaashraya.com/' },
-  { city: 'Mumbai', name: 'Mumbai Animal Association', number: '+91 86553 70005', note: 'Birds and animals in the suburbs', site: 'https://maa-india.org/' },
-  { city: 'Mumbai', name: 'Save Our Strays', number: '+91 98201 41310', note: 'Mainly sterilisation', site: 'https://www.saveourstraysmumbai.org/' },
-  { city: 'Noida', name: 'Nishabd Dog Shelter', number: '+91 80101 00700', note: '9 am to 7 pm, Monday to Saturday', site: 'https://nishabd.org/' },
-  { city: 'Pune', name: 'Blue Cross Society of Pune', number: '1800 419 9005', note: 'Free clinic for street animals', site: 'https://bcspune.org/' },
-  { city: 'Pimpri-Chinchwad', name: 'Saahas For Animals', number: '+91 84595 92034', note: 'Rapid response, day and night', site: 'https://saahasforpune.org/' },
-  { city: 'Thane', name: 'Thane CPCA', number: '+91 87676 12344', note: '9:30 am to 6:30 pm', site: 'https://www.thanecpca.org/' },
-  { city: 'Thane', name: 'RAWW', number: '+91 76666 80202', note: 'Wild animals', site: 'https://www.raww.in/' },
-];
-
 export const ngoBySlug = (slug: string) => NGOS.find((n) => n.slug === slug);
 export const ngoHref = (slug: string) => `/animal-ngos/${slug}`;
 export const ngosForCity = (city: string) => NGOS.filter((n) => n.cities.includes(city));

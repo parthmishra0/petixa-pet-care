@@ -75,3 +75,19 @@ export async function deletePost(formData: FormData) {
   refresh(data?.slug);
   redirect('/admin/blog?message=' + encodeURIComponent('Post deleted.'));
 }
+
+/** Adds the prepared posts that are not in the blog yet. Posts already there, edited or not, are left alone. */
+export async function importPreparedPosts() {
+  const { supabase } = await requireAdmin();
+  const { default: prepared } = await import('@/content/prepared-posts.json');
+  const { data: have, error: readError } = await supabase.from('blog_posts').select('slug').limit(5000);
+  if (readError) fail('/admin/blog', 'Could not read the blog. Try again.');
+  const taken = new Set((have ?? []).map((p) => p.slug));
+  const rows = prepared.filter((p) => !taken.has(p.slug)).map((p) => ({ ...p, updated_at: p.published_at }));
+  if (rows.length) {
+    const { error } = await supabase.from('blog_posts').insert(rows);
+    if (error) { console.error('[admin] importPreparedPosts failed', error.code, error.message); fail('/admin/blog', 'Could not add the posts. Nothing was changed.'); }
+    refresh(rows[0].slug);
+  }
+  done('/admin/blog', `${rows.length} posts added. Each one goes live on its own date.`);
+}

@@ -14,7 +14,7 @@ const STATIC: Array<[string, MetadataRoute.Sitemap[number]['changeFrequency'], n
 ];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const { data: posts, error } = await publicClient().from('blog_posts').select('slug, category, cover_url, updated_at, published_at').eq('status', 'published').limit(5000);
+  const { data: posts, error } = await publicClient().from('blog_posts').select('slug, category, cover_url, updated_at, published_at').eq('status', 'published').lte('published_at', new Date().toISOString()).limit(5000);
   if (error) throw error;
   const now = new Date();
   const when = (p: { updated_at: string | null; published_at: string | null }) => new Date(p.updated_at ?? p.published_at ?? now);

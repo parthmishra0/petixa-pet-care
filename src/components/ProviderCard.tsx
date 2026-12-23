@@ -26,8 +26,8 @@ export default function ProviderCard({ p }: { p: P }) {
           </div>
         </div>
       </div>
-      {p.headline && <p className="mt-3 line-clamp-2 text-sm text-gray-700">{p.headline}</p>}
-      <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs font-medium text-gray-600">
+      {p.headline && <p className="mt-3 line-clamp-2 text-sm text-ink">{p.headline}</p>}
+      <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs font-medium text-muted">
         <span className="flex items-center gap-1"><MapPin className="h-3.5 w-3.5 text-muted" aria-hidden />{p.area}, {p.city}</span>
         <span className="flex items-center gap-1"><Briefcase className="h-3.5 w-3.5 text-muted" aria-hidden />{p.experience_years} yr{p.experience_years === 1 ? '' : 's'}</span>
       </div>
@@ -38,7 +38,7 @@ export default function ProviderCard({ p }: { p: P }) {
       )}
       <p className="mt-3 inline-flex w-fit items-center gap-1.5 rounded-full bg-brand-soft px-2.5 py-1 text-xs font-semibold text-brand-dark"><Handshake className="h-3.5 w-3.5" aria-hidden />Meet before you book</p>
       <div className="mt-4 flex items-end justify-between border-t border-line pt-4">
-        <p className="text-sm"><span className="text-gray-500">from</span> <span className="text-xl font-semibold">{inr(p.starting_rate_inr)}</span></p>
+        <p className="text-sm"><span className="text-muted">from</span> <span className="text-xl font-semibold">{inr(p.starting_rate_inr)}</span></p>
         <span className="text-sm font-semibold text-brand">View profile →</span>
       </div>
     </Link>

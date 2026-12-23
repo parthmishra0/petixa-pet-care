@@ -105,10 +105,10 @@ export default function BookingWizard({
       <ol className="mb-8 flex items-center gap-2 text-sm font-semibold" aria-label="Progress">
         {steps.map((t, i) => (
           <li key={t} className="flex flex-1 items-center gap-2">
-            <span className={cx('grid h-7 w-7 shrink-0 place-items-center rounded-full text-xs', step > i + 1 ? 'bg-brand text-white' : step === i + 1 ? 'bg-brand text-white' : 'bg-gray-100 text-gray-500')}>
+            <span className={cx('grid h-7 w-7 shrink-0 place-items-center rounded-full text-xs', step > i + 1 ? 'bg-brand text-white' : step === i + 1 ? 'bg-brand text-white' : 'bg-sunken text-muted')}>
               {step > i + 1 ? <Check className="h-4 w-4" /> : i + 1}
             </span>
-            <span className={cx('hidden sm:inline', step === i + 1 ? 'text-ink' : 'text-gray-500')}>{t}</span>
+            <span className={cx('hidden sm:inline', step === i + 1 ? 'text-ink' : 'text-muted')}>{t}</span>
             {i < steps.length - 1 && <span className="h-px flex-1 bg-line" />}
           </li>
         ))}
@@ -128,7 +128,7 @@ export default function BookingWizard({
             </div>
           </div>
           {visible.length === 0 ? (
-            <p className="card p-6 text-sm text-gray-600">No services in this category yet.</p>
+            <p className="card p-6 text-sm text-muted">No services in this category yet.</p>
           ) : (
             <div className="grid gap-4 sm:grid-cols-2">
               {visible.map((s) => {
@@ -140,11 +140,11 @@ export default function BookingWizard({
                       <span className="grid h-10 w-10 place-items-center rounded-lg bg-surface text-ink"><I className="h-5 w-5" /></span>
                       <span className="text-right">
                         <span className="block text-lg font-semibold">{inr(s.base_price_inr)}</span>
-                        <span className="text-xs text-gray-500">{duration(s.duration_mins)}</span>
+                        <span className="text-xs text-muted">{duration(s.duration_mins)}</span>
                       </span>
                     </div>
                     <p className="mt-3 font-semibold">{s.title}</p>
-                    <p className="mt-1 line-clamp-3 text-sm text-gray-600">{s.description}</p>
+                    <p className="mt-1 line-clamp-3 text-sm text-muted">{s.description}</p>
                     {s.event_starts_at && <p className="mt-2 text-xs font-semibold text-brand">{when(s.event_starts_at)} · Venue: {s.city}</p>}
                   </button>
                 );
@@ -178,7 +178,7 @@ export default function BookingWizard({
             <legend className="px-1 text-sm font-medium">Your neighbourhood</legend>
             <button type="button" onClick={useMyLocation} disabled={gps === 'asking'} className="btn-outline btn-sm mb-3">{gps === 'asking' ? 'Finding your address…' : 'Use my current location'}</button>
             {gps === 'ok' && <p role="status" className="mb-3 inline-flex items-start gap-1.5 rounded-full border border-sage/25 bg-sage-soft px-3 py-1.5 text-xs font-medium text-sage"><Check className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden />Location detected: {detected}</p>}
-            {gps === 'fail' && <p role="alert" className="mb-3 text-xs text-slate-700">We could not detect your address. Please enter your PIN code below.</p>}
+            {gps === 'fail' && <p role="alert" className="mb-3 text-xs text-ink">We could not detect your address. Please enter your PIN code below.</p>}
             <div className="grid gap-4 sm:grid-cols-2">
               <div>
                 <label htmlFor="b-pin" className="label">PIN code</label>
@@ -194,14 +194,14 @@ export default function BookingWizard({
                 <datalist id="b-loc-list">{(lookup.data?.localities ?? []).map((l) => <option key={l} value={l} />)}</datalist>
               </div>
             </div>
-            <p className="mt-2 text-xs text-slate-500">{defaultArea.pincode ? 'Filled in from your saved location. You can change it for this booking.' : 'We match a trained partner near this PIN code.'}</p>
+            <p className="mt-2 text-xs text-muted">{defaultArea.pincode ? 'Filled in from your saved location. You can change it for this booking.' : 'We match a trained partner near this PIN code.'}</p>
           </fieldset>
           <div>
             <label htmlFor="addr" className="label">{isEvent ? 'Your address (for records)' : 'Address for the visit'}</label>
             <textarea id="addr" rows={3} value={address} onChange={(e) => setAddress(e.target.value)} className="input" placeholder="Flat, building, area, landmark, pincode" />
           </div>
           <div>
-            <label htmlFor="notes" className="label">Anything your partner should know? <span className="font-normal text-gray-500">(optional)</span></label>
+            <label htmlFor="notes" className="label">Anything your partner should know? <span className="font-normal text-muted">(optional)</span></label>
             <textarea id="notes" rows={2} value={notes} onChange={(e) => setNotes(e.target.value)} className="input" placeholder="Gate code, leash location, feeding instructions…" />
           </div>
         </div>
@@ -228,7 +228,7 @@ export default function BookingWizard({
               ...(notes ? [['Notes', notes]] : []),
             ].map(([k, v]) => (
               <div key={k} className="flex justify-between gap-6 px-5 py-3 text-sm">
-                <span className="text-gray-500">{k}</span>
+                <span className="text-muted">{k}</span>
                 <span className="text-right font-medium">{v}</span>
               </div>
             ))}
@@ -243,13 +243,13 @@ export default function BookingWizard({
               {([['upi_qr', 'UPI QR', 'Scan and pay'], ['razorpay', 'Card or UPI', 'Through Razorpay'], ['cash', 'Cash', 'Pay your partner']] as const).map(([m, t, d]) => (
                 <button key={m} type="button" onClick={() => setMethod(m)} aria-pressed={method === m} className={cx('card p-4 text-left', method === m ? 'border-brand bg-brand-soft' : 'hover:border-ink')}>
                   <span className="block font-semibold">{t}</span>
-                  <span className="text-xs text-gray-600">{d}</span>
+                  <span className="text-xs text-muted">{d}</span>
                 </button>
               ))}
             </div>
           </fieldset>
           <button className="btn-primary btn-lg w-full">Confirm booking</button>
-          <p className="text-center text-xs text-gray-500">You will pay on the next screen. Nothing is charged yet.</p>
+          <p className="text-center text-xs text-muted">You will pay on the next screen. Nothing is charged yet.</p>
         </form>
       )}
 
@@ -260,7 +260,7 @@ export default function BookingWizard({
         </div>
       )}
       {step === 3 && (
-        <button type="button" onClick={() => setStep(2)} className="mt-4 text-sm font-medium text-gray-600 underline">Edit details</button>
+        <button type="button" onClick={() => setStep(2)} className="mt-4 text-sm font-medium text-muted underline">Edit details</button>
       )}
     </div>
   );

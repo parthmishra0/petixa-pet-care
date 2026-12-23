@@ -13,13 +13,14 @@ export const slugify = (s: string) =>
 
 const CARD = 'id, slug, title, category, excerpt, cover_url, published_at, updated_at, content';
 
+/** Published posts with a future date stay hidden until that time, so posts can be scheduled. */
 export const listPosts = unstable_cache(
   async () => {
-    const { data, error } = await publicClient().from('blog_posts').select(CARD).eq('status', 'published').order('published_at', { ascending: false }).order('slug').limit(100);
+    const { data, error } = await publicClient().from('blog_posts').select(CARD).eq('status', 'published').lte('published_at', new Date().toISOString()).order('published_at', { ascending: false }).order('slug').limit(1000);
     if (error) throw error;
     return (data ?? []).map((p) => ({ ...p, minutes: readingMinutes(p.content), content: undefined })) as unknown as Array<Pick<Post, 'id' | 'slug' | 'title' | 'category' | 'excerpt' | 'cover_url' | 'published_at' | 'updated_at'> & { minutes: number }>;
   },
-  ['blog-list-v2'],
+  ['blog-list-v3'],
   { revalidate: 60, tags: ['blog'] },
 );
 
@@ -27,7 +28,7 @@ export type PostCard = Awaited<ReturnType<typeof listPosts>>[number];
 
 export const getPost = unstable_cache(
   async (slug: string) => {
-    const { data, error } = await publicClient().from('blog_posts').select('*').eq('slug', slug).eq('status', 'published').maybeSingle();
+    const { data, error } = await publicClient().from('blog_posts').select('*').eq('slug', slug).eq('status', 'published').lte('published_at', new Date().toISOString()).maybeSingle();
     if (error) throw error;
     return (data as Post | null) ?? null;
   },

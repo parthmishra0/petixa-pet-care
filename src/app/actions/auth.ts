@@ -1,5 +1,6 @@
 'use server';
 
+import { lookupPin } from '@/lib/pincode';
 import { redirect } from 'next/navigation';
 import { uploadPetPhoto, checkPetBasics, monthsSince } from '@/lib/petPhoto';
 import { getPartner } from '@/lib/jobs';
@@ -28,6 +29,11 @@ export async function login(formData: FormData) {
 }
 
 export async function signup(formData: FormData) {
+  // The form asks for the PIN code only. If the browser sent it before the city came back, look it up here.
+  if (!str(formData, 'city').trim()) {
+    const place = await lookupPin(str(formData, 'pincode').trim());
+    if (place.ok) { formData.set('city', place.city); formData.set('state', place.state); }
+  }
   const parsed = signupSchema.safeParse({
     full_name: str(formData, 'full_name'),
     email: str(formData, 'email'),

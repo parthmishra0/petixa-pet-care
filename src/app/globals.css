@@ -6,11 +6,11 @@
   --brand: 207 43 26;
   --brand-dark: 173 25 3;
   --brand-soft: 254 244 243;
-  --accent: 29 25 21;
-  --bg: 255 247 244;
-  --ink: 29 25 21;
-  --cream: 247 243 239;
-  --blush: 254 244 243;
+  --accent: 74 14 20;
+  --bg: 255 255 255;
+  --ink: 43 13 16;
+  --cream: 250 243 242;
+  --blush: 255 241 238;
   --sage: 42 111 104;
   --sage-soft: 237 246 245;
   --r-btn: 999px;
@@ -22,21 +22,26 @@
 
 html { scroll-behavior: smooth; overflow-x: clip; }
 body { @apply bg-page font-sans text-ink antialiased; overflow-x: clip; }
-h1, h2, h3, h4 { font-family: var(--font-head); letter-spacing: -0.02em; }
+/* Headings use the wide cut of the typeface. Utilities on the element still win. */
+@layer base {
+  h1, h2, h3, h4 { font-family: var(--font-head); font-weight: 700; letter-spacing: -0.015em; text-wrap: balance; }
+  h1, h2 { font-weight: 800; font-stretch: 116%; letter-spacing: -0.03em; }
+  h3 { font-stretch: 106%; }
+}
 svg.lucide { stroke-width: 1.75; }
-::selection { background: #FBDAD5; }
+::selection { background: #FFCFC8; }
 
 @layer components {
-  .btn { @apply inline-flex items-center justify-center gap-2 rounded-[var(--r-btn)] px-4 py-2.5 text-sm font-semibold transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50; }
-  .btn-primary { @apply btn bg-brand text-white shadow-[0_10px_24px_-12px_rgb(207,43,26,0.7)] hover:bg-brand-dark; }
-  .btn-outline { @apply btn border border-[#F3DCD7] bg-white text-ink shadow-[0_6px_18px_-12px_rgb(120,40,30,0.35)] hover:border-brand/40; }
+  .btn { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-[var(--r-btn)] px-5 py-2 text-base font-bold transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50; }
+  .btn-primary { @apply btn bg-brand text-white hover:bg-brand-dark; }
+  .btn-outline { @apply btn border-2 border-ink/20 bg-white text-ink hover:border-ink; }
   .btn-ghost { @apply btn text-ink hover:bg-sunken; }
-  .btn-sm { @apply px-3 py-1.5 text-xs; }
-  .btn-lg { @apply px-6 py-3 text-[15px]; }
-  .input { @apply w-full rounded-[var(--r-input)] border border-line-strong bg-white px-3 py-2.5 text-sm text-ink transition-colors duration-150 placeholder:text-gray-500 hover:border-ink/60 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand focus:ring-offset-2; }
-  .label { @apply mb-1.5 block text-sm font-medium text-ink; }
-  .eyebrow { @apply inline-flex w-fit items-center rounded-full bg-brand-soft px-3 py-1 text-[11px] font-bold uppercase tracking-[0.14em] text-brand; }
-  .card { @apply rounded-[var(--r-card)] border border-[#F6E6E2] bg-white shadow-[0_22px_50px_-28px_rgb(120,40,30,0.30)]; }
+  .btn-sm { @apply min-h-9 px-3.5 py-1 text-sm; }
+  .btn-lg { @apply min-h-[3.25rem] px-6 text-lg; }
+  .input { @apply w-full rounded-[var(--r-input)] border border-line-strong bg-white px-4 py-2.5 text-base text-ink transition-colors duration-150 placeholder:text-muted/80 hover:border-ink/60 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand focus:ring-offset-2; }
+  .label { @apply mb-1 block text-base font-semibold text-ink; }
+  .eyebrow { @apply block w-fit text-base font-bold text-brand; }
+  .card { @apply rounded-[var(--r-card)] border-2 border-line bg-white; }
   .badge { @apply inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold; }
   /* Service colours: walks teal, sitting blue, grooming plum, Aasra Ghar green. */
   .tone-walk { @apply bg-walk-soft text-walk; }
@@ -44,13 +49,13 @@ svg.lucide { stroke-width: 1.75; }
   .tone-groom { @apply bg-groom-soft text-groom; }
   .tone-aasra { @apply bg-aasra-soft text-aasra; }
   .tone-brand { @apply bg-brand-soft text-brand-dark; }
-  .chip { @apply inline-flex shrink-0 items-center gap-1.5 rounded-full border border-line-strong bg-white px-3.5 py-2 text-sm font-semibold text-ink shadow-[0_8px_20px_-14px_rgb(120,40,30,0.4)] transition-colors duration-150 hover:border-brand focus:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2; }
+  .chip { @apply inline-flex shrink-0 items-center gap-1.5 rounded-full border-2 border-line bg-white px-4 py-2 text-base font-semibold text-ink transition-colors duration-150 hover:border-brand focus:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2; }
   .th { @apply px-3 py-2 text-left text-xs font-medium uppercase tracking-wide text-gray-500; }
   .td { @apply px-3 py-3 text-sm align-top; }
-  .container-page { @apply mx-auto w-full max-w-6xl px-4 sm:px-6; }
-  .section { @apply py-16 md:py-24; }
-  /* Soft pastel band: a rounded blush panel that sits inside the page, like a card-style app screen. */
-  .soft-band { @apply relative isolate overflow-hidden rounded-[2.25rem] bg-[#FDEDEA]; }
+  .container-page { @apply mx-auto w-full max-w-[78rem] px-4 sm:px-6; }
+  .section { @apply py-12 md:py-28; }
+  /* Tinted band that sits inside the page. */
+  .soft-band { @apply relative isolate overflow-hidden rounded-[1.75rem] bg-[#FFF1EE]; }
 }
 
 /* Room for the phone tab bar, and lift the chat button above it. */
@@ -68,7 +73,7 @@ svg.lucide { stroke-width: 1.75; }
 
 /* Motion: all of it is switched off for visitors who ask for reduced motion. */
 @layer utilities {
-  .lift { @apply transition-all duration-300 hover:shadow-[0_26px_50px_-24px_rgb(120,40,30,0.40)] motion-safe:hover:-translate-y-1; }
+  .lift { @apply transition-colors duration-150 hover:border-ink; }
   .press { @apply transition-colors duration-150; }
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -120,9 +125,6 @@ svg.lucide { stroke-width: 1.75; }
   .paw-walk { opacity: .7; }
   .paw-pop, .paw-fly { display: none; }
 }
-
-/* Inside a pastel band, labels sit on white so they still read as badges. */
-.soft-band .eyebrow { background: #fff; }
 
 /* Inside the Petixa Android app (and home-screen installs) the site runs standalone: hide "Get the app" links there. */
 @media (display-mode: standalone) {

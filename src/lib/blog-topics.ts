@@ -1,5 +1,5 @@
 import type { ComponentType } from 'react';
-import { Bone, Building2, Cat, HeartHandshake, MapPin, PawPrint, Home as HomeIcon } from 'lucide-react';
+import { Apple, Bone, Building2, Cat, Dog, HeartHandshake, HeartPulse, MapPin, PawPrint, Smile, Home as HomeIcon } from 'lucide-react';
 import { slugify } from '@/lib/blog';
 
 export type Topic = {
@@ -24,6 +24,34 @@ export const TOPICS: Topic[] = [
     intro: 'Help a new kitten settle in, keep vaccines on track and make your flat safe for a curious cat.',
     Icon: Cat, tone: 'bg-groom-soft text-groom',
     order: ['bringing-kitten-home-first-week', 'kitten-vaccination-schedule-india', 'kitten-litter-training-guide', 'cat-proof-balcony-windows-india'],
+  },
+  {
+    category: 'Food & Treats', slug: 'food', heading: 'Food and treats', metaTitle: 'What Can Dogs and Cats Eat? Food Guides for India',
+    description: 'Which fruits, nuts and kitchen foods are safe for dogs and cats, how much to give, what to avoid, and how pet food brands in India compare.',
+    intro: 'Quick answers for the moment your pet is staring at your plate.',
+    Icon: Apple, tone: 'bg-walk-soft text-walk',
+    order: ['can-dogs-eat-chocolate', 'dog-food-brands-india-price', 'cat-food-price-india-how-to-choose'],
+  },
+  {
+    category: 'Pet Health', slug: 'health', heading: 'Health', metaTitle: 'Dog and Cat Health: Symptoms, Home Care and When to See a Vet',
+    description: 'Vomiting, loose motions, fever, skin trouble, pregnancy and rabies questions explained for pet parents in India, with clear signs that need a vet.',
+    intro: 'What the signs can mean, what you can safely do at home and when to go to the vet.',
+    Icon: HeartPulse, tone: 'bg-aasra-soft text-aasra',
+    order: ['paracetamol-for-dogs-safe', 'dog-scratch-no-blood-rabies-risk', 'dog-sterilisation-cost-india'],
+  },
+  {
+    category: 'Behaviour', slug: 'behaviour', heading: 'Behaviour', metaTitle: 'Why Does My Dog or Cat Do That? Behaviour Guides',
+    description: 'Why dogs lick, stare and follow you, why cats bite when petted, and how to stop barking, chewing and toilet accidents at home.',
+    intro: 'The odd, funny and annoying things pets do, and what they are telling you.',
+    Icon: Smile, tone: 'bg-groom-soft text-groom',
+    order: ['why-does-my-dog-follow-me-everywhere', 'why-does-my-cat-bite-me-for-no-reason'],
+  },
+  {
+    category: 'Breeds & Names', slug: 'breeds-names', heading: 'Breeds, prices and names', metaTitle: 'Dog and Cat Breeds in India: Prices, Care and Names',
+    description: 'Dog and cat prices in India, breed care and lifespan, Indian dog breeds, the rules on restricted breeds, and Indian names for pets.',
+    intro: 'Choosing a pet, working out the real cost and picking a name.',
+    Icon: Dog, tone: 'bg-brand-soft text-brand-dark',
+    order: ['dog-price-in-india-by-breed', 'cat-price-in-india-by-breed', 'indian-dog-breeds-list', 'banned-dog-breeds-india', 'indian-dog-names'],
   },
   {
     category: 'Pet Safety & Rescue', slug: 'pet-safety-rescue', heading: 'Safety and rescue', metaTitle: 'Pet Safety, First Aid, Society Rules and Rescue',
