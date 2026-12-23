@@ -60,7 +60,7 @@ export default async function CityPage({ params }: Params) {
   const ngoCity = [c.name, c.name.split(' ')[0]].find((x) => DIRECTORY_CITIES.includes(x));
   const near = CITIES.filter((x) => x.region === c.region && x.slug !== c.slug).slice(0, 6);
   const faqs = [
-    { q: `Is Petixa available in ${c.name}?`, a: `You can send a request from ${c.name} today. We are starting with Bengaluru and still building our partner team, so it depends on your neighbourhood, service and dates. We tell you what is possible before you book, and asking is free.` },
+    { q: `Is Petixa available in ${c.name}?`, a: `Petixa covers ${c.name}. Availability depends on your neighbourhood, service and dates. We tell you what is possible before you book, and asking is free.` },
     c.faq,
     { q: `How much does pet care cost in ${c.name}?`, a: 'It depends on the service, your area, the dates and what your pet needs. We confirm the full price with you before you book.' },
     { q: `Can I work with Petixa in ${c.name}?`, a: 'Yes, please apply. We need dog walkers, pet sitters, groomers, trainers and vets, and we train every partner before the first visit.' },
