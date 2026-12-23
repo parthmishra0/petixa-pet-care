@@ -757,7 +757,6 @@ body.bedtime .lrail{opacity:.55}
 html:not(.p3on) #petWrap svg:not(.hz) .all>:not(.suds),html:not(.p3on) #petWrap .gsh{transition:opacity .2s}
 .p3wait #petWrap svg:not(.hz) .all>:not(.suds),.p3wait #petWrap svg .gsh,.p3wait #badgeOv{opacity:0!important}
 .cv-row img{width:104%;margin:4% 0 0 2%}.cv-box .stage .say{top:2px;left:70%}
-.tray.tricks{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;border-radius:99px}.tray.tricks::-webkit-scrollbar{display:none}.tray.tricks .btn{flex:none}
 .fb-pet img{width:52px;height:52px}
 /* ===== touch feedback (Dec 23, second pass) ===== */
 .bit{position:fixed;left:0;top:0;z-index:70;pointer-events:none;will-change:transform}
@@ -775,6 +774,18 @@ html:not(.p3on) #petWrap svg:not(.hz) .all>:not(.suds),html:not(.p3on) #petWrap 
 @media (prefers-reduced-motion:reduce){.cv-air .dr,.cv-air .kt,.cv-go,.fzc.big img,.fz2 .fzc svg,.stars.bump{animation:none}}
 
 .cv-foot{position:relative;z-index:3}
+
+/* ===== tricks and food choices sit in the bottom bar, so the pet is never covered ===== */
+.dock{position:relative;z-index:6;flex:none;margin-top:-22px}.dock nav.acts{margin-top:0}
+.dock .tray{position:absolute;inset:0;left:0;right:0;bottom:0;transform:none;z-index:2;display:grid;gap:7px;align-content:center;padding:9px 10px max(9px,env(safe-area-inset-bottom));border-radius:26px 26px 0 0;box-shadow:none;background:var(--card);max-width:none}
+.dock .tray[hidden]{display:none}.dock:has(.tray:not([hidden])) nav.acts{visibility:hidden}
+.dock .tray.tricks{grid-template-columns:repeat(4,minmax(0,1fr))}.dock #feedTray{grid-template-columns:1fr 1fr auto}
+.dock .tray .btn,.dock .tray.tricks .btn{position:relative;width:100%;min-width:0;min-height:40px;padding:0 4px;font-size:14px;line-height:1.1;white-space:nowrap}
+.dock #feedTray .btn{min-height:54px;font-size:16px;padding:0 16px}
+.dock .tray .btn .n{position:absolute;right:2px;top:-5px;background:var(--red);color:#fff;border-radius:99px;padding:2px 5px;font-size:10.5px;opacity:1}
+.dock .tray .btn.on{background:var(--red);color:#fff}.dock .tray .btn.back{background:var(--ink);color:var(--card)}
+@media(max-width:370px){.dock .tray.tricks .btn{font-size:12.5px;padding:0 2px}}
+.app:has(#trickTray:not([hidden])) .wish,body:has(#trickTray:not([hidden])) .wish{display:none}
 </style>
 </head>
 <body>
@@ -6601,9 +6612,9 @@ function feed(){
  if(!tr.hidden){tr.hidden=true;return}
  const opts=pet.kind==='bigcat'?['meat']:pet.kind==='cat'?['biscuits','water']:['curd','biscuits'];
  if(opts.length===1)return serve(opts[0]);
- tr.innerHTML=opts.map(f=>`<button class="btn ${f===opts[0]?'red':'ghost'}" data-food="${f}">${FOOD_NAME[f]}</button>`).join('');tr.hidden=false;tr.querySelector('button').focus();say('What shall we eat?',1300);
+ tr.innerHTML=opts.map(f=>`<button class="btn ${f===opts[0]?'red':'ghost'}" data-food="${f}">${FOOD_NAME[f]}</button>`).join('')+'<button class="btn back" data-back>Back</button>';tr.hidden=false;tr.querySelector('button').focus();say('What shall we eat?',1300);
 }
-$('#feedTray').addEventListener('click',e=>{const b=e.target.closest('[data-food]');if(b)serve(b.dataset.food)});
+$('#feedTray').addEventListener('click',e=>{if(e.target.closest('[data-back]')){$('#feedTray').hidden=true;$('#feedBtn').focus({preventScroll:true});return}const b=e.target.closest('[data-food]');if(b)serve(b.dataset.food)});
 function serve(food){
  careDay('f');$('#feedTray').hidden=true;busy=true;ac();lastTouch=now();
  const s=sscale(),[x,y]=(realOn()?[(sp(200,415)[0]+(PET3D.cur.standPts().pawR[0]-200)*s*.9)-6*s,sp(200,415)[1]-14*s]:sp(200,415)),bw=120*s*.95,bh=70*s*.95;
@@ -7644,10 +7655,10 @@ function openTricks(){
  if(!tr.hidden){closeTricks();return}
  $('#feedTray').hidden=true;
  const d=today();
- tr.innerHTML=TRICKS.map(([k,n],i)=>`<button class="btn ${i===0?'red':'ghost'}" data-trick="${k}">${n}${d['t_'+k]?'':' <span class="n">+1</span>'}</button>`).join('');
+ tr.innerHTML=TRICKS.map(([k,n])=>`<button class="btn ghost" data-trick="${k}">${n}${d['t_'+k]?'':'<span class="n" aria-label="1 star">+1</span>'}</button>`).join('')+'<button class="btn back" data-back>Back</button>';
  tr.hidden=false;$('#trickBtn').setAttribute('aria-expanded','true');tr.querySelector('button').focus();say('Pick a trick!',1200);
 }
-function closeTricks(){$('#trickTray').hidden=true;$('#trickBtn').setAttribute('aria-expanded','false')}
+function closeTricks(){const tr=$('#trickTray'),f=tr.contains(document.activeElement);tr.hidden=true;if(f)$('#trickBtn').focus({preventScroll:true});$('#trickBtn').setAttribute('aria-expanded','false')}
 function svgOrigin(x,y){const s=P.svg,r=s.getBoundingClientRect(),st=stage.getBoundingClientRect(),[px,py]=sp(x,y);return(px+st.left-r.left)+'px '+(py+st.top-r.top)+'px'}
 function spinPet(ms=900){if(!P)return;{const E=window.PET3D&&PET3D.cur;if(E&&E.ready){E.spin(ms);return}}P.svg.style.transformOrigin=svgOrigin(200,300);P.svg.animate([{transform:'perspective(900px) rotateY(0deg)'},{transform:'perspective(900px) rotateY(360deg)'}],{duration:ms,easing:'cubic-bezier(.45,0,.2,1)'})}
 const SPEAK={dog:['Woof woof!','Bhow bhow!','Arf!'],cat:['Meow!','Mrrow?','Meeoww!'],bigcat:['Grrraah!','Rrrumble...']};
@@ -7661,13 +7672,14 @@ function doTrick(k){
  else if(k==='speak'){voice(0);voice(.32,true);expr(pet.kind==='bigcat'?'surprised':'laugh',1000);say(pick(SPEAK[pet.kind]||SPEAK.dog),1200);dur=1200}
  else if(k==='roll'){sv.style.transformOrigin=svgOrigin(200,300);sv.animate([{transform:'none'},{transform:'translateX(-7%) rotate(-180deg) scale(.92)',offset:.5},{transform:'rotate(-360deg)'}],{duration:1300,easing:'ease-in-out'});sfx('whoosh',{v:.3});setTimeout(()=>{expr('laugh',900)},1000);say('Roll over!',1300);dur=1350}
  else if(k==='dance'){sv.style.transformOrigin=svgOrigin(200,405);const kf=[];for(let i=0;i<=8;i++)kf.push({transform:`rotate(${i===0||i===8?0:(i%2?-9:9)}deg) translateY(${i%2?-3:0}%)`});sv.animate(kf,{duration:1800,easing:'ease-in-out'});sfx('beat',{v:.45});A.wagUntil=T+2000;if(pet.kind==='dog')A.pantUntil=T+1800;expr('happy',1900);setTimeout(()=>voice(0,true),900);say('Dance time!',1500);dur=1850}
- trickUntil=T+dur;fxText((TRICKS.find(t=>t[0]===k)||[0,''])[1]+'!');vib(15);
+ trickUntil=T+dur;{const b=$(`#trickTray [data-trick="${k}"]`);if(b){b.classList.add('on');setTimeout(()=>b.classList.remove('on'),dur)}}fxText((TRICKS.find(t=>t[0]===k)||[0,''])[1]+'!');vib(15);
  setTimeout(()=>{hearts(3);add('hap',3);const f=S.fun;f.tr[k]=(+f.tr[k]||0)+1;
   const d=today();if(!d['t_'+k]){d['t_'+k]=1;addStars(1);toast(STAR_SVG+' New trick today: +1 Kindness Star',1800);const b=$(`#trickTray [data-trick="${k}"] .n`);b&&b.remove()}
   funEv('trick')},dur-200);
 }
-$('#trickTray').addEventListener('click',e=>{const b=e.target.closest('[data-trick]');if(b)doTrick(b.dataset.trick)});
+$('#trickTray').addEventListener('click',e=>{if(e.target.closest('[data-back]')){closeTricks();return}const b=e.target.closest('[data-trick]');if(b)doTrick(b.dataset.trick)});
 $('#trickBtn').onclick=openTricks;
+{const n=$('nav.acts'),d=document.createElement('div');d.className='dock';n.before(d);d.append(n,$('#feedTray'),$('#trickTray'))}
 /* any other button in the red bar closes the tricks tray */
 $('nav.acts').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&b.id!=='trickBtn')closeTricks()},true);
 
@@ -8196,7 +8208,7 @@ const CV={id:'sheru',was:null,touched:false,night:false,mt:0,
   $('#cvRow').innerHTML=BREEDS_DATA.map(b=>`<button type="button" data-c="${b.id}" data-w="${b.id}" aria-label="${b.name}, ${esc(b.breed)}"><img src="${faceURL(b)}" alt=""></button>`).join('');
   if(DARE.n){$('#cover').classList.add('dare');const d=$('#cvDare');d.hidden=false;d.textContent=DARE.by+' scored '+DARE.n+'. Can you beat that?'}
   $('#cover').hidden=false;$('#cvBox').append(stage);this.fill();this.scene()},
- close(){clearTimeout(this.mt);clearTimeout(this.lt);const c=$('#cover');c.hidden=true;c.classList.remove('live');$('#app').insertBefore(stage,$('nav.acts'))},
+ close(){clearTimeout(this.mt);clearTimeout(this.lt);const c=$('#cover');c.hidden=true;c.classList.remove('live');$('#app').insertBefore(stage,$('.dock')||$('nav.acts'))},
  go(flappy){ac();const id=this.id,fresh=!S.starter;
   if(fresh){S.starter=BR[id].kind==='dog'?'sheru':'billu';if(!S.unl.includes(S.starter))S.unl.push(S.starter)}
   S.active=id;save();this.close();if(pet.id!==id)mountPet();

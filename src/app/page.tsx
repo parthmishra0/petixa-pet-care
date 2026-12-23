@@ -12,7 +12,7 @@ export async function generateMetadata() {
   return pageMeta({ title: general.seo_title.trim() || DEFAULT_SEO_TITLE, description: await defaultDescription(), path: '/', absoluteTitle: true });
 }
 
-/** Visitors see a sign-in page, like Facebook. Signed-in people see only the four service tiles; everything else lives in the side menu. */
+/** Visitors see the public care storefront. Signed-in pet parents keep their service tiles and account tools. */
 export default async function Landing({ searchParams }: { searchParams: Promise<{ error?: string; message?: string }> }) {
   const [{ general }, ld, session, sp] = await Promise.all([getSiteSettings(), businessLd(), getSessionProfile(), searchParams]);
   if (!session.user) {

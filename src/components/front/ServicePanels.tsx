@@ -1,31 +1,33 @@
-'use client';
 import Link from 'next/link';
-import { useState } from 'react';
+import { ArrowUpRight } from 'lucide-react';
 import Photo from '@/components/Photo';
 
 export type Panel = { slug: string; name: string; card: string; photo: string; photoAlt: string; href: string; solid: string; price: string | null };
 
-/** All services side by side. The one you point at, tab to or tap opens up. On phones they sit two by two. */
+/** All services are equally discoverable; no hover-only information or vertical text. */
 export default function ServicePanels({ panels }: { panels: Panel[] }) {
-  const [on, setOn] = useState(0);
   return (
-    <ul className="grid grid-cols-2 gap-3 lg:flex lg:h-[30rem] lg:gap-2.5">
-      {panels.map((p, i) => {
-        const open = on === i;
-        return (
-          <li key={p.slug} onPointerEnter={(e) => { if (e.pointerType === 'mouse') setOn(i); }} className={`min-w-0 transition-[flex-grow] duration-500 ease-[cubic-bezier(.2,.8,.2,1)] lg:basis-0 ${open ? 'lg:grow-[5.5]' : 'lg:grow'} ${i === 0 ? 'max-lg:col-span-2' : ''}`}>
-            <Link href={p.href} onFocus={() => setOn(i)} style={{ backgroundColor: p.solid }} className="relative flex h-full flex-col overflow-hidden rounded-3xl text-white focus:outline-none focus-visible:ring-4 focus-visible:ring-brand focus-visible:ring-offset-2 lg:block">
-              <span className={`relative block h-24 w-full shrink-0 transition-opacity sm:h-40 duration-500 lg:absolute lg:inset-x-0 lg:top-0 lg:h-[62%] ${open ? '' : 'lg:opacity-0'}`}><Photo src={p.photo} alt={p.photoAlt} sizes="(min-width: 1024px) 600px, 100vw" /></span>
-              <span className={`flex min-w-0 flex-1 flex-col p-4 sm:p-5 transition-opacity duration-300 lg:absolute lg:bottom-0 lg:left-0 lg:h-[38%] lg:w-[34rem] lg:justify-center lg:p-7 ${open ? 'lg:delay-150' : 'lg:opacity-0'}`}>
-                <span className="font-display text-xl font-extrabold leading-tight [font-stretch:108%] sm:text-2xl lg:text-4xl">{p.name}</span>
-                <span className="mt-1.5 text-lg leading-snug max-sm:hidden lg:max-w-[26rem]">{p.card}</span>
-                {p.price && <span className="mt-1 text-lg font-bold lg:mt-2 lg:text-2xl">{p.price}</span>}
+    <ul className="grid grid-cols-1 gap-4 min-[420px]:grid-cols-2 lg:grid-cols-3 xl:gap-6">
+      {panels.map(p => (
+        <li key={p.slug} className="min-w-0">
+          <Link href={p.href} className="group flex h-full flex-col overflow-hidden rounded-3xl border border-line bg-white transition-shadow hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2">
+            <span className="relative block aspect-[16/10] w-full overflow-hidden bg-sunken"><Photo src={p.photo} alt={p.photoAlt} sizes="(min-width: 1024px) 33vw, (min-width: 420px) 50vw, 100vw" /></span>
+            <span className="flex flex-1 flex-col gap-2 p-4 sm:p-5">
+              <span className="flex items-start justify-between gap-2">
+                <span className="font-display text-xl font-extrabold leading-tight sm:text-2xl">{p.name}</span>
+                <ArrowUpRight className="mt-0.5 h-5 w-5 shrink-0 text-brand transition-transform motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5" aria-hidden />
               </span>
-              <span aria-hidden className={`absolute bottom-7 left-1/2 hidden origin-left -rotate-90 whitespace-nowrap font-display text-2xl font-extrabold [font-stretch:112%] lg:block ${open ? 'opacity-0' : 'transition-opacity delay-200 duration-300'}`}>{p.name}</span>
-            </Link>
-          </li>
-        );
-      })}
+              <span className="text-base leading-snug text-muted">{p.card}</span>
+              <span className="mt-auto pt-2 text-base font-bold text-walk">{p.price ?? 'Price on request'}</span>
+            </span>
+          </Link>
+        </li>
+      ))}
+      <li className="rounded-3xl bg-walk-soft p-6 text-walk sm:col-span-1 flex flex-col justify-center">
+        <h3 className="text-2xl leading-tight">Not sure which service fits?</h3>
+        <p className="mt-2 leading-snug">Tell us about your pet. We’ll help you choose the right care.</p>
+        <Link href="/request-care" className="btn-primary mt-5 self-start">Ask our team <ArrowUpRight className="h-4 w-4" aria-hidden /></Link>
+      </li>
     </ul>
   );
 }

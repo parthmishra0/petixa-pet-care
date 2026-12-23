@@ -5,7 +5,7 @@ import { CITY_SLUGS } from '@/lib/city-slugs';
 const STAFF_HOME: Record<string, string> = { admin: '/admin', handler: '/partner', city_host: '/partner', pet_parent: '/dashboard' };
 const AUTH_PAGES = ['/login', '/signup', '/forgot-password'];
 /** Like Facebook: visitors see only these pages. Everything else opens after they sign in. */
-const PUBLIC = ['/', '/bengaluru', '/become-a-partner', '/cities', '/animal-ngos', ...CITY_SLUGS.map((c) => '/' + c), '/login', '/signup', '/forgot-password', '/reset-password', '/privacy', '/terms', '/delete-account', '/about', '/contact', '/how-it-works', '/blog', '/admin/login', '/game', '/app'];
+const PUBLIC = ['/', '/request-care', '/bengaluru', '/become-a-partner', '/cities', '/animal-ngos', ...CITY_SLUGS.map((c) => '/' + c), '/login', '/signup', '/forgot-password', '/reset-password', '/privacy', '/terms', '/delete-account', '/about', '/contact', '/how-it-works', '/blog', '/admin/login', '/game', '/app'];
 // The blog, the service, city and NGO pages and How Petixa works stay open so Google can list them. Aasra Ghar is open so people can read about fostering before they sign in; its forms and animal pages still need an account. The pet game at /game is open to guests too.
 const isPublic = (p: string) => PUBLIC.includes(p) || p === '/aasra-ghar' || p.startsWith('/auth/') || p.startsWith('/blog/') || p.startsWith('/bengaluru/') || p.startsWith('/animal-ngos/') || p.startsWith('/games/');
 
@@ -95,5 +95,5 @@ export async function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ['/((?!_next/static|_next/image|favicon.ico|sitemap.xml|robots.txt|api/|\\.well-known/|downloads/|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico|apk)$).*)'],
+  matcher: ['/((?!_next/static|_next/image|favicon.ico|sitemap.xml|robots.txt|api/|\\.well-known/|downloads/|google[0-9a-f]+\\.html$|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico|apk)$).*)'],
 };
