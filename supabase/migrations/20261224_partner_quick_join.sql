@@ -73,6 +73,6 @@ end $$;
 revoke all on function public.update_my_partner_details(jsonb) from public, anon;
 grant execute on function public.update_my_partner_details(jsonb) to authenticated;
 
--- The website reads photos with the rest of a partner's own row. Without this the whole read was refused, so the
+-- The website reads user_id and photos with the rest of a partner's own row. Without this the whole read was refused, so the
 -- site never recognised anyone as a partner. Row security still limits it to the partner's own row and admins.
-grant select (photos) on public.providers to authenticated;
+grant select (user_id, photos) on public.providers to authenticated;
