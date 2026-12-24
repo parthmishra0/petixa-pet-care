@@ -14,7 +14,7 @@ export default function HeroStage({ photo, photoAlt }: { photo: string; photoAlt
       <div className="mx-auto grid max-w-[90rem] lg:grid-cols-2">
         <div className="px-4 pb-8 pt-7 sm:px-6 sm:py-12 lg:py-20 lg:pl-[max(1.5rem,calc((min(100vw,90rem)-78rem)/2+1.5rem))] lg:pr-14">
           <h1 className="max-w-[15ch] text-[clamp(2.3rem,4.6vw,4rem)] leading-[1.03]">Find someone good to look after your pet</h1>
-          <p className="mt-4 max-w-[30rem] text-xl font-bold leading-snug sm:text-2xl sm:font-semibold">Dog walkers, sitters and groomers near your home. We check every one of them first.</p>
+          <p className="mt-4 max-w-[30rem] text-balance text-xl font-bold leading-snug sm:text-2xl sm:font-semibold">Dog walkers, sitters and groomers near your home. We check every one of them first.</p>
           <ul className="mt-7 grid max-w-[34rem] gap-3 sm:mt-9">
             {DOORS.map((d) => (
               <li key={d.href}>

@@ -18,7 +18,7 @@ export default function ServicePanels({ panels }: { panels: Panel[] }) {
         </li>
       ))}
       <li>
-        <Link href="/request-care" className="flex h-full min-h-40 flex-col justify-between gap-4 rounded-2xl bg-sunken p-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 sm:p-6">
+        <Link href="/request-care" className="flex h-full min-h-40 flex-col justify-center gap-2 rounded-2xl bg-sunken p-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 sm:p-6">
           <span className="text-lg font-bold leading-tight sm:text-xl">Not sure what you need?</span>
           <span className="font-bold text-brand underline underline-offset-4">Ask us</span>
         </Link>

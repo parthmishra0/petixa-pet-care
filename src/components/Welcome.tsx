@@ -17,6 +17,7 @@ import { fromPrice, getPrices } from '@/lib/prices';
 import { FOSTER_HOMES_SHOWN } from '@/lib/launch';
 import { SERVICE_PAGES, serviceHref } from '@/lib/service-pages';
 
+const HERO = { src: 'https://images.unsplash.com/photo-1522276498395-f4f68f7f8454?auto=format&fit=crop&w=1400&q=75', alt: 'A person hugging a happy brown dog outdoors' };
 const H2 = 'text-3xl leading-tight sm:text-4xl';
 
 const STEPS = [
@@ -40,7 +41,7 @@ export default async function Welcome({ error, message }: { error?: string; mess
   return (
     <>
       {(error || message) && <div className="container-page pt-3"><Flash error={error} message={message} /></div>}
-      <HeroStage photo={custom || panels[0].photo} photoAlt={custom ? 'A pet with a Petixa partner' : panels[0].photoAlt} />
+      <HeroStage photo={custom || HERO.src} photoAlt={custom ? 'A pet being looked after' : HERO.alt} />
 
       <section id="services" className="container-page scroll-mt-24 py-12 sm:py-20">
         <h2 className={H2}>What does your pet need?</h2>
