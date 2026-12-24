@@ -3,16 +3,17 @@ import Link from 'next/link';
 import { signup } from '@/app/actions/auth';
 import { Field, Flash } from '@/components/ui';
 import LocationFields from '@/components/LocationFields';
+import WorkWithPets from '@/components/WorkWithPets';
 import GoogleButton from '@/components/GoogleButton';
 
 export const metadata = { title: 'Create your account' };
 
 export default async function SignupPage({ searchParams }: { searchParams: Promise<{ error?: string; next?: string }> }) {
   const sp = await searchParams;
-  const partner = !!sp.next?.startsWith('/providers/apply');
   return (
-    <AuthShell title={partner ? 'Become a Petixa partner' : 'Create your account'} text={partner ? 'First, create your account. Your application opens next.' : 'Five quick details. You can add your pet and full address after this.'}>
+    <AuthShell title="Create your account" text="Five quick details. You can add your pet and full address after this.">
         <div>
+          <WorkWithPets className="mb-6" />
           <Flash error={sp.error} />
           <GoogleButton label="Sign up with Google" next={sp.next ?? ''} from={`/signup${sp.next ? `?next=${encodeURIComponent(sp.next)}` : ''}`} />
           <form action={signup} className="space-y-4">

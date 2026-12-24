@@ -105,7 +105,7 @@ export default async function Providers({ searchParams }: { searchParams: Promis
               <h2 className="text-lg font-semibold">Offer pet care in your neighbourhood?</h2>
               <p className="text-sm text-gray-300">Apply to be listed. Every partner is reviewed, interviewed and trained by Petixa.</p>
             </div>
-            <Link href="/providers/apply" className="btn bg-white text-ink hover:bg-gray-100">Apply as a partner</Link>
+            <Link href="/join" className="btn bg-white text-ink hover:bg-gray-100">Register as a partner</Link>
           </div>
         </div>
       </div>

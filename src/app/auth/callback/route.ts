@@ -12,8 +12,9 @@ export async function GET(request: NextRequest) {
     const { data, error } = await supabase.auth.exchangeCodeForSession(code);
     if (!error) {
       // A first sign-in with Google has no phone or address yet, so finish the profile first.
+      // People registering as a partner gave theirs at /join and are never asked for a pet.
       let to = next;
-      if (data.user && next !== '/reset-password' && !next.startsWith('/onboarding')) {
+      if (data.user && next !== '/reset-password' && !next.startsWith('/onboarding') && !next.startsWith('/join')) {
         const { data: profile } = await supabase.from('profiles').select('onboarded').eq('id', data.user.id).maybeSingle();
         if (profile && !profile.onboarded) to = `/onboarding${next !== '/dashboard' ? `?next=${encodeURIComponent(next)}` : ''}`;
       }
@@ -23,5 +24,5 @@ export async function GET(request: NextRequest) {
     }
   }
   const msg = oauthError ? 'Google sign-in did not finish. Please try again.' : 'That link has expired or was already used. Please sign in again.';
-  return NextResponse.redirect(`${origin}/login?error=${encodeURIComponent(msg)}`);
+  return NextResponse.redirect(`${origin}/login?error=${encodeURIComponent(msg)}${next.startsWith('/join') ? `&next=${encodeURIComponent(next)}` : ''}`);
 }

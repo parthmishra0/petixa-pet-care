@@ -62,6 +62,7 @@ export function sampleJobs(): JobCard[] {
 
 /** A signed-in user counts as a partner when they have a partner profile. */
 export async function getPartner(supabase: { from: (t: string) => any }, uid: string) { // eslint-disable-line @typescript-eslint/no-explicit-any
-  const { data } = await supabase.from('providers').select('id, full_name, status, provider_type, slug, starting_rate_inr, photos').eq('user_id', uid).maybeSingle();
-  return (data ?? null) as { id: string; full_name: string; status: string; provider_type: string; slug: string | null; starting_rate_inr: number | null; photos: string[] | null } | null;
+  const { data } = await supabase.from('providers').select('id, full_name, status, provider_type, slug, starting_rate_inr, photos, area, city, bio, experience_years, pet_types, available_days').eq('user_id', uid).maybeSingle();
+  return (data ?? null) as { id: string; full_name: string; status: string; provider_type: string; slug: string | null; starting_rate_inr: number | null; photos: string[] | null;
+    area: string; city: string; bio: string | null; experience_years: number; pet_types: string; available_days: string[] } | null;
 }
