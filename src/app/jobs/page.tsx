@@ -68,7 +68,7 @@ export default async function JobsPage({ searchParams }: { searchParams: Promise
             <h2 className="mt-4 text-xl font-semibold">This is the partner app</h2>
             <p className="mt-1 text-muted">Sitters, walkers and vets get job requests here once Petixa approves their profile.</p>
             <div className="mt-5 flex flex-col gap-2 sm:flex-row">
-              <Link href="/providers/apply" className="btn-primary">Apply as a partner</Link>
+              <Link href="/join" className="btn-primary">Register as a partner</Link>
               <Link href="/jobs?demo=1" className="btn-outline">See how it works</Link>
             </div>
           </div>

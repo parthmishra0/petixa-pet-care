@@ -4,6 +4,8 @@ import { lookupPin } from '@/lib/pincode';
 import { redirect } from 'next/navigation';
 import { uploadPetPhoto, checkPetBasics, monthsSince } from '@/lib/petPhoto';
 import { getPartner } from '@/lib/jobs';
+import { hasWaitingDraft } from '@/lib/join';
+import { finishJoin } from '@/lib/join-save';
 import { revalidatePath } from 'next/cache';
 import { createClient } from '@/lib/supabase/server';
 import { loginSchema, signupSchema, emailSchema, resetSchema, onboardingSchema, petSchema, firstError } from '@/lib/schemas';
@@ -24,6 +26,8 @@ export async function login(formData: FormData) {
   if (error || !data.user) fail(back, error?.message === 'Email not confirmed' ? 'Please confirm your email first. Check your inbox for the link.' : 'Incorrect email or password');
   const { data: profile } = await supabase.from('profiles').select('role, onboarded').eq('id', data!.user!.id).maybeSingle();
   await flagLocationSync();
+  // Registered as a partner by email, then opened the email link on another phone: finish that instead.
+  if (next.startsWith('/join') || (await hasWaitingDraft(supabase, data!.user!))) redirect(await finishJoin());
   if (profile && !profile.onboarded) redirect(`/onboarding${next ? `?next=${encodeURIComponent(next)}` : ''}`);
   redirect(next || homeFor(profile?.role ?? 'pet_parent'));
 }
@@ -133,7 +137,6 @@ export async function completeOnboarding(formData: FormData) {
   const nq = next ? `?next=${encodeURIComponent(next)}` : '';
   if (!parsed.success) fail(`/onboarding${nq}`, firstError(parsed.error));
   if (!/^[1-9][0-9]{5}$/.test(str(formData, 'pincode').trim())) fail(`/onboarding${nq}`, 'Enter a valid 6-digit PIN code');
-  const wantsHandler = formData.get('wants_handler') === 'on';
   const isPartner = !!(await getPartner(supabase, user!.id));
 
   // Every pet parent adds their pet at sign-up: name, type, birth date, a mark to identify them and a photo.
@@ -174,7 +177,7 @@ export async function completeOnboarding(formData: FormData) {
 
   const { error } = await supabase
     .from('profiles')
-    .update({ phone: parsed.data!.phone, city: parsed.data!.city, onboarded: true, wants_handler: wantsHandler })
+    .update({ phone: parsed.data!.phone, city: parsed.data!.city, onboarded: true })
     .eq('id', user!.id);
   if (error) fail(`/onboarding${nq}`, 'Could not save your details. Please try again.');
   await saveLocationFromForm(supabase, formData);
@@ -189,7 +192,7 @@ export async function completeOnboarding(formData: FormData) {
   revalidatePath('/', 'layout');
   if (next) redirect(next);
   if (isPartner) redirect('/jobs');
-  redirect(wantsHandler && profile?.role === 'pet_parent' ? '/dashboard?message=Thanks. Our team will contact you about partner training.' : '/dashboard');
+  redirect('/dashboard');
 }
 
 export async function adminLogin(formData: FormData) {

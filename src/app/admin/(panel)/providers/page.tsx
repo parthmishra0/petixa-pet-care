@@ -59,7 +59,7 @@ export default async function AdminProviders({ searchParams }: { searchParams: P
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div>
                 <p className="text-lg font-semibold">{p.full_name} <span className="text-base font-normal text-gray-500">· {TYPE_META[p.provider_type as ProviderType]?.label}</span></p>
-                <p className="text-sm text-gray-600">{p.area}, {p.city}{p.state ? `, ${p.state}` : ''}{p.pincode ? ` ${p.pincode}` : ''} · {p.experience_years} yrs · {PET_LABEL[(p.pet_types ?? 'both') as PetTypes]} · from {inr(p.starting_rate_inr)}</p>
+                <p className="text-sm text-gray-600">{p.area}, {p.city}{p.state ? `, ${p.state}` : ''}{p.pincode ? ` ${p.pincode}` : ''} · {p.experience_years} yrs · {PET_LABEL[(p.pet_types ?? 'both') as PetTypes]} · {p.starting_rate_inr ? `from ${inr(p.starting_rate_inr)}` : 'price not added yet'}</p>
                 <p className="text-sm text-gray-600">{p.phone} · {p.email} · applied {fmtDateTime(p.created_at)}</p>
                 <p className="text-sm text-gray-600">Location: {p.location_updated_at ? `${p.location_source === 'gps' ? 'GPS' : 'PIN code'} updated ${fmtDateTime(p.location_updated_at)}` : 'not captured yet'}{mapsLink(p.latitude, p.longitude) && <> · <a href={mapsLink(p.latitude, p.longitude)} target="_blank" rel="noopener noreferrer" className="font-medium text-brand underline">Open on Google Maps</a> <span className="text-xs text-gray-500">(admin only)</span></>}</p>
                 <p className="mt-1 text-sm text-gray-600">Available: {(p.available_days ?? []).map((d: string) => DAY_LABEL[d]).join(', ') || '-'}</p>
@@ -87,7 +87,17 @@ export default async function AdminProviders({ searchParams }: { searchParams: P
                   {p.reference_note && <div><dt className="font-medium">References or work proof</dt><dd className="whitespace-pre-line text-gray-700">{p.reference_note}</dd></div>}
                 </dl>
               </details>
-            ) : <p className="mt-3 text-xs text-gray-500">Applied before the screening questions were added.</p>}
+            ) : (
+              <div className="mt-4 rounded-[var(--r-input)] border border-line bg-surface p-4 text-sm">
+                <p className="font-semibold">Registered with the short form. Ask these in the interview:</p>
+                <ul className="mt-2 list-disc space-y-1 pl-5 text-gray-700">
+                  <li>What would you do if a dog slips its collar or turns aggressive on a walk?</li>
+                  <li>What would you do if a pet vomits, gets hurt or will not eat?</li>
+                  <li>Which emergency vet is nearest to you, and who covers if you cannot come?</li>
+                </ul>
+                {p.agrees_id_check && <p className="mt-2 text-gray-700">Agreed when registering: 18 or older, ID check, interview and training, dogs on a leash, photo updates.</p>}
+              </div>
+            )}
 
             <form action={setProviderStatus} className="mt-4 space-y-3 border-t border-line pt-4">
               <input type="hidden" name="provider_id" value={p.id} />
