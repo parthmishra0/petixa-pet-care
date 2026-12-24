@@ -2,7 +2,7 @@ import { z } from 'zod';
 
 
 export const pincode = z.string().trim().regex(/^[1-9][0-9]{5}$/, 'Enter a valid 6-digit PIN code');
-const cityName = z.string().trim().min(2, 'Enter your city or town').max(60);
+export const cityName = z.string().trim().min(2, 'Enter your city or town').max(60);
 const stateName = z.string().trim().max(60).optional().or(z.literal(''));
 
 export const phone = z
@@ -89,40 +89,14 @@ export function firstError(err: z.ZodError) {
 export const PROVIDER_TYPES = ['pet_sitter', 'dog_walker', 'groomer', 'vet'] as const;
 export const DAYS = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'] as const;
 
-export const providerSchema = z.object({
-  full_name: z.string().trim().min(2, 'Enter your full name').max(80),
-  provider_type: z.enum(PROVIDER_TYPES, { errorMap: () => ({ message: 'Choose what you offer' }) }),
-  pincode,
-  state: stateName,
-  city: cityName,
+/** What a partner adds after registering, before Petixa can approve them. */
+export const partnerDetailsSchema = z.object({
   area: z.string().trim().min(2, 'Enter your area or neighbourhood').max(80),
-  headline: z.string().trim().max(120, 'Keep the headline under 120 characters').optional(),
-  bio: z.string().trim().min(20, 'Tell us a little more about yourself (at least 20 characters)').max(1500),
+  bio: z.string().trim().min(20, 'Write one or two lines about yourself (at least 20 letters)').max(1500),
   experience_years: z.coerce.number({ invalid_type_error: 'Enter your years of experience' }).int().min(0).max(60),
-  starting_rate_inr: z.coerce.number({ invalid_type_error: 'Enter your starting rate' }).int().min(50, 'Rate must be at least ₹50').max(100000),
-  phone,
-  email: z.string().trim().email('Enter a valid email'),
+  starting_rate_inr: z.coerce.number({ invalid_type_error: 'Enter your price' }).int().min(50, 'Your price must be at least ₹50').max(100000),
   pet_types: z.enum(['dogs', 'cats', 'both'], { errorMap: () => ({ message: 'Choose which pets you look after' }) }),
-  experience_with: z.array(z.enum(['reactive', 'pullers', 'young', 'senior'])).default([]),
-  scenario_leash: z.string().trim().min(40, 'Describe your steps for a slipped collar or an aggressive reaction (at least 40 characters)').max(1500),
-  scenario_sick: z.string().trim().min(40, 'Describe what you would do if a pet is sick, injured or refuses food (at least 40 characters)').max(1500),
-  agrees_id_check: z.literal(true, { errorMap: () => ({ message: 'You must agree to government ID verification' }) }),
-  emergency_vet: z.string().trim().min(3, 'Name the nearest emergency vet you know').max(200),
-  backup_plan: z.string().trim().min(10, 'Tell us your backup plan if you are unavailable').max(500),
-  agrees_no_offleash: z.literal(true, { errorMap: () => ({ message: 'You must agree to never walk dogs off-leash in public' }) }),
-  agrees_updates: z.literal(true, { errorMap: () => ({ message: 'You must agree to send regular photo or video updates' }) }),
-  agrees_training: z.literal(true, { errorMap: () => ({ message: 'You must confirm you understand the interview and mandatory training steps' }) }),
-  reference_note: z.string().trim().max(600).optional(),
-  available_days: z.array(z.enum(DAYS)).min(1, 'Choose at least one day you are available'),
-  services: z
-    .array(
-      z.object({
-        title: z.string().trim().min(2, 'Name each service').max(80),
-        price_inr: z.coerce.number({ invalid_type_error: 'Enter a price for each service' }).int().min(50).max(100000),
-        unit: z.string().trim().max(30),
-      }),
-    )
-    .max(5),
+  available_days: z.array(z.enum(DAYS)).min(1, 'Choose at least one day'),
 });
 
 export const inquirySchema = z.object({

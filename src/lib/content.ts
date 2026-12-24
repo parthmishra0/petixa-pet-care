@@ -38,7 +38,7 @@ export const SECTIONS: SectionDef[] = [
     defaults: {
       eyebrow: 'Pet care service in your neighbourhood', headline: 'Reliable pet care by people we', highlight: 'actually interview.',
       subheadline: 'Pet sitting, dog walking and on-call vets from partners in your neighbourhood, who pass a written application, ID verification and a 1-on-1 interview. You get photo updates on every visit.',
-      image_url: '', cta_primary_text: 'Find care partners near your home', cta_primary_href: '/providers', cta_secondary_text: 'Apply as partner', cta_secondary_href: '/providers/apply',
+      image_url: '', cta_primary_text: 'Find care partners near your home', cta_primary_href: '/providers', cta_secondary_text: 'Apply as partner', cta_secondary_href: '/join',
       cta_tertiary_text: '', cta_tertiary_href: '',
     },
   },

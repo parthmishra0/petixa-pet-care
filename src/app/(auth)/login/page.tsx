@@ -8,9 +8,9 @@ export const metadata = { title: 'Sign in' };
 
 export default async function LoginPage({ searchParams }: { searchParams: Promise<{ error?: string; message?: string; next?: string }> }) {
   const sp = await searchParams;
-  const partner = !!sp.next?.startsWith('/providers/apply');
+  const partner = !!sp.next?.startsWith('/join');
   return (
-    <AuthShell title={partner ? 'Continue your application' : 'Welcome back'} text={partner ? 'Sign in to apply as a Petixa partner.' : 'Sign in to manage your pets, bookings and updates.'}>
+    <AuthShell title={partner ? 'Finish registering' : 'Welcome back'} text={partner ? 'Sign in and your registration is saved.' : 'Sign in to manage your pets, bookings and updates.'}>
         <div>
           <Flash error={sp.error} message={sp.message} />
           <GoogleButton next={sp.next ?? ''} from={`/login${sp.next ? `?next=${encodeURIComponent(sp.next)}` : ''}`} />
@@ -33,7 +33,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
           </form>
         </div>
         <p className="mt-5 text-center text-muted">
-          New to Petixa? <Link href={`/signup${sp.next ? `?next=${encodeURIComponent(sp.next)}` : ''}`} className="font-semibold text-brand hover:underline">Create an account</Link>
+          {partner ? 'No account yet?' : 'New to Petixa?'} <Link href={partner ? '/join' : `/signup${sp.next ? `?next=${encodeURIComponent(sp.next)}` : ''}`} className="font-semibold text-brand hover:underline">{partner ? 'Register here' : 'Create an account'}</Link>
         </p>
     </AuthShell>
   );
