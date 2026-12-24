@@ -50,7 +50,7 @@ export default async function BecomeAPartner() {
   return (
     <>
       <JsonLd data={{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: FAQS.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }} />
-      <PageHero title="Get paid to care for pets near your home" color="#0060A6" photo={PHOTO} photoAlt="A smiling woman holding a small brown dog"
+      <PageHero title="Get paid to care for pets near your home" photo={PHOTO} photoAlt="A smiling woman holding a small brown dog"
         text="Petixa is looking for dog walkers, pet sitters, groomers, trainers and vets in Bengaluru. You choose your hours and your area. We train you before your first visit."
         crumbs={[{ name: 'Home', href: '/' }, { name: 'Become a partner', href: '/become-a-partner' }]}>{buttons(true)}</PageHero>
       <div className="container-page">

@@ -10,7 +10,7 @@ import Calculator from '@/components/Calculator';
 import { getSection } from '@/lib/content';
 import type { PublicStats } from '@/lib/stats';
 
-const H2 = 'text-4xl leading-none sm:text-6xl';
+const H2 = 'text-3xl leading-tight sm:text-5xl';
 
 export function SectionHead({ title, text }: { title: string; text?: string }) {
   return (
@@ -125,12 +125,12 @@ export function Impact({ stats }: { stats: PublicStats }) {
   ].filter((t) => t.v > 0);
   if (!tiles.length) return null;
   return (
-    <section className="bg-sit text-white">
-      <dl className="container-page flex flex-wrap gap-x-20 gap-y-10 py-12 md:py-20">
+    <section className="container-page">
+      <dl className="flex flex-wrap gap-x-20 gap-y-8 border-y border-line py-8">
         {tiles.map((t) => (
           <div key={t.l} className="flex flex-col-reverse">
-            <dt className="mt-2 text-2xl font-bold">{t.l}</dt>
-            <dd className="font-display text-8xl font-extrabold leading-none [font-stretch:118%] sm:text-9xl">{t.v}</dd>
+            <dt className="mt-1 text-lg font-bold">{t.l}</dt>
+            <dd className="font-display text-5xl font-extrabold leading-none text-brand">{t.v}</dd>
           </div>
         ))}
       </dl>
@@ -189,7 +189,7 @@ export async function MeetGreet({ variant = 'full' }: { variant?: 'full' | 'comp
           <ol className="grid gap-x-8 gap-y-10 sm:grid-cols-2">
             {list.map((it, i) => (
               <li key={i}>
-                <span className="font-display text-7xl font-extrabold leading-[.85] text-logo [font-stretch:120%]" aria-hidden>{i + 1}</span>
+                <span className="font-display text-5xl font-extrabold leading-none text-brand" aria-hidden>{i + 1}</span>
                 <h3 className="mt-4 text-2xl leading-tight">{it.title}</h3>
                 <p className="mt-2 text-lg leading-snug text-muted">{it.text}</p>
               </li>

@@ -8,7 +8,6 @@ import { pageMeta } from '@/lib/seo';
 import { MatcherSection, ProvidersTeaser, Services, Rescues, Testimonials, Faq, Cta } from '@/components/sections';
 import HomeTabs from '@/components/HomeTabs';
 import PageHero from '@/components/PageHero';
-import LogoArt from '@/components/LogoArt';
 import { BOOKINGS_OPEN } from '@/lib/launch';
 
 export function generateMetadata() {
@@ -54,8 +53,7 @@ export default async function HowItWorks() {
     .filter((p) => p.has).map(({ has, ...p }) => p);
   return (
     <>
-      <PageHero title="How Petixa works" color="#CF2B1A" text="Our services, how we check every partner, and answers to the questions pet parents ask most."
-        aside={<LogoArt tile className="mx-auto hidden w-64 lg:block" />} />
+      <PageHero title="How Petixa works" text="Our services, how we check every partner, and answers to the questions pet parents ask most." />
       <HomeTabs panels={panels} />
     </>
   );

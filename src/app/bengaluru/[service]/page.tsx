@@ -13,7 +13,6 @@ import { BOOKINGS_OPEN } from '@/lib/launch';
 import { pageMeta } from '@/lib/seo';
 import { SERVICE_PAGES, serviceHref, servicePage } from '@/lib/service-pages';
 import { getSiteSettings, SITE_URL, whatsappLink } from '@/lib/theme';
-import { SOLID } from '@/lib/tones';
 
 type Params = { params: Promise<{ service: string }> };
 
@@ -41,10 +40,11 @@ export default async function ServiceInBengaluru({ params }: Params) {
   const guides = s.guides.map((g) => posts.find((p) => p.slug === g)).filter((p) => !!p).slice(0, 3);
   const careRequest = '/request-care?service=' + encodeURIComponent(s.slug) + '&city=Bengaluru';
   const request = BOOKINGS_OPEN && s.requestHref ? s.requestHref : careRequest;
-  const buttons = (light = false) => (
+  const buttons = (
+    
     <div className="mt-7 flex flex-wrap gap-3">
-      <Link href={request} prefetch={false} className={light ? 'btn btn-lg bg-white text-ink hover:bg-white/90 focus-visible:ring-white' : 'btn-primary btn-lg'}>Request care</Link>
-      <a href={ask} {...(wa ? { target: '_blank', rel: 'noopener noreferrer' } : {})} className={light ? 'btn btn-lg border-2 border-white/70 text-white hover:bg-white/15 focus-visible:ring-white' : 'btn-outline btn-lg'}><WhatsAppIcon className="h-5 w-5" />Ask on WhatsApp</a>
+      <Link href={request} prefetch={false} className="btn-primary btn-lg">Request care</Link>
+      <a href={ask} {...(wa ? { target: '_blank', rel: 'noopener noreferrer' } : {})} className="btn-outline btn-lg"><WhatsAppIcon className="h-5 w-5" />Ask on WhatsApp</a>
     </div>
   );
   return (
@@ -55,11 +55,11 @@ export default async function ServiceInBengaluru({ params }: Params) {
         provider: { '@type': 'LocalBusiness', '@id': `${SITE_URL}/#business`, name: general.site_name, url: SITE_URL },
       }} />
       <JsonLd data={{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: s.faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }} />
-      <PageHero title={s.h1} text={s.intro} color={SOLID[s.slug]} photo={s.photo} photoAlt={s.photoAlt}
-        crumbs={[{ name: 'Home', href: '/' }, { name: 'Bengaluru', href: '/bengaluru' }, { name: s.name, href: serviceHref(s.slug) }]}><p className="mt-4 text-lg font-bold">{fromPrice(prices) ?? 'Price on request'} · Confirmed before booking</p>{buttons(true)}<p className="mt-3 text-sm">Free to ask. Sign in to send your request.</p></PageHero>
+      <PageHero title={s.h1} text={s.intro} photo={s.photo} photoAlt={s.photoAlt}
+        crumbs={[{ name: 'Home', href: '/' }, { name: 'Bengaluru', href: '/bengaluru' }, { name: s.name, href: serviceHref(s.slug) }]}><p className="mt-4 text-lg font-bold">{fromPrice(prices) ?? 'Price on request'} · Confirmed before booking</p>{buttons}<p className="mt-3 text-sm">Free to ask. Sign in to send your request.</p></PageHero>
       <div className="container-page">
       <div className="mt-14 grid gap-5 md:grid-cols-2">
-        <section className={`${s.tone} rounded-3xl p-6 sm:p-8`}>
+        <section className={`bg-sunken rounded-3xl p-6 sm:p-8`}>
           <h2 className="text-2xl font-bold">{s.includedTitle}</h2>
           <ul className="mt-4 space-y-3">{s.included.map((i) => <li key={i} className="flex gap-3 leading-relaxed"><Check className="mt-1 h-4 w-4 shrink-0" aria-hidden />{i}</li>)}</ul>
         </section>
@@ -74,9 +74,9 @@ export default async function ServiceInBengaluru({ params }: Params) {
           <h2 className="text-3xl font-bold tracking-tight">What it costs</h2>
           <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {prices.map((p) => (
-              <li key={p.title} style={{ backgroundColor: SOLID[s.slug] }} className="rounded-3xl p-6 text-white">
-                <p className="font-display text-5xl font-extrabold leading-none [font-stretch:112%]">₹{p.price.toLocaleString('en-IN')}</p>
-                <p className="mt-3 text-xl font-bold leading-snug">{p.title}</p>
+              <li key={p.title} className="rounded-3xl border-2 border-line p-6">
+                <p className="font-display text-4xl font-extrabold leading-none text-brand">₹{p.price.toLocaleString('en-IN')}</p>
+                <p className="mt-2 text-lg font-bold leading-snug">{p.title}</p>
               </li>
             ))}
           </ul>
@@ -110,7 +110,7 @@ export default async function ServiceInBengaluru({ params }: Params) {
       <section className="mt-14 rounded-[2rem] bg-brand-soft p-6 sm:p-10">
         <h2 className="text-3xl font-bold tracking-tight">Tell us about your pet</h2>
         <p className="mt-2 max-w-xl leading-relaxed">Send your area and dates. We reply with what is possible, and you decide.</p>
-        {buttons()}
+        {buttons}
       </section>
 
       {guides.length > 0 && (

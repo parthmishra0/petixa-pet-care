@@ -57,13 +57,13 @@ export const SECTIONS: SectionDef[] = [
     fields: [t('eyebrow', 'Small label'), t('title', 'Title'), ta('text', 'Text under the title')],
     list: { label: 'Vetting step', max: 4, fields: [t('title', 'Step title'), ta('text', 'Step description')] },
     defaults: {
-      eyebrow: 'How we vet', title: 'Four steps before a partner meets your pet',
+      eyebrow: 'How we vet', title: 'Four checks before anyone meets your pet',
       text: 'Petixa is not an open marketplace. Every partner is reviewed, interviewed and trained by us before a profile goes live.',
       items: [
-        { title: 'Detailed screening application', text: 'Scenario questions on leash safety and emergencies, plus written safety commitments.' },
-        { title: 'Manual team review', text: 'The Petixa team reads every form and verifies government ID before anyone moves forward.' },
-        { title: '1-on-1 screening interview', text: 'Every shortlisted partner is interviewed by a Petixa coordinator.' },
-        { title: 'Mandatory Petixa partner training', text: 'Safe handling, leash control, pet behaviour and emergency response, before the profile goes live.' },
+        { title: 'They answer our safety questions', text: 'Scenario questions on leash safety and emergencies, plus written safety commitments.' },
+        { title: 'We check their government ID', text: 'The Petixa team reads every form and verifies government ID before anyone moves forward.' },
+        { title: 'We interview them one to one', text: 'Every shortlisted partner is interviewed by a Petixa coordinator.' },
+        { title: 'We train them before the first visit', text: 'Safe handling, leash control, pet behaviour and emergency response, before the profile goes live.' },
       ],
     },
   },

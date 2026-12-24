@@ -32,7 +32,7 @@ export function Eyebrow({ children, light = false }: { children: React.ReactNode
   return children ? <p className={`eyebrow ${light ? '!bg-white/10 !text-white/85' : ''}`}>{children}</p> : null;
 }
 
-const H2 = 'text-4xl leading-none sm:text-6xl';
+const H2 = 'text-3xl leading-tight sm:text-5xl';
 
 function Buttons({ c, light = false, center = false }: { c: C; light?: boolean; center?: boolean }) {
   return (
@@ -255,32 +255,32 @@ export function Rescues({ c, rescues }: { c: C; rescues: Row[] }) {
     ['The animal goes back, or stays', 'It returns to the NGO when ready. If you get attached, you can adopt.'],
   ];
   return (
-    <section className="bg-aasra text-white">
+    <section className="bg-sunken">
       <div className="container-page section grid gap-14 md:grid-cols-2 md:gap-16">
         <div>
-          <h2 className="text-4xl leading-none sm:text-6xl">{s(c, 'title')}</h2>
+          <h2 className="text-3xl leading-tight sm:text-5xl">{s(c, 'title')}</h2>
           <p className="mt-5 text-xl leading-relaxed">{s(c, 'subtitle')}</p>
           <ol className="mt-10 space-y-7">
             {steps.map(([t, d], i) => (
               <li key={t} className="grid grid-cols-[3.5rem_1fr] gap-3">
-                <span className="font-display text-6xl font-extrabold leading-[.85] [font-stretch:120%]" aria-hidden>{i + 1}</span>
+                <span className="font-display text-5xl font-extrabold leading-none text-brand" aria-hidden>{i + 1}</span>
                 <div><p className="text-2xl font-bold leading-tight">{t}</p><p className="mt-1 text-lg leading-snug">{d}</p></div>
               </li>
             ))}
           </ol>
           <div className="mt-8 flex flex-wrap gap-3">
-            <Link href="/aasra-ghar" className="btn btn-lg bg-white text-aasra hover:bg-white/90 focus-visible:ring-white">See how fostering works</Link>
+            <Link href="/aasra-ghar" className="btn-primary btn-lg">See how fostering works</Link>
           </div>
         </div>
         <div>
           <h3 className="text-2xl">Waiting for a safe place</h3>
           {rescues.length === 0 ? (
-            <p className="mt-4 border-y border-white/10 py-8 text-lg leading-relaxed">No animals are listed right now. Partner NGOs can reach us any time through the Aasra Ghar page.</p>
+            <p className="mt-4 border-y border-line py-8 text-lg leading-relaxed">No animals are listed right now. Partner NGOs can reach us any time through the Aasra Ghar page.</p>
           ) : (
-            <ul className="mt-4 divide-y divide-white/10 border-y border-white/10">
+            <ul className="mt-4 divide-y divide-line border-y border-line">
               {rescues.map((r) => (
                 <li key={r.id}>
-                  <Link href={`/aasra-ghar/${r.id}`} className="group block py-5 transition-colors duration-150 hover:bg-white/[0.04] md:px-3">
+                  <Link href={`/aasra-ghar/${r.id}`} className="group block py-5 transition-colors duration-150 hover:bg-white md:px-3">
                     <div className="flex items-start justify-between gap-3">
                       <div>
                         <p className="text-2xl font-bold">{r.animal_name}</p>
@@ -343,12 +343,12 @@ export function Faq({ c }: { c: C }) {
 export function Cta({ c }: { c: C }) {
   return (
     <section className="container-page">
-      <div className="flex flex-col items-start justify-between gap-6 rounded-[1.75rem] bg-brand px-6 py-10 text-white sm:flex-row sm:items-center sm:px-12 sm:py-14">
+      <div className="flex flex-col items-start justify-between gap-6 rounded-[1.75rem] bg-accent px-6 py-10 text-white sm:flex-row sm:items-center sm:px-12 sm:py-14">
         <div className="max-w-xl">
-          <h2 className="text-4xl leading-none sm:text-5xl">{s(c, 'title')}</h2>
+          <h2 className="text-3xl leading-tight sm:text-4xl">{s(c, 'title')}</h2>
           <p className="mt-4 text-xl leading-snug">{s(c, 'text')}</p>
         </div>
-        {s(c, 'button_text') && <Link href={s(c, 'button_href') || '/signup'} className="btn btn-lg shrink-0 bg-white text-brand hover:bg-white/90 focus-visible:ring-white">{s(c, 'button_text')}</Link>}
+        {s(c, 'button_text') && <Link href={s(c, 'button_href') || '/signup'} className="btn btn-lg shrink-0 bg-white text-accent hover:bg-white/90 focus-visible:ring-white">{s(c, 'button_text')}</Link>}
       </div>
     </section>
   );

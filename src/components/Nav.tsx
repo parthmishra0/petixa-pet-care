@@ -34,13 +34,12 @@ export default async function Nav() {
   const partnerApp = isPartner && role !== 'admin';
   // Visitors only see pages they can open without signing in.
   const links: NavLink[] = !uid ? [
-    { label: 'Request care', href: '/request-care' },
-    { label: 'Play Pet Squad', href: '/game' },
     { label: 'Services', href: '/#services' },
-    { label: 'Cities', href: '/cities' },
     { label: 'How it works', href: '/how-it-works' },
+    { label: 'Cities', href: '/cities' },
+    { label: 'Aasra Ghar', href: '/aasra-ghar' },
+    { label: 'Play Pet Squad', href: '/game' },
     { label: 'Blog', href: '/blog' },
-    { label: 'Animal rescue groups', href: '/animal-ngos' },
     { label: 'Contact', href: '/contact' },
   ] : partnerApp ? [
     { label: 'Jobs', href: '/jobs' },
@@ -67,6 +66,7 @@ export default async function Nav() {
   if (role === 'handler' || role === 'city_host') account.push({ label: 'Partner workspace', href: '/partner' });
   if (role === 'admin') account.push({ label: 'Bookings', href: '/bookings' });
   if (role === 'admin' && isPartner) account.push({ label: 'Partner jobs app', href: '/jobs' });
+  if (uid && !partnerApp) account.push({ label: 'Aasra Ghar', href: '/aasra-ghar' });
   account.push({ label: 'About Petixa', href: '/about' }, { label: 'Privacy policy', href: '/privacy' }, { label: 'Terms of service', href: '/terms' });
 
   const wa = general.whatsapp ? whatsappLink(general.whatsapp) : '';

@@ -1,6 +1,6 @@
 import { pageMeta } from '@/lib/seo';
 import PageHero from '@/components/PageHero';
-import LogoArt from '@/components/LogoArt';
+import { HomeShelter } from '@/components/art';
 import StepList from '@/components/StepList';
 import Link from 'next/link';
 import Photo from '@/components/Photo';
@@ -28,23 +28,23 @@ export default async function AasraGhar({ searchParams }: { searchParams: Promis
 
   return (
     <div>
-      <PageHero title={<><span lang="hi" className="mb-3 block font-deva text-[1.15em]">आसरा घर</span>A safe place for a few days can change what happens next.</>} color="#197037"
+      <PageHero title={<><span lang="hi" className="mb-3 block font-deva text-[1.15em] text-brand">आसरा घर</span>A safe place for a few days can change what happens next.</>}
         text="Aasra Ghar is Petixa’s temporary foster home network. If you have even a small, safe space at home, you can give a rescued dog or cat somewhere to rest while the rescue team plans the next step."
-        aside={<LogoArt tile className="mx-auto hidden w-64 lg:block" />}>
+        aside={<div className="hidden rounded-3xl bg-white p-10 lg:block"><HomeShelter className="h-auto w-full" /></div>}>
         <div className="mt-8 flex flex-wrap gap-3">
-          <Link href="/aasra-ghar/apply" className="btn btn-lg bg-white text-ink hover:bg-white/90 focus-visible:ring-white">Join as a foster home</Link>
-          <Link href="/aasra-ghar/request" className="btn btn-lg border-2 border-white/70 text-white hover:bg-white/15 focus-visible:ring-white">Request foster help for an animal</Link>
+          <Link href="/aasra-ghar/apply" className="btn-primary btn-lg">Join as a foster home</Link>
+          <Link href="/aasra-ghar/request" className="btn-outline btn-lg">Request foster help for an animal</Link>
         </div>
       </PageHero>
 
       <div className="container-page">
         <dl className="grid gap-8 py-12 sm:grid-cols-3">
           {[['Any small space', 'A room, a balcony with a grille, a quiet corner'], ['A few days', 'Short stays, not open-ended commitments'], ['Adopt if you wish', 'Entirely your choice']].map(([t, d]) => (
-            <div key={t} className="border-t-4 border-aasra pt-4"><dt className="font-display text-2xl font-bold">{t}</dt><dd className="mt-1 text-lg text-muted">{d}</dd></div>
+            <div key={t} className="border-t-2 border-line pt-4"><dt className="font-display text-2xl font-bold">{t}</dt><dd className="mt-1 text-lg text-muted">{d}</dd></div>
           ))}
         </dl>
         <section id="how" className="scroll-mt-24 py-10">
-          <h2 className="max-w-2xl text-4xl leading-none sm:text-5xl">From a rescuer’s call to a foster’s doorstep</h2>
+          <h2 className="max-w-2xl text-3xl leading-tight sm:text-4xl">From a rescuer’s call to a foster’s doorstep</h2>
           <StepList steps={STEPS.map(([t, d]) => [t, d] as const)} />
         </section>
         <section id="paths" className="scroll-mt-24 grid gap-5 py-10 md:grid-cols-2">
@@ -62,7 +62,7 @@ export default async function AasraGhar({ searchParams }: { searchParams: Promis
         <section id="animals" className="scroll-mt-24 py-10">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <h2 className="text-4xl leading-none sm:text-5xl">Waiting for a safe place</h2>
+            <h2 className="text-3xl leading-tight sm:text-4xl">Waiting for a safe place</h2>
           </div>
           <form className="flex flex-wrap items-end gap-3" method="get">
             <div><label htmlFor="city" className="label">Neighbourhood or city</label><input id="city" name="city" defaultValue={sp.city ?? ''} placeholder="Any area" className="input" /></div>

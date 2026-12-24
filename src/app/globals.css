@@ -11,8 +11,8 @@
   --ink: 43 13 16;
   --cream: 250 243 242;
   --blush: 255 241 238;
-  --sage: 42 111 104;
-  --sage-soft: 237 246 245;
+  --sage: 74 14 20;
+  --sage-soft: 250 243 242;
   --r-btn: 999px;
   --r-card: 1.75rem;
   --r-input: 1rem;
@@ -25,7 +25,7 @@ body { @apply bg-page font-sans text-ink antialiased; overflow-x: clip; }
 /* Headings use the wide cut of the typeface. Utilities on the element still win. */
 @layer base {
   h1, h2, h3, h4 { font-family: var(--font-head); font-weight: 700; letter-spacing: -0.015em; text-wrap: balance; }
-  h1, h2 { font-weight: 800; font-stretch: 116%; letter-spacing: -0.03em; }
+  h1, h2 { font-weight: 800; font-stretch: 108%; letter-spacing: -0.025em; }
   h3 { font-stretch: 106%; }
 }
 svg.lucide { stroke-width: 1.75; }
@@ -43,7 +43,7 @@ svg.lucide { stroke-width: 1.75; }
   .eyebrow { @apply block w-fit text-base font-bold text-brand; }
   .card { @apply rounded-[var(--r-card)] border-2 border-line bg-white; }
   .badge { @apply inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold; }
-  /* Service colours: walks teal, sitting blue, grooming plum, Aasra Ghar green. */
+  /* Service tags. */
   .tone-walk { @apply bg-walk-soft text-walk; }
   .tone-sit { @apply bg-sit-soft text-sit; }
   .tone-groom { @apply bg-groom-soft text-groom; }
@@ -53,10 +53,11 @@ svg.lucide { stroke-width: 1.75; }
   .th { @apply px-3 py-2 text-left text-xs font-medium uppercase tracking-wide text-gray-500; }
   .td { @apply px-3 py-3 text-sm align-top; }
   .container-page { @apply mx-auto w-full max-w-[78rem] px-4 sm:px-6; }
-  .section { @apply py-12 md:py-28; }
+  .section { @apply py-12 md:py-20; }
   /* Tinted band that sits inside the page. */
   .soft-band { @apply relative isolate overflow-hidden rounded-[1.75rem] bg-[#FFF1EE]; }
 }
+
 
 /* Room for the phone tab bar, and lift the chat button above it. */
 @media (max-width: 1023px) {

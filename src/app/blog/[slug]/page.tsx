@@ -97,9 +97,9 @@ export default async function Post({ params }: { params: Promise<{ slug: string 
           <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">{related.map((p) => <PostCard key={p.id} post={p} showTopic={p.category !== post.category} />)}</div>
         </section>
       )}
-      <section className="relative mt-20 rounded-[2rem] bg-brand px-6 py-12 text-white sm:px-12">
-        <PeekingCat className="right-8" tone="text-brand" />
-        <h2 className="max-w-[16ch] text-4xl leading-none sm:text-5xl">Need someone you can trust with your pet?</h2>
+      <section className="relative mt-20 rounded-[2rem] bg-accent px-6 py-12 text-white sm:px-12">
+        <PeekingCat className="right-8" tone="text-accent" />
+        <h2 className="max-w-[16ch] text-3xl leading-tight sm:text-4xl">Need someone you can trust with your pet?</h2>
         <p className="mt-4 max-w-xl text-xl leading-snug">Tell us what your pet needs, and the Petixa team appoints a vetted sitter, walker or vet near you.</p>
         <div className="mt-7 flex flex-wrap gap-3">
           <Link href={care.href} className="btn btn-lg bg-white text-ink hover:bg-white/90 focus-visible:ring-white">{care.label}</Link>

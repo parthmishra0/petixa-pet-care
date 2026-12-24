@@ -33,7 +33,7 @@ export default async function TopicPage({ params }: Props) {
         isPartOf: { '@id': `${SITE_URL}/blog#blog` },
         mainEntity: { '@type': 'ItemList', numberOfItems: posts.length, itemListElement: posts.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.title, url: `${SITE_URL}/blog/${p.slug}` })) },
       }} />
-      <PageHero title={t.heading} color="#4A0E14" crumbs={[{ name: 'Home', href: '/' }, { name: 'Blog', href: '/blog' }, { name: t.heading, href: topicHref(t) }]}
+      <PageHero title={t.heading} crumbs={[{ name: 'Home', href: '/' }, { name: 'Blog', href: '/blog' }, { name: t.heading, href: topicHref(t) }]}
         text={<><p>{t.intro}</p>{t.slug === 'bengaluru' && <p className="mt-3">Looking for help nearby? See <Link href="/bengaluru" className="font-bold underline underline-offset-4">dog walking and pet sitting in Bengaluru</Link>.</p>}</>} />
       <div className="container-page">
       <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">{posts.map((p, i) => <PostCard key={p.id} post={p} level={2} priority={i === 0} />)}</div>
