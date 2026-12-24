@@ -92,7 +92,7 @@ export function VettingRoadmap({ c }: { c: Record<string, unknown> }) {
 
 /* ---------- Commitments ---------- */
 const GUAR = [
-  { icon: LeashIcon, title: 'Leash-safe walks', text: 'Every walker commits in writing to never walk dogs off-leash in public.' },
+  { icon: LeashIcon, title: 'Leash-safe walks', text: 'Dogs stay on a leash for the whole walk. Every partner agrees to this when they register.' },
   { icon: VetPawIcon, title: 'Emergency vet plan', text: 'Partners must name the nearest emergency vet and a backup if they are unavailable.' },
   { icon: PhotoPawIcon, title: 'Photo and video updates', text: 'Regular WhatsApp updates during the visit, not just a message at the end.' },
   { icon: HomeHeartIcon, title: 'No-cage stays', text: 'Boarding happens in a home, with your pet out and around people.' },

@@ -87,7 +87,7 @@ export default async function ServiceInBengaluru({ params }: Params) {
       <section className="mt-14">
         <h2 className="text-3xl font-bold tracking-tight">How it works</h2>
         <StepList steps={STEPS} />
-        <p className="mt-5 max-w-3xl leading-relaxed text-muted">Partners apply in writing, verify their ID, talk to our team one to one and complete Petixa training before they are approved. <Link href="/how-it-works" className="font-semibold text-brand hover:underline">See how we check partners</Link>.</p>
+        <p className="mt-5 max-w-3xl leading-relaxed text-muted">Partners register, verify their ID, talk to our team one to one and complete Petixa training before they are approved. <Link href="/how-it-works" className="font-semibold text-brand hover:underline">See how we check partners</Link>.</p>
       </section>
 
       <section className="mt-14 max-w-3xl">

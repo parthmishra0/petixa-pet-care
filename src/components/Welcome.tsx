@@ -73,7 +73,7 @@ export default async function Welcome({ error, message }: { error?: string; mess
             <h2 className={H2}>Get paid to walk dogs near your home</h2>
             <p className="mt-3 max-w-xl text-lg leading-relaxed">You choose your hours and your area. We train you before your first visit.</p>
           </div>
-          <Link href="/join" className="btn btn-lg shrink-0 bg-white text-ink hover:bg-white/90 focus-visible:ring-white">Register as a dog walker</Link>
+          <Link href="/join?as=dog_walker" className="btn btn-lg shrink-0 bg-white text-ink hover:bg-white/90 focus-visible:ring-white">Register as a dog walker</Link>
         </div>
       </section>
 
