@@ -26,9 +26,9 @@ export default function AnimalNgos() {
   return (
     <>
       <JsonLd data={{ '@context': 'https://schema.org', '@type': 'ItemList', name: 'Animal rescue NGOs in India', itemListElement: NGOS.map((n, i) => ({ '@type': 'ListItem', position: i + 1, name: n.name, url: SITE_URL + ngoHref(n.slug) })) }} />
-      <PageHero title="Animal rescue NGOs in India" color="#197037" photo={PHOTO} photoAlt="A person gently touching the neck of a dark brindle dog"
+      <PageHero title="Animal rescue NGOs in India" photo={PHOTO} photoAlt="A person gently touching the neck of a dark brindle dog"
         text="Find someone to call when an animal is hurt, and groups to adopt from, volunteer with or support."
-        crumbs={[{ name: 'Home', href: '/' }, { name: 'Animal NGOs', href: '/animal-ngos' }]}><a href="#numbers" className="btn btn-lg bg-white text-ink hover:bg-white/90 focus-visible:ring-white mt-7">Find a number by city</a></PageHero>
+        crumbs={[{ name: 'Home', href: '/' }, { name: 'Animal NGOs', href: '/animal-ngos' }]}><a href="#numbers" className="btn-primary btn-lg mt-7">Find a number by city</a></PageHero>
       <div className="container-page">
       <section className="mt-14"><h2 className="text-3xl font-bold tracking-tight">If an animal is hurt right now</h2><StepList steps={FIRST} />
         <p className="mt-5 max-w-3xl leading-relaxed">If you have been bitten or scratched, <Link href="/blog/dog-cat-bite-first-aid-india" className="font-semibold text-brand hover:underline">wash the wound for 15 minutes and see a doctor the same day</Link>. For the full steps, read <Link href="/blog/help-injured-street-dog-india" className="font-semibold text-brand hover:underline">how to help an injured street dog</Link>.</p>

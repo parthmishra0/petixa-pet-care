@@ -22,7 +22,7 @@ export default async function Cities() {
   return (
     <>
       <JsonLd data={{ '@context': 'https://schema.org', '@type': 'ItemList', name: 'Cities where you can ask Petixa for pet care', itemListElement: all.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, url: `${SITE_URL}/${c.slug}` })) }} />
-      <PageHero title="Pet care across India" color="#0E7468" crumbs={[{ name: 'Home', href: '/' }, { name: 'Cities', href: '/cities' }]}
+      <PageHero title="Pet care across India" crumbs={[{ name: 'Home', href: '/' }, { name: 'Cities', href: '/cities' }]}
         text="Petixa covers all 30 listed cities. Availability depends on your service, area and dates. Asking is free." />
       <div className="container-page">
       <CityDirectory cities={all} regions={REGIONS} />
@@ -31,7 +31,7 @@ export default async function Cities() {
         <p className="mt-2 max-w-xl leading-relaxed">Message us your PIN code. Requests help us decide where to look for partners next.</p>
         <div className="mt-6 flex flex-wrap gap-3">
           <a href={wa ? `${wa}?text=${encodeURIComponent('Hi Petixa, I need pet care. My city and PIN code are ')}` : '/contact'} className="btn-primary btn-lg"><WhatsAppIcon className="h-5 w-5" />Message us</a>
-          <Link href="/become-a-partner" className="btn-outline btn-lg">Become a partner</Link>
+          <Link href="/join" className="btn-outline btn-lg">Register as a dog walker</Link>
         </div>
       </section>
       </div>

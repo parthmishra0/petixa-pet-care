@@ -25,10 +25,10 @@ export default async function Bengaluru() {
         about: SERVICE_PAGES.map((x) => ({ '@type': 'Service', serviceType: x.name, url: SITE_URL + serviceHref(x.slug),
           areaServed: { '@type': 'City', name: 'Bengaluru' },
           provider: { '@type': 'Organization', name: general.site_name, url: SITE_URL } })) }} />
-      <PageHero title="Pet care services in Bengaluru" color="#0E7468" crumbs={[{ name: 'Home', href: '/' }, { name: 'Bengaluru', href: '/bengaluru' }]}
-        text="Tell Petixa your neighbourhood, dates and preferred time. Our team checks local partner availability and arranges an introduction. Confirm the price and visit length before you book." />
+      <PageHero title="Pet care services in Bengaluru" crumbs={[{ name: 'Home', href: '/' }, { name: 'Bengaluru', href: '/bengaluru' }]}
+        text="Tell us your area and dates. We find someone near you, your pet meets them, and you agree the price before you book." />
       <div className="container-page">
-      <div className="mt-8 sm:mt-12"><ServicePanels panels={SERVICE_PAGES.map(x=>({ slug:x.slug, name:x.name, card:x.card, photo:x.photo, photoAlt:x.photoAlt, href:serviceHref(x.slug), solid:'#126F65', price:fromPrice(prices[x.slug]) }))}/></div>
+      <div className="mt-8 sm:mt-12"><ServicePanels panels={SERVICE_PAGES.map(x=>({ slug:x.slug, name:x.name, card:x.card, photo:x.photo, photoAlt:x.photoAlt, href:serviceHref(x.slug), price:fromPrice(prices[x.slug]) }))}/></div>
       <PromiseStrip className="mt-12" />
       <section className="mt-12 max-w-3xl">
         <h2 className="text-3xl font-bold">Planning around an office commute</h2>

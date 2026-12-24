@@ -4,7 +4,7 @@ import LogoArt from '@/components/LogoArt';
 export default function AuthShell({ title, text, children }: { title: string; text: string; children: React.ReactNode }) {
   return (
     <div className="grid lg:min-h-[calc(100vh-4.5rem)] lg:grid-cols-[1fr_1.1fr]">
-      <div className="flex flex-col justify-between overflow-hidden bg-[#FFF8F3] text-ink">
+      <div className="flex flex-col justify-between overflow-hidden bg-sunken text-ink">
         <div className="flex items-end justify-between gap-4 px-4 pt-7 sm:px-10 lg:block lg:pl-[max(1.5rem,calc((100vw-78rem)/2+1.5rem))] lg:pr-10 lg:pt-20">
           <div className="pb-7 lg:pb-10">
             <h1 className="max-w-[11ch] text-[clamp(2.2rem,4vw,4rem)] leading-[.95]">{title}</h1>

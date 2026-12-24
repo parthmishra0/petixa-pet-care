@@ -21,7 +21,7 @@ export default async function Blog() {
   return (
     <div>
       <JsonLd data={{ '@context': 'https://schema.org', '@type': 'Blog', '@id': `${SITE_URL}/blog#blog`, name: TITLE, description: DESC, url: `${SITE_URL}/blog`, inLanguage: 'en-IN', publisher: { '@type': 'Organization', name: 'Petixa Pet Care', url: SITE_URL } }} />
-      <PageHero title="Pet care guides for dog and cat parents" color="#4A0E14" crumbs={[{ name: 'Home', href: '/' }, { name: 'Blog', href: '/blog' }]}
+      <PageHero title="Pet care guides for dog and cat parents" crumbs={[{ name: 'Home', href: '/' }, { name: 'Blog', href: '/blog' }]}
         text="Vaccination dates, feeding, safety and everyday care, written for homes in India.">
         <div className="mt-8 text-ink">
           {posts.length > 0 && <BlogSearch items={posts.map((p) => ({ slug: p.slug, title: p.title, excerpt: p.excerpt, topic: topicFor(p.category).heading }))} />}

@@ -37,7 +37,7 @@ export const SECTIONS: SectionDef[] = [
       t('cta_tertiary_text', 'Third button text'), ln('cta_tertiary_href', 'Third button link')],
     defaults: {
       eyebrow: 'Pet care service in your neighbourhood', headline: 'Reliable pet care by people we', highlight: 'actually interview.',
-      subheadline: 'Pet sitting, dog walking and on-call vets from partners in your neighbourhood, who pass a written application, ID verification and a 1-on-1 interview. You get photo updates on every visit.',
+      subheadline: 'Pet sitting, dog walking and on-call vets from partners in your neighbourhood, who pass an ID check and a one-to-one interview. You get photo updates on every visit.',
       image_url: '', cta_primary_text: 'Find care partners near your home', cta_primary_href: '/providers', cta_secondary_text: 'Apply as partner', cta_secondary_href: '/join',
       cta_tertiary_text: '', cta_tertiary_href: '',
     },
@@ -57,13 +57,13 @@ export const SECTIONS: SectionDef[] = [
     fields: [t('eyebrow', 'Small label'), t('title', 'Title'), ta('text', 'Text under the title')],
     list: { label: 'Vetting step', max: 4, fields: [t('title', 'Step title'), ta('text', 'Step description')] },
     defaults: {
-      eyebrow: 'How we vet', title: 'Four steps before a partner meets your pet',
+      eyebrow: 'How we vet', title: 'Four checks before anyone meets your pet',
       text: 'Petixa is not an open marketplace. Every partner is reviewed, interviewed and trained by us before a profile goes live.',
       items: [
-        { title: 'Detailed screening application', text: 'Scenario questions on leash safety and emergencies, plus written safety commitments.' },
-        { title: 'Manual team review', text: 'The Petixa team reads every form and verifies government ID before anyone moves forward.' },
-        { title: '1-on-1 screening interview', text: 'Every shortlisted partner is interviewed by a Petixa coordinator.' },
-        { title: 'Mandatory Petixa partner training', text: 'Safe handling, leash control, pet behaviour and emergency response, before the profile goes live.' },
+        { title: 'We read every registration', text: 'A person on our team reads each one. Nobody is approved automatically.' },
+        { title: 'We check their government ID', text: 'The Petixa team verifies a government ID before anyone is approved.' },
+        { title: 'We interview them one to one', text: 'We ask how they handle animals and what they would do in an emergency.' },
+        { title: 'We train them before the first visit', text: 'Safe handling, leash control, pet behaviour and emergency response, before the profile goes live.' },
       ],
     },
   },

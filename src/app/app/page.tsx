@@ -18,15 +18,15 @@ const STEPS = [
 export default function AppPage() {
   return (
     <>
-      <PageHero title="Petixa, right on your home screen" color="#CF2B1A"
+      <PageHero title="Petixa, right on your home screen"
         text="The same Petixa you use on the web, opening full screen like any other app. Ask for a sitter, walker or on-call vet, follow your requests and play Petixa Pet Squad."
         aside={<LogoArt tile className="mx-auto hidden w-64 lg:block" />}>
-        <a href={ANDROID_APP.href} download="Petixa.apk" className="btn btn-lg bg-white text-ink hover:bg-white/90 focus-visible:ring-white mt-8"><Download className="h-5 w-5" aria-hidden />Download for Android</a>
+        <a href={ANDROID_APP.href} download="Petixa.apk" className="btn-primary btn-lg mt-8"><Download className="h-5 w-5" aria-hidden />Download for Android</a>
         <p className="mt-4">Version {ANDROID_APP.version}, {ANDROID_APP.size}, for Android 5 or newer</p>
       </PageHero>
       <div className="container-page grid gap-12 py-14 lg:grid-cols-[1.6fr_1fr] lg:gap-20 lg:py-20">
         <div>
-          <h2 className="text-4xl leading-none sm:text-5xl">Install in 3 steps</h2>
+          <h2 className="text-3xl leading-tight sm:text-4xl">Install in 3 steps</h2>
           <StepList steps={STEPS.map((x) => [x.title, x.text] as const)} />
         </div>
         <div className="space-y-6 self-end text-lg leading-relaxed">

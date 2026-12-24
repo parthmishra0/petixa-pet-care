@@ -22,7 +22,7 @@ export default async function Footer() {
     <footer className="mt-24 bg-accent text-white">
       <div className="container-page grid gap-x-10 gap-y-12 pt-14 md:grid-cols-[1.5fr_2fr] lg:pt-20">
         <div>
-          <p className="max-w-[13ch] font-display text-4xl font-extrabold leading-none [font-stretch:116%] sm:text-5xl">Say hello. We reply on WhatsApp.</p>
+          <p className="max-w-[13ch] font-display text-3xl font-extrabold leading-tight sm:text-4xl">Say hello. We reply on WhatsApp.</p>
           <div className="mt-7 flex flex-wrap gap-3">
             {wa && (
               <a href={`${wa}?text=${encodeURIComponent('Hi Petixa, I have a question.')}`} target="_blank" rel="noopener noreferrer" className="btn btn-lg bg-white text-accent hover:bg-white/90 focus-visible:ring-white">
@@ -43,7 +43,7 @@ export default async function Footer() {
         <div className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3">
           <Column title="Bengaluru" links={SERVICE_PAGES.map((s) => [serviceHref(s.slug), s.name] as const)} />
           <Column title="Across India" links={[['/mumbai', 'Mumbai'], ['/delhi', 'Delhi'], ['/chennai', 'Chennai'], ['/hyderabad', 'Hyderabad'], ['/pune', 'Pune'], ['/kolkata', 'Kolkata'], ['/cities', 'All cities'], ['/animal-ngos', 'Animal rescue NGOs']]} />
-          <Column title="Petixa" links={[['/how-it-works', 'How it works'], ['/become-a-partner', 'Become a partner'], ['/bengaluru', 'Bengaluru pet care'], ['/blog', 'Blog'], ['/about', 'About'], ['/contact', 'Contact'], ['/privacy', 'Privacy policy'], ['/terms', 'Terms of service']]} />
+          <Column title="Petixa" links={[['/how-it-works', 'How it works'], ['/join', 'Register as a dog walker'], ['/become-a-partner', 'Work with us'], ['/blog', 'Blog'], ['/about', 'About'], ['/contact', 'Contact'], ['/privacy', 'Privacy policy'], ['/terms', 'Terms of service']]} />
         </div>
       </div>
       <div className="container-page mt-14 grid items-end gap-x-10 gap-y-8 md:grid-cols-[1fr_auto]">
