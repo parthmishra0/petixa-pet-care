@@ -14,7 +14,6 @@ import { ngoBySlug, ngoHref, ngosForCity } from '@/lib/ngos';
 import { pageMeta } from '@/lib/seo';
 import { SERVICE_PAGES } from '@/lib/service-pages';
 import { getSiteSettings, SITE_URL, whatsappLink } from '@/lib/theme';
-import { REGION_COLOR } from '@/lib/tones';
 
 type Params = { params: Promise<{ city: string }> };
 export const dynamicParams = false;
@@ -72,12 +71,12 @@ export default async function CityPage({ params }: Params) {
         areaServed: { '@type': 'City', name: c.name }, provider: { '@type': 'LocalBusiness', '@id': `${SITE_URL}/#business`, name: general.site_name, url: SITE_URL },
       }} />
       <JsonLd data={{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }} />
-      <PageHero title={`Pet care in ${c.name}`} color={REGION_COLOR[c.region]} photo={img(photo)} photoAlt={alt}
+      <PageHero title={`Pet care in ${c.name}`} photo={img(photo)} photoAlt={alt}
         text={<><p>{c.intro}</p><p className="mt-3">We are taking requests here while we build our partner team. We check for someone near you and tell you honestly if we cannot find a match.</p></>}
         crumbs={[{ name: 'Home', href: '/' }, { name: 'Cities', href: '/cities' }, { name: c.name, href: `/${c.slug}` }]}>
         <div className="mt-7 flex flex-wrap gap-3">
-          <Link href={'/request-care?city=' + encodeURIComponent(c.name)} className="btn btn-lg bg-white text-ink hover:bg-white/90 focus-visible:ring-white">Request care</Link>
-          <a href={msg('Hi Petixa, I need pet care in ' + c.name + '. My area is ')} target="_blank" rel="noopener noreferrer" className="btn btn-lg border-2 border-white/70 text-white hover:bg-white/15 focus-visible:ring-white"><WhatsAppIcon className="h-5 w-5" />Ask on WhatsApp</a>
+          <Link href={'/request-care?city=' + encodeURIComponent(c.name)} className="btn-primary btn-lg">Request care</Link>
+          <a href={msg('Hi Petixa, I need pet care in ' + c.name + '. My area is ')} target="_blank" rel="noopener noreferrer" className="btn-outline btn-lg"><WhatsAppIcon className="h-5 w-5" />Ask on WhatsApp</a>
         </div>
       </PageHero>
       <div className="container-page">

@@ -133,7 +133,7 @@ export default function CareRequestForm({ services, initialService, initialPin, 
         <button disabled={pending} className="btn-primary btn-lg w-full">{pending ? <><Loader2 className="h-5 w-5 animate-spin" aria-hidden /> Sending…</> : <>{signedIn ? 'Send care request' : 'Sign in to send request'} <ArrowRight className="h-5 w-5" aria-hidden /></>}</button>
         <p className="text-center text-sm text-muted">No commitment or payment required.</p>
       </form>
-      <aside className="rounded-3xl bg-[#FFF8F3] p-6 sm:p-8 lg:sticky lg:top-24">
+      <aside className="rounded-3xl bg-white p-6 sm:p-8 lg:sticky lg:top-24">
         <h2 className="text-2xl">{chosen?.name ?? 'Help choosing care'}</h2>
         <p className="mt-2 text-muted">{chosen?.card ?? 'We’ll work with you to find the best fit.'}</p>
         <p className="mt-5 text-3xl font-bold text-walk" aria-live="polite">{chosen?.price ?? 'Price on request'}</p>

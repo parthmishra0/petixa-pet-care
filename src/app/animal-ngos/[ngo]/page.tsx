@@ -30,7 +30,7 @@ export default async function NgoPage({ params }: Params) {
         '@context': 'https://schema.org', '@type': 'WebPage', name: n.name, url: SITE_URL + ngoHref(n.slug),
         about: { '@type': 'NGO', name: n.name, url: n.site, areaServed: n.area, ...(n.since ? { foundingDate: n.since } : {}), ...(n.phones[0] ? { telephone: n.phones[0].number } : {}), ...(n.email ? { email: n.email } : {}) },
       }} />
-      <PageHero title={<>{n.name}{n.short ? ` (${n.short})` : ''}</>} text={n.summary} color="#197037"
+      <PageHero title={<>{n.name}{n.short ? ` (${n.short})` : ''}</>} text={n.summary}
         crumbs={[{ name: 'Home', href: '/' }, { name: 'Animal NGOs', href: '/animal-ngos' }, { name: n.short ?? n.name, href: ngoHref(n.slug) }]} />
       <div className="container-page">
       <div className="mt-12 grid gap-10 lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-14">

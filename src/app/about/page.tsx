@@ -20,14 +20,14 @@ export default async function About() {
         const str = (k: string) => String(c[k] ?? '');
         const items = (c.items ?? []) as Array<Record<string, string>>;
         if (s.key === 'hero') {
-          return <PageHero key={s.key} title={str('headline')} text={str('subheadline')} color="#4A0E14" photo={str('image_url') || undefined} photoAlt={str('headline')}
+          return <PageHero key={s.key} title={str('headline')} text={str('subheadline')} photo={str('image_url') || undefined} photoAlt={str('headline')}
             aside={<LogoArt tile className="block w-44 lg:mx-auto lg:w-72" />} />;
         }
         if (s.key === 'story') {
           return (
             <section key={s.key} className="container-page section">
               <div className="grid gap-6 lg:grid-cols-[1fr_1.6fr] lg:gap-16">
-                <h2 className="text-4xl leading-none sm:text-5xl">{str('title')}</h2>
+                <h2 className="text-3xl leading-tight sm:text-4xl">{str('title')}</h2>
                 <div className="space-y-5 text-xl leading-relaxed">
                   {str('body').split(/\n\s*\n/).filter(Boolean).map((p, i) => <p key={i}>{p}</p>)}
                 </div>
@@ -39,10 +39,10 @@ export default async function About() {
           return (
             <section key={s.key} className="bg-sunken py-16 md:py-24">
               <div className="container-page">
-                <h2 className="text-4xl leading-none sm:text-5xl">{str('title')}</h2>
+                <h2 className="text-3xl leading-tight sm:text-4xl">{str('title')}</h2>
                 <div className="mt-10 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
                   {items.map((it, i) => (
-                    <div key={i} className="border-t-4 border-logo pt-5"><h3 className="text-2xl leading-tight">{it.title}</h3><p className="mt-2 text-lg leading-snug text-muted">{it.text}</p></div>
+                    <div key={i} className="border-t-2 border-line pt-5"><h3 className="text-2xl leading-tight">{it.title}</h3><p className="mt-2 text-lg leading-snug text-muted">{it.text}</p></div>
                   ))}
                 </div>
               </div>

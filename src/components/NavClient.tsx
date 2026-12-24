@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import { WhatsAppIcon, InstagramIcon } from '@/components/SocialIcons';
-import { Menu, X, Bell, MessageCircle, Phone, ArrowRight, ShieldCheck, User, Briefcase, Gamepad2 } from 'lucide-react';
+import { Menu, X, Bell, MessageCircle, Phone, ArrowRight, ShieldCheck, User, Briefcase } from 'lucide-react';
 
 /* Phone tab bar for partners: their own app, like a delivery partner app. */
 const PARTNER_TABS = [
@@ -86,12 +86,12 @@ export default function NavClient({ logo, drawerLogo, links, account, role, hasP
                 <nav aria-label="Main" className="mr-2 hidden items-center lg:flex">
                   {TOP_LINKS.map((l) => (
                     <Link key={l.href} href={l.href} aria-current={active(l.href) ? 'page' : undefined}
-                      className={`flex min-h-11 items-center rounded-full px-2.5 xl:px-4 text-lg font-bold decoration-[3px] underline-offset-8 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-white ${active(l.href) ? 'underline' : ''}`}>{l.label}</Link>
+                      className={`flex min-h-11 items-center rounded-full px-2.5 xl:px-3.5 text-[1.2rem] font-bold decoration-[3px] underline-offset-8 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-white ${active(l.href) ? 'underline' : ''}`}>{l.label}</Link>
                   ))}
-                  <a href="/game" className="ml-1 inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full border border-white/55 px-3 font-bold text-white hover:bg-white/15 focus-visible:ring-2 focus-visible:ring-white"><Gamepad2 className="h-5 w-5" aria-hidden/> Play</a>
+                  <a href="/game" className="flex min-h-11 items-center rounded-full px-2.5 text-[1.2rem] font-bold decoration-[3px] underline-offset-8 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-white xl:px-3.5">Play</a>
                 </nav>
-                {path !== '/login' && <Link href="/login" className="btn text-[1.2rem] text-white hover:bg-white/15 focus-visible:ring-white max-sm:hidden">Log in</Link>}
-                {path !== '/request-care' ? <Link href="/request-care" className="btn bg-white text-base text-brand-dark hover:bg-white/90 focus-visible:ring-white sm:text-lg">Find care</Link> : <Link href="/#services" className="btn bg-white text-brand-dark hover:bg-white/90 focus-visible:ring-white">Services</Link>}
+                {path !== '/login' && <Link href="/login" className="btn border-2 border-white/70 text-[1.2rem] text-white hover:border-white focus-visible:ring-white">Log in</Link>}
+                {path !== '/request-care' && <Link href="/request-care" className="btn ml-1 bg-white text-lg text-brand-dark hover:bg-white/90 focus-visible:ring-white max-sm:hidden">Find care</Link>}
               </>
             )}
             <button ref={btn} type="button" onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-controls="mobile-menu" aria-label={open ? 'Close menu' : 'Open menu'}
@@ -143,16 +143,16 @@ export default function NavClient({ logo, drawerLogo, links, account, role, hasP
 
           <div className="shrink-0 space-y-3 border-t border-line bg-sunken px-4 pb-[max(1rem,env(safe-area-inset-bottom))] pt-4">
             {joinable && (
-              <div className={`grid gap-2 ${provider ? 'grid-cols-2' : 'grid-cols-1'}`}>
-                {provider && <Link href="/become-a-partner" className="btn-primary btn-lg w-full !px-3 text-center">Become a partner</Link>}
-                <Link href="/aasra-ghar" className="btn-outline btn-lg w-full !px-3 text-center">Aasra Ghar</Link>
+              <div className="grid gap-2">
+                {!signedIn && <Link href="/request-care" className="btn-primary btn-lg w-full">Find care for my pet</Link>}
+                {provider && <Link href="/join" className="btn-outline btn-lg w-full">Register as a dog walker</Link>}
               </div>
             )}
             {(wa || tel) && (
               <div className="grid grid-cols-2 gap-2">
                 {wa && <a href={wa} target="_blank" rel="noopener noreferrer" className="btn-outline w-full"><WhatsAppIcon className="h-4 w-4" />WhatsApp</a>}
                 {tel && <a href={tel} className="btn-outline w-full"><Phone className="h-4 w-4" />Call us</a>}
-                {instagram && <a href={instagram} target="_blank" rel="noopener noreferrer" className="btn-outline col-span-2 w-full"><InstagramIcon className="h-4 w-4" />Follow us on Instagram</a>}
+                {signedIn && instagram && <a href={instagram} target="_blank" rel="noopener noreferrer" className="btn-outline col-span-2 w-full"><InstagramIcon className="h-4 w-4" />Follow us on Instagram</a>}
               </div>
             )}
             {signedIn ? (
@@ -161,10 +161,7 @@ export default function NavClient({ logo, drawerLogo, links, account, role, hasP
                 <button className="font-medium text-ink underline underline-offset-2">Sign out</button>
               </form>
             ) : (
-              <div className="grid grid-cols-2 gap-2 text-center text-sm font-medium">
-                <Link href="/login" className="rounded-md py-2 text-ink hover:bg-gray-100">Sign in</Link>
-                <Link href="/signup" className="rounded-md py-2 text-ink hover:bg-gray-100">Create account</Link>
-              </div>
+              <p className="text-center text-lg">Already registered? <Link href="/login" className="font-bold text-brand underline underline-offset-4">Log in</Link></p>
             )}
           </div>
         </div>

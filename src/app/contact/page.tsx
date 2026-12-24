@@ -28,11 +28,11 @@ export default async function Contact({ searchParams }: { searchParams: Promise<
         const str = (k: string) => String(c[k] ?? '');
         if (s.key === 'hero') {
           return (
-            <PageHero key={s.key} title={str('headline')} text={str('subheadline')} color="#0E7468">
+            <PageHero key={s.key} title={str('headline')} text={str('subheadline')}>
               <div className="mt-8 flex flex-wrap gap-3">
-                {wa && <a href={wa} className="btn btn-lg bg-white text-ink hover:bg-white/90 focus-visible:ring-white" target="_blank" rel="noopener noreferrer"><MessageCircle className="h-5 w-5" />WhatsApp {phoneDisplay(general.whatsapp)}</a>}
-                {tel && <a href={`tel:${tel}`} className="btn btn-lg border-2 border-white/70 text-white hover:bg-white/15 focus-visible:ring-white"><Phone className="h-5 w-5" />Call us</a>}
-                {general.email && <a href={`mailto:${general.email}`} className="btn btn-lg border-2 border-white/70 text-white hover:bg-white/15 focus-visible:ring-white"><Mail className="h-5 w-5" />{general.email}</a>}
+                {wa && <a href={wa} className="btn-primary btn-lg" target="_blank" rel="noopener noreferrer"><MessageCircle className="h-5 w-5" />WhatsApp {phoneDisplay(general.whatsapp)}</a>}
+                {tel && <a href={`tel:${tel}`} className="btn-outline btn-lg"><Phone className="h-5 w-5" />Call us</a>}
+                {general.email && <a href={`mailto:${general.email}`} className="btn-outline btn-lg"><Mail className="h-5 w-5" />{general.email}</a>}
               </div>
             </PageHero>
           );
