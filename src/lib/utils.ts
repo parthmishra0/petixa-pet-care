@@ -76,7 +76,8 @@ export function homeFor(role: string) {
 }
 
 export function safeNext(next: string | null | undefined, fallback: string) {
-  return next && next.startsWith('/') && !next.startsWith('//') ? next : fallback;
+  // Browsers read "/\\evil.com" as "//evil.com" and drop tabs and new lines, so those are refused too.
+  return next && /^\/(?!\/)/.test(next) && !/[\\\u0000-\u001f\u007f]/.test(next) ? next : fallback;
 }
 
 export function toCsv(rows: Row[]) {
@@ -84,8 +85,10 @@ export function toCsv(rows: Row[]) {
   const cols = Object.keys(rows[0]);
   const esc = (v: unknown) => {
     if (v === null || v === undefined) return '';
-    const s = typeof v === 'object' ? JSON.stringify(v) : String(v);
-    return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+    let s = typeof v === 'object' ? JSON.stringify(v) : String(v);
+    // Text someone typed must never run as a formula when the file is opened in Excel or Google Sheets.
+    if (typeof v === 'string' && /^[=+\-@\t\r]/.test(s)) s = `'${s}`;
+    return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
   };
   return [cols.join(','), ...rows.map((r) => cols.map((c) => esc(r[c])).join(','))].join('\n');
 }

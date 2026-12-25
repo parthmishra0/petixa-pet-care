@@ -1,6 +1,31 @@
 // The vercel.app names that show the live site.
 const LIVE_VERCEL = { type: 'host', value: 'petixa-pet-care(?:(?:-git-main)?-parthmishra778-3539)?\\.vercel\\.app' };
 
+// What a Petixa page may load and where it may send data. Add a new outside service here or the browser will block it.
+const CSP = [
+  "default-src 'self'",
+  "script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://checkout.razorpay.com" + (process.env.NODE_ENV === 'development' ? " 'unsafe-eval'" : ''),
+  "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+  "font-src 'self' data: https://fonts.gstatic.com",
+  "img-src 'self' data: blob: https:",
+  "media-src 'self' data: blob: https://*.supabase.co",
+  "connect-src 'self' data: blob: https://*.supabase.co wss://*.supabase.co https://*.razorpay.com",
+  "frame-src https://*.razorpay.com",
+  "worker-src 'self' blob:",
+  "form-action 'self' https://*.supabase.co https://accounts.google.com https://*.razorpay.com",
+  "frame-ancestors 'self'",
+  "base-uri 'self'",
+  "object-src 'none'",
+].join('; ');
+const SECURITY_HEADERS = [
+  { key: 'Content-Security-Policy', value: CSP },
+  { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
+  { key: 'X-Content-Type-Options', value: 'nosniff' },
+  { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+  { key: 'Permissions-Policy', value: 'camera=(), microphone=(), usb=(), geolocation=(self)' },
+  { key: 'Cross-Origin-Opener-Policy', value: 'same-origin-allow-popups' },
+];
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
@@ -35,6 +60,7 @@ const nextConfig = {
   // The Android app download and the file Chrome reads to open petixa.in full screen in the app.
   async headers() {
     return [
+      { source: '/:path*', headers: SECURITY_HEADERS },
       { source: '/:path*', has: [{ type: 'host', value: '.*\\.vercel\\.app' }], headers: [{ key: 'X-Robots-Tag', value: 'noindex' }] },
       { source: '/downloads/:path*', headers: [
         { key: 'Content-Type', value: 'application/vnd.android.package-archive' },

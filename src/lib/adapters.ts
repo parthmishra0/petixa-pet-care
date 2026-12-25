@@ -109,7 +109,7 @@ export async function alertTeamWhatsApp(text: string) {
 /** Inbox that gets an email for every request or booking. Override with TEAM_ALERT_EMAIL. */
 export const teamAlertEmail = () => process.env.TEAM_ALERT_EMAIL || 'info@petixa.in';
 
-const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+export const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 /** Emails the team through Resend (simulated until RESEND_API_KEY is set). Never throws. */
 export async function alertTeamEmail(subject: string, lines: string[]) {

@@ -4,7 +4,7 @@ import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
 import { bookingSchema, firstError } from '@/lib/schemas';
 import { fail, done, requireUser, fmtDateTime, inr } from '@/lib/utils';
-import { sendEmail, sendWhatsApp, alertTeamWhatsApp, alertTeamEmail } from '@/lib/adapters';
+import { sendEmail, esc, sendWhatsApp, alertTeamWhatsApp, alertTeamEmail } from '@/lib/adapters';
 
 const str = (f: FormData, k: string) => String(f.get(k) ?? '');
 
@@ -50,7 +50,7 @@ export async function createBooking(formData: FormData) {
 
   const text = `Hi ${profile.full_name || 'there'}, your Petixa booking ${booking!.booking_code} for ${service!.title} on ${fmtDateTime(when)} is received. Total ${inr(booking!.total_amount_inr)}.`;
   if (profile.phone) await sendWhatsApp(profile.phone, text);
-  if (profile.email) await sendEmail(profile.email, `Booking ${booking!.booking_code} received`, `<p>${text}</p>`);
+  if (profile.email) await sendEmail(profile.email, `Booking ${booking!.booking_code} received`, `<p>${esc(text)}</p>`);
   const teamText = `New Petixa booking ${booking!.booking_code}: ${service!.title} on ${fmtDateTime(when)}, ${inr(booking!.total_amount_inr)}. From ${profile.full_name || 'a pet parent'}${profile.phone ? `, ${profile.phone}` : ''}. Open: Admin > Bookings`;
   await Promise.all([alertTeamWhatsApp(teamText), alertTeamEmail(`New booking ${booking!.booking_code}`, [teamText])]);
 

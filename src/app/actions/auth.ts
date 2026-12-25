@@ -10,7 +10,7 @@ import { revalidatePath } from 'next/cache';
 import { createClient } from '@/lib/supabase/server';
 import { loginSchema, signupSchema, emailSchema, resetSchema, onboardingSchema, petSchema, firstError } from '@/lib/schemas';
 import { fail, done, siteUrl, homeFor, safeNext, getSessionProfile } from '@/lib/utils';
-import { sendEmail } from '@/lib/adapters';
+import { sendEmail, esc } from '@/lib/adapters';
 import { saveLocationFromForm, flagLocationSync } from '@/lib/location';
 import { googleEnabled } from '@/lib/googleAuth';
 
@@ -186,7 +186,7 @@ export async function completeOnboarding(formData: FormData) {
     await sendEmail(
       profile.email,
       'Welcome to Petixa',
-      `<p>Hi ${profile.full_name || 'there'},</p><p>Your Petixa account is ready. Every walk, stay and grooming session is done by a trained Petixa partner, and you get a check-in note with a photo each time.</p>`,
+      `<p>Hi ${esc(profile.full_name || 'there')},</p><p>Your Petixa account is ready. Every walk, stay and grooming session is done by a trained Petixa partner, and you get a check-in note with a photo each time.</p>`,
     );
   }
   revalidatePath('/', 'layout');
