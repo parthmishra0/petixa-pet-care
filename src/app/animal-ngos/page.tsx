@@ -30,20 +30,20 @@ export default function AnimalNgos() {
         text="Find someone to call when an animal is hurt, and groups to adopt from, volunteer with or support."
         crumbs={[{ name: 'Home', href: '/' }, { name: 'Animal NGOs', href: '/animal-ngos' }]}><a href="#numbers" className="btn-primary btn-lg mt-7">Find a number by city</a></PageHero>
       <div className="container-page">
-      <section className="mt-14"><h2 className="text-3xl font-bold tracking-tight">If an animal is hurt right now</h2><StepList steps={FIRST} />
+      <section className="mt-14"><h2 className="text-3xl sm:text-4xl">If an animal is hurt right now</h2><StepList steps={FIRST} />
         <p className="mt-5 max-w-3xl leading-relaxed">If you have been bitten or scratched, <Link href="/blog/dog-cat-bite-first-aid-india" className="font-semibold text-brand hover:underline">wash the wound for 15 minutes and see a doctor the same day</Link>. For the full steps, read <Link href="/blog/help-injured-street-dog-india" className="font-semibold text-brand hover:underline">how to help an injured street dog</Link>.</p>
       </section>
 
       <section id="numbers" className="mt-14 scroll-mt-24">
-        <h2 className="text-3xl font-bold tracking-tight">Find a group near you</h2>
+        <h2 className="text-3xl sm:text-4xl">Find a group near you</h2>
         <p className="mt-2 max-w-3xl leading-relaxed text-muted">Choose your city to see who to call. Big groups run a hospital or several centres. Medium groups run one shelter, clinic or ambulance. Small groups rely on volunteers or foster homes. Size says nothing about how good a group is.</p>
         <p className="mt-2 max-w-3xl leading-relaxed text-muted">No group for your city? Try <a href="tel:1962" className="font-semibold text-brand hover:underline">1962</a>, the government animal ambulance line in many states.</p>
         <NgoFinder items={DIRECTORY} recognised={RECOGNISED_GROUPS} cities={DIRECTORY_CITIES} />
         <p className="mt-8 max-w-3xl text-sm leading-relaxed text-muted">Reviewed on {NGOS_CHECKED}. Many numbers come from public lists by <a href="https://sniffsociety.in/animal-helpline" target="_blank" rel="noopener noreferrer" className="underline">SniffSociety</a> (August 2026) and <a href="https://dogwithblog.in/animal-helpline-and-shelters-near-you/" target="_blank" rel="noopener noreferrer" className="underline">DogWithBlog</a>, and we have not rung each one. Recognised groups come from the <a href={AWBI_LIST} target="_blank" rel="noopener noreferrer" className="underline">Animal Welfare Board of India list of 31 May 2026</a>, which has over 3,600 entries, many of them cow shelters. Numbers change, so check the group’s website if one does not work.</p>
       </section>
 
-      <section className="mt-14 rounded-[2rem] bg-aasra-soft p-6 sm:p-10">
-        <h2 className="text-3xl font-bold tracking-tight">Run a group, or spotted a mistake?</h2>
+      <section className="mt-14 rounded-3xl bg-aasra-soft p-6 sm:p-10">
+        <h2 className="text-3xl sm:text-4xl">Run a group, or spotted a mistake?</h2>
         <p className="mt-2 max-w-2xl leading-relaxed">These groups are independent. A listing here does not mean that they work with Petixa or that we have inspected them. Tell us if something should be corrected, added or removed.</p>
         <div className="mt-6 flex flex-wrap gap-3"><Link href="/contact" className="btn-primary btn-lg">Contact us</Link><Link href="/blog/what-is-short-term-pet-fostering-aasra-ghar-india" className="btn-outline btn-lg">Learn about fostering</Link></div>
       </section>

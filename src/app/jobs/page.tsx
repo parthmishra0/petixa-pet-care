@@ -51,19 +51,19 @@ export default async function JobsPage({ searchParams }: { searchParams: Promise
             <p className="text-sm font-semibold text-walk">Petixa Partner</p>
             <h1 className="font-display text-3xl font-extrabold tracking-tight">{first ? `Hi ${first}` : 'Jobs near you'}</h1>
           </div>
-          {fresh.length > 0 && <span className="rounded-full bg-white px-3 py-1.5 text-sm font-semibold shadow-sm">{fresh.length} new</span>}
+          {fresh.length > 0 && <span className="rounded bg-white px-3 py-1.5 text-sm font-semibold shadow-sm">{fresh.length} new</span>}
         </div>
         <div className="mt-3"><Flash error={sp.error} message={sp.message} /></div>
 
         {demo && (
-          <p className="mt-3 flex items-center gap-2 rounded-full bg-white px-4 py-2 text-xs font-medium text-muted shadow-sm">
+          <p className="mt-3 flex items-center gap-2 rounded bg-white px-4 py-2 text-xs font-medium text-muted shadow-sm">
             <Sparkles className="h-3.5 w-3.5 shrink-0 text-brand" aria-hidden />
             Sample jobs to show the partner app. Nothing is sent.
           </p>
         )}
 
         {!demo && !partner && (
-          <div className="mt-6 rounded-[1.75rem] bg-white p-6 shadow-sm">
+          <div className="mt-6 rounded-3xl bg-white p-6 shadow-sm">
             <span className="grid h-12 w-12 place-items-center rounded-full bg-walk-soft text-walk"><Briefcase className="h-6 w-6" aria-hidden /></span>
             <h2 className="mt-4 text-xl font-semibold">This is the partner app</h2>
             <p className="mt-1 text-muted">Sitters, walkers and vets get job requests here once Petixa approves their profile.</p>
@@ -82,7 +82,7 @@ export default async function JobsPage({ searchParams }: { searchParams: Promise
         )}
 
         {!demo && partner && (partner.photos?.length ?? 0) < 4 && (
-          <div className="mt-4 rounded-[1.75rem] bg-white p-5 shadow-sm">
+          <div className="mt-4 rounded-3xl bg-white p-5 shadow-sm">
             <div className="flex items-start gap-3">
               <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-brand-soft text-brand"><Camera className="h-5 w-5" aria-hidden /></span>
               <div>
@@ -111,13 +111,13 @@ export default async function JobsPage({ searchParams }: { searchParams: Promise
                   <li key={j.id} className="card p-4">
                     <div className="flex items-start justify-between gap-3">
                       <div className="min-w-0">
-                        <p className="font-semibold first-letter:uppercase">{j.pet_name ?? 'A pet'} <span className={`ml-1 rounded-full px-2 py-0.5 text-xs font-semibold ${tone.chip}`}>{SERVICE_LABEL[j.service]}</span></p>
+                        <p className="font-semibold first-letter:uppercase">{j.pet_name ?? 'A pet'} <span className={`ml-1 rounded px-2 py-0.5 text-xs font-semibold ${tone.chip}`}>{SERVICE_LABEL[j.service]}</span></p>
                         <p className="mt-1 flex items-center gap-1.5 text-sm text-muted"><CalendarDays className="h-4 w-4" aria-hidden />{whenText(j) || 'Date to agree'}</p>
                         <p className="mt-1 text-sm">{j.parent_name}{j.parent_area ? `, ${j.parent_area}` : ''} · ₹{j.quoted_price_inr}</p>
                       </div>
                       {j.status === 'booked'
-                        ? <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-aasra-soft px-2.5 py-1 text-xs font-semibold text-aasra"><CheckCircle2 className="h-3.5 w-3.5" aria-hidden />Booked</span>
-                        : <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-sunken px-2.5 py-1 text-xs font-semibold text-muted"><Clock className="h-3.5 w-3.5" aria-hidden />Waiting to book</span>}
+                        ? <span className="inline-flex shrink-0 items-center gap-1 rounded bg-aasra-soft px-2.5 py-1 text-xs font-semibold text-aasra"><CheckCircle2 className="h-3.5 w-3.5" aria-hidden />Booked</span>
+                        : <span className="inline-flex shrink-0 items-center gap-1 rounded bg-sunken px-2.5 py-1 text-xs font-semibold text-muted"><Clock className="h-3.5 w-3.5" aria-hidden />Waiting to book</span>}
                     </div>
                     <div className="mt-3 flex gap-2">
                       <Link href={`/chat/${j.id}`} className="btn-outline btn-sm flex-1"><MessageCircle className="h-4 w-4" aria-hidden />Chat</Link>

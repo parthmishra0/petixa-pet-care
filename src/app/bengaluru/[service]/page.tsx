@@ -71,7 +71,7 @@ export default async function ServiceInBengaluru({ params }: Params) {
 
       {prices.length > 0 && (
         <section className="mt-14">
-          <h2 className="text-3xl font-bold tracking-tight">What it costs</h2>
+          <h2 className="text-3xl sm:text-4xl">What it costs</h2>
           <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {prices.map((p) => (
               <li key={p.title} className="rounded-3xl border-2 border-line p-6">
@@ -85,37 +85,37 @@ export default async function ServiceInBengaluru({ params }: Params) {
       )}
 
       <section className="mt-14">
-        <h2 className="text-3xl font-bold tracking-tight">How it works</h2>
+        <h2 className="text-3xl sm:text-4xl">How it works</h2>
         <StepList steps={STEPS} />
         <p className="mt-5 max-w-3xl leading-relaxed text-muted">Partners register, verify their ID, talk to our team one to one and complete Petixa training before they are approved. <Link href="/how-it-works" className="font-semibold text-brand hover:underline">See how we check partners</Link>.</p>
       </section>
 
       <section className="mt-14 max-w-3xl">
-        <h2 className="text-3xl font-bold tracking-tight">{s.section.title}</h2>
+        <h2 className="text-3xl sm:text-4xl">{s.section.title}</h2>
         {s.section.paragraphs.map((p) => <p key={p} className="mt-4 text-lg leading-relaxed">{p}</p>)}
       </section>
 
       <section className="mt-14 max-w-3xl">
-        <h2 className="text-3xl font-bold tracking-tight">What to tell us</h2>
+        <h2 className="text-3xl sm:text-4xl">What to tell us</h2>
         <dl className="mt-5 divide-y divide-line border-y border-line">
           {s.tellUs.map(([t, d]) => <div key={t} className="py-4 sm:grid sm:grid-cols-[13rem_1fr] sm:gap-6"><dt className="font-bold">{t}</dt><dd className="mt-1 leading-relaxed text-muted sm:mt-0">{d}</dd></div>)}
         </dl>
       </section>
 
       <section className="mt-14 max-w-3xl">
-        <h2 className="text-3xl font-bold tracking-tight">Common questions</h2>
+        <h2 className="text-3xl sm:text-4xl">Common questions</h2>
         <FaqAccordion items={s.faqs} />
       </section>
 
-      <section className="mt-14 rounded-[2rem] bg-brand-soft p-6 sm:p-10">
-        <h2 className="text-3xl font-bold tracking-tight">Tell us about your pet</h2>
+      <section className="mt-14 rounded-3xl bg-sunken p-6 sm:p-10">
+        <h2 className="text-3xl sm:text-4xl">Tell us about your pet</h2>
         <p className="mt-2 max-w-xl leading-relaxed">Send your area and dates. We reply with what is possible, and you decide.</p>
         {buttons}
       </section>
 
       {guides.length > 0 && (
         <section className="mt-16">
-          <h2 className="text-3xl font-bold tracking-tight">Helpful guides</h2>
+          <h2 className="text-3xl sm:text-4xl">Helpful guides</h2>
           <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">{guides.map((p) => <PostCard key={p.id} post={p} />)}</div>
         </section>
       )}

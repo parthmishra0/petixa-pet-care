@@ -125,7 +125,7 @@ export default function LocationFields({ defaults, localityName = 'area', locali
           </button>
           {fix && postCoords && <><input type="hidden" name="latitude" value={fix.latitude} /><input type="hidden" name="longitude" value={fix.longitude} /></>}
           {place ? (
-            <p role="status" aria-live="polite" className="mt-2 inline-flex max-w-full items-start gap-1.5 rounded-full border border-sage/25 bg-sage-soft px-3 py-1.5 text-xs font-medium text-sage">
+            <p role="status" aria-live="polite" className="mt-2 inline-flex max-w-full items-start gap-1.5 rounded border border-sage/25 bg-sage-soft px-3 py-1.5 text-xs font-medium text-sage">
               <Check className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden /><span className="min-w-0">Location detected: {placeLabel(place)}. Check the details below and edit if needed.</span>
             </p>
           ) : (

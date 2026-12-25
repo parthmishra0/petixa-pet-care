@@ -122,14 +122,14 @@ export function Hero({ c, layout, stats }: { c: C; layout: HeroKey; stats: Publi
       <TrailLayer className="left-0 right-0 bottom-3 hidden lg:block" n={16} amp={14} height={70} width={1280} size={16} tone="text-sage/25" />
       <div className="container-page relative grid items-center gap-12 py-12 md:py-20 lg:grid-cols-[1.05fr_1fr] lg:gap-20">
         <div>
-          {s(c, 'eyebrow') && <p className="inline-flex items-center gap-2 rounded-full bg-walk-soft px-3 py-1.5 text-[11px] font-semibold text-walk"><DogSilhouette className="-my-1 h-5 w-auto" />{s(c, 'eyebrow')}</p>}
+          {s(c, 'eyebrow') && <p className="inline-flex items-center gap-2 rounded bg-walk-soft px-3 py-1.5 text-[11px] font-semibold text-walk"><DogSilhouette className="-my-1 h-5 w-auto" />{s(c, 'eyebrow')}</p>}
           <h1 className={`mt-5 text-[2.5rem] sm:text-5xl lg:text-[3.6rem] ${h1}`}>{title}</h1>
           <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted">{s(c, 'subheadline')}</p>
           <Buttons c={c} />
           <ul className="mt-9 flex flex-wrap gap-2 text-sm font-semibold">
             {[[ShieldCheck, 'Manually screened', 'tone-sit'], [UserCheck, 'Interviewed 1-on-1', 'tone-groom'], [HeartHandshake, 'NGO partnered', 'tone-aasra']].map(([I, t, tone]) => {
               const Icon = I as typeof ShieldCheck;
-              return <li key={t as string} className={`flex items-center gap-2 rounded-full px-3 py-1.5 ${tone as string}`}><Icon className="h-4 w-4" aria-hidden />{t as string}</li>;
+              return <li key={t as string} className={`flex items-center gap-2 rounded px-3 py-1.5 ${tone as string}`}><Icon className="h-4 w-4" aria-hidden />{t as string}</li>;
             })}
           </ul>
         </div>
@@ -154,7 +154,7 @@ export function ProvidersTeaser({ c }: { c: C }) {
             const I = TYPE_ICONS[t];
             const tone = TYPE_TONE[t];
             return (
-              <Link key={t} href={BOOKINGS_OPEN ? `/providers?type=${t}` : FIND_HREF} className={`group flex flex-col gap-3 rounded-[1.25rem] p-5 transition-transform duration-150 motion-safe:hover:-translate-y-0.5 ${tone.soft}`}>
+              <Link key={t} href={BOOKINGS_OPEN ? `/providers?type=${t}` : FIND_HREF} className={`group flex flex-col gap-3 rounded-3xl p-5 transition-transform duration-150 motion-safe:hover:-translate-y-0.5 ${tone.soft}`}>
                 <span className={`grid h-11 w-11 place-items-center rounded-2xl bg-white ${tone.text}`}><I className="h-5 w-5" aria-hidden /></span>
                 <span className="min-w-0 flex-1"><span className={`block font-display text-lg font-semibold ${tone.text}`}>{TYPE_META[t].plural}</span><span className="mt-0.5 block text-sm text-muted">{TYPE_META[t].blurb}</span></span>
                 <span className={`inline-flex items-center gap-1 text-sm font-semibold ${tone.text}`}>{BOOKINGS_OPEN ? 'See partners' : FIND_LABEL} <ArrowRight className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-0.5" aria-hidden /></span>
@@ -343,7 +343,7 @@ export function Faq({ c }: { c: C }) {
 export function Cta({ c }: { c: C }) {
   return (
     <section className="container-page">
-      <div className="flex flex-col items-start justify-between gap-6 rounded-[1.75rem] bg-accent px-6 py-10 text-white sm:flex-row sm:items-center sm:px-12 sm:py-14">
+      <div className="flex flex-col items-start justify-between gap-6 rounded-3xl bg-accent px-6 py-10 text-white sm:flex-row sm:items-center sm:px-12 sm:py-14">
         <div className="max-w-xl">
           <h2 className="text-3xl leading-tight sm:text-4xl">{s(c, 'title')}</h2>
           <p className="mt-4 text-xl leading-snug">{s(c, 'text')}</p>

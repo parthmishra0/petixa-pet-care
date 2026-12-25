@@ -9,7 +9,7 @@ export default function PromiseStrip({ className = '' }: { className?: string })
   return (
     <dl className={`grid gap-x-10 gap-y-5 sm:grid-cols-3 ${className}`}>
       {PROMISES.map(([t, d]) => (
-        <div key={t} className="border-t-2 border-line pt-3 sm:pt-4"><dt className="text-xl font-bold leading-tight">{t}</dt><dd className="mt-1 text-lg leading-snug text-muted">{d}</dd></div>
+        <div key={t} className="border-t-2 border-ink pt-3 sm:pt-4"><dt className="font-display text-2xl leading-tight">{t}</dt><dd className="mt-1 text-lg leading-snug text-muted">{d}</dd></div>
       ))}
     </dl>
   );

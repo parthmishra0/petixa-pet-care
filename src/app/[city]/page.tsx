@@ -81,7 +81,7 @@ export default async function CityPage({ params }: Params) {
       </PageHero>
       <div className="container-page">
       <section className="mt-14">
-        <h2 className="text-3xl font-bold tracking-tight">What you can ask for in {c.name}</h2>
+        <h2 className="text-3xl sm:text-4xl">What you can ask for in {c.name}</h2>
         <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {SERVICE_PAGES.map((s) => (
             <li key={s.slug}><Link href={'/request-care?service=' + encodeURIComponent(s.slug) + '&city=' + encodeURIComponent(c.name)} className="group flex h-full flex-col rounded-3xl border border-line bg-white p-6 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 hover:border-brand">
@@ -92,14 +92,14 @@ export default async function CityPage({ params }: Params) {
       </section>
 
       <section className="mt-14">
-        <h2 className="text-3xl font-bold tracking-tight">Areas in {c.name}</h2>
+        <h2 className="text-3xl sm:text-4xl">Areas in {c.name}</h2>
         <p className="mt-2 max-w-2xl leading-relaxed text-muted">Choose your area to send a request. If it is not here, ask anyway.</p>
         <div className="mt-6 space-y-6">
           {c.areas.map(([zone, list]) => (
             <div key={zone}>
               <h3 className="font-bold">{zone}</h3>
               <ul className="mt-2 flex flex-wrap gap-2">
-                {list.split(', ').map((a) => <li key={a}><Link href={'/request-care?city=' + encodeURIComponent(c.name) + '&area=' + encodeURIComponent(a)} className="inline-flex min-h-10 items-center rounded-full border-2 border-line bg-white px-4 font-semibold hover:border-brand hover:text-brand focus:outline-none focus-visible:ring-2 focus-visible:ring-brand">{a}</Link></li>)}
+                {list.split(', ').map((a) => <li key={a}><Link href={'/request-care?city=' + encodeURIComponent(c.name) + '&area=' + encodeURIComponent(a)} className="inline-flex min-h-10 items-center rounded border-2 border-line bg-white px-4 font-semibold hover:border-brand hover:text-brand focus:outline-none focus-visible:ring-2 focus-visible:ring-brand">{a}</Link></li>)}
               </ul>
             </div>
           ))}
@@ -107,7 +107,7 @@ export default async function CityPage({ params }: Params) {
       </section>
 
       <section className="mt-14">
-        <h2 className="text-3xl font-bold tracking-tight">Living with a pet in {c.name}</h2>
+        <h2 className="text-3xl sm:text-4xl">Living with a pet in {c.name}</h2>
         <div className="mt-6 grid gap-4 md:grid-cols-3">
           {c.local.map(([t, d]) => <div key={t} className="rounded-3xl border border-line bg-white p-6"><h3 className="text-xl font-bold">{t}</h3><p className="mt-2 leading-relaxed text-muted">{d}</p></div>)}
         </div>
@@ -119,13 +119,13 @@ export default async function CityPage({ params }: Params) {
       </section>
 
       <section className="mt-14">
-        <h2 className="text-3xl font-bold tracking-tight">How it works</h2>
+        <h2 className="text-3xl sm:text-4xl">How it works</h2>
         <StepList steps={STEPS} />
       </section>
 
       {ngos.length > 0 && (
         <section className="mt-14">
-          <h2 className="text-3xl font-bold tracking-tight">Found an animal who needs help?</h2>
+          <h2 className="text-3xl sm:text-4xl">Found an animal who needs help?</h2>
           <p className="mt-2 max-w-2xl leading-relaxed text-muted">Petixa does not run a rescue service. These independent groups may be able to help or point you to someone who can.</p>
           <ul className="mt-6 grid gap-4 sm:grid-cols-2">
             {ngos.map((n) => <li key={n.slug}><Link href={ngoHref(n.slug)} className="block h-full rounded-3xl border border-line bg-white p-5 hover:border-brand"><span className="text-lg font-bold">{n.name}</span><span className="mt-1 block leading-relaxed text-muted">{n.callFor}</span></Link></li>)}
@@ -135,13 +135,13 @@ export default async function CityPage({ params }: Params) {
       )}
 
       <section className="mt-14 max-w-3xl">
-        <h2 className="text-3xl font-bold tracking-tight">Common questions</h2>
+        <h2 className="text-3xl sm:text-4xl">Common questions</h2>
         <FaqAccordion items={faqs} />
       </section>
 
       {guides.length > 0 && (
         <section className="mt-16">
-          <h2 className="text-3xl font-bold tracking-tight">Guides for {c.name} pet parents</h2>
+          <h2 className="text-3xl sm:text-4xl">Guides for {c.name} pet parents</h2>
           <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">{guides.map((p) => <PostCard key={p.id} post={p} />)}</div>
         </section>
       )}

@@ -30,7 +30,7 @@ export default async function PartnerProfile({ searchParams }: { searchParams: P
         <p className="mt-1 text-muted">{TYPE_META[partner.provider_type as ProviderType]?.label ?? 'Partner'}{partner.starting_rate_inr ? ` · from ₹${partner.starting_rate_inr}` : ''}</p>
         <div className="mt-4"><Flash error={sp.error} message={sp.message} /></div>
 
-        <form action={savePartnerPhotos} className="mt-4 rounded-[1.75rem] bg-white p-5 shadow-sm">
+        <form action={savePartnerPhotos} className="mt-4 rounded-3xl bg-white p-5 shadow-sm">
           <div className="flex items-start gap-3">
             <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-brand-soft text-brand"><Camera className="h-5 w-5" aria-hidden /></span>
             <div>
@@ -44,7 +44,7 @@ export default async function PartnerProfile({ searchParams }: { searchParams: P
 
         {/* Once approved, what pet parents see was reviewed by Petixa, so it is changed through the team. */}
         {!['approved', 'rejected'].includes(partner.status) && (
-          <form action={savePartnerDetails} className="mt-4 space-y-4 rounded-[1.75rem] bg-white p-5 shadow-sm">
+          <form action={savePartnerDetails} className="mt-4 space-y-4 rounded-3xl bg-white p-5 shadow-sm">
             <h2 className="text-lg font-semibold">Your price and days</h2>
             <Field name="starting_rate_inr" label="Your price for one visit (₹)" type="number" required defaultValue={partner.starting_rate_inr} placeholder="250" />
             <Field name="area" label="Your area" required defaultValue={partner.area === partner.city ? '' : partner.area} placeholder="Indiranagar" />

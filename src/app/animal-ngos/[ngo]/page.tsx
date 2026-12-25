@@ -39,12 +39,12 @@ export default async function NgoPage({ params }: Params) {
             <div className="rounded-3xl bg-aasra-soft p-6"><h2 className="text-xl font-bold">Call them for</h2><p className="mt-2 leading-relaxed">{n.callFor}</p></div>
             <div className="rounded-3xl border border-line bg-white p-6"><h2 className="text-xl font-bold">{n.notFor ? 'Not for' : 'Area covered'}</h2><p className="mt-2 leading-relaxed">{n.notFor ?? n.area}</p></div>
           </div>
-          <section className="mt-10 max-w-2xl"><h2 className="text-2xl font-bold tracking-tight">About the group</h2>{n.about.map((p) => <p key={p} className="mt-3 text-lg leading-relaxed">{p}</p>)}</section>
-          <section className="mt-10"><h2 className="text-2xl font-bold tracking-tight">What they do</h2><ul className="mt-4 grid gap-3 sm:grid-cols-2">{n.does.map((d) => <li key={d} className="flex gap-3 leading-relaxed"><Check className="mt-1 h-4 w-4 shrink-0 text-aasra" aria-hidden />{d}</li>)}</ul></section>
-          <section className="mt-10"><h2 className="text-2xl font-bold tracking-tight">How you can help</h2><ul className="mt-4 space-y-3">{n.help.map((d) => <li key={d} className="flex gap-3 leading-relaxed"><Check className="mt-1 h-4 w-4 shrink-0 text-brand" aria-hidden />{d}</li>)}</ul><p className="mt-4 max-w-2xl leading-relaxed text-muted">Donate only through the group’s own website, and ask for a receipt.</p></section>
+          <section className="mt-10 max-w-2xl"><h2 className="text-3xl">About the group</h2>{n.about.map((p) => <p key={p} className="mt-3 text-lg leading-relaxed">{p}</p>)}</section>
+          <section className="mt-10"><h2 className="text-3xl">What they do</h2><ul className="mt-4 grid gap-3 sm:grid-cols-2">{n.does.map((d) => <li key={d} className="flex gap-3 leading-relaxed"><Check className="mt-1 h-4 w-4 shrink-0 text-aasra" aria-hidden />{d}</li>)}</ul></section>
+          <section className="mt-10"><h2 className="text-3xl">How you can help</h2><ul className="mt-4 space-y-3">{n.help.map((d) => <li key={d} className="flex gap-3 leading-relaxed"><Check className="mt-1 h-4 w-4 shrink-0 text-brand" aria-hidden />{d}</li>)}</ul><p className="mt-4 max-w-2xl leading-relaxed text-muted">Donate only through the group’s own website, and ask for a receipt.</p></section>
         </div>
 
-        <aside className="h-fit rounded-[2rem] border border-line bg-white p-6 lg:sticky lg:top-24">
+        <aside className="h-fit rounded-3xl border border-line bg-white p-6 lg:sticky lg:top-24">
           <h2 className="text-xl font-bold">Contact</h2>
           {n.phones.length > 0 && <ul className="mt-4 space-y-3">{n.phones.map((p) => (
             <li key={p.number}><a href={p.label.startsWith('WhatsApp') ? `https://wa.me/${p.number.replace(/\D/g, '')}` : telHref(p.number)} className="flex items-center gap-3 rounded-2xl bg-brand-soft p-3 text-brand-dark hover:underline"><Phone className="h-5 w-5 shrink-0" aria-hidden /><span><span className="block text-sm">{p.label}</span><span className="block font-bold">{p.number}</span></span></a></li>
@@ -65,7 +65,7 @@ export default async function NgoPage({ params }: Params) {
         <p>{n.name} is independent. This page does not mean that it works with or endorses Petixa. <Link href="/contact" className="font-semibold text-brand hover:underline">Ask us to correct or remove it</Link>.</p>
       </section>
       {cities.length > 0 && <nav className="mt-10" aria-label="City pages"><h2 className="text-xl font-bold">Pet care in these cities</h2><ul className="mt-4 flex flex-wrap gap-3">{cities.slice(0, 8).map((c) => <li key={c.slug}><Link href={`/${c.slug}`} className="btn-outline btn-sm">{c.name}</Link></li>)}</ul></nav>}
-      <section className="mt-12"><h2 className="text-2xl font-bold tracking-tight">Other groups to know</h2><ul className="mt-5 grid gap-4 md:grid-cols-3">{others.map((o) => <li key={o.slug}><Link href={ngoHref(o.slug)} className="block h-full rounded-3xl border border-line bg-white p-5 hover:border-brand"><span className="text-lg font-bold">{o.name}</span><span className="mt-1 block text-muted">{o.city}</span></Link></li>)}</ul>
+      <section className="mt-12"><h2 className="text-3xl">Other groups to know</h2><ul className="mt-5 grid gap-4 md:grid-cols-3">{others.map((o) => <li key={o.slug}><Link href={ngoHref(o.slug)} className="block h-full rounded-3xl border border-line bg-white p-5 hover:border-brand"><span className="text-lg font-bold">{o.name}</span><span className="mt-1 block text-muted">{o.city}</span></Link></li>)}</ul>
         <Link href="/animal-ngos" className="mt-5 inline-block font-semibold text-brand hover:underline">See all groups and numbers</Link></section>
       </div>
     </>

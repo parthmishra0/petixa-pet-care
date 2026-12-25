@@ -28,7 +28,7 @@ export default async function AasraGhar({ searchParams }: { searchParams: Promis
 
   return (
     <div>
-      <PageHero title={<><span lang="hi" className="mb-3 block font-deva text-[1.15em] text-brand">आसरा घर</span>A safe place for a few days can change what happens next.</>}
+      <PageHero title={<><span lang="hi" className="mb-4 block font-deva text-[1.5em] leading-none text-brand">आसरा घर</span>A safe place for a few days can change what happens next.</>}
         text="Aasra Ghar is Petixa’s temporary foster home network. If you have even a small, safe space at home, you can give a rescued dog or cat somewhere to rest while the rescue team plans the next step."
         aside={<div className="hidden rounded-3xl bg-white p-10 lg:block"><HomeShelter className="h-auto w-full" /></div>}>
         <div className="mt-8 flex flex-wrap gap-3">
@@ -52,7 +52,7 @@ export default async function AasraGhar({ searchParams }: { searchParams: Promis
             { t: 'If you want to foster', href: '/aasra-ghar/apply', cta: 'Join as a foster home', cls: 'bg-aasra-soft', list: ['You do not need a big home. A safe room, a closed balcony or a spare corner is enough.', 'You choose dogs, cats or both, and how long you can host.', 'Everyone you live with needs to agree.', 'You apply once with details and at least 3 photos of your space. Only our team sees them.', 'We review every application before anyone is placed with you.'] },
             { t: 'If you run an NGO or rescue', href: '/aasra-ghar/request', cta: 'Request foster help', cls: 'border-2 border-line', list: ['Tell us about the animal and how many days you need. We find a verified foster near you.', 'You stay in charge of the animal’s care plan and take the animal back when you are ready.', 'We handle introductions and follow-up so you are not chasing people on WhatsApp.', 'Fosters who want to adopt are guided through it with you.'] },
           ].map((x) => (
-            <div key={x.href} className={`flex flex-col rounded-[2rem] p-6 sm:p-10 ${x.cls}`}>
+            <div key={x.href} className={`flex flex-col rounded-3xl p-6 sm:p-10 ${x.cls}`}>
               <h2 className="text-3xl">{x.t}</h2>
               <ul className="mb-8 mt-5 space-y-3 text-lg leading-snug">{x.list.map((l) => <li key={l} className="flex gap-3"><Check className="mt-0.5 h-5 w-5 shrink-0 text-aasra" aria-hidden />{l}</li>)}</ul>
               <Link href={x.href} className="btn-primary btn-lg mt-auto self-start">{x.cta}</Link>

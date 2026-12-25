@@ -7,8 +7,8 @@ export function People({ title, text, items }: { title: string; text: string; it
   const list = items.filter((i) => i.name && i.photo_url);
   if (!list.length) return null;
   return (
-    <section className="container-page section !pt-0">
-      <h2 className="max-w-[16ch] text-4xl leading-none sm:text-6xl">{title}</h2>
+    <section className="container-page section !pb-0">
+      <h2 className="max-w-[16ch] text-4xl sm:text-5xl lg:text-6xl">{title}</h2>
       {text && <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted">{text}</p>}
       <ul className="no-scrollbar -mx-4 mt-8 flex snap-x scroll-px-4 gap-4 overflow-x-auto px-4 sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-6 sm:px-0 lg:grid-cols-4">
         {list.map((p) => (
@@ -29,8 +29,8 @@ export function Reviews({ title, items }: { title: string; items: Item[] }) {
   const list = items.filter((i) => i.quote && i.name);
   if (!list.length) return null;
   return (
-    <section className="container-page section !pt-0">
-      <h2 className="text-4xl leading-none sm:text-6xl">{title}</h2>
+    <section className="container-page section !pb-0">
+      <h2 className="text-4xl sm:text-5xl lg:text-6xl">{title}</h2>
       <ul className="no-scrollbar -mx-4 mt-8 flex snap-x scroll-px-4 gap-4 overflow-x-auto px-4 sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-6 sm:px-0 lg:grid-cols-3">
         {list.map((r) => (
           <li key={r.name + r.quote} className="w-[85%] shrink-0 snap-start sm:w-auto">

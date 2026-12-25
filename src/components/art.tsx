@@ -244,10 +244,10 @@ export function WalkingPaws({ className = '', tone = 'text-ink/10', n = 8 }: { c
 /** Drawn stand-ins for photos on sample cards, so the preview still feels real. Four scenes to flip through. */
 export function SampleScene({ i = 0, className = '' }: { i?: number; className?: string }) {
   const scenes = [
-    <div key="a" className="absolute inset-0 bg-gradient-to-br from-[#FFE3DC] via-[#FFD1C7] to-[#F7A99B]"><DogSilhouette className="absolute bottom-[18%] left-1/2 h-[48%] w-auto -translate-x-1/2 text-[#7A3B2E]" eyes /></div>,
-    <div key="b" className="absolute inset-0 bg-gradient-to-br from-sit-soft via-[#CFE3F7] to-[#9CC3EA]"><CatSilhouette className="absolute bottom-[18%] left-1/2 h-[46%] w-auto -translate-x-1/2 text-[#123B63]" eyes /></div>,
-    <div key="c" className="absolute inset-0 bg-gradient-to-br from-walk-soft via-[#C8E7E3] to-[#8FCBC3]"><LeashTrail className="absolute left-0 top-[30%] w-full text-walk/70" /></div>,
-    <div key="d" className="absolute inset-0 bg-gradient-to-br from-aasra-soft via-[#CDEFD5] to-[#9AD8A9]"><HomeShelter className="absolute bottom-[16%] left-1/2 h-[50%] w-auto -translate-x-1/2" /></div>,
+    <div key="a" className="absolute inset-0 bg-[#DCE4F0]"><DogSilhouette className="absolute bottom-[18%] left-1/2 h-[48%] w-auto -translate-x-1/2 text-ink" eyes /></div>,
+    <div key="b" className="absolute inset-0 bg-[#C9D4E6]"><CatSilhouette className="absolute bottom-[18%] left-1/2 h-[46%] w-auto -translate-x-1/2 text-ink" eyes /></div>,
+    <div key="c" className="absolute inset-0 bg-[#DCE4F0]"><LeashTrail className="absolute left-0 top-[30%] w-full text-walk/70" /></div>,
+    <div key="d" className="absolute inset-0 bg-[#C9D4E6]"><HomeShelter className="absolute bottom-[16%] left-1/2 h-[50%] w-auto -translate-x-1/2" /></div>,
   ];
   return <div aria-hidden className={`absolute inset-0 ${className}`}>{scenes[((i % 4) + 4) % 4]}</div>;
 }

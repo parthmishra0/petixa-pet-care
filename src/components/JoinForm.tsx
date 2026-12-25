@@ -160,7 +160,7 @@ export default function JoinForm({ signedIn, google, initial, startAt, wa }: { s
           <div className="mt-6 grid gap-3">
             {WORK.map(([key, does, , Icon]) => (
               <button key={key} type="button" aria-pressed={v.provider_type === key} onClick={() => { set('provider_type', key); go(2); }}
-                className={`flex min-h-[4.75rem] items-center gap-4 rounded-[1.25rem] border-2 px-4 text-left text-xl font-bold transition-colors duration-150 hover:border-brand focus:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 ${v.provider_type === key ? 'border-brand bg-brand-soft' : 'border-line bg-white'}`}>
+                className={`flex min-h-[4.75rem] items-center gap-4 rounded-3xl border-2 px-4 text-left text-xl font-bold transition-colors duration-150 hover:border-brand focus:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 ${v.provider_type === key ? 'border-brand bg-brand-soft' : 'border-line bg-white'}`}>
                 <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-brand text-white"><Icon className="h-6 w-6" aria-hidden /></span>
                 <span className="flex-1">{does}</span>
                 {v.provider_type === key && <Check className="h-6 w-6 text-brand" aria-hidden />}

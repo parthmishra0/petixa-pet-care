@@ -57,7 +57,7 @@ export default async function BookingDetail({
   let qr: string | null = null;
   const upiId = String(setting('upi_id') ?? 'petixa@upi');
   if (isParent && !paid && !pending && b.status !== 'cancelled') {
-    qr = await QRCode.toDataURL(`upi://pay?pa=${upiId}&pn=Petixa%20Pet%20Care&am=${b.total_amount_inr}&tn=${b.booking_code}&cu=INR`, { margin: 1, width: 240, color: { dark: '#111827', light: '#FFFFFF' } });
+    qr = await QRCode.toDataURL(`upi://pay?pa=${upiId}&pn=Petixa%20Pet%20Care&am=${b.total_amount_inr}&tn=${b.booking_code}&cu=INR`, { margin: 1, width: 240, color: { dark: '#1B1F45', light: '#FFFFFF' } });
   }
 
   const summary = `Petixa booking ${b.booking_code}\n${b.services?.title} for ${b.pets?.name ?? 'my pet'}\n${fmtDateTime(b.scheduled_at)}, ${b.city}\nTotal ${inr(b.total_amount_inr)}${partner ? `\nPartner: ${partner.full_name}` : ''}`;

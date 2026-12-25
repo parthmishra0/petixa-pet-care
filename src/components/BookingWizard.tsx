@@ -121,7 +121,7 @@ export default function BookingWizard({
           <div className="flex flex-wrap items-center gap-3">
             <div className="flex flex-wrap gap-2">
               {['all', 'walking', 'boarding', 'grooming', 'event'].map((c) => (
-                <button key={c} type="button" onClick={() => setCat(c)} className={cx('rounded-full border px-3 py-1.5 text-xs font-semibold', cat === c ? 'border-brand bg-brand text-white' : 'border-line hover:border-ink')}>
+                <button key={c} type="button" onClick={() => setCat(c)} className={cx('rounded border px-3 py-1.5 text-xs font-semibold', cat === c ? 'border-brand bg-brand text-white' : 'border-line hover:border-ink')}>
                   {c === 'all' ? 'All' : CAT[c].label}
                 </button>
               ))}
@@ -177,7 +177,7 @@ export default function BookingWizard({
           <fieldset className="rounded-lg border border-line p-4">
             <legend className="px-1 text-sm font-medium">Your neighbourhood</legend>
             <button type="button" onClick={useMyLocation} disabled={gps === 'asking'} className="btn-outline btn-sm mb-3">{gps === 'asking' ? 'Finding your address…' : 'Use my current location'}</button>
-            {gps === 'ok' && <p role="status" className="mb-3 inline-flex items-start gap-1.5 rounded-full border border-sage/25 bg-sage-soft px-3 py-1.5 text-xs font-medium text-sage"><Check className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden />Location detected: {detected}</p>}
+            {gps === 'ok' && <p role="status" className="mb-3 inline-flex items-start gap-1.5 rounded border border-sage/25 bg-sage-soft px-3 py-1.5 text-xs font-medium text-sage"><Check className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden />Location detected: {detected}</p>}
             {gps === 'fail' && <p role="alert" className="mb-3 text-xs text-ink">We could not detect your address. Please enter your PIN code below.</p>}
             <div className="grid gap-4 sm:grid-cols-2">
               <div>

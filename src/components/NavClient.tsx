@@ -71,14 +71,14 @@ export default function NavClient({ logo, drawerLogo, links, account, role, hasP
 
   return (
     <>
-      <header className="sticky top-0 z-50 h-[4.5rem] bg-logo text-white">
+      <header className="sticky top-0 z-50 h-[4.5rem] lg:h-20 border-b-2 border-ink bg-white text-ink">
         <div className="container-page flex h-full items-center justify-between gap-4">
-          <Link href="/" aria-label="Petixa home" className="-ml-1 flex min-h-11 items-center rounded-md px-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-white">{logo}</Link>
+          <Link href="/" aria-label="Petixa home" className="-ml-1 flex min-h-11 items-center rounded-md px-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand">{logo}</Link>
           <div className="flex items-center gap-1">
             {signedIn && (
-              <Link href="/notifications" className="relative grid h-11 w-11 place-items-center rounded-md text-white hover:bg-white/15 focus:outline-none focus-visible:ring-2 focus-visible:ring-white" aria-label={`Notifications${unread ? `, ${unread} unread` : ''}`}>
+              <Link href="/notifications" className="relative grid h-11 w-11 place-items-center rounded-md hover:bg-sunken focus:outline-none focus-visible:ring-2 focus-visible:ring-brand" aria-label={`Notifications${unread ? `, ${unread} unread` : ''}`}>
                 <Bell className="h-5 w-5" />
-                {unread > 0 && <span className="absolute right-1.5 top-1.5 grid h-4 min-w-4 place-items-center rounded-full bg-white px-1 text-[10px] font-bold text-[#C8251A] ring-2 ring-[#EA3829]">{unread > 9 ? '9+' : unread}</span>}
+                {unread > 0 && <span className="absolute right-1.5 top-1.5 grid h-4 min-w-4 place-items-center rounded-full bg-brand px-1 text-[10px] font-bold text-white">{unread > 9 ? '9+' : unread}</span>}
               </Link>
             )}
             {!signedIn && (
@@ -86,16 +86,16 @@ export default function NavClient({ logo, drawerLogo, links, account, role, hasP
                 <nav aria-label="Main" className="mr-2 hidden items-center lg:flex">
                   {TOP_LINKS.map((l) => (
                     <Link key={l.href} href={l.href} aria-current={active(l.href) ? 'page' : undefined}
-                      className={`flex min-h-11 items-center rounded-full px-2.5 xl:px-3.5 text-[1.2rem] font-bold decoration-[3px] underline-offset-8 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-white ${active(l.href) ? 'underline' : ''}`}>{l.label}</Link>
+                      className={`flex min-h-11 items-center rounded px-2.5 xl:px-3.5 text-lg font-bold decoration-[3px] decoration-brand underline-offset-8 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-brand ${active(l.href) ? 'underline' : ''}`}>{l.label}</Link>
                   ))}
-                  <a href="/game" className="flex min-h-11 items-center rounded-full px-2.5 text-[1.2rem] font-bold decoration-[3px] underline-offset-8 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-white xl:px-3.5">Play</a>
+                  <a href="/game" className="flex min-h-11 items-center rounded px-2.5 text-lg font-bold decoration-[3px] decoration-brand underline-offset-8 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-brand xl:px-3.5">Play</a>
                 </nav>
-                {path !== '/login' && <Link href="/login" className="btn border-2 border-white/70 text-[1.2rem] text-white hover:border-white focus-visible:ring-white">Log in</Link>}
-                {path !== '/request-care' && <Link href="/request-care" className="btn ml-1 bg-white text-lg text-brand-dark hover:bg-white/90 focus-visible:ring-white max-sm:hidden">Find care</Link>}
+                {path !== '/login' && <Link href="/login" className="btn-outline text-lg">Log in</Link>}
+                {path !== '/request-care' && <Link href="/request-care" className="btn-primary ml-1 text-lg max-sm:hidden">Find care</Link>}
               </>
             )}
             <button ref={btn} type="button" onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-controls="mobile-menu" aria-label={open ? 'Close menu' : 'Open menu'}
-              className={`relative grid h-11 w-11 place-items-center rounded-full text-white transition-colors duration-150 hover:bg-white/15 focus:outline-none focus-visible:ring-2 focus-visible:ring-white ${signedIn ? '' : 'lg:hidden'}`}>
+              className={`relative grid h-11 w-11 place-items-center rounded-full transition-colors duration-150 hover:bg-sunken focus:outline-none focus-visible:ring-2 focus-visible:ring-brand ${signedIn ? '' : 'lg:hidden'}`}>
               <Menu className={`absolute h-6 w-6 transition-all duration-200 ${open ? 'rotate-90 opacity-0' : 'rotate-0 opacity-100'}`} />
               <X className={`absolute h-6 w-6 transition-all duration-200 ${open ? 'rotate-0 opacity-100' : '-rotate-90 opacity-0'}`} />
             </button>
@@ -110,7 +110,7 @@ export default function NavClient({ logo, drawerLogo, links, account, role, hasP
           className={`absolute right-0 top-0 flex h-[100dvh] max-h-[100dvh] w-full max-w-full flex-col bg-white transition-transform duration-300 ease-[cubic-bezier(.2,.8,.2,1)] motion-reduce:transition-none sm:max-w-sm ${open ? 'translate-x-0' : 'translate-x-full'}`}>
           <div className="flex h-16 shrink-0 items-center justify-between border-b border-line px-4">
             <Link href="/" className="flex min-h-11 items-center">{drawerLogo}</Link>
-            <button type="button" onClick={() => setOpen(false)} aria-label="Close menu" className="grid h-11 w-11 place-items-center rounded-md hover:bg-gray-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand"><X className="h-6 w-6" /></button>
+            <button type="button" onClick={() => setOpen(false)} aria-label="Close menu" className="grid h-11 w-11 place-items-center rounded-md hover:bg-sunken focus:outline-none focus-visible:ring-2 focus-visible:ring-brand"><X className="h-6 w-6" /></button>
           </div>
 
           <nav className="flex-1 overflow-y-auto px-4 py-4" aria-label="Mobile">
@@ -119,12 +119,12 @@ export default function NavClient({ logo, drawerLogo, links, account, role, hasP
                 <li key={l.href}>
                   {l.href === '/game' ? (
                     <a href={l.href} aria-current={active(l.href) ? 'page' : undefined}
-                      className={`flex min-h-14 items-center justify-between text-xl font-bold transition-colors duration-150 ${active(l.href) ? 'text-brand' : 'text-ink'}`}>
+                      className={`flex min-h-14 items-center justify-between font-display text-[1.7rem] transition-colors duration-150 ${active(l.href) ? 'text-brand' : 'text-ink'}`}>
                       {l.label}<ArrowRight className="h-4 w-4 text-ink/40" />
                     </a>
                   ) : (
                   <Link href={l.href} onClick={() => setOpen(false)} aria-current={active(l.href) ? 'page' : undefined}
-                    className={`flex min-h-14 items-center justify-between text-xl font-bold transition-colors duration-150 ${active(l.href) ? 'text-brand' : 'text-ink'}`}>
+                    className={`flex min-h-14 items-center justify-between font-display text-[1.7rem] transition-colors duration-150 ${active(l.href) ? 'text-brand' : 'text-ink'}`}>
                     {l.label}<ArrowRight className="h-4 w-4 text-ink/40" />
                   </Link>
                   )}

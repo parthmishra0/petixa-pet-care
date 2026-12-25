@@ -62,7 +62,7 @@ export default async function OnboardingPage({ searchParams }: { searchParams: P
             </div>
             <div>
               <label htmlFor="pet_photo" className="label">Photo of your pet</label>
-              <PhotoInput id="pet_photo" name="pet_photo" required className="block w-full text-sm file:mr-4 file:rounded-full file:border-0 file:bg-brand-soft file:px-4 file:py-2 file:text-sm file:font-semibold file:text-brand" />
+              <PhotoInput id="pet_photo" name="pet_photo" required className="block w-full text-sm file:mr-4 file:rounded file:border-0 file:bg-brand-soft file:px-4 file:py-2 file:text-sm file:font-semibold file:text-brand" />
               <p className="mt-1 text-xs text-muted">JPG, PNG or WebP. Big phone photos are made smaller for you.</p>
             </div>
           </section>

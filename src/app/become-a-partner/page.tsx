@@ -7,7 +7,7 @@ import PageHero from '@/components/PageHero';
 import { pageMeta } from '@/lib/seo';
 import { getSiteSettings, whatsappLink } from '@/lib/theme';
 
-const PHOTO = 'https://images.unsplash.com/photo-1579119134757-5c38803f34fc?auto=format&fit=crop&w=1200&h=900&q=75';
+const PHOTO = 'https://images.unsplash.com/photo-1494947665470-20322015e3a8?auto=format&fit=crop&w=1200&h=900&q=75';
 
 export const generateMetadata = () => pageMeta({
   title: 'Pet Sitter and Dog Walker Work in Bangalore: Join Petixa',
@@ -21,7 +21,7 @@ const ROLES = [
   ['Cat sitter', 'Quiet visits for feeding, litter and play while families travel.', 'bg-groom-soft'],
   ['Groomer', 'Baths, brushing and nail trims at the pet’s home.', 'bg-aasra-soft'],
   ['Dog trainer', 'Reward-based training for puppies and adult dogs.', 'bg-walk-soft'],
-  ['Vet', 'Planned home visits and calls. You need a valid veterinary registration.', 'bg-brand-soft'],
+  ['Vet', 'Planned home visits and calls. You need a valid veterinary registration.', 'bg-sunken'],
 ] as const;
 const STEPS = [
   ['Register', 'Tell us your name, mobile number and PIN code. It takes about a minute.'],
@@ -50,31 +50,31 @@ export default async function BecomeAPartner() {
   return (
     <>
       <JsonLd data={{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: FAQS.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }} />
-      <PageHero title="Get paid to care for pets near your home" photo={PHOTO} photoAlt="A smiling woman holding a small brown dog"
+      <PageHero title="Get paid to care for pets near your home" photo={PHOTO} photoAlt="Four dogs on leashes waiting on a city pavement"
         text="Petixa is looking for dog walkers, pet sitters, groomers, trainers and vets in Bengaluru. You choose your hours and your area. We train you before your first visit."
         crumbs={[{ name: 'Home', href: '/' }, { name: 'Become a partner', href: '/become-a-partner' }]}>{buttons}</PageHero>
       <div className="container-page">
       <section className="mt-14">
-        <h2 className="text-3xl font-bold tracking-tight">Ways to work with us</h2>
+        <h2 className="text-3xl sm:text-4xl">Ways to work with us</h2>
         <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {ROLES.map(([t, d, c]) => <div key={t} className={`${c} rounded-3xl p-6`}><h3 className="text-xl font-bold">{t}</h3><p className="mt-2 leading-relaxed">{d}</p></div>)}
         </div>
       </section>
       <section className="mt-14">
-        <h2 className="text-3xl font-bold tracking-tight">How to join</h2>
+        <h2 className="text-3xl sm:text-4xl">How to join</h2>
         <StepList steps={STEPS} />
       </section>
       <section className="mt-14 max-w-3xl">
-        <h2 className="text-3xl font-bold tracking-tight">Who does well here</h2>
+        <h2 className="text-3xl sm:text-4xl">Who does well here</h2>
         <p className="mt-4 text-lg leading-relaxed">You notice when a dog is scared before it barks. You turn up on time, lock the gate behind you and call when something looks wrong. You are happy to send a photo, because you know someone is worrying about their pet at work.</p>
         <p className="mt-4 text-lg leading-relaxed">Students, homemakers, retired people and anyone with a few free hours can apply. You must be 18 or older.</p>
       </section>
       <section className="mt-14 max-w-3xl">
-        <h2 className="text-3xl font-bold tracking-tight">Common questions</h2>
+        <h2 className="text-3xl sm:text-4xl">Common questions</h2>
         <FaqAccordion items={FAQS} />
       </section>
-      <section className="mt-14 rounded-[2rem] bg-brand-soft p-6 sm:p-10">
-        <h2 className="text-3xl font-bold tracking-tight">Ready to join?</h2>
+      <section className="mt-14 rounded-3xl bg-sunken p-6 sm:p-10">
+        <h2 className="text-3xl sm:text-4xl">Ready to join?</h2>
         <p className="mt-2 max-w-xl leading-relaxed">You only need your name, mobile number and PIN code. Photos and your price can wait until later.</p>
         {buttons}
       </section>

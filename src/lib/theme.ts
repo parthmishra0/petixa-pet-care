@@ -3,7 +3,7 @@ import { publicClient } from '@/lib/supabase/public';
 
 const SANS = 'ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif';
 export const FONTS = {
-  friendly: { label: 'Petixa (Anek)', body: `var(--font-anek), ${SANS}`, head: `var(--font-anek), ${SANS}` },
+  friendly: { label: 'Petixa (Rozha and Anek)', body: `var(--font-anek), ${SANS}`, head: 'var(--font-rozha), Georgia, serif' },
   modern: { label: 'Modern sans', body: SANS, head: SANS },
   rounded: { label: 'Warm rounded', body: 'ui-rounded, "SF Pro Rounded", "Hiragino Maru Gothic ProN", "Varela Round", Nunito, Quicksand, system-ui, sans-serif', head: 'ui-rounded, "SF Pro Rounded", "Hiragino Maru Gothic ProN", "Varela Round", Nunito, Quicksand, system-ui, sans-serif' },
   editorial: { label: 'Clean editorial', body: SANS, head: 'Georgia, "Times New Roman", Times, serif' },
@@ -37,11 +37,11 @@ export type General = {
 };
 
 export const DEFAULT_LOGO = '/petixa-logo.png';
-/** The exact red of the Petixa logo mark. Used for the site header and the phone browser's top bar. */
+/** The exact red of the Petixa logo mark. */
 export const LOGO_RED = '#EA3829';
 export const DEFAULT_THEME: Theme = {
-  primary: '#CF2B1A', accent: '#4A0E14', background: '#FFFFFF', text: '#2B0D10',
-  font: 'friendly', roundness: 'pill', hero: 'split',
+  primary: '#CF2B1A', accent: '#1B1F45', background: '#FFFFFF', text: '#1B1F45',
+  font: 'friendly', roundness: 'sharp', hero: 'split',
   logo_url: DEFAULT_LOGO, logo_height: 40, favicon_url: '', og_image_url: '',
 };
 export const DEFAULT_GENERAL: General = {

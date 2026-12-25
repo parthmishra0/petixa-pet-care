@@ -26,7 +26,7 @@ const STATE: Record<string, { text: string; cls: string; Icon: typeof Clock }> =
 
 function Pill({ status }: { status: string }) {
   const s = STATE[status] ?? STATE.sent!;
-  return <span className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold ${s.cls}`}><s.Icon className="h-3.5 w-3.5" aria-hidden />{s.text}</span>;
+  return <span className={`inline-flex items-center gap-1.5 rounded px-2.5 py-1 text-xs font-semibold ${s.cls}`}><s.Icon className="h-3.5 w-3.5" aria-hidden />{s.text}</span>;
 }
 
 export default async function RequestsPage({ searchParams }: { searchParams: Promise<{ error?: string; message?: string }> }) {
@@ -51,7 +51,7 @@ export default async function RequestsPage({ searchParams }: { searchParams: Pro
       {(!BOOKINGS_OPEN || askedList.length > 0) && (
         <section className="mt-8">
           {askedList.length === 0 ? (
-            <div className="rounded-[1.75rem] bg-white p-8 text-center shadow-sm">
+            <div className="rounded-3xl bg-white p-8 text-center shadow-sm">
               <span className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-brand-soft text-brand"><Inbox className="h-6 w-6" aria-hidden /></span>
               <p className="mt-4 font-semibold">No requests yet</p>
               <p className="mt-1 text-sm text-muted">Pick a service and tell us what your pet needs.</p>
@@ -67,7 +67,7 @@ export default async function RequestsPage({ searchParams }: { searchParams: Pro
                   <li key={r.id} className="card p-5">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <p className="font-semibold">{REQUEST_LABEL[r.service as RequestService] ?? r.service} for {r.pet_name}</p>
-                      <span className={`inline-flex items-center rounded-full px-2.5 py-1 text-xs font-semibold ${st.cls}`}>{st.text}</span>
+                      <span className={`inline-flex items-center rounded px-2.5 py-1 text-xs font-semibold ${st.cls}`}>{st.text}</span>
                     </div>
                     <p className="mt-0.5 text-xs text-muted">Sent {fmtDateTime(r.created_at)}</p>
                     <dl className="mt-3 space-y-1 text-sm">
@@ -86,7 +86,7 @@ export default async function RequestsPage({ searchParams }: { searchParams: Pro
       {(BOOKINGS_OPEN || my.length > 0) && <section className="mt-8">
         {!BOOKINGS_OPEN && <h2 className="mb-3 text-lg font-semibold">Earlier partner requests</h2>}
         {my.length === 0 ? (
-          <div className="mt-3 rounded-[1.75rem] bg-white p-8 text-center shadow-sm">
+          <div className="mt-3 rounded-3xl bg-white p-8 text-center shadow-sm">
             <span className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-brand-soft text-brand"><Inbox className="h-6 w-6" aria-hidden /></span>
             <p className="mt-4 font-semibold">No requests yet</p>
             <p className="mt-1 text-sm text-muted">Pick a service and swipe right on a partner you like.</p>

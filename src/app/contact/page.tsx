@@ -40,7 +40,7 @@ export default async function Contact({ searchParams }: { searchParams: Promise<
         if (s.key === 'form') {
           return (
             <section key={s.key} id="message-form" className="container-page scroll-mt-24 pt-14">
-              <div className="mx-auto grid max-w-5xl items-center gap-8 lg:grid-cols-[1fr_17rem]">
+              <div className="grid items-center gap-8 lg:grid-cols-[1.6fr_1fr]">
               <div className="card p-6 md:p-8">
                 <h2 className="text-3xl">{str('title')}</h2>
                 <p className="mt-2 text-muted">{str('text')}</p>
@@ -63,7 +63,7 @@ export default async function Contact({ searchParams }: { searchParams: Promise<
                   <p className="text-muted">We only use your details to reply to this message.</p>
                 </form>
               </div>
-              <DogWithLetter className="mx-auto w-full max-w-[17rem] order-first lg:order-none" />
+              <DogWithLetter className="mx-auto hidden w-full max-w-[17rem] lg:block" />
               </div>
             </section>
           );

@@ -13,5 +13,5 @@ export default async function LogoArt({ className = '', tile = false }: { classN
     // eslint-disable-next-line @next/next/no-img-element
     : <img src={theme.logo_url} alt="" className="h-auto w-full" />;
   if (!tile) return <span className={`block ${className}`}>{img}</span>;
-  return <span className={`rounded-[2rem] bg-white ${className}`}><span className="mx-auto block w-4/5 py-[10%]">{img}</span></span>;
+  return <span className={`rounded-3xl bg-white ${className}`}><span className="mx-auto block w-4/5 py-[10%]">{img}</span></span>;
 }
