@@ -25,7 +25,7 @@ export default async function Joined() {
       <ol className="mt-3 space-y-3 text-xl leading-snug">
         {next.map((t, i) => <li key={t} className="flex gap-3"><span className="font-extrabold tabular-nums text-brand">{i + 1}.</span>{t}</li>)}
       </ol>
-      <div className="mt-8 rounded-[var(--r-card)] bg-brand-soft p-6">
+      <div className="mt-8 rounded-[var(--r-card)] bg-sunken p-6">
         <h2 className="text-2xl">Want to be picked sooner?</h2>
         <p className="mt-1 text-lg">Add your photos and price. You can also do this later.</p>
         <Link href="/jobs/profile" className="btn-primary btn-lg mt-4 w-full">Add photos and price</Link>

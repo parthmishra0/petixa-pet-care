@@ -15,9 +15,9 @@ export async function Logo({ light = false, height, showName = true }: { light?:
     <img src={theme.logo_url} alt="" style={{ height: h, width: 'auto' }} />
   );
   return (
-    <span className="inline-flex items-center gap-2.5 font-display font-extrabold [font-stretch:112%]">
-      <span className={light ? 'rounded-xl bg-white px-1.5 py-1' : ''}>{mark}</span>
-      {showName && <span className={cx('text-xl', light ? 'text-white' : 'text-ink')}>{general.site_name.split(' ')[0]}<span className="max-sm:sr-only"> {general.site_name.split(' ').slice(1).join(' ')}</span></span>}
+    <span className="inline-flex items-center gap-2.5 font-display">
+      <span className={cx('logo-mark', light && 'rounded bg-white px-1.5 py-1')}>{mark}</span>
+      {showName && <span className={cx('text-2xl leading-none', light ? 'text-white' : 'text-ink')}>{general.site_name.split(' ')[0]}<span className="max-sm:sr-only"> {general.site_name.split(' ').slice(1).join(' ')}</span></span>}
       {!showName && <span className="sr-only">{general.site_name}</span>}
     </span>
   );
@@ -74,7 +74,7 @@ export function Stat({ title, value, hint }: { title: string; value: string | nu
   return (
     <div className="card p-5">
       <p className="font-semibold text-muted">{title}</p>
-      <p className="mt-2 font-display text-5xl font-extrabold leading-none">{value}</p>
+      <p className="mt-2 font-display text-5xl leading-none">{value}</p>
       {hint && <p className="mt-1 text-xs text-muted">{hint}</p>}
     </div>
   );

@@ -72,7 +72,7 @@ export default function PayPanel({
         order_id: data.orderId,
         name: 'Petixa Pet Care',
         description: `Booking ${data.code}`,
-        theme: { color: '#DC2626' },
+        theme: { color: '#CF2B1A' },
         handler: async (r: Record<string, string>) => {
           const v = await fetch('/api/pay/razorpay/verify', {
             method: 'POST',

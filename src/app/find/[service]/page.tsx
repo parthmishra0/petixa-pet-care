@@ -45,7 +45,7 @@ export default async function FindPage({ params, searchParams }: { params: Promi
       <div className={`min-h-[calc(100dvh-4rem)] ${service.soft}`}>
         <div className="container-page py-6">
           <Link href="/" className="press grid h-10 w-10 place-items-center rounded-full bg-white shadow-sm" aria-label="Back to all services"><ArrowLeft className="h-5 w-5" aria-hidden /></Link>
-          <div className="mx-auto mt-6 max-w-md rounded-[1.75rem] bg-white p-6 shadow-sm">
+          <div className="mx-auto mt-6 max-w-md rounded-3xl bg-white p-6 shadow-sm">
             <p className={`text-sm font-semibold ${service.ink}`}>{service.title}</p>
             <h1 className="mt-1 text-2xl font-semibold tracking-tight">{BOOKINGS_OPEN ? 'Sign up to meet partners near you' : 'Sign up to tell us what your pet needs'}</h1>
             <p className="mt-2 text-muted">{BOOKINGS_OPEN ? 'You add your pet once, pick a time, then swipe through vetted partners in your area.' : 'Answer a few quick questions and the Petixa team will reach out to arrange care.'}</p>
@@ -101,7 +101,7 @@ export default async function FindPage({ params, searchParams }: { params: Promi
       <div className={`min-h-[calc(100dvh-4rem)] ${service.soft}`}>
         <div className="container-page py-6">
           <Link href="/" className="press grid h-10 w-10 place-items-center rounded-full bg-white shadow-sm" aria-label="Back to all services"><ArrowLeft className="h-5 w-5" aria-hidden /></Link>
-          <div className="mx-auto mt-6 max-w-md rounded-[1.75rem] bg-white p-6 shadow-sm">
+          <div className="mx-auto mt-6 max-w-md rounded-3xl bg-white p-6 shadow-sm">
             <PetBasicsForm back={here} pet={firstIncomplete} tone={service.ink} error={sp.error} />
           </div>
         </div>

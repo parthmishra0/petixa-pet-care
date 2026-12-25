@@ -50,7 +50,7 @@ export default async function Inquiries({ searchParams }: { searchParams: Promis
           <article key={i.id} className="card p-5">
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div>
-                <p className="font-semibold">{i.name} {i.kind === 'appoint' ? <span className="ml-1 rounded-full border border-brand px-2 py-0.5 text-xs font-medium text-brand">Appoint a partner</span> : <span className="font-normal text-gray-500">→ {i.providers?.full_name}</span>}</p>
+                <p className="font-semibold">{i.name} {i.kind === 'appoint' ? <span className="ml-1 rounded border border-brand px-2 py-0.5 text-xs font-medium text-brand">Appoint a partner</span> : <span className="font-normal text-gray-500">→ {i.providers?.full_name}</span>}</p>
                 <p className="text-sm text-gray-600">
                   <a href={`tel:${i.phone}`} className="underline">{i.phone}</a>
                   {i.email && <> · <a href={`mailto:${i.email}`} className="underline">{i.email}</a></>} · {fmtDateTime(i.created_at)}

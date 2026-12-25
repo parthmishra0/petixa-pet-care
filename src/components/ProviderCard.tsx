@@ -33,10 +33,10 @@ export default function ProviderCard({ p }: { p: P }) {
       </div>
       {p.available_days && p.available_days.length > 0 && (
         <div className="mt-3 flex flex-wrap gap-1">
-          {p.available_days.map((d) => <span key={d} className="rounded-full bg-sunken px-2 py-0.5 text-[11px] font-semibold text-muted">{DAY_LABEL[d]}</span>)}
+          {p.available_days.map((d) => <span key={d} className="rounded bg-sunken px-2 py-0.5 text-[11px] font-semibold text-muted">{DAY_LABEL[d]}</span>)}
         </div>
       )}
-      <p className="mt-3 inline-flex w-fit items-center gap-1.5 rounded-full bg-brand-soft px-2.5 py-1 text-xs font-semibold text-brand-dark"><Handshake className="h-3.5 w-3.5" aria-hidden />Meet before you book</p>
+      <p className="mt-3 inline-flex w-fit items-center gap-1.5 rounded bg-brand-soft px-2.5 py-1 text-xs font-semibold text-brand-dark"><Handshake className="h-3.5 w-3.5" aria-hidden />Meet before you book</p>
       <div className="mt-4 flex items-end justify-between border-t border-line pt-4">
         <p className="text-sm"><span className="text-muted">from</span> <span className="text-xl font-semibold">{inr(p.starting_rate_inr)}</span></p>
         <span className="text-sm font-semibold text-brand">View profile →</span>

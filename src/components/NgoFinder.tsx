@@ -59,7 +59,7 @@ export default function NgoFinder({ items, recognised, cities }: { items: Direct
           </label>
         </div>
         <div className="mt-4 flex flex-wrap gap-2" role="group" aria-label="Popular cities">
-          {POPULAR.map((c) => <button key={c} type="button" aria-pressed={city === c} onClick={() => pick(city === c ? '' : c)} className={`rounded-full border px-3.5 py-2 text-sm font-semibold ${city === c ? 'border-brand bg-brand text-white' : 'border-line hover:border-brand'}`}>{c}</button>)}
+          {POPULAR.map((c) => <button key={c} type="button" aria-pressed={city === c} onClick={() => pick(city === c ? '' : c)} className={`rounded border px-3.5 py-2 text-sm font-semibold ${city === c ? 'border-brand bg-brand text-white' : 'border-line hover:border-brand'}`}>{c}</button>)}
         </div>
       </div>
 

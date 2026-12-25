@@ -54,7 +54,7 @@ export default function CartView({ signedIn, live, prefill }: { signedIn: boolea
       await loadCheckout();
       const rzp = new window.Razorpay({
         key: data.key, amount: data.amount, currency: data.currency, order_id: data.orderId,
-        name: 'Petixa Pet Care', description: `Order ${data.code}`, prefill: data.prefill, theme: { color: '#DC2626' },
+        name: 'Petixa Pet Care', description: `Order ${data.code}`, prefill: data.prefill, theme: { color: '#CF2B1A' },
         handler: async (r: Record<string, string>) => {
           const v = await fetch('/api/shop/verify', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(r) });
           if (v.ok) {

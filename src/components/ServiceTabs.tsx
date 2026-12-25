@@ -20,12 +20,12 @@ export default function ServiceTabs({ tabs }: { tabs: Tab[] }) {
       <div role="tablist" aria-label="Service categories" onKeyDown={onKey} className="no-scrollbar -mx-4 flex gap-2.5 overflow-x-auto px-4 py-1 sm:mx-0 sm:px-0">
         {tabs.map((t, n) => (
           <button key={t.type} ref={(el) => { refs.current[n] = el; }} role="tab" id={`tab-${t.type}`} aria-selected={i === n} aria-controls={`panel-${t.type}`} tabIndex={i === n ? 0 : -1} onClick={() => setI(n)}
-            className={`min-h-12 shrink-0 rounded-full border-2 px-5 text-lg font-bold transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 ${i === n ? 'border-accent bg-accent text-white' : 'border-ink/20 bg-white text-ink hover:border-ink'}`}>{t.title}</button>
+            className={`min-h-12 shrink-0 rounded border-2 px-5 text-lg font-bold transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 ${i === n ? 'border-accent bg-accent text-white' : 'border-ink/20 bg-white text-ink hover:border-ink'}`}>{t.title}</button>
         ))}
       </div>
       {tabs.map((t, n) => (
         <div key={t.type} role="tabpanel" id={`panel-${t.type}`} aria-labelledby={`tab-${t.type}`} hidden={i !== n}
-          className={`mt-5 gap-x-14 gap-y-9 rounded-[1.75rem] bg-sunken p-6 sm:p-10 lg:grid-cols-[1.2fr_1fr] ${i === n ? 'panel-in grid' : 'hidden'}`}>
+          className={`mt-5 gap-x-14 gap-y-9 rounded-3xl bg-sunken p-6 sm:p-10 lg:grid-cols-[1.2fr_1fr] ${i === n ? 'panel-in grid' : 'hidden'}`}>
           <div>
             <h3 className="text-3xl leading-tight">{t.title}</h3>
             <p className="mt-4 max-w-xl text-xl leading-snug">{t.blurb}</p>

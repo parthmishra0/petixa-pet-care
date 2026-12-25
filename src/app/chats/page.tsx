@@ -37,13 +37,13 @@ export default async function ChatsPage() {
       <LiveRefresh userId={user.id} />
       <h1 className="text-3xl font-semibold tracking-tight">Chats</h1>
       {rows.length === 0 ? (
-        <div className="mt-6 rounded-[1.75rem] bg-white p-8 text-center shadow-sm">
+        <div className="mt-6 rounded-3xl bg-white p-8 text-center shadow-sm">
           <span className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-sit-soft text-sit"><MessageCircle className="h-6 w-6" aria-hidden /></span>
           <p className="mt-4 font-semibold">No chats yet</p>
           <p className="mt-1 text-sm text-muted">A chat starts when a job is sent or taken.</p>
         </div>
       ) : (
-        <ul className="mt-5 divide-y divide-line overflow-hidden rounded-[1.5rem] bg-white shadow-sm">
+        <ul className="mt-5 divide-y divide-line overflow-hidden rounded-3xl bg-white shadow-sm">
           {rows.map((x) => {
             const m = last.get(x.id);
             const tone = SERVICE_TONE[x.service] ?? SERVICE_TONE.dog_walker!;

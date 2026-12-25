@@ -4,11 +4,11 @@ import { Bar, BarChart, CartesianGrid, Cell, Legend, Line, LineChart, Pie, PieCh
 
 type Point = { name: string; value: number };
 
-const RED = '#DC2626';
-const INK = '#111827';
-const GRAY = '#9CA3AF';
+const RED = '#CF2B1A';
+const INK = '#1B1F45';
+const GRAY = '#7A80A0';
 const GREEN = '#16A34A';
-const PALETTE = [RED, INK, GRAY, GREEN, '#7F1D1D', '#F87171'];
+const PALETTE = [RED, INK, GRAY, GREEN, '#7A1F14', '#8E9BD0'];
 
 const inrShort = (n: number) => (n >= 100000 ? `₹${(n / 100000).toFixed(1)}L` : n >= 1000 ? `₹${(n / 1000).toFixed(1)}k` : `₹${n}`);
 
@@ -37,7 +37,7 @@ export default function Charts({
       <Card title="Bookings, last 14 days">
         <ResponsiveContainer width="100%" height="100%">
           <LineChart data={daily} margin={{ left: -20, right: 8, top: 4 }}>
-            <CartesianGrid stroke="#E5E7EB" strokeDasharray="3 3" />
+            <CartesianGrid stroke="#D5DBE8" strokeDasharray="3 3" />
             <XAxis dataKey="name" tick={{ fontSize: 11 }} />
             <YAxis allowDecimals={false} tick={{ fontSize: 11 }} />
             <Tooltip />
@@ -48,7 +48,7 @@ export default function Charts({
       <Card title="Revenue collected, last 14 days">
         <ResponsiveContainer width="100%" height="100%">
           <BarChart data={daily} margin={{ left: -10, right: 8, top: 4 }}>
-            <CartesianGrid stroke="#E5E7EB" strokeDasharray="3 3" />
+            <CartesianGrid stroke="#D5DBE8" strokeDasharray="3 3" />
             <XAxis dataKey="name" tick={{ fontSize: 11 }} />
             <YAxis tickFormatter={inrShort} tick={{ fontSize: 11 }} />
             <Tooltip formatter={(v) => inrShort(Number(v))} />
@@ -59,7 +59,7 @@ export default function Charts({
       <Card title="Revenue by city">
         <ResponsiveContainer width="100%" height="100%">
           <BarChart data={revenueByCity} layout="vertical" margin={{ left: 20, right: 16 }}>
-            <CartesianGrid stroke="#E5E7EB" strokeDasharray="3 3" />
+            <CartesianGrid stroke="#D5DBE8" strokeDasharray="3 3" />
             <XAxis type="number" tickFormatter={inrShort} tick={{ fontSize: 11 }} />
             <YAxis type="category" dataKey="name" tick={{ fontSize: 12 }} width={80} />
             <Tooltip formatter={(v) => inrShort(Number(v))} />
@@ -82,7 +82,7 @@ export default function Charts({
         <Card title="Revenue by service category">
           <ResponsiveContainer width="100%" height="100%">
             <BarChart data={revenueByCategory} margin={{ left: -10, right: 8 }}>
-              <CartesianGrid stroke="#E5E7EB" strokeDasharray="3 3" />
+              <CartesianGrid stroke="#D5DBE8" strokeDasharray="3 3" />
               <XAxis dataKey="name" tick={{ fontSize: 12 }} />
               <YAxis tickFormatter={inrShort} tick={{ fontSize: 11 }} />
               <Tooltip formatter={(v) => inrShort(Number(v))} />

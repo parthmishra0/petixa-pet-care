@@ -31,12 +31,12 @@ export default async function Bengaluru() {
       <div className="mt-8 sm:mt-12"><ServicePanels panels={SERVICE_PAGES.map(x=>({ slug:x.slug, name:x.name, card:x.card, photo:x.photo, photoAlt:x.photoAlt, href:serviceHref(x.slug), price:fromPrice(prices[x.slug]) }))}/></div>
       <PromiseStrip className="mt-12" />
       <section className="mt-12 max-w-3xl">
-        <h2 className="text-3xl font-bold">Planning around an office commute</h2>
+        <h2 className="text-3xl sm:text-4xl">Planning around an office commute</h2>
         <p className="mt-3 leading-relaxed">If you leave HSR Layout at 8 am and expect to get back from Bellandur at 7 pm, start with the breaks your dog usually takes during those eleven hours. A lunchtime walk covers one outing. If your pet also needs company or an afternoon meal, ask about sitting visits and agree on a backup if you get delayed.</p>
         <p className="mt-4 leading-relaxed">For apartment visits, check the visitor process with security and agree on a handover point. Share gate instructions privately once your partner is confirmed.</p>
       </section>
       {guides.length > 0 && <section className="mt-12">
-        <h2 className="text-3xl font-bold">Bangalore neighbourhood and booking guides</h2>
+        <h2 className="text-3xl sm:text-4xl">Bangalore neighbourhood and booking guides</h2>
         <div className="mt-5 grid gap-4 sm:grid-cols-2">{guides.map(p => (
           <Link key={p.slug} href={'/blog/' + p.slug} className="rounded-2xl border border-line bg-white p-5 hover:border-brand">
             <h3 className="text-lg font-bold">{p.title}</h3><p className="mt-2 text-muted">{p.excerpt}</p>

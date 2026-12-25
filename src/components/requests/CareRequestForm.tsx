@@ -112,7 +112,7 @@ export default function CareRequestForm({ services, initialService, initialPin, 
           <div><label htmlFor="care-pet" className="label">Tell us about your pet</label><input id="care-pet" name="pet" required minLength={2} maxLength={300} placeholder="e.g. Bruno, dog, Labrador, 3 years" className="input"/></div>
           {service === 'home-vet-visit' && <p className="rounded-xl bg-brand-soft p-3 text-sm text-brand-dark">For an urgent medical emergency, contact your nearest emergency veterinary clinic now rather than waiting for a reply to this request.</p>}
         </fieldset>
-        <fieldset className="space-y-4 border-t border-line pt-5">
+        <fieldset className="space-y-4 pt-5">
           <legend className="mb-3 flex items-center gap-2 text-2xl font-bold"><CalendarDays className="h-6 w-6 text-brand" aria-hidden /> When do you need care?</legend>
           <div className="grid gap-4 sm:grid-cols-2">
             <div><label htmlFor="care-from" className="label">Start date (optional)</label><input id="care-from" name="start" type="date" min={indiaToday()} value={date} onChange={e=>setDate(e.target.value)} className="input"/></div>
@@ -120,7 +120,7 @@ export default function CareRequestForm({ services, initialService, initialPin, 
           </div>
           <div><label htmlFor="care-notes" className="label">Timings or special requirements (optional)</label><textarea id="care-notes" name="notes" rows={3} maxLength={800} className="input" placeholder="Preferred walk time, number of visits, or anything else we should know"/></div>
         </fieldset>
-        <fieldset className="space-y-4 border-t border-line pt-5">
+        <fieldset className="space-y-4 pt-5">
           <legend className="mb-3 flex items-center gap-2 text-2xl font-bold"><UserRound className="h-6 w-6 text-brand" aria-hidden /> How can we reach you?</legend>
           <div className="grid gap-4 sm:grid-cols-2">
             <div><label htmlFor="care-name" className="label">Your name</label><input id="care-name" name="name" defaultValue={contact.name} required minLength={2} maxLength={80} autoComplete="name" className="input"/></div>

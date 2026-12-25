@@ -26,8 +26,8 @@ export default async function Cities() {
         text="Petixa covers all 30 listed cities. Availability depends on your service, area and dates. Asking is free." />
       <div className="container-page">
       <CityDirectory cities={all} regions={REGIONS} />
-      <section className="mt-14 rounded-[2rem] bg-brand-soft p-6 sm:p-10">
-        <h2 className="text-3xl font-bold tracking-tight">Your city is not here?</h2>
+      <section className="mt-14 rounded-3xl bg-sunken p-6 sm:p-10">
+        <h2 className="text-3xl sm:text-4xl">Your city is not here?</h2>
         <p className="mt-2 max-w-xl leading-relaxed">Message us your PIN code. Requests help us decide where to look for partners next.</p>
         <div className="mt-6 flex flex-wrap gap-3">
           <a href={wa ? `${wa}?text=${encodeURIComponent('Hi Petixa, I need pet care. My city and PIN code are ')}` : '/contact'} className="btn-primary btn-lg"><WhatsAppIcon className="h-5 w-5" />Message us</a>

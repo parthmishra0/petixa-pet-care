@@ -5,31 +5,30 @@
 :root {
   --brand: 207 43 26;
   --brand-dark: 173 25 3;
-  --brand-soft: 254 244 243;
-  --accent: 74 14 20;
+  --brand-soft: 251 238 237;
+  --accent: 27 31 69;
   --bg: 255 255 255;
-  --ink: 43 13 16;
-  --cream: 250 243 242;
-  --blush: 255 241 238;
-  --sage: 74 14 20;
-  --sage-soft: 250 243 242;
-  --r-btn: 999px;
-  --r-card: 1.75rem;
-  --r-input: 1rem;
+  --ink: 27 31 69;
+  --cream: 235 239 246;
+  --blush: 235 239 246;
+  --sage: 27 31 69;
+  --sage-soft: 235 239 246;
+  --r-btn: .25rem;
+  --r-card: .25rem;
+  --r-input: .25rem;
   --font-body: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-head: var(--font-body);
 }
 
 html { scroll-behavior: smooth; overflow-x: clip; }
 body { @apply bg-page font-sans text-ink antialiased; overflow-x: clip; }
-/* Headings use the wide cut of the typeface. Utilities on the element still win. */
+/* Rozha One has a single, very heavy weight, so nothing may thicken it further. */
 @layer base {
-  h1, h2, h3, h4 { font-family: var(--font-head); font-weight: 700; letter-spacing: -0.015em; text-wrap: balance; }
-  h1, h2 { font-weight: 800; font-stretch: 108%; letter-spacing: -0.025em; }
-  h3 { font-stretch: 106%; }
+  h1, h2, h3, h4 { font-weight: 700; letter-spacing: -0.01em; text-wrap: balance; }
+  h1, h2 { font-family: var(--font-head); font-weight: 400; font-synthesis: none; line-height: 1.08; letter-spacing: -0.005em; }
 }
 svg.lucide { stroke-width: 1.75; }
-::selection { background: #FFCFC8; }
+::selection { background: #FFD1C7; }
 
 @layer components {
   .btn { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-[var(--r-btn)] px-5 py-2 text-base font-bold transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50; }
@@ -42,20 +41,20 @@ svg.lucide { stroke-width: 1.75; }
   .label { @apply mb-1 block text-base font-semibold text-ink; }
   .eyebrow { @apply block w-fit text-base font-bold text-brand; }
   .card { @apply rounded-[var(--r-card)] border-2 border-line bg-white; }
-  .badge { @apply inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold; }
+  .badge { @apply inline-flex items-center rounded px-2.5 py-0.5 text-xs font-semibold; }
   /* Service tags. */
   .tone-walk { @apply bg-walk-soft text-walk; }
   .tone-sit { @apply bg-sit-soft text-sit; }
   .tone-groom { @apply bg-groom-soft text-groom; }
   .tone-aasra { @apply bg-aasra-soft text-aasra; }
   .tone-brand { @apply bg-brand-soft text-brand-dark; }
-  .chip { @apply inline-flex shrink-0 items-center gap-1.5 rounded-full border-2 border-line bg-white px-4 py-2 text-base font-semibold text-ink transition-colors duration-150 hover:border-brand focus:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2; }
-  .th { @apply px-3 py-2 text-left text-xs font-medium uppercase tracking-wide text-gray-500; }
+  .chip { @apply inline-flex shrink-0 items-center gap-1.5 rounded-[var(--r-btn)] border-2 border-line bg-white px-4 py-2 text-base font-semibold text-ink transition-colors duration-150 hover:border-brand focus:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2; }
+  .th { @apply px-3 py-2 text-left text-xs font-semibold text-muted; }
   .td { @apply px-3 py-3 text-sm align-top; }
   .container-page { @apply mx-auto w-full max-w-[78rem] px-4 sm:px-6; }
   .section { @apply py-12 md:py-20; }
   /* Tinted band that sits inside the page. */
-  .soft-band { @apply relative isolate overflow-hidden rounded-[1.75rem] bg-[#FFF1EE]; }
+  .soft-band { @apply relative isolate overflow-hidden rounded bg-sunken; }
 }
 
 
@@ -72,7 +71,62 @@ svg.lucide { stroke-width: 1.75; }
 }
 
 /* Motion: all of it is switched off for visitors who ask for reduced motion. */
+/* The printed label: corners cut in a quarter circle, with a fine line just inside the edge.
+   Used for the few things that matter most on a page: the main photo and the main choices. */
+@layer components {
+  .plate {
+    --cut: 20px;
+    position: relative; overflow: hidden;
+    -webkit-mask: radial-gradient(circle at 0 0, transparent var(--cut), #000 calc(var(--cut) + .5px)), radial-gradient(circle at 100% 0, transparent var(--cut), #000 calc(var(--cut) + .5px)), radial-gradient(circle at 0 100%, transparent var(--cut), #000 calc(var(--cut) + .5px)), radial-gradient(circle at 100% 100%, transparent var(--cut), #000 calc(var(--cut) + .5px));
+    -webkit-mask-composite: source-in;
+    mask: radial-gradient(circle at 0 0, transparent var(--cut), #000 calc(var(--cut) + .5px)), radial-gradient(circle at 100% 0, transparent var(--cut), #000 calc(var(--cut) + .5px)), radial-gradient(circle at 0 100%, transparent var(--cut), #000 calc(var(--cut) + .5px)), radial-gradient(circle at 100% 100%, transparent var(--cut), #000 calc(var(--cut) + .5px));
+    mask-composite: intersect;
+  }
+  .plate::after {
+    content: ''; position: absolute; inset: 8px; pointer-events: none;
+    border: 30px solid transparent;
+    border-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3Cpath d='M20 1H80A19 19 0 0 0 99 20V80A19 19 0 0 0 80 99H20A19 19 0 0 0 1 80V20A19 19 0 0 0 20 1Z' fill='none' stroke='white' stroke-width='1.5'/%3E%3C/svg%3E") 30 / 30px stretch;
+  }
+  /* The cut corners would hide an outside ring, so focus shows inside the label. */
+  a.plate:focus-visible { outline: 4px solid #fff; outline-offset: -16px; }
+}
+
+/* Panels that turn into a midnight sky during the New Year season (src/lib/season.ts sets data-season on <html>). */
+@layer components {
+  .night { @apply relative isolate bg-sunken; }
+  .night-always { @apply bg-accent text-white; }
+  [data-season='new-year'] .night { background: #10123A; color: #fff; }
+  [data-season='new-year'] .night :is([class~='text-muted'], [class~='text-ink']):not([class~='bg-white'], :is([class~='bg-white'], .chip, .card, .btn-outline) *) { color: #D3D9F2; }
+  [data-season='new-year'] .night :is([class~='text-brand'], [class~='eyebrow']):not([class~='bg-white'], :is([class~='bg-white'], .chip, .card, .btn-outline) *) { color: #FFA58A; }
+  [data-season='new-year'] .night .label:not([class~='bg-white'] *, .card *) { color: #fff; }
+  [data-season='new-year'] .night [class~='bg-white'] { color: rgb(var(--ink)); }
+  /* Room for the string lights, so they never hang over a heading. */
+  [data-season='new-year'] main:not(:has(.night)) { padding-top: 1.75rem; }
+  [data-season='new-year'] main .night { padding-top: 1.75rem; }
+  .night-sky {
+    background-image: radial-gradient(rgb(255 255 255 / .45) 1px, transparent 1.6px), radial-gradient(rgb(127 166 242 / .6) 1px, transparent 1.6px);
+    background-size: 140px 120px, 190px 170px; background-position: 20px 30px, 90px 100px;
+  }
+  .firework { height: auto; translate: -50% -50%; }
+  [data-season='new-year'] .site-header { background: #10123A; color: #fff; border-color: #10123A; }
+  [data-season='new-year'] .site-header [class~='text-ink'] { color: #fff; }
+  [data-season='new-year'] .site-header .btn-outline { color: rgb(var(--ink)); border-color: #fff; }
+  [data-season='new-year'] .site-header :is(a, button):not(.btn-outline, .btn-primary):hover { background-color: rgb(255 255 255 / .12); }
+  [data-season='new-year'] .site-header .logo-mark { @apply rounded bg-white px-1.5 py-1; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes firework { 0% { transform: scale(.05); opacity: 0; } 6% { opacity: 1; } 28% { transform: scale(1); opacity: 1; } 62% { transform: scale(1.04) translateY(1%); opacity: .9; } 85%, 100% { transform: scale(1.08) translateY(4%); opacity: 0; } }
+  .firework { animation: firework 5s cubic-bezier(.12,.8,.3,1) infinite both; }
+  @keyframes bulb { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+  .bulb { animation: bulb 2.4s ease-in-out infinite; }
+  .bulb-late { animation-delay: -1.2s; }
+}
+
 @layer utilities {
+  /* Poster lettering outside headings. */
+  .font-display { font-weight: 400 !important; font-synthesis: none; font-stretch: normal !important; letter-spacing: 0; }
+  /* Rozha One loses its thin strokes at small sizes, so small headings use the reading face. */
+  :is(h1, h2):not([class*='text-2'], [class*='text-3'], [class*='text-4'], [class*='text-5'], [class*='text-6'], [class*='text-['], .prose *) { font-family: var(--font-body); font-weight: 700; }
   .lift { @apply transition-colors duration-150 hover:border-ink; }
   .press { @apply transition-colors duration-150; }
 }

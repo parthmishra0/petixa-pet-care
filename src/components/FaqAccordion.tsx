@@ -5,7 +5,7 @@ import { ChevronDown } from 'lucide-react';
 export default function FaqAccordion({ items }: { items: Array<{ q: string; a: string }> }) {
   const [open, setOpen] = useState<number | null>(null);
   return (
-    <div className="mt-6 divide-y-2 divide-line border-y-2 border-line">
+    <div className="mt-6 divide-y-2 divide-line border-b-2 border-t-2 border-b-line border-t-ink">
       {items.map((f, i) => {
         const on = open === i;
         return (

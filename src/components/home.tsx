@@ -31,7 +31,7 @@ function FloatCard({ className = '', children, href, delay = 0 }: { className?: 
 export function HeroVisual({ image, alt, sample, stats }: { image: string; alt: string; sample: React.ReactNode; stats: PublicStats }) {
   return (
     <div className="relative">
-      <div aria-hidden className="absolute -inset-3 hidden rounded-[calc(var(--r-card)+0.5rem)] bg-gradient-to-br from-sit-soft via-walk-soft to-aasra-soft lg:block" />
+      <div aria-hidden className="absolute -inset-3 hidden rounded-3xl bg-gradient-to-br from-sit-soft via-walk-soft to-aasra-soft lg:block" />
       <div className="relative">
         {image ? (
           <div className="relative aspect-[4/5] overflow-hidden rounded-[var(--r-card)] border border-line bg-surface shadow-[0_8px_30px_rgb(0,0,0,0.05)]"><Photo src={image} alt={alt} sizes="(min-width: 1024px) 45vw, 100vw" priority /></div>
@@ -57,7 +57,7 @@ export function HeroVisual({ image, alt, sample, stats }: { image: string; alt: 
           <p className="mt-0.5 text-xs text-muted">{stats.fosters > 0 ? 'Temporary safe space for rescued dogs and cats.' : 'Join the neighbourhood foster network.'}</p>
         </FloatCard>
 
-        <FloatCard delay={450} className="flex items-center gap-2.5 !rounded-full !py-2.5 sm:col-span-2 lg:absolute lg:bottom-2 lg:left-10 lg:w-auto lg:!p-0 lg:!px-4 lg:!py-2.5">
+        <FloatCard delay={450} className="flex items-center gap-2.5 !rounded !py-2.5 sm:col-span-2 lg:absolute lg:bottom-2 lg:left-10 lg:w-auto lg:!p-0 lg:!px-4 lg:!py-2.5">
           <span className="relative flex h-2.5 w-2.5"><span className="absolute inline-flex h-full w-full rounded-full bg-brand opacity-60 motion-safe:animate-ping" /><span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-brand" /></span>
           <span className="text-sm font-medium">{stats.handlers > 0 ? `${stats.handlers} approved ${stats.handlers > 1 ? 'partners' : 'partner'}` : 'Partner interviews open'}</span>
         </FloatCard>

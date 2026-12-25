@@ -21,7 +21,7 @@ export default function CityDirectory({ cities, regions }: { cities: City[]; reg
         if (!group.length) return null;
         const title = r === 'Central' ? 'Central India' : r === 'East and North-East' ? 'East and North-East India' : r + ' India';
         return <section key={r} className="mt-10">
-          <h2 className="text-2xl font-bold">{title}</h2>
+          <h2 className="text-3xl">{title}</h2>
           <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {group.map(c=><li key={c.slug}><Link href={'/'+c.slug} className="flex h-full items-start justify-between gap-3 rounded-2xl border-2 border-line bg-white p-5 transition-colors hover:border-brand focus:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2">
               <span><span className="block text-xl font-bold leading-tight">{c.name}</span><span className="mt-1 block leading-snug text-muted">{c.areas.join(', ')} and more</span></span>

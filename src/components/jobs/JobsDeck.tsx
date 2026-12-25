@@ -142,7 +142,7 @@ export default function JobsDeck({ jobs, demo, rate }: { jobs: JobCard[]; demo: 
       <div className="relative mx-auto h-[min(66dvh,36rem)] max-w-sm select-none">
         <WagTail className="absolute -left-7 bottom-10 z-0 h-20 w-auto -scale-x-100" />
         {queue.length === 0 ? (
-          <div className="relative z-10 grid h-full place-items-center rounded-[1.75rem] bg-white p-8 text-center shadow-[0_18px_40px_-20px_rgba(29,25,21,.4)] ring-1 ring-black/5">
+          <div className="relative z-10 grid h-full place-items-center rounded-3xl bg-white p-8 text-center shadow-[0_18px_40px_-20px_rgba(29,25,21,.4)] ring-1 ring-black/5">
             <div>
               <PetPair className="mx-auto" />
               <p className="mt-4 text-lg font-semibold">No new jobs right now</p>
@@ -160,17 +160,17 @@ export default function JobsDeck({ jobs, demo, rate }: { jobs: JobCard[]; demo: 
             return (
               <article key={job.id} aria-hidden={!isTop} style={style}
                 onPointerDown={isTop ? onDown : undefined} onPointerMove={isTop ? onMove : undefined} onPointerUp={isTop ? onUp : undefined} onPointerCancel={isTop ? () => { start.current = null; setDrag({ x: 0, y: 0, active: false }); } : undefined}
-                className={`absolute inset-0 cursor-grab overflow-hidden rounded-[1.75rem] bg-ink shadow-[0_22px_44px_-20px_rgba(29,25,21,.6)] active:cursor-grabbing ${isTop ? '' : 'pointer-events-none'}`}>
+                className={`absolute inset-0 cursor-grab overflow-hidden rounded-3xl bg-ink shadow-[0_22px_44px_-20px_rgba(29,25,21,.6)] active:cursor-grabbing ${isTop ? '' : 'pointer-events-none'}`}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 {job.pet_photo ? <img src={job.pet_photo} alt={`Photo of ${job.pet_name ?? 'the pet'}`} draggable={false} className="absolute inset-0 h-full w-full object-cover" />
                   : <SampleScene i={job.pet_species === 'cat' ? 1 : Number(job.id.slice(-1)) === 2 ? 2 : 0} />}
-                <span className={`absolute left-4 top-4 z-10 rounded-full px-3 py-1 text-xs font-semibold shadow-sm ${tone.chip}`}>{SERVICE_LABEL[job.service] ?? job.service}</span>
-                {job.sample && <span className="absolute right-4 top-4 z-10 rounded-full bg-white/90 px-3 py-1 text-xs font-semibold text-muted">Sample</span>}
+                <span className={`absolute left-4 top-4 z-10 rounded px-3 py-1 text-xs font-semibold shadow-sm ${tone.chip}`}>{SERVICE_LABEL[job.service] ?? job.service}</span>
+                {job.sample && <span className="absolute right-4 top-4 z-10 rounded bg-white/90 px-3 py-1 text-xs font-semibold text-muted">Sample</span>}
                 {isTop && (
                   <>
-                    <span style={{ opacity: hint(drag.x) }} className="absolute left-5 top-16 z-20 inline-flex -rotate-[16deg] items-center gap-1.5 rounded-xl border-[5px] border-[#2BD07B] px-3 py-1 font-display text-3xl font-extrabold tracking-wider text-[#2BD07B]"><PawPrint className="h-7 w-7" strokeWidth={2.5} aria-hidden />Take</span>
-                    <span style={{ opacity: hint(-drag.x) }} className="absolute right-5 top-16 z-20 rotate-[16deg] rounded-xl border-[5px] border-[#FF4F5E] px-3 py-1 font-display text-3xl font-extrabold tracking-wider text-[#FF4F5E]">Pass</span>
-                    <span style={{ opacity: hint(-drag.y) }} className="absolute inset-x-0 bottom-52 z-20 mx-auto w-max -rotate-3 rounded-xl border-[5px] border-[#3BA4FF] px-3 py-1 font-display text-3xl font-extrabold tracking-wider text-[#3BA4FF]">Details</span>
+                    <span style={{ opacity: hint(drag.x) }} className="absolute left-5 top-16 z-20 inline-flex -rotate-[16deg] items-center gap-1.5 rounded-xl border-4 bg-white border-[#CF2B1A] px-3 py-1 font-display text-3xl font-extrabold tracking-wider text-[#CF2B1A]"><PawPrint className="h-7 w-7" strokeWidth={2.5} aria-hidden />Take</span>
+                    <span style={{ opacity: hint(-drag.x) }} className="absolute right-5 top-16 z-20 rotate-[16deg] rounded-xl border-4 bg-white border-[#1B1F45] px-3 py-1 font-display text-3xl font-extrabold tracking-wider text-[#1B1F45]">Pass</span>
+                    <span style={{ opacity: hint(-drag.y) }} className="absolute inset-x-0 bottom-52 z-20 mx-auto w-max -rotate-3 rounded-xl border-4 bg-white border-[#4C5174] px-3 py-1 font-display text-3xl font-extrabold tracking-wider text-[#4C5174]">Details</span>
                   </>
                 )}
                 <div aria-hidden className="absolute inset-x-0 bottom-0 h-[66%] bg-gradient-to-t from-black/90 via-black/50 to-transparent" />
@@ -200,9 +200,9 @@ export default function JobsDeck({ jobs, demo, rate }: { jobs: JobCard[]; demo: 
 
       {top && (
         <div className="mx-auto mt-6 flex max-w-sm items-center justify-center gap-5">
-          <button type="button" onClick={() => fling('left')} aria-label={`Pass on ${top.pet_name ?? 'this job'}`} title="Pass" style={{ transform: `scale(${1 + hint(-drag.x) * 0.18})` }} className="grid h-16 w-16 place-items-center rounded-full bg-white text-[#FF4F5E] shadow-[0_8px_22px_-10px_rgba(29,25,21,.55)] ring-1 ring-black/5 transition-transform duration-150 hover:scale-110 active:scale-95"><X className="h-8 w-8" strokeWidth={3} aria-hidden /></button>
-          <button type="button" onClick={() => fling('up')} aria-label="Job details and chat" title="Details" style={{ transform: `scale(${1 + hint(-drag.y) * 0.18})` }} className="grid h-12 w-12 place-items-center rounded-full bg-white text-[#3BA4FF] shadow-[0_8px_22px_-10px_rgba(29,25,21,.55)] ring-1 ring-black/5 transition-transform duration-150 hover:scale-110 active:scale-95"><MessageCircle className="h-5 w-5" strokeWidth={2.5} aria-hidden /></button>
-          <button type="button" onClick={() => fling('right')} aria-label={`Take the job for ${top.pet_name ?? 'this pet'}`} title="Take" style={{ transform: `scale(${1 + hint(drag.x) * 0.18})` }} className="grid h-16 w-16 place-items-center rounded-full bg-white text-[#2BD07B] shadow-[0_8px_22px_-10px_rgba(29,25,21,.55)] ring-1 ring-black/5 transition-transform duration-150 hover:scale-110 active:scale-95"><Check className="h-8 w-8" strokeWidth={3} aria-hidden /></button>
+          <button type="button" onClick={() => fling('left')} aria-label={`Pass on ${top.pet_name ?? 'this job'}`} title="Pass" style={{ transform: `scale(${1 + hint(-drag.x) * 0.18})` }} className="grid h-16 w-16 place-items-center rounded-full bg-white text-[#1B1F45] shadow-[0_8px_22px_-10px_rgba(29,25,21,.55)] ring-1 ring-black/5 transition-transform duration-150 hover:scale-110 active:scale-95"><X className="h-8 w-8" strokeWidth={3} aria-hidden /></button>
+          <button type="button" onClick={() => fling('up')} aria-label="Job details and chat" title="Details" style={{ transform: `scale(${1 + hint(-drag.y) * 0.18})` }} className="grid h-12 w-12 place-items-center rounded-full bg-white text-[#4C5174] shadow-[0_8px_22px_-10px_rgba(29,25,21,.55)] ring-1 ring-black/5 transition-transform duration-150 hover:scale-110 active:scale-95"><MessageCircle className="h-5 w-5" strokeWidth={2.5} aria-hidden /></button>
+          <button type="button" onClick={() => fling('right')} aria-label={`Take the job for ${top.pet_name ?? 'this pet'}`} title="Take" style={{ transform: `scale(${1 + hint(drag.x) * 0.18})` }} className="grid h-16 w-16 place-items-center rounded-full bg-white text-[#CF2B1A] shadow-[0_8px_22px_-10px_rgba(29,25,21,.55)] ring-1 ring-black/5 transition-transform duration-150 hover:scale-110 active:scale-95"><Check className="h-8 w-8" strokeWidth={3} aria-hidden /></button>
         </div>
       )}
       {top && <p className="mt-3 text-center text-xs text-muted">Swipe right to take it, left to pass, up for details and chat.</p>}
@@ -282,7 +282,7 @@ function Sheet({ label, onClose, children }: { label: string; onClose: () => voi
   return (
     <div className="fixed inset-0 z-[70] flex items-end justify-center sm:items-center" role="dialog" aria-modal="true" aria-label={label}>
       <div className="absolute inset-0 bg-ink/40" style={{ animation: 'fade 200ms ease-out' }} onClick={onClose} />
-      <div className="relative max-h-[90dvh] w-full max-w-md overflow-y-auto rounded-t-[1.75rem] bg-white p-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] shadow-xl sm:rounded-[1.75rem]" style={{ animation: 'sheet 260ms cubic-bezier(.2,.8,.2,1)' }}>
+      <div className="relative max-h-[90dvh] w-full max-w-md overflow-y-auto rounded-t-3xl bg-white p-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] shadow-xl sm:rounded-3xl" style={{ animation: 'sheet 260ms cubic-bezier(.2,.8,.2,1)' }}>
         <button type="button" onClick={onClose} aria-label="Close" className="absolute right-4 top-4 grid h-10 w-10 place-items-center rounded-full hover:bg-sunken"><X className="h-5 w-5" aria-hidden /></button>
         {children}
       </div>

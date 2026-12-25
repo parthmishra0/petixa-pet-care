@@ -110,7 +110,7 @@ export default function RequestForm({ service, title, tone, pets, defaults, help
     const first = contact.name.trim().split(/\s+/)[0];
     const how = contact.pref === 'call' ? 'a call' : contact.pref === 'whatsapp' ? 'WhatsApp' : 'WhatsApp or a call';
     return (
-      <div className="mx-auto max-w-md rounded-[1.75rem] bg-white p-7 text-center shadow-sm fade-in">
+      <div className="mx-auto max-w-md rounded-3xl bg-white p-7 text-center shadow-sm fade-in">
         <span className={`mx-auto grid h-16 w-16 place-items-center rounded-full ${tone.soft} ${tone.ink}`}><Check className="h-8 w-8" strokeWidth={2.5} aria-hidden /></span>
         <h1 className="mt-5 text-2xl font-semibold tracking-tight">Thank you{first ? `, ${first}` : ''}!</h1>
         <p className="mt-2 text-lg">The Petixa Pet Care team will reach out to you soon.</p>
@@ -144,7 +144,7 @@ export default function RequestForm({ service, title, tone, pets, defaults, help
         </div>
       </div>
 
-      <div key={step.id} className="mt-5 rounded-[1.75rem] bg-white p-6 shadow-sm panel-in">
+      <div key={step.id} className="mt-5 rounded-3xl bg-white p-6 shadow-sm panel-in">
         <h1 className="text-2xl font-semibold tracking-tight">{step.title}</h1>
         {step.help && <p className="mt-1 text-sm text-muted">{step.help}</p>}
 
