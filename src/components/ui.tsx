@@ -82,6 +82,7 @@ export function Stat({ title, value, hint }: { title: string; value: string | nu
 
 export function Field({
   name,
+  id = name,
   label: text,
   type = 'text',
   defaultValue,
@@ -91,6 +92,8 @@ export function Field({
   autoComplete,
 }: {
   name: string;
+  /** Only needed when two boxes on one page share a name. */
+  id?: string;
   label: string;
   type?: string;
   defaultValue?: string | number | null;
@@ -101,11 +104,11 @@ export function Field({
 }) {
   return (
     <div>
-      <label htmlFor={name} className="label">
+      <label htmlFor={id} className="label">
         {text}
       </label>
       <input
-        id={name}
+        id={id}
         name={name}
         type={type}
         defaultValue={defaultValue ?? ''}

@@ -12,7 +12,7 @@ export default function Privacy() {
   return (
     <div className="container-page max-w-3xl py-14">
       <h1 className="text-4xl font-semibold tracking-tight">Privacy policy</h1>
-      <p className="mt-2 text-sm text-gray-500">Last updated: 10 December 2026</p>
+      <p className="mt-2 text-sm text-gray-500">Last updated: 25 December 2026</p>
       <p className="mt-6 leading-relaxed text-gray-700">
         Petixa Pet Care (“Petixa”, “we”) runs a website and an Android app where pet parents book care from trained partners and where we manage the Aasra Ghar rescue foster programme. This policy explains what we collect, why, and the choices you have.
       </p>
@@ -34,6 +34,9 @@ export default function Privacy() {
       </S>
       <S t="Service providers">
         <p>We use Supabase for our database, sign-in and file storage, Vercel for hosting, and Razorpay for card and UPI payments. If switched on, we also use Resend for email and the WhatsApp Business platform for booking messages. These providers process data only to deliver their service to us.</p>
+      </S>
+      <S t="Website analytics">
+        <p>We may use Google Analytics to count visits, sent forms and taps on our WhatsApp, call and email links, so we can improve the site. It uses cookies and receives your device type, approximate location and the pages you open. We remove what you type, such as your area or PIN code, from the page address before it is sent, and we do not use it for advertising. You can block it with your browser’s cookie settings or <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener noreferrer" className="font-semibold underline">Google’s opt-out tool</a>.</p>
       </S>
       <S t="Photos">
         <p>Proof photos from a visit are stored privately and are visible only to you, the assigned partner, the city host and Petixa administrators.</p>

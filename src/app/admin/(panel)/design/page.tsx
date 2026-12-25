@@ -106,6 +106,11 @@ export default async function Design({ searchParams }: { searchParams: Promise<{
               <p className="mt-1 text-xs text-gray-500">Shown under your link in Google. Around 155 characters works best. Provider and blog pages write their own.</p>
             </div>
           </div>
+          <div className="rounded-lg border border-line p-4">
+            <label className="label" htmlFor="ga_id">Google Analytics Measurement ID</label>
+            <input id="ga_id" name="ga_id" defaultValue={g.ga_id} maxLength={24} placeholder="G-XXXXXXXXXX" autoCapitalize="characters" autoComplete="off" className="input" />
+            <p className="mt-1 text-xs text-gray-500">Paste it here to start counting visits, care requests, partner sign-ups and WhatsApp taps. In Google Analytics, open Admin, Data streams, your website. Leave empty to switch it off.</p>
+          </div>
           <div className="grid gap-4 sm:grid-cols-2">
             {([['instagram', 'Instagram'], ['facebook', 'Facebook'], ['youtube', 'YouTube'], ['x', 'X (Twitter)'], ['linkedin', 'LinkedIn']] as const).map(([k, l]) => (
               <div key={k}><label className="label" htmlFor={k}>{l} link</label><input id={k} name={k} defaultValue={g[k]} placeholder="https://" className="input" /></div>

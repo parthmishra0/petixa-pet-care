@@ -1,5 +1,6 @@
 'use server';
 
+import { GA_ID } from '@/lib/track';
 import { revalidatePath, revalidateTag } from 'next/cache';
 import { requireAdmin } from '@/lib/admin';
 import { fail, done } from '@/lib/utils';
@@ -74,6 +75,9 @@ export async function saveGeneral(formData: FormData) {
     if (u && !/^https:\/\/[^\s]+$/i.test(u)) fail(back, `The ${k} link must start with https://`);
     v[k] = u;
   }
+  const ga = str(formData, 'ga_id').trim().toUpperCase();
+  if (ga && !GA_ID.test(ga)) fail(back, 'The Google Analytics ID starts with G-, like G-AB12CD34EF.');
+  v.ga_id = ga;
   const { error } = await supabase.from('site_settings').upsert({ key: 'general', value: v }, { onConflict: 'key' });
   if (error) { logErr('Could not save. Make sure you ', error); fail(back, 'Could not save. Make sure you are signed in as an admin.'); }
   refresh();
