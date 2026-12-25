@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import Fireworks from '@/components/season/Fireworks';
 import LogoArt from '@/components/LogoArt';
 import { getSiteSettings, whatsappLink, phoneDisplay } from '@/lib/theme';
 import { getSection } from '@/lib/content';
@@ -19,7 +20,8 @@ export default async function Footer() {
     </nav>
   );
   return (
-    <footer className="mt-20 bg-accent sm:mt-28 text-white">
+    <footer className="night night-always mt-20 sm:mt-28">
+      <Fireworks set="footer" />
       <div className="container-page grid gap-x-10 gap-y-12 pt-14 md:grid-cols-[1.5fr_2fr] lg:pt-20">
         <div>
           <p className="max-w-[13ch] font-display text-4xl leading-none sm:text-5xl">Say hello. We reply on WhatsApp.</p>

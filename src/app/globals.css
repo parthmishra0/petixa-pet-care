@@ -91,6 +91,37 @@ svg.lucide { stroke-width: 1.75; }
   a.plate:focus-visible { outline: 4px solid #fff; outline-offset: -16px; }
 }
 
+/* Panels that turn into a midnight sky during the New Year season (src/lib/season.ts sets data-season on <html>). */
+@layer components {
+  .night { @apply relative isolate bg-sunken; }
+  .night-always { @apply bg-accent text-white; }
+  [data-season='new-year'] .night { background: #10123A; color: #fff; }
+  [data-season='new-year'] .night :is([class~='text-muted'], [class~='text-ink']):not([class~='bg-white'], :is([class~='bg-white'], .chip, .card, .btn-outline) *) { color: #D3D9F2; }
+  [data-season='new-year'] .night :is([class~='text-brand'], [class~='eyebrow']):not([class~='bg-white'], :is([class~='bg-white'], .chip, .card, .btn-outline) *) { color: #FFA58A; }
+  [data-season='new-year'] .night .label:not([class~='bg-white'] *, .card *) { color: #fff; }
+  [data-season='new-year'] .night [class~='bg-white'] { color: rgb(var(--ink)); }
+  /* Room for the string lights, so they never hang over a heading. */
+  [data-season='new-year'] main:not(:has(.night)) { padding-top: 1.75rem; }
+  [data-season='new-year'] main .night { padding-top: 1.75rem; }
+  .night-sky {
+    background-image: radial-gradient(rgb(255 255 255 / .45) 1px, transparent 1.6px), radial-gradient(rgb(127 166 242 / .6) 1px, transparent 1.6px);
+    background-size: 140px 120px, 190px 170px; background-position: 20px 30px, 90px 100px;
+  }
+  .firework { height: auto; translate: -50% -50%; }
+  [data-season='new-year'] .site-header { background: #10123A; color: #fff; border-color: #10123A; }
+  [data-season='new-year'] .site-header [class~='text-ink'] { color: #fff; }
+  [data-season='new-year'] .site-header .btn-outline { color: rgb(var(--ink)); border-color: #fff; }
+  [data-season='new-year'] .site-header :is(a, button):not(.btn-outline, .btn-primary):hover { background-color: rgb(255 255 255 / .12); }
+  [data-season='new-year'] .site-header .logo-mark { @apply rounded bg-white px-1.5 py-1; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes firework { 0% { transform: scale(.05); opacity: 0; } 6% { opacity: 1; } 28% { transform: scale(1); opacity: 1; } 62% { transform: scale(1.04) translateY(1%); opacity: .9; } 85%, 100% { transform: scale(1.08) translateY(4%); opacity: 0; } }
+  .firework { animation: firework 5s cubic-bezier(.12,.8,.3,1) infinite both; }
+  @keyframes bulb { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+  .bulb { animation: bulb 2.4s ease-in-out infinite; }
+  .bulb-late { animation-delay: -1.2s; }
+}
+
 @layer utilities {
   /* Poster lettering outside headings. */
   .font-display { font-weight: 400 !important; font-synthesis: none; font-stretch: normal !important; letter-spacing: 0; }

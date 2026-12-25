@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import Fireworks from '@/components/season/Fireworks';
 import CareRequestForm from '@/components/requests/CareRequestForm';
 import { SERVICE_PAGES } from '@/lib/service-pages';
 import { fromPrice, getPrices } from '@/lib/prices';
@@ -14,7 +15,8 @@ export default async function RequestCare({ searchParams }: { searchParams: Prom
   const pin = typeof sp.pin === 'string' && /^[1-9][0-9]{5}$/.test(sp.pin) ? sp.pin : '';
   const clean = (x: unknown, max: number) => typeof x === 'string' ? x.slice(0,max) : '';
   return (
-    <div className="bg-sunken">
+    <div className="night">
+      <Fireworks />
       <div className="container-page py-8 sm:py-12">
         <Link className="font-semibold text-brand hover:underline" href="/#services">← All services</Link>
         <h1 className="mt-4 text-4xl leading-tight sm:text-5xl">Let’s find the right care for your pet.</h1>

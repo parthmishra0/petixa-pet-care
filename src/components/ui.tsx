@@ -16,7 +16,7 @@ export async function Logo({ light = false, height, showName = true }: { light?:
   );
   return (
     <span className="inline-flex items-center gap-2.5 font-display">
-      <span className={light ? 'rounded bg-white px-1.5 py-1' : ''}>{mark}</span>
+      <span className={cx('logo-mark', light && 'rounded bg-white px-1.5 py-1')}>{mark}</span>
       {showName && <span className={cx('text-2xl leading-none', light ? 'text-white' : 'text-ink')}>{general.site_name.split(' ')[0]}<span className="max-sm:sr-only"> {general.site_name.split(' ').slice(1).join(' ')}</span></span>}
       {!showName && <span className="sr-only">{general.site_name}</span>}
     </span>

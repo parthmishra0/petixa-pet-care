@@ -71,7 +71,7 @@ export default function NavClient({ logo, drawerLogo, links, account, role, hasP
 
   return (
     <>
-      <header className="sticky top-0 z-50 h-[4.5rem] lg:h-20 border-b-2 border-ink bg-white text-ink">
+      <header className="sticky top-0 z-50 h-[4.5rem] lg:h-20 site-header border-b-2 border-ink bg-white text-ink">
         <div className="container-page flex h-full items-center justify-between gap-4">
           <Link href="/" aria-label="Petixa home" className="-ml-1 flex min-h-11 items-center rounded-md px-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand">{logo}</Link>
           <div className="flex items-center gap-1">

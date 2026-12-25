@@ -1,9 +1,12 @@
+import { Fragment } from 'react';
 import type { Metadata, Viewport } from 'next';
 import localFont from 'next/font/local';
 import './globals.css';
 import Nav from '@/components/Nav';
 import Footer from '@/components/Footer';
-import NewYear from '@/components/NewYear';
+import NewYearStrip from '@/components/season/NewYearStrip';
+import Lights from '@/components/season/Lights';
+import { isNewYearSeason } from '@/lib/season';
 import Announcement from '@/components/Announcement';
 import Analytics from '@/components/Analytics';
 import { GA_ID } from '@/lib/track';
@@ -35,11 +38,12 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export async function generateViewport(): Promise<Viewport> {
-  // Phone browsers paint their top bar white, in light and dark mode, to match the header.
+  // Phone browsers paint their top bar to match what sits at the top of the page, in light and dark mode.
+  const color = isNewYearSeason() ? '#CF2B1A' : '#FFFFFF';
   return {
     themeColor: [
-      { media: '(prefers-color-scheme: light)', color: '#FFFFFF' },
-      { media: '(prefers-color-scheme: dark)', color: '#FFFFFF' },
+      { media: '(prefers-color-scheme: light)', color },
+      { media: '(prefers-color-scheme: dark)', color },
     ],
     width: 'device-width', initialScale: 1,
   };
@@ -49,15 +53,18 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const { theme, general } = await getSiteSettings();
   const wa = whatsappLink(general.whatsapp);
   return (
-    <html lang="en" className={`${anek.variable} ${rozha.variable} ${deva.variable}`}>
+    <html lang="en" className={`${anek.variable} ${rozha.variable} ${deva.variable}`} data-season={isNewYearSeason() ? 'new-year' : undefined}>
       <head>
         <style dangerouslySetInnerHTML={{ __html: themeCss(theme) }} />
       </head>
       <body className="flex min-h-screen flex-col font-sans">
-        <NewYear />
+        <NewYearStrip />
         <Announcement />
         <Nav />
-        <main className="flex-1">{children}</main>
+        <Lights />
+        {/* The keyed fragment matters: when the page arrives in pieces, React retries the parent of `children`, and retrying
+            <main> itself makes it report a mismatch and draw the whole page again. A fragment can be retried safely. */}
+        <main className="flex-1"><Fragment key="page">{children}</Fragment></main>
         <Footer />
         {general.whatsapp_button_on && wa && <WhatsAppButton href={`${wa}?text=${encodeURIComponent('Hi Petixa, I have a question.')}`} />}
         {GA_ID.test(general.ga_id) && <Analytics id={general.ga_id} />}

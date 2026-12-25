@@ -3,6 +3,8 @@ import { Home as HomeIcon, Footprints, Stethoscope, HeartHandshake, ShoppingBag,
 import { TILES, type TileKey } from '@/lib/swipe';
 import LogoArt from '@/components/LogoArt';
 import { BOOKINGS_OPEN } from '@/lib/launch';
+import Fireworks from '@/components/season/Fireworks';
+import PartyDog from '@/components/season/PartyDog';
 import GameBanner from '@/components/GameBanner';
 
 const ICONS: Record<TileKey, typeof HomeIcon> = { 'pet-sitting': HomeIcon, 'dog-walking': Footprints, 'on-call-vet': Stethoscope, 'aasra-ghar': HeartHandshake, shop: ShoppingBag };
@@ -11,13 +13,14 @@ const ICONS: Record<TileKey, typeof HomeIcon> = { 'pet-sitting': HomeIcon, 'dog-
 export default function ServiceTiles({ name }: { name?: string | null }) {
   return (
     <>
-      <section className="bg-sunken">
+      <section className="night">
+        <Fireworks />
         <div className="container-page flex items-end justify-between gap-4 pt-7 sm:pt-10">
           <div className="pb-16 sm:pb-28">
             {name && <p className="text-xl font-bold sm:text-2xl">Hi {name}</p>}
             <h1 className="mt-2 max-w-[14ch] text-[clamp(2.6rem,6vw,5rem)] leading-none">What does your pet need today?</h1>
           </div>
-          <LogoArt tile className="mb-20 hidden w-40 shrink-0 sm:block lg:mb-24 lg:w-48" />
+          <PartyDog className="mb-10 hidden w-48 shrink-0 sm:mb-14 sm:block lg:w-56" after={<LogoArt tile className="mb-20 hidden w-40 shrink-0 sm:block lg:mb-24 lg:w-48" />} />
         </div>
       </section>
       <div className="container-page relative -mt-10 pb-12 sm:-mt-14">

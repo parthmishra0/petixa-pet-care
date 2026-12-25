@@ -6,6 +6,9 @@ import FaqAccordion from '@/components/FaqAccordion';
 import GameBanner from '@/components/GameBanner';
 import StepList from '@/components/StepList';
 import PostCard from '@/components/blog/PostCard';
+import NewYearHero from '@/components/season/NewYearHero';
+import Resolutions from '@/components/season/Resolutions';
+import { isNewYearSeason } from '@/lib/season';
 import HeroStage from '@/components/front/HeroStage';
 import ServicePanels from '@/components/front/ServicePanels';
 import { People, Reviews } from '@/components/front/People';
@@ -42,12 +45,14 @@ export default async function Welcome({ error, message }: { error?: string; mess
   return (
     <>
       {(error || message) && <div className="container-page pt-3"><Flash error={error} message={message} /></div>}
-      <HeroStage photo={custom || HERO.src} photoAlt={custom ? 'A pet being looked after' : HERO.alt} />
+      {isNewYearSeason() ? <NewYearHero /> : <HeroStage photo={custom || HERO.src} photoAlt={custom ? 'A pet being looked after' : HERO.alt} />}
 
-      <section id="services" className="container-page scroll-mt-24 pb-14 pt-4 sm:pb-24">
+      <section id="services" className="container-page scroll-mt-24 py-14 sm:py-24">
         <h2 className={H2}>What does your pet need?</h2>
         <div className="mt-6 sm:mt-8"><ServicePanels panels={panels} /></div>
       </section>
+
+      {isNewYearSeason() && <Resolutions />}
 
       <section className="bg-sunken">
         <div className="container-page py-14 sm:py-24">
