@@ -34,6 +34,8 @@ export type General = {
   site_name: string; announcement_text: string; announcement_on: boolean;
   whatsapp: string; whatsapp_button_on: boolean; seo_title: string; seo_description: string;
   email: string; instagram: string; facebook: string; youtube: string; x: string; linkedin: string;
+  /** Google Analytics Measurement ID, like G-XXXXXXXXXX. Empty means no analytics. */
+  ga_id: string;
 };
 
 export const DEFAULT_LOGO = '/petixa-logo.png';
@@ -47,7 +49,7 @@ export const DEFAULT_THEME: Theme = {
 export const DEFAULT_GENERAL: General = {
   site_name: 'Petixa Pet Care', announcement_text: '', announcement_on: false,
   whatsapp: '', whatsapp_button_on: true, seo_title: '', seo_description: '',
-  email: '', instagram: '', facebook: '', youtube: '', x: '', linkedin: '',
+  email: '', instagram: '', facebook: '', youtube: '', x: '', linkedin: '', ga_id: '',
 };
 
 export const HEX = /^#[0-9a-fA-F]{6}$/;

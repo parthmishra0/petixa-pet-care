@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { CheckCircle2 } from 'lucide-react';
+import TrackOnce from '@/components/TrackOnce';
 import { getPartner } from '@/lib/jobs';
 import { requireUser } from '@/lib/utils';
 
@@ -17,6 +18,7 @@ export default async function Joined() {
   ];
   return (
     <div className="mx-auto w-full max-w-lg px-4 pb-16 pt-10 sm:pt-16">
+      <TrackOnce event="partner_registered" form="join" />
       <CheckCircle2 className="h-14 w-14 text-brand" strokeWidth={1.75} aria-hidden />
       <h1 className="mt-4 text-5xl leading-none">Done! You are registered, {partner.full_name.split(' ')[0]}.</h1>
       <h2 className="mt-8 text-2xl">What happens now</h2>
