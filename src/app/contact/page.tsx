@@ -1,3 +1,4 @@
+import TrackOnce from '@/components/TrackOnce';
 import Link from 'next/link';
 import { BOOKINGS_OPEN, FIND_HREF, FIND_LABEL } from '@/lib/launch';
 import { DogWithLetter } from '@/components/art';
@@ -44,7 +45,7 @@ export default async function Contact({ searchParams }: { searchParams: Promise<
               <div className="card p-6 md:p-8">
                 <h2 className="text-3xl">{str('title')}</h2>
                 <p className="mt-2 text-muted">{str('text')}</p>
-                <div className="mt-4"><Flash error={sp.error} message={sp.message} /></div>
+                <div className="mt-4"><Flash error={sp.error} message={sp.message} />{sp.message && !sp.error && <TrackOnce event="generate_lead" form="contact" />}</div>
                 <form action={sendContact} className="mt-2 space-y-4">
                   <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden className="hidden" />
                   <div className="grid gap-4 sm:grid-cols-2">

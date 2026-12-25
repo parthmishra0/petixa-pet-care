@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useEffect, useRef, useState, useTransition, type FormEvent } from 'react';
 import { ArrowRight, CheckCircle2, MapPin, ShieldCheck, CalendarDays, UserRound, Loader2 } from 'lucide-react';
+import { track } from '@/lib/track';
 import { submitCareRequest } from '@/app/actions/care-request';
 
 type Option = { slug: string; name: string; price: string | null; card: string };
@@ -73,7 +74,7 @@ export default function CareRequestForm({ services, initialService, initialPin, 
     start(async () => {
       try {
         const result = await submitCareRequest(values);
-        if (result.ok) { setSent(true); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+        if (result.ok) { track('generate_lead', { form: 'care_request', service }); setSent(true); window.scrollTo({ top: 0, behavior: 'smooth' }); }
         else if (result.signIn) goSignIn(values);
         else setError(result.error);
       } catch { setError('Something went wrong. Please try again, or contact us on WhatsApp.'); }

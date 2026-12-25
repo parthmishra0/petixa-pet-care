@@ -55,8 +55,8 @@ export default async function Post({ params }: { params: Promise<{ slug: string 
         '@context': 'https://schema.org', '@type': 'BlogPosting', '@id': `${url}#post`, headline: post.title, description: post.meta_description || post.excerpt || undefined,
         image: [abs(post.cover_url || theme.og_image_url || '/og-default.png')], datePublished: post.published_at, dateModified: post.updated_at, inLanguage: 'en-IN',
         mainEntityOfPage: { '@type': 'WebPage', '@id': url }, isPartOf: { '@id': `${SITE_URL}/blog#blog` }, articleSection: topic.heading, wordCount: plain(post.content).split(' ').length, url,
-        author: { '@type': 'Organization', name: general.site_name, url: SITE_URL },
-        publisher: { '@type': 'Organization', name: general.site_name, url: SITE_URL, logo: { '@type': 'ImageObject', url: abs(theme.logo_url) } },
+        author: { '@type': 'Organization', '@id': `${SITE_URL}/#business`, name: general.site_name, url: `${SITE_URL}/about` },
+        publisher: { '@type': 'Organization', '@id': `${SITE_URL}/#business`, name: general.site_name, url: SITE_URL, publishingPrinciples: `${SITE_URL}/editorial-policy`, logo: { '@type': 'ImageObject', url: abs(theme.logo_url) } },
       }} />
       {faq.length > 0 && <JsonLd data={{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }} />}
       <Breadcrumbs items={[{ name: 'Home', href: '/' }, { name: 'Blog', href: '/blog' }, { name: topic.heading, href: topicHref(topic) }, { name: post.title, href: `/blog/${post.slug}` }]} />
@@ -66,7 +66,7 @@ export default async function Post({ params }: { params: Promise<{ slug: string 
           <header>
             <h1 className="text-balance text-[clamp(2.2rem,4.4vw,3.6rem)] leading-[1.02]">{post.title}</h1>
             <p className="mt-5 text-muted">
-              By the {general.site_name} team, <time dateTime={post.published_at ?? undefined}>{fmtDate(post.published_at)}</time>
+              By the <Link href="/about" className="underline underline-offset-4">{general.site_name} team</Link>, <time dateTime={post.published_at ?? undefined}>{fmtDate(post.published_at)}</time>
               {edited && <>, Updated <time dateTime={post.updated_at}>{fmtDate(post.updated_at)}</time></>}. {readingMinutes(post.content)} min read
             </p>
             {post.cover_url && <div className="relative mt-6 aspect-[16/9] overflow-hidden rounded-[var(--r-card)]"><Photo src={post.cover_url} alt={post.title} sizes="(min-width: 1024px) 720px, 100vw" priority /></div>}
@@ -80,6 +80,7 @@ export default async function Post({ params }: { params: Promise<{ slug: string 
           {contents.length > 2 && <div className="mt-6"><ContentsPhone items={contents} /></div>}
           <PostMarkdown className="sm:prose-lg mt-8">{body}</PostMarkdown>
           {notes && <footer className="mt-10 border-t border-line pt-6"><PostMarkdown className="prose-sm text-muted">{notes}</PostMarkdown></footer>}
+          <p className="mt-6 text-sm text-muted">Spotted a mistake? See <Link href="/editorial-policy" className="font-semibold underline">how we write our guides</Link> and tell us.</p>
           <div className="no-print mt-8 flex flex-wrap items-center gap-2">
             <span className="mr-1 text-sm font-semibold">Share</span>
             {shares.map(([n, h]) => <a key={n} href={h} target="_blank" rel="noopener noreferrer" className="btn-outline btn-sm !py-2">{n}</a>)}

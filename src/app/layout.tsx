@@ -5,6 +5,8 @@ import Nav from '@/components/Nav';
 import Footer from '@/components/Footer';
 import NewYear from '@/components/NewYear';
 import Announcement from '@/components/Announcement';
+import Analytics from '@/components/Analytics';
+import { GA_ID } from '@/lib/track';
 import WhatsAppButton from '@/components/WhatsAppButton';
 import { getSiteSettings, themeCss, SITE_URL, whatsappLink, DEFAULT_SEO_TITLE } from '@/lib/theme';
 import { defaultDescription } from '@/lib/seo';
@@ -58,6 +60,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <main className="flex-1">{children}</main>
         <Footer />
         {general.whatsapp_button_on && wa && <WhatsAppButton href={`${wa}?text=${encodeURIComponent('Hi Petixa, I have a question.')}`} />}
+        {GA_ID.test(general.ga_id) && <Analytics id={general.ga_id} />}
       </body>
     </html>
   );
