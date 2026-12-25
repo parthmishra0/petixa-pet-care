@@ -28,7 +28,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
           </div>
           <form action={magicLink} className="space-y-3">
             <input type="hidden" name="next" value={sp.next ?? ''} />
-            <Field name="email" label="Email me a sign-in link" type="email" required placeholder="you@example.com" />
+            <Field name="email" id="magic-email" label="Email me a sign-in link" type="email" required placeholder="you@example.com" />
             <button className="btn-outline w-full">Send magic link</button>
           </form>
         </div>
